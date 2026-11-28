@@ -1814,6 +1814,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin.';
 
   @override
+  String get authOr => 'veya';
+
+  @override
   String get authSplashCheckingInternet =>
       'İnternet bağlantısı kontrol ediliyor...';
 

@@ -3314,6 +3314,12 @@ abstract class AppLocalizations {
   /// **'İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin.'**
   String get authNoInternet;
 
+  /// No description provided for @authOr.
+  ///
+  /// In tr, this message translates to:
+  /// **'veya'**
+  String get authOr;
+
   /// No description provided for @authSplashCheckingInternet.
   ///
   /// In tr, this message translates to:

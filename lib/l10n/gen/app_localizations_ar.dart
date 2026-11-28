@@ -1840,6 +1840,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يوجد اتصال بالإنترنت. يرجى التحقق من الاتصال والمحاولة مرة أخرى.';
 
   @override
+  String get authOr => 'أو';
+
+  @override
   String get authSplashCheckingInternet =>
       'جارٍ التحقق من الاتصال بالإنترنت...';
 

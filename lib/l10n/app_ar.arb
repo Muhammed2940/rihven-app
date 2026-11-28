@@ -534,6 +534,7 @@
   "authLoginFailed": "حدث خطأ أثناء تسجيل الدخول.",
   "authLoginType": "نوع الدخول",
   "authNoInternet": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+  "authOr": "أو",
   "authSplashCheckingInternet": "جارٍ التحقق من الاتصال بالإنترنت...",
   "authSplashDataLoadFailed": "تعذّر تحميل البيانات. يرجى التحقق من اتصالك بالإنترنت.",
   "authSplashDataNotFound": "لم يتم العثور على بيانات. يرجى التحقق من اتصالك بالإنترنت.",

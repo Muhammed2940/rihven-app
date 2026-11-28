@@ -1837,6 +1837,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No internet connection. Please check your connection and try again.';
 
   @override
+  String get authOr => 'or';
+
+  @override
   String get authSplashCheckingInternet => 'Checking internet connection...';
 
   @override

@@ -1055,6 +1055,7 @@
   "authLoginFailed": "Giriş yapılırken bir hata oluştu.",
   "authLoginType": "Giriş Tipi",
   "authNoInternet": "İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
+  "authOr": "veya",
   "authSplashCheckingInternet": "İnternet bağlantısı kontrol ediliyor...",
   "authSplashDataLoadFailed": "Veriler yüklenemedi. Lütfen internet bağlantınızı kontrol edin.",
   "authSplashDataNotFound": "Veriler bulunamadı. Lütfen internet bağlantınızı kontrol edin.",
