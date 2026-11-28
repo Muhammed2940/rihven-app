@@ -202,19 +202,7 @@ class _HotspotGuestCardState extends State<HotspotGuestCard> {
                   const SizedBox(height: 14),
                 ],
                 if (c.canTalk) ...[
-                  TelsizTalkButton(
-                    talking: c.talking,
-                    label: c.talking ? l.telsizTalkingNow : l.telsizHoldToTalk,
-                    onStart: c.startTalking,
-                    onStop: c.stopTalking,
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton.icon(
-                    onPressed: c.talking ? null : c.releaseTalk,
-                    icon: const Icon(Icons.pan_tool_alt_outlined, size: 18),
-                    label: Text(l.telsizReleaseTalk),
-                    style: TextButton.styleFrom(foregroundColor: AppColors.textMuted),
-                  ),
+                  TelsizTalkingCard(level: c.levelNotifier, talking: c.talking, onRelease: c.releaseTalk),
                 ] else if (c.talkRequested) ...[
                   TelsizStatusChip(text: l.telsizWaitingApproval, color: AppColors.warning, pulsing: true),
                   const SizedBox(height: 12),
@@ -249,7 +237,7 @@ class _HotspotGuestCardState extends State<HotspotGuestCard> {
                   ),
                 const SizedBox(height: 8),
                 TextButton.icon(
-                  onPressed: c.talking ? null : c.stopGuest,
+                  onPressed: c.stopGuest,
                   icon: const Icon(Icons.stop_rounded),
                   label: Text(l.telsizStop),
                   style: TextButton.styleFrom(foregroundColor: AppColors.error),

@@ -8748,9 +8748,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizGuideVoice => 'Guide\'s voice';
 
   @override
-  String get telsizHoldToTalk => 'Hold to talk';
-
-  @override
   String get telsizHotspotFailed =>
       'Could not start the hotspot. Please try again.';
 
@@ -8917,6 +8914,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizMicLevel => 'Microphone level';
 
   @override
+  String get telsizMicOpenTalk => 'Your mic is on, go ahead';
+
+  @override
   String get telsizMicPermanentlyDenied =>
       'Microphone permission is off. Enable it in Settings.';
 
@@ -9040,11 +9040,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizTalkGranted =>
-      'The guide gave you the floor. Hold the button to talk.';
+      'The guide gave you the floor. Your microphone is on, you can speak.';
 
   @override
   String get telsizTalkGuideHint =>
-      'Guests ask with \"Request to Speak\". The guest you allow can talk while holding the button; only one guest has the floor at a time.';
+      'Guests ask with \"Request to Speak\". The guest you allow gets their microphone turned on automatically and speaks until you tap \"Take Back\". Only one guest has the floor at a time.';
 
   @override
   String get telsizTalkRequestFailed => 'Could not send the request to speak.';

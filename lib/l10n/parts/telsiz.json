@@ -62,10 +62,9 @@
   "telsizRequestTalk": {"tr": "Söz İste", "en": "Request to Speak", "ar": "طلب الكلام"},
   "telsizCancelRequest": {"tr": "İsteği Geri Al", "en": "Cancel Request", "ar": "إلغاء الطلب"},
   "telsizWaitingApproval": {"tr": "Rehberin onayı bekleniyor…", "en": "Waiting for the guide's approval…", "ar": "في انتظار موافقة المرشد…"},
-  "telsizHoldToTalk": {"tr": "Basılı tutun ve konuşun", "en": "Hold to talk", "ar": "اضغط مع الاستمرار للتحدث"},
   "telsizTalkingNow": {"tr": "Konuşuyorsunuz…", "en": "You are speaking…", "ar": "أنت تتحدث…"},
   "telsizReleaseTalk": {"tr": "Sözü Bırak", "en": "Give Up the Floor", "ar": "إنهاء الكلام"},
-  "telsizTalkGranted": {"tr": "Rehber size söz verdi. Konuşmak için butona basılı tutun.", "en": "The guide gave you the floor. Hold the button to talk.", "ar": "منحك المرشد الكلام. اضغط مع الاستمرار على الزر للتحدث."},
+  "telsizTalkGranted": {"tr": "Rehber size söz verdi. Mikrofonunuz açık, konuşabilirsiniz.", "en": "The guide gave you the floor. Your microphone is on, you can speak.", "ar": "منحك المرشد الكلام. الميكروفون مفتوح، يمكنك التحدث."},
   "telsizTalkRevoked": {"tr": "Söz hakkınız sona erdi.", "en": "Your turn to speak has ended.", "ar": "انتهى دورك في الكلام."},
   "telsizTalkRequestFailed": {"tr": "Söz isteği gönderilemedi.", "en": "Could not send the request to speak.", "ar": "تعذّر إرسال طلب الكلام."},
   "telsizTalkRequests": {"tr": "Söz İstekleri", "en": "Requests to Speak", "ar": "طلبات الكلام"},
@@ -77,7 +76,7 @@
   "telsizSpeakerTalking": {"tr": "Konuşuyor", "en": "Speaking", "ar": "يتحدث"},
   "telsizSpeakerSilent": {"tr": "Mikrofonu kapalı", "en": "Mic off", "ar": "الميكروفون مغلق"},
   "telsizIsTalking": {"tr": "{name} konuşuyor", "en": "{name} is speaking", "ar": "{name} يتحدث", "placeholders": {"name": {"type": "String"}}},
-  "telsizTalkGuideHint": {"tr": "Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.", "en": "Guests ask with \"Request to Speak\". The guest you allow can talk while holding the button; only one guest has the floor at a time.", "ar": "يطلب الضيوف الإذن عبر \"طلب الكلام\". يمكن للضيف المسموح له التحدث طالما يضغط على الزر؛ ضيف واحد فقط في كل مرة."},
+  "telsizTalkGuideHint": {"tr": "Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafirin mikrofonu kendiliğinden açılır; \"Sözü Al\" diyene kadar konuşur. Aynı anda tek misafire söz verilir.", "en": "Guests ask with \"Request to Speak\". The guest you allow gets their microphone turned on automatically and speaks until you tap \"Take Back\". Only one guest has the floor at a time.", "ar": "يطلب الضيوف الإذن عبر \"طلب الكلام\". يُفتح ميكروفون الضيف الذي تسمح له تلقائيًا ويتحدث حتى تضغط \"سحب الكلام\". ضيف واحد فقط في كل مرة."},
   "telsizModeInternet": {"tr": "İnternetli", "en": "Online", "ar": "عبر الإنترنت"},
   "telsizModeHotspot": {"tr": "Hotspot (internetsiz)", "en": "Hotspot (offline)", "ar": "نقطة اتصال (بدون إنترنت)"},
   "telsizHotspotStart": {"tr": "Hotspot'u Aç", "en": "Start Hotspot", "ar": "تشغيل نقطة الاتصال"},
@@ -117,5 +116,6 @@
   "telsizHotspotManualBody": {"tr": "Ayarlar › Kişisel Erişim Noktası'nı açın. Ağ adı ve şifreyi aşağıya bir kez yazın; uygulama saklar ve misafirler için QR üretir.", "en": "Turn on Settings › Personal Hotspot. Enter the network name and password below once; the app saves them and creates a QR for guests.", "ar": "شغّل الإعدادات › نقطة الاتصال الشخصية. أدخل اسم الشبكة وكلمة المرور أدناه مرة واحدة؛ يحفظهما التطبيق وينشئ رمز QR للضيوف."},
   "telsizHotspotManualHint": {"tr": "iPhone'da hotspot'u uygulama açamaz (Apple kuralı). Kişisel Erişim Noktası açıkken \"Yayına Başla\"ya basın.", "en": "On iPhone the app cannot open the hotspot (Apple rule). Tap \"Start Broadcast\" while Personal Hotspot is on.", "ar": "على iPhone لا يمكن للتطبيق فتح نقطة الاتصال (قاعدة Apple). اضغط \"بدء البث\" أثناء تشغيل نقطة الاتصال الشخصية."},
   "telsizHotspotManualReminder": {"tr": "Kişisel Erişim Noktası'nın açık olduğundan emin olun ({ssid}).", "en": "Make sure Personal Hotspot is on ({ssid}).", "ar": "تأكد من تشغيل نقطة الاتصال الشخصية ({ssid}).", "placeholders": {"ssid": {"type": "String"}}},
-  "telsizLocalAddress": {"tr": "Yayın adresi: {ip}", "en": "Broadcast address: {ip}", "ar": "عنوان البث: {ip}", "placeholders": {"ip": {"type": "String"}}}
+  "telsizLocalAddress": {"tr": "Yayın adresi: {ip}", "en": "Broadcast address: {ip}", "ar": "عنوان البث: {ip}", "placeholders": {"ip": {"type": "String"}}},
+  "telsizMicOpenTalk": {"tr": "Mikrofonunuz açık, konuşun", "en": "Your mic is on, go ahead", "ar": "الميكروفون مفتوح، تحدث"}
 }

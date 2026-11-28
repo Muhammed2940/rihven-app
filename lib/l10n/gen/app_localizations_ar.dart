@@ -8814,9 +8814,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizGuideVoice => 'صوت المرشد';
 
   @override
-  String get telsizHoldToTalk => 'اضغط مع الاستمرار للتحدث';
-
-  @override
   String get telsizHotspotFailed =>
       'تعذّر تشغيل نقطة الاتصال. يرجى المحاولة مرة أخرى.';
 
@@ -8980,6 +8977,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizMicLevel => 'مستوى الميكروفون';
 
   @override
+  String get telsizMicOpenTalk => 'الميكروفون مفتوح، تحدث';
+
+  @override
   String get telsizMicPermanentlyDenied =>
       'إذن الميكروفون مغلق. فعّله من الإعدادات.';
 
@@ -9100,11 +9100,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizTalkGranted =>
-      'منحك المرشد الكلام. اضغط مع الاستمرار على الزر للتحدث.';
+      'منحك المرشد الكلام. الميكروفون مفتوح، يمكنك التحدث.';
 
   @override
   String get telsizTalkGuideHint =>
-      'يطلب الضيوف الإذن عبر \"طلب الكلام\". يمكن للضيف المسموح له التحدث طالما يضغط على الزر؛ ضيف واحد فقط في كل مرة.';
+      'يطلب الضيوف الإذن عبر \"طلب الكلام\". يُفتح ميكروفون الضيف الذي تسمح له تلقائيًا ويتحدث حتى تضغط \"سحب الكلام\". ضيف واحد فقط في كل مرة.';
 
   @override
   String get telsizTalkRequestFailed => 'تعذّر إرسال طلب الكلام.';

@@ -735,26 +735,7 @@ class _GuestTalkSection extends StatelessWidget {
           const SizedBox(height: 14),
         ],
         if (c.canTalk) ...[
-          TelsizTalkButton(
-            talking: c.talking,
-            label: c.talking ? l.telsizTalkingNow : l.telsizHoldToTalk,
-            onStart: c.startTalking,
-            onStop: c.stopTalking,
-          ),
-          if (c.talking) ...[
-            const SizedBox(height: 12),
-            ValueListenableBuilder<double>(
-              valueListenable: c.levelNotifier,
-              builder: (context, level, _) => TelsizLevelMeter(level: level, label: l.telsizMicLevel),
-            ),
-          ],
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: c.talking ? null : c.releaseTalk,
-            icon: const Icon(Icons.pan_tool_alt_outlined, size: 18),
-            label: Text(l.telsizReleaseTalk),
-            style: TextButton.styleFrom(foregroundColor: AppColors.textMuted),
-          ),
+          TelsizTalkingCard(level: c.levelNotifier, talking: c.talking, onRelease: c.releaseTalk),
         ] else if (c.talkRequested) ...[
           TelsizStatusChip(text: l.telsizWaitingApproval, color: AppColors.warning, pulsing: true),
           const SizedBox(height: 12),

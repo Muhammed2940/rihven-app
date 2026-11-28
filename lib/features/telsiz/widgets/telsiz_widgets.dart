@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 
 String formatTelsizDuration(Duration d) {
@@ -365,68 +367,46 @@ class TelsizHint extends StatelessWidget {
   }
 }
 
-/// Bas-konuş butonu: basılı tutulduğu sürece [onStart]…[onStop].
-/// Parmak butondan kayıp bırakılsa da (iptal) [onStop] çağrılır.
-class TelsizTalkButton extends StatelessWidget {
+/// Söz verilen misafir: mikrofon kendiliğinden açık (bas-konuş yok). Nabız atan mikrofon,
+/// ses seviyesi ve "Sözü Bırak". Söz bitince (rehber alır ya da misafir bırakır) kaybolur.
+class TelsizTalkingCard extends StatelessWidget {
+  final ValueListenable<double> level;
   final bool talking;
-  final String label;
-  final VoidCallback onStart;
-  final VoidCallback onStop;
-  final double size;
+  final VoidCallback onRelease;
 
-  const TelsizTalkButton({
-    super.key,
-    required this.talking,
-    required this.label,
-    required this.onStart,
-    required this.onStop,
-    this.size = 132,
-  });
+  const TelsizTalkingCard({super.key, required this.level, required this.talking, required this.onRelease});
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        Listener(
-          onPointerDown: (_) => onStart(),
-          onPointerUp: (_) => onStop(),
-          onPointerCancel: (_) => onStop(),
-          child: AnimatedScale(
-            scale: talking ? 1.08 : 1,
-            duration: const Duration(milliseconds: 120),
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: talking
-                    ? const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFFEF5350), Color(0xFFC62828)],
-                      )
-                    : AppColors.primaryGradient,
-                boxShadow: [
-                  BoxShadow(
-                    color: (talking ? AppColors.error : AppColors.primary).withValues(alpha: talking ? 0.5 : 0.3),
-                    blurRadius: talking ? 28 : 16,
-                    spreadRadius: talking ? 4 : 0,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: Icon(Icons.mic_rounded, color: Colors.white, size: size * 0.42),
-            ),
-          ),
+        TelsizBigButton(
+          active: true,
+          busy: !talking,
+          size: 120,
+          icon: Icons.mic_rounded,
+          label: talking ? l.telsizMicOpenTalk : l.telsizConnecting,
+          onTap: null,
         ),
         const SizedBox(height: 10),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: talking ? AppColors.error : AppColors.text,
+        ValueListenableBuilder<double>(
+          valueListenable: level,
+          builder: (context, v, _) => TelsizLevelMeter(level: talking ? v : 0, label: l.telsizMicLevel),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: onRelease,
+            icon: const Icon(Icons.pan_tool_alt_outlined),
+            label: Text(l.telsizReleaseTalk),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.error,
+              side: BorderSide(color: AppColors.error.withValues(alpha: 0.5)),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            ),
           ),
         ),
       ],

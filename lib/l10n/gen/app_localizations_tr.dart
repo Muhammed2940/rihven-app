@@ -8686,9 +8686,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizGuideVoice => 'Rehberin sesi';
 
   @override
-  String get telsizHoldToTalk => 'Basılı tutun ve konuşun';
-
-  @override
   String get telsizHotspotFailed => 'Hotspot açılamadı. Lütfen tekrar deneyin.';
 
   @override
@@ -8854,6 +8851,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizMicLevel => 'Mikrofon seviyesi';
 
   @override
+  String get telsizMicOpenTalk => 'Mikrofonunuz açık, konuşun';
+
+  @override
   String get telsizMicPermanentlyDenied =>
       'Mikrofon izni kapalı. Ayarlardan mikrofon iznini açın.';
 
@@ -8975,11 +8975,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizTalkGranted =>
-      'Rehber size söz verdi. Konuşmak için butona basılı tutun.';
+      'Rehber size söz verdi. Mikrofonunuz açık, konuşabilirsiniz.';
 
   @override
   String get telsizTalkGuideHint =>
-      'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.';
+      'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafirin mikrofonu kendiliğinden açılır; \"Sözü Al\" diyene kadar konuşur. Aynı anda tek misafire söz verilir.';
 
   @override
   String get telsizTalkRequestFailed => 'Söz isteği gönderilemedi.';

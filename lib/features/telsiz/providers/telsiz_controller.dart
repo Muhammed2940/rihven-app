@@ -34,8 +34,9 @@ enum TelsizPhase {
 ///
 /// - Rehber: mikrofonu yayınlar, Firestore `telsiz` belgesini canlı tutar,
 ///   söz isteyen misafirlerden birine söz verir (`speaker_uid`).
-/// - Misafir: dinler; "Söz İste" der, rehber izin verirse bas-konuş ile
-///   mikrofonu açar (basılıyken gelen ses kısılır, yankı olmasın).
+/// - Misafir: dinler; "Söz İste" der, rehber izin verince mikrofonu KENDİLİĞİNDEN açılır ve
+///   söz bitene kadar (rehber "Sözü Al" / misafir "Sözü Bırak") açık kalır. Konuşurken gelen
+///   ses kısılır (yankı olmasın).
 class TelsizController extends ChangeNotifier {
   TelsizController._();
   static final TelsizController instance = TelsizController._();
@@ -263,6 +264,8 @@ class TelsizController extends ChangeNotifier {
       startedAt = DateTime.now();
       phase = TelsizPhase.live;
       _watchBroadcastDoc(broadcast.id);
+      // Söz zaten bendeyse (uygulama yeniden açıldı) mikrofon hemen açılır.
+      if (canTalk) unawaited(startTalking());
       _requestSub = TelsizStatusService.instance.watchMyRequest(broadcast.id, user.id).listen((v) {
         if (v == talkRequested) return;
         talkRequested = v;
@@ -328,8 +331,12 @@ class TelsizController extends ChangeNotifier {
     if (mode == TelsizMode.listener) {
       if (!wasMine && canTalk) {
         // Token sunucusu misafire mikrofon iznini token anında verir (söz verilmişse):
-        // söz gelince yeni token ile yeniden bağlan.
-        if (TelsizConfig.useEndpoint) _reconnectForPublish();
+        // söz gelince yeni token ile yeniden bağlan; sonra mikrofon kendiliğinden açılır.
+        if (TelsizConfig.useEndpoint) {
+          _reconnectForPublish();
+        } else {
+          startTalking();
+        }
         GlobalSnackbar.showSuccess(l10n.telsizTalkGranted);
       } else if (wasMine && !canTalk) {
         if (talking) stopTalking();
@@ -349,6 +356,7 @@ class TelsizController extends ChangeNotifier {
       await _applyVolume();
       phase = TelsizPhase.live;
       notifyListeners();
+      if (canTalk && !talking) await startTalking();
     } catch (e) {
       debugPrint('Telsiz söz için yeniden bağlanma: $e');
       if (_wantConnected) _scheduleReconnect();
@@ -407,7 +415,7 @@ class TelsizController extends ChangeNotifier {
     }
   }
 
-  /// Misafir: bas-konuş butonuna basıldı.
+  /// Misafir: söz gelince mikrofonu açar (kendiliğinden; söz bitene kadar açık).
   Future<void> startTalking() async {
     final p = _room?.localParticipant;
     if (!canTalk || talking || p == null || phase != TelsizPhase.live) return;
@@ -428,7 +436,7 @@ class TelsizController extends ChangeNotifier {
     }
   }
 
-  /// Misafir: bas-konuş butonu bırakıldı.
+  /// Misafir: söz bitince mikrofonu kapatır.
   Future<void> stopTalking() async {
     if (!talking) return;
     talking = false;
@@ -637,6 +645,9 @@ class TelsizController extends ChangeNotifier {
         if (mode == TelsizMode.guide) {
           await _room?.localParticipant?.setMicrophoneEnabled(micEnabled);
           await _sendHeartbeat();
+        } else if (talking) {
+          // Söz sürüyorken bağlantı koptu: mikrofon yeniden açılır.
+          await _room?.localParticipant?.setMicrophoneEnabled(true);
         }
         phase = TelsizPhase.live;
         notifyListeners();

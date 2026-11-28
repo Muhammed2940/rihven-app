@@ -35,7 +35,7 @@ enum LocalPhase {
 ///   ağ bilgisini bir kez girer), yerel merkezi ([LocalHub]) başlatır, mikrofonu dağıtır,
 ///   söz isteyenlerden birine söz verir; o misafirin sesi herkese aktarılır.
 /// - Misafir: rehberin Wi-Fi'ına bağlıyken rehberi bulur ([LocalClient.discover]),
-///   dinler, "Söz İste" der; söz verilince bas-konuş ile konuşur.
+///   dinler, "Söz İste" der; söz verilince mikrofonu kendiliğinden açılır (söz bitene kadar).
 ///
 /// Uygulama genelinde tek örnek; internetli [TelsizController]'dan bağımsızdır
 /// (ikisi aynı anda çalışmaz).
@@ -414,6 +414,7 @@ class LocalTelsizController extends ChangeNotifier {
     if (n is int) listenerCount = n;
     if (!wasMine && canTalk) {
       GlobalSnackbar.showSuccess(l10n.telsizTalkGranted);
+      startTalking(); // söz gelince mikrofon kendiliğinden açılır
     } else if (wasMine && !canTalk) {
       if (talking) stopTalking();
       GlobalSnackbar.showInfo(l10n.telsizTalkRevoked);

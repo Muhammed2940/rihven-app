@@ -15614,12 +15614,6 @@ abstract class AppLocalizations {
   /// **'Rehberin sesi'**
   String get telsizGuideVoice;
 
-  /// No description provided for @telsizHoldToTalk.
-  ///
-  /// In tr, this message translates to:
-  /// **'Basılı tutun ve konuşun'**
-  String get telsizHoldToTalk;
-
   /// No description provided for @telsizHotspotFailed.
   ///
   /// In tr, this message translates to:
@@ -15896,6 +15890,12 @@ abstract class AppLocalizations {
   /// **'Mikrofon seviyesi'**
   String get telsizMicLevel;
 
+  /// No description provided for @telsizMicOpenTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofonunuz açık, konuşun'**
+  String get telsizMicOpenTalk;
+
   /// No description provided for @telsizMicPermanentlyDenied.
   ///
   /// In tr, this message translates to:
@@ -16121,13 +16121,13 @@ abstract class AppLocalizations {
   /// No description provided for @telsizTalkGranted.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber size söz verdi. Konuşmak için butona basılı tutun.'**
+  /// **'Rehber size söz verdi. Mikrofonunuz açık, konuşabilirsiniz.'**
   String get telsizTalkGranted;
 
   /// No description provided for @telsizTalkGuideHint.
   ///
   /// In tr, this message translates to:
-  /// **'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.'**
+  /// **'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafirin mikrofonu kendiliğinden açılır; \"Sözü Al\" diyene kadar konuşur. Aynı anda tek misafire söz verilir.'**
   String get telsizTalkGuideHint;
 
   /// No description provided for @telsizTalkRequestFailed.
