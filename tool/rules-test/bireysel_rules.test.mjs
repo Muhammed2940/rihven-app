@@ -205,6 +205,13 @@ await t('acente seferini okuyamaz', () => assertFails(getDoc(doc(google('bir1'),
 await t('telsiz (agency_id \'\') okuyamaz', () => assertFails(getDoc(doc(google('bir1'), 'telsiz', '_x'))));
 await t('shops agency_id \'\' okuyamaz', () => assertFails(getDoc(doc(google('bir1'), 'shops', 'sBos'))));
 await t('shops agency_id all okur', () => assertSucceeds(getDoc(doc(google('bir1'), 'shops', 'sAll'))));
+const anon = () => env.unauthenticatedContext().firestore();
+await t('girişsiz: herkese açık dükkanı okur', () => assertSucceeds(getDoc(doc(anon(), 'shops', 'sAll'))));
+await t('girişsiz: agency_id all listesi okunur', () =>
+  assertSucceeds(getDocs(query(collection(anon(), 'shops'), where('agency_id', '==', 'all')))));
+await t('girişsiz: acentesiz dükkanı okuyamaz', () => assertFails(getDoc(doc(anon(), 'shops', 'sBos'))));
+await t('girişsiz: filtresiz liste okuyamaz', () => assertFails(getDocs(collection(anon(), 'shops'))));
+await t('girişsiz: dükkan yazamaz', () => assertFails(setDoc(doc(anon(), 'shops', 'sAll'), { agency_id: 'all' })));
 await t('agency_id \'\' kuponu okuyamaz', () => assertFails(getDoc(doc(google('bir1'), 'coupons', 'KBOS'))));
 await t('acente mesajı okuyamaz', () => assertFails(getDoc(doc(google('bir1'), 'agency_messages', 'm1'))));
 await t('acente belgesini okuyamaz', () => assertFails(getDoc(doc(google('bir1'), 'agencies', A))));

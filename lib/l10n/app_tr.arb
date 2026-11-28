@@ -4024,6 +4024,8 @@
   "homeWaitingGuideLocation": "Rehber konumu bekleniyor...",
   "homeWhatsAppOpenFailed": "WhatsApp açılamadı",
   "homeYourGuide": "Rehberiniz",
+  "infoAudioGuideLocked": "Sesli rehber abonelere özel",
+  "infoAudioGuideLockedBody": "Bu yerin anlatımını dinlemek için Umre ya da Aile paketi alın.",
   "infoBadgeSoon": "Yakında",
   "infoCardContactGuide": "Rehberle İletişime Geç",
   "infoCardHotels": "Otel ve Restoranlar",
@@ -4322,6 +4324,8 @@
   "paketlerFullName": "Full Umre Paketi",
   "paketlerFullPeriod": "10 gün · kişi başı",
   "paketlerFullPrice": "1.500 $",
+  "paketlerFullRequestCancelled": "Full Umre talebiniz geri çekildi.",
+  "paketlerGiveUp": "Vazgeç",
   "paketlerIntro": "Umrenizi kendi başınıza planlıyorsanız size uygun paketi seçin. Temel özellikler her zaman ücretsiz.",
   "paketlerKurNot": "",
   "@paketlerKurNot": {

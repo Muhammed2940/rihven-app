@@ -6999,6 +6999,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeYourGuide => 'Your Guide';
 
   @override
+  String get infoAudioGuideLocked => 'Audio guide for subscribers';
+
+  @override
+  String get infoAudioGuideLockedBody =>
+      'Get the Umrah or Family package to listen to this place\'s narration.';
+
+  @override
   String get infoBadgeSoon => 'Soon';
 
   @override
@@ -7653,6 +7660,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paketlerFullPrice => '\$1,500';
+
+  @override
+  String get paketlerFullRequestCancelled =>
+      'Your Full Umrah request was withdrawn.';
+
+  @override
+  String get paketlerGiveUp => 'Withdraw';
 
   @override
   String get paketlerIntro =>

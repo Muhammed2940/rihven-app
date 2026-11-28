@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common/widgets/osm_map.dart';
+import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../paketler/providers/personal_plan_provider.dart';
 import '../data/gezi_ui_texts.dart';
 import '../data/gezilecek_yerler_data.dart';
 import '../widgets/gezi_sesli_rehber.dart';
 import '../widgets/gezi_widgets.dart';
 import '../widgets/info_widgets.dart';
+
+/// Sesli rehber ücretsiz kullanıcılara da açık mı. Şimdilik KAPALI: yalnız abonelere (aktif
+/// Umre/Aile/Full paketi) ve acenteyle gelen hacılara. Herkese yeniden açmak için `true` yapın.
+const bool kSesliRehberUcretsizde = false;
 
 /// Bir yerin ayrıntılı sayfası: kapak, sesli rehber, açılır bölümler,
 /// harita kartı ve kaynaklar. Yer [yerId] ile seçilir.
@@ -45,8 +52,20 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
     final kod = Localizations.localeOf(context).languageCode;
     if (_rehberDili == kod) return;
     _rehber?.dispose();
+    _rehber = null;
     _rehberDili = kod;
+    // Sesli rehber hakkı yoksa TTS hiç başlatılmaz (kilitli kart gösterilir).
+    if (!_rehberHakki()) return;
     _rehber = SesliRehberController(metin: yer.anlatim.forCode(kod), dilKodu: ttsDilKodu(kod))..init();
+  }
+
+  /// Abone (aktif ücretli paket) ya da acenteyle gelen hacı. Girişsiz ve ücretsiz bireysel değil.
+  bool _rehberHakki() {
+    if (kSesliRehberUcretsizde) return true;
+    final user = context.read<AppStateProvider>().currentUser;
+    if (user == null) return false;
+    if (!user.isBireysel) return true;
+    return personalPlan.canUseDiscounts;
   }
 
   @override
@@ -82,7 +101,10 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
               children: [
                 _cipler(yer),
                 const SizedBox(height: 14),
-                if (_rehber != null) SesliRehberKart(controller: _rehber!),
+                if (_rehber != null)
+                  SesliRehberKart(controller: _rehber!)
+                else
+                  const _SesliRehberKilitli(),
                 ExpandableInfoCard(
                   icon: Icons.info_outline_rounded,
                   title: GeziMetin.genel.of(context),
@@ -408,6 +430,44 @@ class _AlintiKart extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Sesli rehber abonelere özel: kilitli kart, "Paketleri incele".
+class _SesliRehberKilitli extends StatelessWidget {
+  const _SesliRehberKilitli();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: InfoCardBox(
+        child: Row(
+          children: [
+            const InfoIconBadge(Icons.headphones_rounded),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.infoAudioGuideLocked,
+                      style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                  const SizedBox(height: 2),
+                  Text(l.infoAudioGuideLockedBody,
+                      style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.textMuted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton(
+              onPressed: () => Navigator.of(context).pushNamed('/paketler'),
+              child: Text(l.paketlerBrowse),
+            ),
+          ],
+        ),
       ),
     );
   }

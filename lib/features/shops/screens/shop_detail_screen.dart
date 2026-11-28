@@ -174,9 +174,10 @@ class ShopDetailScreen extends StatelessWidget {
               icon: const Icon(Icons.qr_code_2_rounded, size: 28),
               label: Text(t.shopsShowMyCode),
               onPressed: () {
-                // Bireysel: indirim kodu yalnız aktif ücretli pakette (kurallar da denetler).
-                final bireysel = context.read<AppStateProvider>().currentUser?.isBireysel ?? false;
-                if (bireysel && !personalPlan.canUseDiscounts) {
+                // Bireysel ve girişsiz: indirim kodu yalnız aktif ücretli pakette (kurallar da denetler).
+                final user = context.read<AppStateProvider>().currentUser;
+                final bireysel = user?.isBireysel ?? false;
+                if (user == null || (bireysel && !personalPlan.canUseDiscounts)) {
                   GlobalSnackbar.showInfo(t.paketlerDiscountLocked);
                   Navigator.of(context).pushNamed('/paketler');
                   return;

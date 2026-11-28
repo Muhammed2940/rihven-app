@@ -12542,6 +12542,18 @@ abstract class AppLocalizations {
   /// **'Rehberiniz'**
   String get homeYourGuide;
 
+  /// No description provided for @infoAudioGuideLocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli rehber abonelere özel'**
+  String get infoAudioGuideLocked;
+
+  /// No description provided for @infoAudioGuideLockedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yerin anlatımını dinlemek için Umre ya da Aile paketi alın.'**
+  String get infoAudioGuideLockedBody;
+
   /// No description provided for @infoBadgeSoon.
   ///
   /// In tr, this message translates to:
@@ -13723,6 +13735,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'1.500 \$'**
   String get paketlerFullPrice;
+
+  /// No description provided for @paketlerFullRequestCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Full Umre talebiniz geri çekildi.'**
+  String get paketlerFullRequestCancelled;
+
+  /// No description provided for @paketlerGiveUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get paketlerGiveUp;
 
   /// No description provided for @paketlerIntro.
   ///

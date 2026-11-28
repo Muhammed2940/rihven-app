@@ -303,9 +303,11 @@ service cloud.firestore {
     // Liste sorguları ayrı ayrı: where agency_id == <acente> ve where agency_id == 'all'
     // (süper admin filtresiz okuyabilir). Pasif (is_active == false) dükkanları istemci gizler.
     match /shops/{id} {
-      allow read: if signedIn()
-                  && (resource.data.agency_id == 'all' || isSuper() || isFinance() || myAgency(resource.data)
-                      || (isMerchant() && myShop() == id));
+      // Tüm acentelere açık dükkanlar (agency_id 'all') girişsiz de listelenir (vitrin; indirim kodu
+      // ayrıca paket ister: shop_tokens kuralı). Acenteye özel dükkanlar yalnız o acenteye.
+      allow read: if resource.data.agency_id == 'all'
+                  || (signedIn()
+                      && (isSuper() || isFinance() || myAgency(resource.data) || (isMerchant() && myShop() == id)));
       // Anlaşmalı dükkanları YALNIZ süper admin yönetir (yönetici ve acente admini değil).
       allow create: if isSuper();
       // Esnaf kendi dükkanının yalnız vitrin alanlarını düzenleyebilir

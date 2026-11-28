@@ -7024,6 +7024,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeYourGuide => 'مرشدك';
 
   @override
+  String get infoAudioGuideLocked => 'الدليل الصوتي للمشتركين';
+
+  @override
+  String get infoAudioGuideLockedBody =>
+      'اشترك في باقة العمرة أو العائلة للاستماع إلى شرح هذا المكان.';
+
+  @override
   String get infoBadgeSoon => 'قريبًا';
 
   @override
@@ -7684,6 +7691,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paketlerFullPrice => '1500 \$';
+
+  @override
+  String get paketlerFullRequestCancelled => 'تم سحب طلب العمرة الكاملة.';
+
+  @override
+  String get paketlerGiveUp => 'تراجع';
 
   @override
   String get paketlerIntro =>

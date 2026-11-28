@@ -146,13 +146,8 @@ class AppRoutes {
             ),
         '/rota-simulasyonu': (_) => const RotaSimulasyonuScreen(),
         '/tavaf-simulasyonu': (_) => const TavafSimulasyonuScreen(),
-        // Anlaşmalı dükkan listesi herkese açık; indirim kodu ücretli pakette (ShopDetailScreen).
-        // Girişsiz kullanımda dükkan listesi okunamaz (kural: oturum şart) → giriş.
-        '/dukkanlar': (_) => LoginRequiredGate(
-              title: (c) => c.l10n.shopsTitle,
-              icon: Icons.storefront_rounded,
-              child: const ShopsScreen(),
-            ),
+        // Anlaşmalı dükkanlar herkese açık (girişsiz de); indirim kodu ücretli pakette (ShopDetailScreen).
+        '/dukkanlar': (_) => const ShopsScreen(),
         '/admin/dukkanlar': (_) => const ShopsAdminPage(),
         '/admin/shops': (_) => const ShopsAdminPage(),
         '/admin/shops/edit': (_) => const ShopEditScreen(),

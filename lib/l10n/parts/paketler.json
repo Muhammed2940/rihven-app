@@ -97,5 +97,7 @@
   "paketlerExtend": {"tr": "Süreyi uzat (+30 gün)", "en": "Extend (+30 days)", "ar": "تمديد (+30 يومًا)"},
   "paketlerCancelFullRequest": {"tr": "Full talebini geri çek", "en": "Withdraw Full request", "ar": "سحب طلب الباقة الكاملة"},
   "paketlerCancelFullTitle": {"tr": "Talep geri çekilsin mi?", "en": "Withdraw the request?", "ar": "هل تريد سحب الطلب؟"},
-  "paketlerCancelFullBody": {"tr": "Full Umre Paketi talebiniz silinir. İsterseniz daha sonra yeniden talep oluşturabilirsiniz.", "en": "Your Full Umrah Package request will be deleted. You can send a new request later.", "ar": "سيُحذف طلب باقة العمرة الكاملة. يمكنك إرسال طلب جديد لاحقًا."}
+  "paketlerCancelFullBody": {"tr": "Full Umre Paketi talebiniz silinir. İsterseniz daha sonra yeniden talep oluşturabilirsiniz.", "en": "Your Full Umrah Package request will be deleted. You can send a new request later.", "ar": "سيُحذف طلب باقة العمرة الكاملة. يمكنك إرسال طلب جديد لاحقًا."},
+  "paketlerGiveUp": {"tr": "Vazgeç", "en": "Withdraw", "ar": "تراجع"},
+  "paketlerFullRequestCancelled": {"tr": "Full Umre talebiniz geri çekildi.", "en": "Your Full Umrah request was withdrawn.", "ar": "تم سحب طلب العمرة الكاملة."}
 }

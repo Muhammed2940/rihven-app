@@ -6946,6 +6946,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeYourGuide => 'Rehberiniz';
 
   @override
+  String get infoAudioGuideLocked => 'Sesli rehber abonelere özel';
+
+  @override
+  String get infoAudioGuideLockedBody =>
+      'Bu yerin anlatımını dinlemek için Umre ya da Aile paketi alın.';
+
+  @override
   String get infoBadgeSoon => 'Yakında';
 
   @override
@@ -7599,6 +7606,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paketlerFullPrice => '1.500 \$';
+
+  @override
+  String get paketlerFullRequestCancelled =>
+      'Full Umre talebiniz geri çekildi.';
+
+  @override
+  String get paketlerGiveUp => 'Vazgeç';
 
   @override
   String get paketlerIntro =>
