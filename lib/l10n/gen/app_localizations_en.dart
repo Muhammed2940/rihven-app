@@ -8579,6 +8579,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn on the phone\'s location for the hotspot.';
 
   @override
+  String get telsizHotspotManualBody =>
+      'Turn on Settings › Personal Hotspot. Enter the network name and password below once; the app saves them and creates a QR for guests.';
+
+  @override
+  String get telsizHotspotManualHint =>
+      'On iPhone the app cannot open the hotspot (Apple rule). Tap \"Start Broadcast\" while Personal Hotspot is on.';
+
+  @override
+  String telsizHotspotManualReminder(String ssid) {
+    return 'Make sure Personal Hotspot is on ($ssid).';
+  }
+
+  @override
+  String get telsizHotspotManualTitle => 'iPhone: Personal Hotspot';
+
+  @override
   String get telsizHotspotNetwork => 'Network';
 
   @override
@@ -8615,6 +8631,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get telsizKick => 'Remove';
+
+  @override
   String get telsizListen => 'Listen';
 
   @override
@@ -8632,6 +8651,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizLiveNow => 'Live now';
+
+  @override
+  String get telsizLocalBadQr => 'This is not a radio Wi-Fi code.';
+
+  @override
+  String get telsizLocalBusyCloud => 'End the online broadcast first.';
+
+  @override
+  String get telsizLocalConnectFailed =>
+      'Could not connect to the guide. Try again.';
+
+  @override
+  String get telsizLocalGuestHint =>
+      'If there is no internet, scan the QR code the guide shows. If you are on the guide\'s Wi-Fi, the broadcast opens automatically.';
+
+  @override
+  String get telsizLocalGuestTitle => 'Offline broadcast';
+
+  @override
+  String telsizLocalJoinFailed(String ssid) {
+    return 'Could not join the \"$ssid\" network.';
+  }
+
+  @override
+  String telsizLocalJoinManualBody(String ssid, String password) {
+    return 'Join this network in the phone\'s Wi-Fi settings, then return to this screen; the broadcast opens automatically.\n\nNetwork: $ssid\nPassword: $password';
+  }
+
+  @override
+  String get telsizLocalJoinManualTitle => 'Join the Wi-Fi';
+
+  @override
+  String get telsizLocalKicked => 'The guide removed you from the broadcast.';
+
+  @override
+  String get telsizLocalListen => 'Find Guide on Wi-Fi';
+
+  @override
+  String get telsizLocalLost =>
+      'Lost connection to the guide. Make sure you are within Wi-Fi range.';
+
+  @override
+  String get telsizLocalNoPeers =>
+      'No one has joined yet. Guests should scan the QR code.';
+
+  @override
+  String get telsizLocalNotFound =>
+      'The guide\'s broadcast was not found. Make sure you are on the guide\'s Wi-Fi and the broadcast is on.';
+
+  @override
+  String get telsizLocalNotifGuide =>
+      'Hotspot broadcast is on. Guests are listening over Wi-Fi.';
+
+  @override
+  String get telsizLocalPeers => 'Connected guests';
+
+  @override
+  String get telsizLocalScanHint =>
+      'Place the Wi-Fi QR code on the guide\'s phone inside the frame.';
+
+  @override
+  String get telsizLocalScanQr => 'Scan the Guide\'s QR Code';
+
+  @override
+  String get telsizLocalSearching => 'Searching for the guide…';
 
   @override
   String get telsizLoginRequired => 'You must log in to use the radio.';

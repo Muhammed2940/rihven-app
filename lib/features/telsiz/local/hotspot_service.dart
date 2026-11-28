@@ -15,6 +15,44 @@ class HotspotInfo {
   String get qrData => 'WIFI:T:WPA;S:${_esc(ssid)};P:${_esc(password)};;';
 
   static String _esc(String v) => v.replaceAllMapped(RegExp(r'([\\;,":])'), (m) => '\\${m[1]}');
+
+  /// `WIFI:T:WPA;S:ağ;P:şifre;;` biçimini çözer; değilse null.
+  static HotspotInfo? tryParse(String raw) {
+    if (!raw.startsWith('WIFI:')) return null;
+    final fields = <String, String>{};
+    final body = raw.substring(5);
+    var key = StringBuffer();
+    var val = StringBuffer();
+    var inVal = false;
+    for (var i = 0; i < body.length; i++) {
+      final ch = body[i];
+      if (ch == '\\' && i + 1 < body.length) {
+        (inVal ? val : key).write(body[++i]);
+      } else if (!inVal && ch == ':') {
+        inVal = true;
+      } else if (ch == ';') {
+        if (key.isNotEmpty) fields[key.toString()] = val.toString();
+        key = StringBuffer();
+        val = StringBuffer();
+        inVal = false;
+      } else {
+        (inVal ? val : key).write(ch);
+      }
+    }
+    final ssid = fields['S'] ?? '';
+    if (ssid.isEmpty) return null;
+    return HotspotInfo(ssid, fields['P'] ?? '');
+  }
+}
+
+/// Misafirin Wi-Fi durumu.
+class WifiState {
+  final bool connected;
+
+  /// Android: bu Wi-Fi'da internet doğrulandı mı (otel Wi-Fi'ı true, rehber hotspot'u false).
+  final bool validated;
+  final String? gateway;
+  const WifiState({required this.connected, required this.validated, this.gateway});
 }
 
 class HotspotException implements Exception {
@@ -35,6 +73,8 @@ class HotspotService {
       if (call.method == 'stopped') {
         _info = null;
         _stopped.add(null);
+      } else if (call.method == 'wifiLost') {
+        _wifiLost.add(null);
       }
     });
   }
@@ -42,6 +82,7 @@ class HotspotService {
 
   static const _ch = MethodChannel('umrerehberim/hotspot');
   final _stopped = StreamController<void>.broadcast();
+  final _wifiLost = StreamController<void>.broadcast();
   HotspotInfo? _info;
 
   bool get isSupported => !kIsWeb && Platform.isAndroid;
@@ -49,6 +90,13 @@ class HotspotService {
 
   /// Sistem hotspot'u kapattığında (ör. kullanıcı Wi-Fi'ı açtı) tetiklenir.
   Stream<void> get onStopped => _stopped.stream;
+
+  /// Misafir: uygulamanın QR ile bağlandığı Wi-Fi koptu.
+  Stream<void> get onWifiLost => _wifiLost.stream;
+
+  /// Uygulama içinden Wi-Fi'a bağlanabilir mi (Android 10+). Değilse misafir
+  /// telefonun kamerasıyla ya da ayarlardan bağlanır.
+  Future<bool> get canJoinWifi async => isSupported && await _sdkInt() >= 29;
 
   /// İzinleri ister ve hotspot'u açar.
   Future<HotspotInfo> start() async {
@@ -84,6 +132,51 @@ class HotspotService {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Misafir (Android): uygulama trafiğini Wi-Fi'a bağlar / çözer. Yerel dinleme
+  /// sürerken Firebase gibi internet istekleri de bu ağa gider (internet yoksa başarısız olur).
+  Future<bool> bindToWifi(bool bind) async {
+    if (!isSupported) return false;
+    try {
+      return await _ch.invokeMethod<bool>('bindWifi', {'bind': bind}) ?? false;
+    } catch (e) {
+      debugPrint('TELSIZ Wi-Fi bağlama: $e');
+      return false;
+    }
+  }
+
+  Future<WifiState> wifiState() async {
+    if (!isSupported) return const WifiState(connected: false, validated: false);
+    try {
+      final m = await _ch.invokeMapMethod<String, dynamic>('wifiState');
+      return WifiState(
+        connected: m?['connected'] == true,
+        validated: m?['validated'] == true,
+        gateway: m?['gateway'] as String?,
+      );
+    } catch (_) {
+      return const WifiState(connected: false, validated: false);
+    }
+  }
+
+  /// Misafir (Android 10+): QR'daki ağa bağlanır. Sistem bir kez onay sorar; onaylanınca
+  /// uygulama trafiği bu ağa bağlanır. Reddedilir ya da desteklenmezse false.
+  Future<bool> joinWifi(HotspotInfo info) async {
+    if (!await canJoinWifi) return false;
+    try {
+      return await _ch.invokeMethod<bool>('connectWifi', {'ssid': info.ssid, 'password': info.password}) ?? false;
+    } catch (e) {
+      debugPrint('TELSIZ Wi-Fi katılma: $e');
+      return false;
+    }
+  }
+
+  Future<void> leaveWifi() async {
+    if (!isSupported) return;
+    try {
+      await _ch.invokeMethod('disconnectWifi');
+    } catch (_) {}
   }
 
   Future<void> _ensurePermissions() async {

@@ -2,7 +2,10 @@ package com.hekzapot.umrerehberim
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.net.wifi.WifiNetworkSpecifier
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
@@ -22,6 +25,12 @@ import java.net.Inet4Address
  *  - status → {active, ssid?, password?}
  *  - wifiGateway → "192.168.x.1" ya da null (misafir: bağlı Wi-Fi'ın ağ geçidi = rehber)
  *  - sdkInt → Android API düzeyi (izin seçimi için)
+ *  - wifiState → {connected, validated, gateway} (misafir: internetsiz Wi-Fi'da mı)
+ *  - connectWifi{ssid,password} → true/false. Android 10+: sistem "bağlanılsın mı?" sorar,
+ *    onaylanınca uygulama bu ağa bağlanır (mobil veri ve diğer uygulamalar etkilenmez).
+ *  - disconnectWifi → uygulamanın açtığı Wi-Fi isteğini bırakır.
+ *  - bindWifi{bind} → misafir: uygulama trafiğini internetsiz Wi-Fi'a bağlar (mobil veri
+ *    açıkken Android yerel adresleri de mobil veriye yollayabiliyor). false ile çözülür.
  *
  * İzin: Android 13+ NEARBY_WIFI_DEVICES, altı ACCESS_FINE_LOCATION + konum açık.
  * İzinleri Flutter tarafı (permission_handler) önceden ister.
@@ -55,6 +64,13 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
             )
             "wifiGateway" -> result.success(wifiGateway())
             "sdkInt" -> result.success(Build.VERSION.SDK_INT)
+            "bindWifi" -> result.success(bindWifi(call.argument<Boolean>("bind") ?: false))
+            "wifiState" -> result.success(wifiState())
+            "connectWifi" -> connectWifi(call.argument<String>("ssid") ?: "", call.argument<String>("password") ?: "", result)
+            "disconnectWifi" -> {
+                disconnectWifi()
+                result.success(null)
+            }
             else -> result.notImplemented()
         }
     }
@@ -133,6 +149,99 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
         reservation = null
         ssid = null
         password = null
+    }
+
+    private var wifiCallback: ConnectivityManager.NetworkCallback? = null
+
+    private fun connectWifi(ssid: String, password: String, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || ssid.isEmpty()) {
+            result.success(false)
+            return
+        }
+        disconnectWifi()
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val spec = WifiNetworkSpecifier.Builder().setSsid(ssid).apply {
+            if (password.isNotEmpty()) setWpa2Passphrase(password)
+        }.build()
+        val req = NetworkRequest.Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .setNetworkSpecifier(spec)
+            .build()
+        var replied = false
+        val cb = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                cm.bindProcessToNetwork(network)
+                main.post {
+                    if (!replied) {
+                        replied = true
+                        result.success(true)
+                    }
+                }
+            }
+
+            override fun onUnavailable() {
+                main.post {
+                    if (!replied) {
+                        replied = true
+                        result.success(false)
+                    }
+                }
+            }
+
+            override fun onLost(network: Network) {
+                main.post { channel?.invokeMethod("wifiLost", null) }
+            }
+        }
+        wifiCallback = cb
+        try {
+            // Kullanıcı onay penceresine 60 sn içinde yanıt vermezse onUnavailable.
+            cm.requestNetwork(req, cb, 60000)
+        } catch (e: Exception) {
+            wifiCallback = null
+            result.error("wifi", e.message, null)
+        }
+    }
+
+    private fun disconnectWifi() {
+        val cb = wifiCallback ?: return
+        wifiCallback = null
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        try {
+            cm.bindProcessToNetwork(null)
+            cm.unregisterNetworkCallback(cb)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun wifiState(): Map<String, Any?> {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            for (n in cm.allNetworks) {
+                val caps = cm.getNetworkCapabilities(n) ?: continue
+                if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue
+                return mapOf(
+                    "connected" to true,
+                    "validated" to caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                    "gateway" to wifiGateway(),
+                )
+            }
+        }
+        return mapOf("connected" to false, "validated" to false, "gateway" to null)
+    }
+
+    private fun bindWifi(bind: Boolean): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (!bind) {
+            cm.bindProcessToNetwork(null)
+            return true
+        }
+        for (n in cm.allNetworks) {
+            val caps = cm.getNetworkCapabilities(n) ?: continue
+            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return cm.bindProcessToNetwork(n)
+        }
+        return false
     }
 
     /** Bağlı Wi-Fi ağının ağ geçidi (hotspot'ta rehber telefonu). */

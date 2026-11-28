@@ -6,7 +6,9 @@ import '../../../core/theme/app_theme.dart';
 
 /// Tam ekran QR tarayıcı. Okunan metni `Navigator.pop` ile döndürür.
 class QrScannerScreen extends StatefulWidget {
-  const QrScannerScreen({super.key});
+  /// Alttaki ipucu; verilmezse dükkan QR ipucu.
+  final String? hint;
+  const QrScannerScreen({super.key, this.hint});
 
   @override
   State<QrScannerScreen> createState() => _QrScannerScreenState();
@@ -80,7 +82,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
             end: 24,
             bottom: 48,
             child: Text(
-              context.l10n.shopsQrScanHint,
+              widget.hint ?? context.l10n.shopsQrScanHint,
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
             ),

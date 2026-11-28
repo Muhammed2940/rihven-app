@@ -8518,6 +8518,22 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hotspot için telefonun konumunu açın.';
 
   @override
+  String get telsizHotspotManualBody =>
+      'Ayarlar › Kişisel Erişim Noktası\'nı açın. Ağ adı ve şifreyi aşağıya bir kez yazın; uygulama saklar ve misafirler için QR üretir.';
+
+  @override
+  String get telsizHotspotManualHint =>
+      'iPhone\'da hotspot\'u uygulama açamaz (Apple kuralı). Kişisel Erişim Noktası açıkken \"Yayına Başla\"ya basın.';
+
+  @override
+  String telsizHotspotManualReminder(String ssid) {
+    return 'Kişisel Erişim Noktası\'nın açık olduğundan emin olun ($ssid).';
+  }
+
+  @override
+  String get telsizHotspotManualTitle => 'iPhone: Kişisel Erişim Noktası';
+
+  @override
   String get telsizHotspotNetwork => 'Ağ';
 
   @override
@@ -8554,6 +8570,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get telsizKick => 'Çıkar';
+
+  @override
   String get telsizListen => 'Dinle';
 
   @override
@@ -8571,6 +8590,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizLiveNow => 'Canlı yayında';
+
+  @override
+  String get telsizLocalBadQr => 'Bu bir telsiz Wi-Fi kodu değil.';
+
+  @override
+  String get telsizLocalBusyCloud => 'Önce internetli yayını bitirin.';
+
+  @override
+  String get telsizLocalConnectFailed =>
+      'Rehbere bağlanılamadı. Tekrar deneyin.';
+
+  @override
+  String get telsizLocalGuestHint =>
+      'İnternet yoksa rehberin gösterdiği QR kodu okutun. Rehberin Wi-Fi\'ına bağlıysanız yayın kendiliğinden açılır.';
+
+  @override
+  String get telsizLocalGuestTitle => 'İnternetsiz yayın';
+
+  @override
+  String telsizLocalJoinFailed(String ssid) {
+    return '\"$ssid\" ağına bağlanılamadı.';
+  }
+
+  @override
+  String telsizLocalJoinManualBody(String ssid, String password) {
+    return 'Telefonun Wi-Fi ayarlarından şu ağa bağlanın, sonra bu ekrana dönün; yayın kendiliğinden açılır.\n\nAğ: $ssid\nŞifre: $password';
+  }
+
+  @override
+  String get telsizLocalJoinManualTitle => 'Wi-Fi\'a bağlanın';
+
+  @override
+  String get telsizLocalKicked => 'Rehber sizi yayından çıkardı.';
+
+  @override
+  String get telsizLocalListen => 'Wi-Fi\'da Rehberi Ara';
+
+  @override
+  String get telsizLocalLost =>
+      'Rehberle bağlantı koptu. Wi-Fi menzilinde olduğunuzdan emin olun.';
+
+  @override
+  String get telsizLocalNoPeers =>
+      'Henüz bağlanan yok. Misafirler QR kodu okutsun.';
+
+  @override
+  String get telsizLocalNotFound =>
+      'Rehberin yayını bulunamadı. Rehberin Wi-Fi ağına bağlı olduğunuzdan ve yayının açık olduğundan emin olun.';
+
+  @override
+  String get telsizLocalNotifGuide =>
+      'Hotspot yayını sürüyor. Misafirler Wi-Fi ile dinliyor.';
+
+  @override
+  String get telsizLocalPeers => 'Bağlı misafirler';
+
+  @override
+  String get telsizLocalScanHint =>
+      'Rehberin telefonundaki Wi-Fi QR kodunu çerçevenin içine getirin.';
+
+  @override
+  String get telsizLocalScanQr => 'Rehberin QR Kodunu Okut';
+
+  @override
+  String get telsizLocalSearching => 'Rehber aranıyor…';
 
   @override
   String get telsizLoginRequired => 'Telsiz için giriş yapmalısınız.';

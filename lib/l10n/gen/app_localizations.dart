@@ -15320,6 +15320,30 @@ abstract class AppLocalizations {
   /// **'Hotspot için telefonun konumunu açın.'**
   String get telsizHotspotLocationOff;
 
+  /// No description provided for @telsizHotspotManualBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar › Kişisel Erişim Noktası\'nı açın. Ağ adı ve şifreyi aşağıya bir kez yazın; uygulama saklar ve misafirler için QR üretir.'**
+  String get telsizHotspotManualBody;
+
+  /// No description provided for @telsizHotspotManualHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone\'da hotspot\'u uygulama açamaz (Apple kuralı). Kişisel Erişim Noktası açıkken \"Yayına Başla\"ya basın.'**
+  String get telsizHotspotManualHint;
+
+  /// No description provided for @telsizHotspotManualReminder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişisel Erişim Noktası\'nın açık olduğundan emin olun ({ssid}).'**
+  String telsizHotspotManualReminder(String ssid);
+
+  /// No description provided for @telsizHotspotManualTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone: Kişisel Erişim Noktası'**
+  String get telsizHotspotManualTitle;
+
   /// No description provided for @telsizHotspotNetwork.
   ///
   /// In tr, this message translates to:
@@ -15380,6 +15404,12 @@ abstract class AppLocalizations {
   /// **'{name} konuşuyor'**
   String telsizIsTalking(String name);
 
+  /// No description provided for @telsizKick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkar'**
+  String get telsizKick;
+
   /// No description provided for @telsizListen.
   ///
   /// In tr, this message translates to:
@@ -15415,6 +15445,114 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Canlı yayında'**
   String get telsizLiveNow;
+
+  /// No description provided for @telsizLocalBadQr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir telsiz Wi-Fi kodu değil.'**
+  String get telsizLocalBadQr;
+
+  /// No description provided for @telsizLocalBusyCloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce internetli yayını bitirin.'**
+  String get telsizLocalBusyCloud;
+
+  /// No description provided for @telsizLocalConnectFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehbere bağlanılamadı. Tekrar deneyin.'**
+  String get telsizLocalConnectFailed;
+
+  /// No description provided for @telsizLocalGuestHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yoksa rehberin gösterdiği QR kodu okutun. Rehberin Wi-Fi\'ına bağlıysanız yayın kendiliğinden açılır.'**
+  String get telsizLocalGuestHint;
+
+  /// No description provided for @telsizLocalGuestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternetsiz yayın'**
+  String get telsizLocalGuestTitle;
+
+  /// No description provided for @telsizLocalJoinFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{ssid}\" ağına bağlanılamadı.'**
+  String telsizLocalJoinFailed(String ssid);
+
+  /// No description provided for @telsizLocalJoinManualBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun Wi-Fi ayarlarından şu ağa bağlanın, sonra bu ekrana dönün; yayın kendiliğinden açılır.\n\nAğ: {ssid}\nŞifre: {password}'**
+  String telsizLocalJoinManualBody(String ssid, String password);
+
+  /// No description provided for @telsizLocalJoinManualTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Wi-Fi\'a bağlanın'**
+  String get telsizLocalJoinManualTitle;
+
+  /// No description provided for @telsizLocalKicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber sizi yayından çıkardı.'**
+  String get telsizLocalKicked;
+
+  /// No description provided for @telsizLocalListen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Wi-Fi\'da Rehberi Ara'**
+  String get telsizLocalListen;
+
+  /// No description provided for @telsizLocalLost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberle bağlantı koptu. Wi-Fi menzilinde olduğunuzdan emin olun.'**
+  String get telsizLocalLost;
+
+  /// No description provided for @telsizLocalNoPeers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bağlanan yok. Misafirler QR kodu okutsun.'**
+  String get telsizLocalNoPeers;
+
+  /// No description provided for @telsizLocalNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberin yayını bulunamadı. Rehberin Wi-Fi ağına bağlı olduğunuzdan ve yayının açık olduğundan emin olun.'**
+  String get telsizLocalNotFound;
+
+  /// No description provided for @telsizLocalNotifGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot yayını sürüyor. Misafirler Wi-Fi ile dinliyor.'**
+  String get telsizLocalNotifGuide;
+
+  /// No description provided for @telsizLocalPeers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı misafirler'**
+  String get telsizLocalPeers;
+
+  /// No description provided for @telsizLocalScanHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberin telefonundaki Wi-Fi QR kodunu çerçevenin içine getirin.'**
+  String get telsizLocalScanHint;
+
+  /// No description provided for @telsizLocalScanQr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberin QR Kodunu Okut'**
+  String get telsizLocalScanQr;
+
+  /// No description provided for @telsizLocalSearching.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber aranıyor…'**
+  String get telsizLocalSearching;
 
   /// No description provided for @telsizLoginRequired.
   ///

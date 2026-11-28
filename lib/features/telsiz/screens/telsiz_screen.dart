@@ -19,6 +19,7 @@ import '../models/telsiz_broadcast.dart';
 import '../providers/telsiz_controller.dart';
 import '../local/local_telsiz_controller.dart';
 import '../telsiz_config.dart';
+import '../widgets/hotspot_guest_card.dart';
 import '../widgets/hotspot_guide_panel.dart';
 import '../widgets/telsiz_widgets.dart';
 
@@ -240,7 +241,7 @@ class _GuideViewState extends State<_GuideView> {
             children: [
               SizedBox(width: double.infinity, child: modeSelector),
               const SizedBox(height: 20),
-              const HotspotGuidePanel(),
+              HotspotGuidePanel(user: widget.user),
             ],
           );
         }
@@ -481,6 +482,9 @@ class _ListenerViewState extends State<_ListenerView> {
                     const SizedBox(height: 16),
                   ],
                 ],
+                // İnternetsiz: rehberin hotspot yayını (QR ya da Wi-Fi'a bağlanınca kendiliğinden).
+                HotspotGuestCard(user: widget.user),
+                const SizedBox(height: 16),
                 TelsizHint(icon: Icons.headphones_rounded, text: context.l10n.telsizListenerHint),
               ],
             );

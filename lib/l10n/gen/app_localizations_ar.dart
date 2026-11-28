@@ -8647,6 +8647,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizHotspotLocationOff => 'شغّل موقع الهاتف لنقطة الاتصال.';
 
   @override
+  String get telsizHotspotManualBody =>
+      'شغّل الإعدادات › نقطة الاتصال الشخصية. أدخل اسم الشبكة وكلمة المرور أدناه مرة واحدة؛ يحفظهما التطبيق وينشئ رمز QR للضيوف.';
+
+  @override
+  String get telsizHotspotManualHint =>
+      'على iPhone لا يمكن للتطبيق فتح نقطة الاتصال (قاعدة Apple). اضغط \"بدء البث\" أثناء تشغيل نقطة الاتصال الشخصية.';
+
+  @override
+  String telsizHotspotManualReminder(String ssid) {
+    return 'تأكد من تشغيل نقطة الاتصال الشخصية ($ssid).';
+  }
+
+  @override
+  String get telsizHotspotManualTitle => 'iPhone: نقطة الاتصال الشخصية';
+
+  @override
   String get telsizHotspotNetwork => 'الشبكة';
 
   @override
@@ -8682,6 +8698,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get telsizKick => 'إزالة';
+
+  @override
   String get telsizListen => 'استمع';
 
   @override
@@ -8699,6 +8718,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizLiveNow => 'بث مباشر الآن';
+
+  @override
+  String get telsizLocalBadQr => 'هذا ليس رمز Wi-Fi للاسلكي.';
+
+  @override
+  String get telsizLocalBusyCloud => 'أنهِ البث عبر الإنترنت أولاً.';
+
+  @override
+  String get telsizLocalConnectFailed =>
+      'تعذّر الاتصال بالمرشد. حاول مرة أخرى.';
+
+  @override
+  String get telsizLocalGuestHint =>
+      'إن لم يتوفر الإنترنت فامسح رمز QR الذي يعرضه المرشد. إن كنت متصلاً بشبكة Wi-Fi الخاصة بالمرشد فسيُفتح البث تلقائيًا.';
+
+  @override
+  String get telsizLocalGuestTitle => 'بث بدون إنترنت';
+
+  @override
+  String telsizLocalJoinFailed(String ssid) {
+    return 'تعذّر الانضمام إلى شبكة \"$ssid\".';
+  }
+
+  @override
+  String telsizLocalJoinManualBody(String ssid, String password) {
+    return 'اتصل بهذه الشبكة من إعدادات Wi-Fi في الهاتف، ثم عد إلى هذه الشاشة؛ سيُفتح البث تلقائيًا.\n\nالشبكة: $ssid\nكلمة المرور: $password';
+  }
+
+  @override
+  String get telsizLocalJoinManualTitle => 'اتصل بشبكة Wi-Fi';
+
+  @override
+  String get telsizLocalKicked => 'أزالك المرشد من البث.';
+
+  @override
+  String get telsizLocalListen => 'ابحث عن المرشد عبر Wi-Fi';
+
+  @override
+  String get telsizLocalLost =>
+      'انقطع الاتصال بالمرشد. تأكد من وجودك ضمن نطاق Wi-Fi.';
+
+  @override
+  String get telsizLocalNoPeers => 'لم ينضم أحد بعد. ليمسح الضيوف رمز QR.';
+
+  @override
+  String get telsizLocalNotFound =>
+      'لم يُعثر على بث المرشد. تأكد من اتصالك بشبكة Wi-Fi الخاصة بالمرشد ومن تشغيل البث.';
+
+  @override
+  String get telsizLocalNotifGuide =>
+      'بث نقطة الاتصال قيد التشغيل. يستمع الضيوف عبر Wi-Fi.';
+
+  @override
+  String get telsizLocalPeers => 'الضيوف المتصلون';
+
+  @override
+  String get telsizLocalScanHint =>
+      'ضع رمز QR الخاص بشبكة Wi-Fi على هاتف المرشد داخل الإطار.';
+
+  @override
+  String get telsizLocalScanQr => 'امسح رمز QR الخاص بالمرشد';
+
+  @override
+  String get telsizLocalSearching => 'جارٍ البحث عن المرشد…';
 
   @override
   String get telsizLoginRequired => 'يجب تسجيل الدخول لاستخدام اللاسلكي.';

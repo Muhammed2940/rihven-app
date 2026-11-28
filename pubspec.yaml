@@ -63,6 +63,8 @@ dependencies:
   flutter_tts: ^4.2.5
   # Bireysel kullanıcı Google girişi (v7 API; Android web client id google-services.json → default_web_client_id)
   google_sign_in: 7.2.0
+  record: ^7.2.0
+  flutter_pcm_sound: ^3.3.3
 
 dev_dependencies:
   flutter_test:

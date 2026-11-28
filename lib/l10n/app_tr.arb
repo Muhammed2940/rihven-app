@@ -4879,6 +4879,17 @@
   "telsizHotspotHint": "İnternet yokken kullanın. Telefonunuz yalnız telsiz için bir Wi-Fi ağı açar (internet paylaşmaz). Misafirler ekrandaki QR kodu okutup bu ağa bağlanır.",
   "telsizHotspotIncompatible": "Hotspot açılamadı: telefonun kendi hotspot'u ya da Wi-Fi paylaşımı açık olabilir. Kapatıp tekrar deneyin.",
   "telsizHotspotLocationOff": "Hotspot için telefonun konumunu açın.",
+  "telsizHotspotManualBody": "Ayarlar › Kişisel Erişim Noktası'nı açın. Ağ adı ve şifreyi aşağıya bir kez yazın; uygulama saklar ve misafirler için QR üretir.",
+  "telsizHotspotManualHint": "iPhone'da hotspot'u uygulama açamaz (Apple kuralı). Kişisel Erişim Noktası açıkken \"Yayına Başla\"ya basın.",
+  "telsizHotspotManualReminder": "Kişisel Erişim Noktası'nın açık olduğundan emin olun ({ssid}).",
+  "@telsizHotspotManualReminder": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "telsizHotspotManualTitle": "iPhone: Kişisel Erişim Noktası",
   "telsizHotspotNetwork": "Ağ",
   "telsizHotspotPassword": "Şifre",
   "telsizHotspotPermission": "Hotspot için \"Yakındaki cihazlar\" (eski Android'de konum) izni gerekli.",
@@ -4896,12 +4907,48 @@
       }
     }
   },
+  "telsizKick": "Çıkar",
   "telsizListen": "Dinle",
   "telsizListenerHint": "Kulaklık takmanız önerilir. Ekran kapalıyken de dinlemeye devam edebilirsiniz.",
   "telsizListeners": "Dinleyici",
   "telsizListening": "Dinleniyor",
   "telsizLiveBadge": "CANLI",
   "telsizLiveNow": "Canlı yayında",
+  "telsizLocalBadQr": "Bu bir telsiz Wi-Fi kodu değil.",
+  "telsizLocalBusyCloud": "Önce internetli yayını bitirin.",
+  "telsizLocalConnectFailed": "Rehbere bağlanılamadı. Tekrar deneyin.",
+  "telsizLocalGuestHint": "İnternet yoksa rehberin gösterdiği QR kodu okutun. Rehberin Wi-Fi'ına bağlıysanız yayın kendiliğinden açılır.",
+  "telsizLocalGuestTitle": "İnternetsiz yayın",
+  "telsizLocalJoinFailed": "\"{ssid}\" ağına bağlanılamadı.",
+  "@telsizLocalJoinFailed": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "telsizLocalJoinManualBody": "Telefonun Wi-Fi ayarlarından şu ağa bağlanın, sonra bu ekrana dönün; yayın kendiliğinden açılır.\n\nAğ: {ssid}\nŞifre: {password}",
+  "@telsizLocalJoinManualBody": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "telsizLocalJoinManualTitle": "Wi-Fi'a bağlanın",
+  "telsizLocalKicked": "Rehber sizi yayından çıkardı.",
+  "telsizLocalListen": "Wi-Fi'da Rehberi Ara",
+  "telsizLocalLost": "Rehberle bağlantı koptu. Wi-Fi menzilinde olduğunuzdan emin olun.",
+  "telsizLocalNoPeers": "Henüz bağlanan yok. Misafirler QR kodu okutsun.",
+  "telsizLocalNotFound": "Rehberin yayını bulunamadı. Rehberin Wi-Fi ağına bağlı olduğunuzdan ve yayının açık olduğundan emin olun.",
+  "telsizLocalNotifGuide": "Hotspot yayını sürüyor. Misafirler Wi-Fi ile dinliyor.",
+  "telsizLocalPeers": "Bağlı misafirler",
+  "telsizLocalScanHint": "Rehberin telefonundaki Wi-Fi QR kodunu çerçevenin içine getirin.",
+  "telsizLocalScanQr": "Rehberin QR Kodunu Okut",
+  "telsizLocalSearching": "Rehber aranıyor…",
   "telsizLoginRequired": "Telsiz için giriş yapmalısınız.",
   "telsizMicLevel": "Mikrofon seviyesi",
   "telsizMicPermanentlyDenied": "Mikrofon izni kapalı. Ayarlardan mikrofon iznini açın.",
