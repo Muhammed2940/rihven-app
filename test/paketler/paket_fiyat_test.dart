@@ -12,8 +12,8 @@ void main() {
     });
 
     test('ödeme tutarı TL kuruş, Full (dolar) null', () {
-      expect(PaketFiyatProvider.tlKurus(PaketId.umre), 34999);
-      expect(PaketFiyatProvider.tlKurus(PaketId.aile), 79999);
+      expect(PaketFiyatProvider.tlKurus(PaketId.umre), 45499);
+      expect(PaketFiyatProvider.tlKurus(PaketId.aile), 103999);
       expect(PaketFiyatProvider.tlKurus(PaketId.ucretsiz), 0);
       expect(PaketFiyatProvider.tlKurus(PaketId.full), isNull);
     });

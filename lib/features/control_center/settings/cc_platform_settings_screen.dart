@@ -33,7 +33,6 @@ class _CcPlatformSettingsScreenState extends State<CcPlatformSettingsScreen> {
   bool _loading = true;
   bool _loadError = false;
   bool _busy = false;
-  bool _demo = false;
   bool _maintenance = false;
   PlatformAppSettings _saved = PlatformAppSettings.empty;
 
@@ -58,13 +57,9 @@ class _CcPlatformSettingsScreenState extends State<CcPlatformSettingsScreen> {
     });
     try {
       final app = await _svc.loadApp();
-      final demo = await _svc.loadDemoPayments();
       if (!mounted) return;
       _fill(app);
-      setState(() {
-        _demo = demo;
-        _loading = false;
-      });
+      setState(() => _loading = false);
     } catch (e) {
       debugPrint('CcPlatformSettingsScreen: $e');
       if (mounted) {
@@ -103,25 +98,6 @@ class _CcPlatformSettingsScreenState extends State<CcPlatformSettingsScreen> {
       ),
     );
     return ok == true;
-  }
-
-  Future<void> _toggleDemo(bool value) async {
-    final l = context.l10n;
-    final user = context.read<AppStateProvider>().currentUser;
-    if (user == null || _busy) return;
-    final ok = await _confirm(l.ccSetPayConfirmTitle, value ? l.ccSetPayConfirmOn : l.ccSetPayConfirmOff);
-    if (!ok || !mounted) return;
-    setState(() => _busy = true);
-    try {
-      await _svc.setDemoPayments(value, actor: user, previous: _demo);
-      if (mounted) setState(() => _demo = value);
-      GlobalSnackbar.showSuccess(l.ccSetSaved);
-    } catch (e) {
-      debugPrint('CcPlatformSettingsScreen demo: $e');
-      GlobalSnackbar.showError(l.ccSetSaveError);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
   }
 
   Future<void> _save() async {
@@ -226,31 +202,6 @@ class _CcPlatformSettingsScreenState extends State<CcPlatformSettingsScreen> {
         else if (_loadError)
           CcEmpty(icon: Icons.cloud_off_rounded, message: l.ccSetLoadError)
         else ...[
-          CcSection(
-            title: l.ccSetPaymentsSection,
-            child: CcPanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.ccSetDemoPayments, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text(l.ccSetDemoPaymentsDesc),
-                    value: _demo,
-                    onChanged: _busy ? null : _toggleDemo,
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: CcBadge(
-                      text: _demo ? l.ccSetDemoOn : l.ccSetDemoOff,
-                      color: _demo ? CcColors.warn : CcColors.ok,
-                      icon: _demo ? Icons.science_rounded : Icons.verified_rounded,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
           Form(
             key: _formKey,
             child: Column(

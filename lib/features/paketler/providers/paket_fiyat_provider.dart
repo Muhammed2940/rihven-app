@@ -8,11 +8,12 @@ import 'personal_plan_provider.dart';
 /// Paket fiyatlarının tek hesap yeri.
 ///
 /// Kural (sahip onaylı, 2026-11-25):
-/// - **TL fiyat sabittir.** Kaynak: paketler.json'un TR metni ("349,99 TL").
+/// - **TL fiyat sabittir.** Kaynak: paketler.json'un TR metni ("454,99 TL"; mağaza komisyonu dahil).
 /// - **Döviz fiyatı sabit değildir.** EN/AR'da gösterilen tutar = TL fiyat ÷ anlık kur (1 EUR = x TL),
 ///   kur [ExchangeRateService]'ten (ana sayfadaki kurlarla aynı kaynak, son kur cihazda saklı).
-/// - **Ödeme her zaman TL çekilir** (PayTR TL hesabı): [tlKurus]. Ekranda "€5" yazsa da çekilen 799,99 TL'dir.
-///   PayTR döviz hesabı açılırsa burası yeniden ele alınır.
+/// - **Ödeme App Store / Google Play'de alınır**; mağaza fiyatı yüklendiyse ekranda o gösterilir
+///   ([MagazaOdemeService.fiyat], kullanıcının yerel para birimi). Bu sınıf mağaza fiyatı yokken
+///   (ürünler yüklenemedi, girişsiz) gösterilecek liste fiyatını verir.
 /// - TL olmayan fiyatlar (Full Umre "1.500 $") çevrilmez.
 /// Kur hiç alınamamışsa EN/AR'da TL fiyat gösterilir (paketler.json EN/AR metni de TL'dir).
 final paketFiyat = PaketFiyatProvider._();
@@ -84,7 +85,7 @@ class PaketFiyatProvider extends ChangeNotifier {
   /// Paketin TL tutarı; TL fiyatlı değilse null.
   static double? tlTutar(PaketId id) => tlCoz(trMetni(id));
 
-  /// PayTR'ye gidecek tutar (kuruş). TL fiyatlı değilse null.
+  /// Liste fiyatı (kuruş, TL). Mağazada aynı fiyat tanımlanır; ödeme mağazada alınır.
   static int? tlKurus(PaketId id) {
     final tl = tlTutar(id);
     return tl == null ? null : (tl * 100).round();

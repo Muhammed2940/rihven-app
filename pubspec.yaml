@@ -65,6 +65,7 @@ dependencies:
   google_sign_in: 7.2.0
   record: ^7.2.0
   flutter_pcm_sound: ^3.3.3
+  in_app_purchase: ^3.3.1
 
 dev_dependencies:
   flutter_test:

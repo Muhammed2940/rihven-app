@@ -28,6 +28,7 @@ import 'features/splash/providers/splash_provider.dart';
 import 'core/utils/firebase_init.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'features/paketler/providers/personal_plan_provider.dart';
+import 'features/paketler/services/magaza_odeme_service.dart';
 
 /// Açılış: ekran HEMEN çizilir (logo + "Başlatılıyor..."), servisler arkadan
 /// süre sınırıyla başlatılır. Bir adım hata verirse siyah ekranda kalmak yerine
@@ -71,6 +72,8 @@ Future<void> _initServices() async {
       .timeout(const Duration(seconds: 15))
       .catchError((Object e) => debugPrint('initNotifications: $e')));
   unawaited(BackgroundLocationService.configure());
+  // Mağaza satın almaları: bekleyen (doğrulanmamış) satın alma varsa açılışta doğrulanır.
+  unawaited(magazaOdeme.baslat().catchError((Object e) => debugPrint('magazaOdeme: $e')));
 }
 
 class _Bootstrap extends StatefulWidget {

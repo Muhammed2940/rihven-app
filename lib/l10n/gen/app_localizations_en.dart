@@ -4292,19 +4292,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ccSetConfirm => 'Confirm';
 
   @override
-  String get ccSetDemoOff => 'Demo off: real payments';
-
-  @override
-  String get ccSetDemoOn => 'Demo on: no payment taken';
-
-  @override
-  String get ccSetDemoPayments => 'Demo payments';
-
-  @override
-  String get ccSetDemoPaymentsDesc =>
-      'When on, individual users get packages without paying. Turn off once PayTR is connected.';
-
-  @override
   String get ccSetEmail1 => 'Email 1';
 
   @override
@@ -4349,20 +4336,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccSetNoChange => 'No changes.';
-
-  @override
-  String get ccSetPayConfirmOff =>
-      'Demo payments will be turned OFF. Real payment will be required for packages.';
-
-  @override
-  String get ccSetPayConfirmOn =>
-      'Demo payments will be turned ON. Individual users can get packages without paying.';
-
-  @override
-  String get ccSetPayConfirmTitle => 'Change demo payments?';
-
-  @override
-  String get ccSetPaymentsSection => 'Payments';
 
   @override
   String get ccSetPhone1 => 'Phone 1';
@@ -7425,32 +7398,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get odemeDemoNote =>
-      'Demo version: no payment is taken; the package is activated on this device.';
-
-  @override
-  String get odemeFailed =>
-      'The operation could not be completed. Check your connection and try again.';
-
-  @override
-  String get odemeFullNote =>
-      'After your payment, our manager approves your request and contacts you to set your travel dates.';
-
-  @override
-  String odemePay(String price) {
-    return 'Pay $price';
-  }
-
-  @override
-  String get odemePoweredBy => 'Secured by PayTR';
-
-  @override
-  String get odemeProcessing => 'Processing payment';
-
-  @override
-  String get odemeProcessingBody => 'Please wait and do not leave this page.';
-
-  @override
   String get odemeRowPackage => 'Package';
 
   @override
@@ -7458,10 +7405,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get odemeRowTotal => 'Total';
-
-  @override
-  String get odemeSecureNote =>
-      'Payment is made on the PayTR secure payment page. Your card details are not stored in the app.';
 
   @override
   String get odemeSuccess => 'Payment successful';
@@ -7473,12 +7416,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get odemeSuccessFull =>
       'Your request has been received. Our manager will contact you for approval and dates.';
-
-  @override
-  String get odemeSummary => 'Order summary';
-
-  @override
-  String get odemeTitle => 'Payment';
 
   @override
   String get paketlerAgencyNote =>
@@ -7500,20 +7437,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paketlerAilePeriod => '30 days · up to 6 people';
 
   @override
-  String get paketlerAilePrice => '799.99 TL';
-
-  @override
-  String get paketlerBackToFree => 'Switch to free plan';
-
-  @override
-  String get paketlerBackToFreeBody =>
-      'Your package and the journey details you entered will be removed from this device.';
-
-  @override
-  String get paketlerBackToFreeDone => 'Switched to the free plan.';
-
-  @override
-  String get paketlerBackToFreeTitle => 'Switch to free plan';
+  String get paketlerAilePrice => '1,039.99 TL';
 
   @override
   String get paketlerBestValue => 'Best value per person';
@@ -7526,6 +7450,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paketlerCancel => 'Cancel';
+
+  @override
+  String get paketlerCancelFullBody =>
+      'Your Full Umrah Package request will be deleted. You can send a new request later.';
+
+  @override
+  String get paketlerCancelFullRequest => 'Withdraw Full request';
+
+  @override
+  String get paketlerCancelFullTitle => 'Withdraw the request?';
 
   @override
   String get paketlerChooseSub =>
@@ -7549,6 +7483,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paketlerEditPlan => 'Edit my dates and hotels';
+
+  @override
+  String get paketlerExtend => 'Extend (+30 days)';
 
   @override
   String get paketlerFootnote =>
@@ -7672,6 +7609,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paketlerRecommended => 'Recommended';
 
   @override
+  String get paketlerRestore => 'Restore purchases';
+
+  @override
+  String get paketlerRestoreDone => 'Your package details were updated.';
+
+  @override
   String get paketlerTitle => 'Packages';
 
   @override
@@ -7697,7 +7640,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paketlerUmrePeriod => '30 days · 1 person';
 
   @override
-  String get paketlerUmrePrice => '349.99 TL';
+  String get paketlerUmrePrice => '454.99 TL';
 
   @override
   String paketlerYourPackage(String name) {
@@ -8065,6 +8008,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolesSupport => 'Support';
+
+  @override
+  String sepetBuy(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String get sepetErrFull =>
+      'You cannot buy another package while you have a Full Umrah request.';
+
+  @override
+  String get sepetErrGeneric =>
+      'The transaction could not be completed. Please try again.';
+
+  @override
+  String get sepetErrNetwork =>
+      'Could not reach the server. If you were charged, your package opens automatically once you are back online.';
+
+  @override
+  String get sepetErrUsed =>
+      'This purchase belongs to another account. Sign in with the account you used to buy it.';
+
+  @override
+  String get sepetExtendNote =>
+      '30 days are added on top of your current package\'s remaining time.';
+
+  @override
+  String get sepetFullNote =>
+      'No payment is taken in the app for the Full Umrah Package. After your request our manager will call you to plan flights, visa and hotel together; payment is arranged in that call.';
+
+  @override
+  String get sepetFullRequest => 'Send Request';
+
+  @override
+  String get sepetFullRequested => 'Request received';
+
+  @override
+  String get sepetIndividualOnly =>
+      'Packages are for individual users. Pilgrims travelling with an agency get every feature through their agency.';
+
+  @override
+  String get sepetPending => 'Your payment is pending';
+
+  @override
+  String get sepetPendingBody =>
+      'Your package opens automatically once the store confirms the payment. You can leave this screen.';
+
+  @override
+  String get sepetRetry => 'Try again';
+
+  @override
+  String get sepetRowUsage => 'Usage';
+
+  @override
+  String get sepetStoreNoteAndroid =>
+      'Payment is taken from the payment method in your Google Play account. Your card details never reach the app.';
+
+  @override
+  String get sepetStoreNoteIos =>
+      'Payment is taken through the App Store from the payment method linked to your Apple ID. Your card details never reach the app.';
+
+  @override
+  String get sepetStoreUnavailable =>
+      'Could not connect to the store. Check your internet and try again.';
+
+  @override
+  String get sepetTitle => 'My Cart';
+
+  @override
+  String get sepetUsageValue => 'One-time, does not auto-renew';
+
+  @override
+  String get sepetVerifying => 'Verifying your payment';
+
+  @override
+  String get sepetVerifyingBody =>
+      'This may take a few seconds. Please keep this screen open.';
 
   @override
   String get shopsAbout => 'About';

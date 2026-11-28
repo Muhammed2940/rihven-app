@@ -12,8 +12,9 @@ enum PaketId { ucretsiz, umre, aile, full }
 /// Bireysel kullanıcının seçtiği paket ve kendi girdiği Mekke/Medine yolculuk bilgisi.
 ///
 /// Paket hakkının doğru kaynağı Firestore `entitlements/{uid}` (kurallar esnaf indirimini
-/// buna göre açar). DEMO: ödeme henüz bağlı değil; `platform_settings/payments.demo_payments`
-/// açıkken bireysel kendi hakkını yazar (ödeme alınmaz). PayTR gelince yalnız sunucu yazar.
+/// buna göre açar). Umre/Aile hakkını YALNIZ sunucu yazar: App Store / Google Play satın
+/// alması doğrulanınca ([MagazaOdemeService], server `/purchase`). İstemci yalnız Full Umre
+/// talebi açar ([requestFull]) ve onay beklerken geri çeker ([cancelFullRequest]).
 /// Mekke/Medine tarih ve otel bilgisi ile son bilinen paket `personal_plan_<uid>` anahtarında
 /// bu cihazda tutulur (çevrimdışı açılış için); çıkışta ve hesap silmede temizlenir.
 class PersonalPlanProvider extends ChangeNotifier {
@@ -131,32 +132,42 @@ class PersonalPlanProvider extends ChangeNotifier {
     }
   }
 
-  /// Paketi seçer: önce sunucudaki hak yazılır/silinir (başarısızsa hata fırlatır ve
-  /// yerel durum değişmez), sonra yerel kopya güncellenir.
-  Future<void> selectPaket(PaketId p) async {
+  /// Sunucudaki hakkı yeniden okur (satın alma doğrulandıktan sonra, "geri yükle").
+  Future<void> refreshFromServer() async {
+    final uid = _uid;
+    if (uid == null) return;
+    await _syncFromServer(uid);
+    notifyListeners();
+  }
+
+  /// Full Umre talebi: ödeme uygulamada alınmaz (uçak/otel/vize, mağaza ödemesiyle satılamaz).
+  /// "Onay bekliyor" hakkı açılır; yönetici iletişime geçer, ödeme ve onaydan sonra aktif olur.
+  /// Ücretli Umre/Aile hakkı varken açılamaz (kural: yalnız hak yokken).
+  Future<void> requestFull() async {
     final uid = _uid;
     if (uid == null) throw StateError('oturum yok');
-    // Full hakkı yönetici verisi: istemci üzerine yazmaz (iletişimle değişir).
-    if (_paket == PaketId.full) throw StateError('full hak istemciden değişmez');
-    final ref = _entRef(uid);
-    if (p == PaketId.ucretsiz) {
-      await ref.delete().timeout(const Duration(seconds: 15));
-    } else {
-      await ref.set({
-        'paket': p.name,
-        'status': p == PaketId.full ? 'pending_approval' : 'active',
-        'paid_until': Timestamp.fromDate(DateTime.now().add(const Duration(days: 30))),
-        'source': 'demo',
-        'updated_at': FieldValue.serverTimestamp(),
-      }).timeout(const Duration(seconds: 15));
-    }
-    _paket = p;
-    _approved = p == PaketId.umre || p == PaketId.aile; // sunucuda 'active' yazıldı
-    _paidUntil = p == PaketId.ucretsiz || p == PaketId.full ? null : DateTime.now().add(const Duration(days: 30));
-    if (p == PaketId.ucretsiz || p == PaketId.full) {
-      _mekke = const CityPlan();
-      _medine = const CityPlan();
-    }
+    if (hasPaidPackage) throw StateError('mevcut hak var');
+    await _entRef(uid).set({
+      'paket': PaketId.full.name,
+      'status': 'pending_approval',
+      'paid_until': Timestamp.fromDate(DateTime.now().add(const Duration(days: 30))),
+      'source': 'request',
+      'updated_at': FieldValue.serverTimestamp(),
+    }).timeout(const Duration(seconds: 15));
+    _paket = PaketId.full;
+    _approved = false;
+    _paidUntil = null;
+    _mekke = const CityPlan();
+    _medine = const CityPlan();
+    await _save();
+  }
+
+  /// Onay bekleyen Full talebini geri çeker (onaylanmışsa kural reddeder).
+  Future<void> cancelFullRequest() async {
+    final uid = _uid;
+    if (uid == null || !awaitingApproval) return;
+    await _entRef(uid).delete().timeout(const Duration(seconds: 15));
+    _reset();
     await _save();
   }
 

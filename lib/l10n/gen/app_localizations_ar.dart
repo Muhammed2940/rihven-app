@@ -4286,19 +4286,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ccSetConfirm => 'تأكيد';
 
   @override
-  String get ccSetDemoOff => 'التجريبي متوقف: دفع حقيقي';
-
-  @override
-  String get ccSetDemoOn => 'التجريبي مفعّل: لا يتم الدفع';
-
-  @override
-  String get ccSetDemoPayments => 'الدفع التجريبي';
-
-  @override
-  String get ccSetDemoPaymentsDesc =>
-      'عند التفعيل يحصل المستخدمون الأفراد على الباقات دون دفع. يجب إيقافه عند ربط PayTR.';
-
-  @override
   String get ccSetEmail1 => 'البريد 1';
 
   @override
@@ -4343,20 +4330,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccSetNoChange => 'لا توجد تغييرات.';
-
-  @override
-  String get ccSetPayConfirmOff =>
-      'سيتم إيقاف الدفع التجريبي. سيلزم دفع حقيقي لشراء الباقات.';
-
-  @override
-  String get ccSetPayConfirmOn =>
-      'سيتم تفعيل الدفع التجريبي. سيحصل الأفراد على الباقات دون دفع.';
-
-  @override
-  String get ccSetPayConfirmTitle => 'تغيير الدفع التجريبي؟';
-
-  @override
-  String get ccSetPaymentsSection => 'الدفع';
 
   @override
   String get ccSetPhone1 => 'الهاتف 1';
@@ -7457,32 +7430,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get odemeDemoNote =>
-      'نسخة تجريبية: لا يتم أخذ أي دفعة وتُفعَّل الباقة على هذا الجهاز.';
-
-  @override
-  String get odemeFailed =>
-      'تعذّر إتمام العملية. تحقق من اتصالك وحاول مرة أخرى.';
-
-  @override
-  String get odemeFullNote =>
-      'بعد الدفع يوافق مسؤولنا على طلبك ويتواصل معك لتحديد مواعيد رحلتك.';
-
-  @override
-  String odemePay(String price) {
-    return 'ادفع $price';
-  }
-
-  @override
-  String get odemePoweredBy => 'بنية الدفع الآمنة PayTR';
-
-  @override
-  String get odemeProcessing => 'جارٍ معالجة الدفع';
-
-  @override
-  String get odemeProcessingBody => 'يرجى الانتظار وعدم مغادرة الصفحة.';
-
-  @override
   String get odemeRowPackage => 'الباقة';
 
   @override
@@ -7490,10 +7437,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get odemeRowTotal => 'الإجمالي';
-
-  @override
-  String get odemeSecureNote =>
-      'يتم الدفع عبر صفحة الدفع الآمنة PayTR. لا تُخزَّن بيانات بطاقتك في التطبيق.';
 
   @override
   String get odemeSuccess => 'تم الدفع بنجاح';
@@ -7505,12 +7448,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get odemeSuccessFull =>
       'تم استلام طلبك. سيتواصل معك مسؤولنا للموافقة وتحديد المواعيد.';
-
-  @override
-  String get odemeSummary => 'ملخص الطلب';
-
-  @override
-  String get odemeTitle => 'الدفع';
 
   @override
   String get paketlerAgencyNote =>
@@ -7532,20 +7469,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paketlerAilePeriod => '30 يومًا · حتى 6 أشخاص';
 
   @override
-  String get paketlerAilePrice => '799.99 TL';
-
-  @override
-  String get paketlerBackToFree => 'العودة إلى الخطة المجانية';
-
-  @override
-  String get paketlerBackToFreeBody =>
-      'ستُزال باقتك وبيانات الرحلة التي أدخلتها من هذا الجهاز.';
-
-  @override
-  String get paketlerBackToFreeDone => 'تم الانتقال إلى الخطة المجانية.';
-
-  @override
-  String get paketlerBackToFreeTitle => 'العودة إلى الخطة المجانية';
+  String get paketlerAilePrice => '1,039.99 TL';
 
   @override
   String get paketlerBestValue => 'الأوفر للشخص';
@@ -7558,6 +7482,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paketlerCancel => 'إلغاء';
+
+  @override
+  String get paketlerCancelFullBody =>
+      'سيُحذف طلب باقة العمرة الكاملة. يمكنك إرسال طلب جديد لاحقًا.';
+
+  @override
+  String get paketlerCancelFullRequest => 'سحب طلب الباقة الكاملة';
+
+  @override
+  String get paketlerCancelFullTitle => 'هل تريد سحب الطلب؟';
 
   @override
   String get paketlerChooseSub =>
@@ -7581,6 +7515,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paketlerEditPlan => 'تعديل التواريخ والفنادق';
+
+  @override
+  String get paketlerExtend => 'تمديد (+30 يومًا)';
 
   @override
   String get paketlerFootnote =>
@@ -7703,6 +7640,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paketlerRecommended => 'موصى بها';
 
   @override
+  String get paketlerRestore => 'استعادة المشتريات';
+
+  @override
+  String get paketlerRestoreDone => 'تم تحديث معلومات باقتك.';
+
+  @override
   String get paketlerTitle => 'الباقات';
 
   @override
@@ -7727,7 +7670,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paketlerUmrePeriod => '30 يومًا · شخص واحد';
 
   @override
-  String get paketlerUmrePrice => '349.99 TL';
+  String get paketlerUmrePrice => '454.99 TL';
 
   @override
   String paketlerYourPackage(String name) {
@@ -8138,6 +8081,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rolesSupport => 'الدعم';
+
+  @override
+  String sepetBuy(String price) {
+    return 'شراء · $price';
+  }
+
+  @override
+  String get sepetErrFull => 'لا يمكن شراء باقة أخرى مع وجود طلب عمرة كاملة.';
+
+  @override
+  String get sepetErrGeneric => 'تعذّر إتمام العملية. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get sepetErrNetwork =>
+      'تعذّر الوصول إلى الخادم. إن تم الخصم فستُفتح باقتك تلقائيًا عند عودة الإنترنت.';
+
+  @override
+  String get sepetErrUsed =>
+      'هذه العملية تخص حسابًا آخر. سجّل الدخول بالحساب الذي استخدمته عند الشراء.';
+
+  @override
+  String get sepetExtendNote =>
+      'تُضاف 30 يومًا إلى المدة المتبقية من باقتك الحالية.';
+
+  @override
+  String get sepetFullNote =>
+      'لا يتم الدفع داخل التطبيق لباقة العمرة الكاملة. بعد طلبك يتصل بك مديرنا لتخطيط الطيران والتأشيرة والفندق معًا، ويُتفق على الدفع خلال المكالمة.';
+
+  @override
+  String get sepetFullRequest => 'إرسال الطلب';
+
+  @override
+  String get sepetFullRequested => 'تم استلام طلبك';
+
+  @override
+  String get sepetIndividualOnly =>
+      'الباقات للمستخدمين الأفراد. يحصل الحجاج المسافرون مع وكالة على جميع الميزات عبر وكالتهم.';
+
+  @override
+  String get sepetPending => 'الدفع قيد الانتظار';
+
+  @override
+  String get sepetPendingBody =>
+      'تُفتح باقتك تلقائيًا بعد أن يؤكد المتجر الدفع. يمكنك مغادرة هذه الشاشة.';
+
+  @override
+  String get sepetRetry => 'حاول مرة أخرى';
+
+  @override
+  String get sepetRowUsage => 'الاستخدام';
+
+  @override
+  String get sepetStoreNoteAndroid =>
+      'يتم الدفع من وسيلة الدفع في حساب Google Play الخاص بك. لا تصل بيانات بطاقتك إلى التطبيق.';
+
+  @override
+  String get sepetStoreNoteIos =>
+      'يتم الدفع عبر App Store من وسيلة الدفع المرتبطة بمعرّف Apple الخاص بك. لا تصل بيانات بطاقتك إلى التطبيق.';
+
+  @override
+  String get sepetStoreUnavailable =>
+      'تعذّر الاتصال بالمتجر. تحقّق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get sepetTitle => 'سلتي';
+
+  @override
+  String get sepetUsageValue => 'مرة واحدة، لا يتجدد تلقائيًا';
+
+  @override
+  String get sepetVerifying => 'جارٍ التحقق من الدفع';
+
+  @override
+  String get sepetVerifyingBody =>
+      'قد يستغرق ذلك بضع ثوانٍ. يرجى عدم إغلاق هذه الشاشة.';
 
   @override
   String get shopsAbout => 'نبذة';

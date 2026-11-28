@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -9,14 +10,16 @@ import '../../../core/utils/global_snackbar.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../providers/paket_fiyat_provider.dart';
 import '../providers/personal_plan_provider.dart';
-import 'odeme_screen.dart';
+import '../services/magaza_odeme_service.dart';
+import 'sepet_screen.dart';
 
 /// Bireysel kullanıcı paketleri (docs/plan/BIREYSEL_PLAN.md), fiyata göre sıralı:
-/// Ücretsiz, Umre Paketi (30 gün, 349,99 TL), Aile/Arkadaş Paketi (6 kişi, 30 gün,
-/// 799,99 TL), Full Umre Paketi (10 gün, 1.500 $; uçak, vize, otel, yemek,
-/// ulaşım, eSIM dahil). EN/AR'da TL fiyat anlık kurla euroya çevrilir ([PaketFiyatProvider]).
-/// DEMO: Ödeme henüz bağlı değil; "Satın al" animasyonlu ödeme sayfasını açar ([OdemeScreen]),
-/// ödeme almadan paketi bu cihazda seçer ([PersonalPlanProvider]). Full: yönetici onayı.
+/// Ücretsiz, Umre Paketi (30 gün, 454,99 TL), Aile/Arkadaş Paketi (6 kişi, 30 gün,
+/// 1.039,99 TL), Full Umre Paketi (10 gün, 1.500 $; uçak, vize, otel, yemek,
+/// ulaşım, eSIM dahil).
+/// Umre/Aile: "Satın al" sepeti açar ([SepetScreen]); ödeme App Store / Google Play'de alınır,
+/// fiyat mağazanın yerel para birimiyle gösterilir ([MagazaOdemeService]). Full mağazadan
+/// satılmaz (fiziksel hizmet): talep açılır, yönetici iletişime geçer ve onaylar.
 /// Görünüm yeni değil: bilgi ekranlarının [InfoCardBox], [InfoIconBadge], [InfoChip],
 /// [InfoNote] bileşenleri ve profil başlığının yeşil degradesi.
 class PaketlerScreen extends StatefulWidget {
@@ -33,24 +36,36 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
     final uid = context.read<AppStateProvider>().currentUser?.id;
     if (uid != null) personalPlan.loadFor(uid);
     paketFiyat.yukle();
+    magazaOdeme.urunleriYukle();
   }
 
-  /// Ücretli paket: animasyonlu ödeme sayfası; başarılıysa Umre/Aile için Yolculuk
-  /// Bilgilerim açılır, Full için onay bekleniyor durumu gösterilir.
-  Future<void> _buy(OdemeArgs args) async {
-    final ok = await Navigator.of(context).push(odemeRoute(args));
+  /// Ücretli paket: sepet; başarılıysa Umre/Aile için Yolculuk Bilgilerim açılır, Full için
+  /// onay bekleniyor durumu gösterilir. Girişsiz kullanıcı önce giriş yapar.
+  Future<void> _buy(SepetArgs args) async {
+    if (context.read<AppStateProvider>().currentUser == null) {
+      await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (c) => LoginRequiredScreen(title: c.l10n.paketlerTitle, icon: Icons.workspace_premium_rounded),
+      ));
+      return;
+    }
+    final ok = await Navigator.of(context).push(sepetRoute(args));
     if (ok != true || !mounted) return;
     if (args.id != PaketId.full) Navigator.of(context).pushNamed('/yolculuk-bilgilerim');
   }
 
-  /// Ücretsiz plana dönüş (onaylı).
-  Future<void> _backToFree() async {
+  Future<void> _restore() async {
+    await magazaOdeme.geriYukle();
+    if (mounted) GlobalSnackbar.showInfo(context.l10n.paketlerRestoreDone);
+  }
+
+  /// Onay bekleyen Full talebini geri çeker.
+  Future<void> _cancelFull() async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(l.paketlerBackToFreeTitle),
-        content: Text(l.paketlerBackToFreeBody),
+        title: Text(l.paketlerCancelFullTitle),
+        content: Text(l.paketlerCancelFullBody),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.paketlerCancel)),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.paketlerConfirm)),
@@ -59,11 +74,10 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
     );
     if (ok != true || !mounted) return;
     try {
-      await personalPlan.selectPaket(PaketId.ucretsiz);
-      GlobalSnackbar.showInfo(l.paketlerBackToFreeDone);
+      await personalPlan.cancelFullRequest();
     } catch (e) {
-      debugPrint('Ücretsiz plana dönülemedi: $e');
-      GlobalSnackbar.showError(l.odemeFailed);
+      debugPrint('Full talebi geri çekilemedi: $e');
+      GlobalSnackbar.showError(l.sepetErrGeneric);
     }
   }
 
@@ -72,7 +86,7 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
     final l = context.l10n;
     final dil = Localizations.localeOf(context).languageCode;
     return ListenableBuilder(
-      listenable: Listenable.merge([personalPlan, paketFiyat]),
+      listenable: Listenable.merge([personalPlan, paketFiyat, magazaOdeme]),
       builder: (context, _) {
         final current = personalPlan.paket;
         // Full (onay bekleyen ya da onaylı): hak yönetici verisidir; değişiklik iletişimle.
@@ -92,7 +106,8 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
             _PaketKart(
               icon: icon,
               name: name,
-              price: paketFiyat.goster(id, dil, price),
+              // Umre/Aile: mağazanın yerel fiyatı (ödenecek tutar); yoksa paketler.json metni.
+              price: magazaOdeme.fiyat(id) ?? paketFiyat.goster(id, dil, price),
               period: period,
               badge: current == id
                   ? (id == PaketId.full && personalPlan.awaitingApproval ? l.paketlerPendingBadge : l.paketlerCurrent)
@@ -101,13 +116,22 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
               highlighted: highlighted,
               current: current == id,
               heroTag: 'paket-icon-${id.name}',
-              ctaLabel: id == PaketId.ucretsiz ? (locked ? l.paketlerContactUs : l.paketlerBackToFree) : ctaLabel,
+              // Ücretsiz kart: Full varken iletişim; onay bekleyen Full talebi geri çekilebilir.
+              // Ücretli Umre/Aile hakkı mağazadan alınmıştır, "ücretsize dön" yoktur (süre dolunca biter).
+              ctaLabel: id == PaketId.ucretsiz
+                  ? (personalPlan.awaitingApproval ? l.paketlerCancelFullRequest : (locked ? l.paketlerContactUs : null))
+                  : (id != PaketId.full && personalPlan.hasPaidPackage && !locked ? l.paketlerExtend : ctaLabel),
               onCta: id == PaketId.ucretsiz
-                  ? (locked ? contact : _backToFree)
-                  : locked
+                  ? (personalPlan.awaitingApproval ? _cancelFull : (locked ? contact : null))
+                  : locked || (id == PaketId.full && personalPlan.hasPaidPackage)
                       ? null
-                      // price: TL metni (ödeme TL çekilir); döviz karşılığını ödeme ekranı ekler.
-                      : () => _buy(OdemeArgs(id: id, icon: icon, name: name, price: price, period: period)),
+                      : () => _buy(SepetArgs(
+                            id: id,
+                            icon: icon,
+                            name: name,
+                            fallbackPrice: paketFiyat.goster(id, dil, price),
+                            period: period,
+                          )),
               editLabel: id == PaketId.full && personalPlan.hasPaidPackage && current == id ? l.paketlerContactUs : null,
               onEdit: switch (id) {
                 PaketId.ucretsiz => null,
@@ -177,6 +201,14 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
                 ],
               ),
               InfoNote(l.paketlerAgencyNote, icon: FlutterIslamicIcons.solidHadji),
+              if (context.watch<AppStateProvider>().currentUser?.isBireysel ?? false)
+                Center(
+                  child: TextButton.icon(
+                    onPressed: _restore,
+                    icon: const Icon(Icons.restore_rounded),
+                    label: Text(l.paketlerRestore),
+                  ),
+                ),
               if (l.paketlerKurNot.isNotEmpty) InfoNote(l.paketlerKurNot, icon: Icons.currency_exchange_rounded),
               const SizedBox(height: 4),
               Text(
@@ -329,13 +361,20 @@ class _PaketKart extends StatelessWidget {
           ),
         if (!current || onEdit != null) ...[
           const SizedBox(height: 6),
-          if (current)
+          if (current) ...[
             OutlinedButton.icon(
               onPressed: onEdit,
               style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48)),
               icon: const Icon(Icons.edit_calendar_rounded),
               label: Text(editLabel ?? l.paketlerEditPlan),
-            )
+            ),
+            // Mevcut ücretli paket: süreyi uzat (satın alınan 30 gün kalan sürenin üstüne eklenir).
+            if (onCta != null && ctaLabel != null) ...[
+              const SizedBox(height: 8),
+              ElevatedButton.icon(onPressed: onCta, icon: const Icon(Icons.update_rounded), label: Text(ctaLabel!)),
+            ],
+          ] else if (onCta == null && ctaLabel == null)
+            const SizedBox.shrink()
           else if (highlighted)
             ElevatedButton(onPressed: onCta, child: Text(ctaLabel ?? l.paketlerBuy))
           else

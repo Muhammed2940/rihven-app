@@ -4266,19 +4266,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccSetConfirm => 'Onayla';
 
   @override
-  String get ccSetDemoOff => 'Demo kapalı: gerçek ödeme';
-
-  @override
-  String get ccSetDemoOn => 'Demo açık: ödeme alınmıyor';
-
-  @override
-  String get ccSetDemoPayments => 'Demo ödeme';
-
-  @override
-  String get ccSetDemoPaymentsDesc =>
-      'Açıkken bireysel kullanıcılar ödeme yapmadan paket alır. PayTR bağlanınca kapatılmalıdır.';
-
-  @override
   String get ccSetEmail1 => 'E-posta 1';
 
   @override
@@ -4324,20 +4311,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccSetNoChange => 'Değişiklik yok.';
-
-  @override
-  String get ccSetPayConfirmOff =>
-      'Demo ödeme KAPATILACAK. Paket alımı için gerçek ödeme gerekecek.';
-
-  @override
-  String get ccSetPayConfirmOn =>
-      'Demo ödeme AÇILACAK. Bireysel kullanıcılar ödeme yapmadan paket alabilecek.';
-
-  @override
-  String get ccSetPayConfirmTitle => 'Demo ödeme değişsin mi?';
-
-  @override
-  String get ccSetPaymentsSection => 'Ödeme';
 
   @override
   String get ccSetPhone1 => 'Telefon 1';
@@ -7371,32 +7344,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get odemeDemoNote =>
-      'Demo sürüm: ödeme alınmaz, paket bu cihazda etkinleştirilir.';
-
-  @override
-  String get odemeFailed =>
-      'İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
-
-  @override
-  String get odemeFullNote =>
-      'Ödemenizden sonra yöneticimiz talebinizi onaylar ve yolculuk tarihlerinizi belirlemek için sizinle iletişime geçer.';
-
-  @override
-  String odemePay(String price) {
-    return '$price öde';
-  }
-
-  @override
-  String get odemePoweredBy => 'PayTR güvenli ödeme altyapısı';
-
-  @override
-  String get odemeProcessing => 'Ödeme işleniyor';
-
-  @override
-  String get odemeProcessingBody => 'Lütfen bekleyin, sayfadan ayrılmayın.';
-
-  @override
   String get odemeRowPackage => 'Paket';
 
   @override
@@ -7404,10 +7351,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get odemeRowTotal => 'Toplam';
-
-  @override
-  String get odemeSecureNote =>
-      'Ödeme, PayTR güvenli ödeme sayfasında yapılır. Kart bilgileriniz uygulamada saklanmaz.';
 
   @override
   String get odemeSuccess => 'Ödeme başarılı';
@@ -7419,12 +7362,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get odemeSuccessFull =>
       'Talebiniz alındı. Yöneticimiz onay ve tarih belirleme için sizinle iletişime geçecek.';
-
-  @override
-  String get odemeSummary => 'Sipariş özeti';
-
-  @override
-  String get odemeTitle => 'Ödeme';
 
   @override
   String get paketlerAgencyNote =>
@@ -7446,20 +7383,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paketlerAilePeriod => '30 gün · 6 kişiye kadar';
 
   @override
-  String get paketlerAilePrice => '799,99 TL';
-
-  @override
-  String get paketlerBackToFree => 'Ücretsiz plana dön';
-
-  @override
-  String get paketlerBackToFreeBody =>
-      'Paketiniz ve girdiğiniz yolculuk bilgileri bu cihazdan kaldırılacak.';
-
-  @override
-  String get paketlerBackToFreeDone => 'Ücretsiz plana geçildi.';
-
-  @override
-  String get paketlerBackToFreeTitle => 'Ücretsiz plana dön';
+  String get paketlerAilePrice => '1.039,99 TL';
 
   @override
   String get paketlerBestValue => 'Kişi başı en uygun';
@@ -7472,6 +7396,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paketlerCancel => 'Vazgeç';
+
+  @override
+  String get paketlerCancelFullBody =>
+      'Full Umre Paketi talebiniz silinir. İsterseniz daha sonra yeniden talep oluşturabilirsiniz.';
+
+  @override
+  String get paketlerCancelFullRequest => 'Full talebini geri çek';
+
+  @override
+  String get paketlerCancelFullTitle => 'Talep geri çekilsin mi?';
 
   @override
   String get paketlerChooseSub =>
@@ -7495,6 +7429,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paketlerEditPlan => 'Tarih ve otel bilgilerimi düzenle';
+
+  @override
+  String get paketlerExtend => 'Süreyi uzat (+30 gün)';
 
   @override
   String get paketlerFootnote =>
@@ -7618,6 +7555,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paketlerRecommended => 'Önerilen';
 
   @override
+  String get paketlerRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get paketlerRestoreDone => 'Paket bilgileriniz güncellendi.';
+
+  @override
   String get paketlerTitle => 'Paketler';
 
   @override
@@ -7643,7 +7586,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paketlerUmrePeriod => '30 gün · tek kişi';
 
   @override
-  String get paketlerUmrePrice => '349,99 TL';
+  String get paketlerUmrePrice => '454,99 TL';
 
   @override
   String paketlerYourPackage(String name) {
@@ -8010,6 +7953,81 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rolesSupport => 'Destek';
+
+  @override
+  String sepetBuy(String price) {
+    return 'Satın Al · $price';
+  }
+
+  @override
+  String get sepetErrFull => 'Full Umre talebiniz varken başka paket alınamaz.';
+
+  @override
+  String get sepetErrGeneric => 'İşlem tamamlanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get sepetErrNetwork =>
+      'Sunucuya ulaşılamadı. Ödeme alındıysa, internet gelince paketiniz kendiliğinden açılır.';
+
+  @override
+  String get sepetErrUsed =>
+      'Bu satın alma başka bir hesaba ait. Satın alırken kullandığınız hesapla giriş yapın.';
+
+  @override
+  String get sepetExtendNote =>
+      'Mevcut paketinizin kalan süresinin üstüne 30 gün eklenir.';
+
+  @override
+  String get sepetFullNote =>
+      'Full Umre Paketi\'nde ödeme uygulamada alınmaz. Talebinizden sonra yöneticimiz sizi arar; uçuş, vize ve otel planını birlikte yapar, ödemeyi görüşmede belirlersiniz.';
+
+  @override
+  String get sepetFullRequest => 'Talep Oluştur';
+
+  @override
+  String get sepetFullRequested => 'Talebiniz alındı';
+
+  @override
+  String get sepetIndividualOnly =>
+      'Paketler bireysel kullanıcılar içindir. Acenteyle gelen hacılarımız tüm özellikleri acenteleri üzerinden kullanır.';
+
+  @override
+  String get sepetPending => 'Ödemeniz onay bekliyor';
+
+  @override
+  String get sepetPendingBody =>
+      'Mağaza ödemeyi onaylayınca paketiniz kendiliğinden açılır. Bu ekrandan çıkabilirsiniz.';
+
+  @override
+  String get sepetRetry => 'Tekrar dene';
+
+  @override
+  String get sepetRowUsage => 'Kullanım';
+
+  @override
+  String get sepetStoreNoteAndroid =>
+      'Ödeme Google Play hesabınızdaki ödeme yönteminden alınır. Kart bilgileriniz uygulamaya gelmez.';
+
+  @override
+  String get sepetStoreNoteIos =>
+      'Ödeme Apple Kimliğinize bağlı ödeme yönteminden App Store üzerinden alınır. Kart bilgileriniz uygulamaya gelmez.';
+
+  @override
+  String get sepetStoreUnavailable =>
+      'Mağaza bağlantısı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.';
+
+  @override
+  String get sepetTitle => 'Sepetim';
+
+  @override
+  String get sepetUsageValue => 'Tek seferlik, otomatik yenilenmez';
+
+  @override
+  String get sepetVerifying => 'Ödemeniz doğrulanıyor';
+
+  @override
+  String get sepetVerifyingBody =>
+      'Birkaç saniye sürebilir. Lütfen bu ekranı kapatmayın.';
 
   @override
   String get shopsAbout => 'Hakkında';

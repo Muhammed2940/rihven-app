@@ -7808,30 +7808,6 @@ abstract class AppLocalizations {
   /// **'Onayla'**
   String get ccSetConfirm;
 
-  /// No description provided for @ccSetDemoOff.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo kapalı: gerçek ödeme'**
-  String get ccSetDemoOff;
-
-  /// No description provided for @ccSetDemoOn.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo açık: ödeme alınmıyor'**
-  String get ccSetDemoOn;
-
-  /// No description provided for @ccSetDemoPayments.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo ödeme'**
-  String get ccSetDemoPayments;
-
-  /// No description provided for @ccSetDemoPaymentsDesc.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açıkken bireysel kullanıcılar ödeme yapmadan paket alır. PayTR bağlanınca kapatılmalıdır.'**
-  String get ccSetDemoPaymentsDesc;
-
   /// No description provided for @ccSetEmail1.
   ///
   /// In tr, this message translates to:
@@ -7915,30 +7891,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Değişiklik yok.'**
   String get ccSetNoChange;
-
-  /// No description provided for @ccSetPayConfirmOff.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo ödeme KAPATILACAK. Paket alımı için gerçek ödeme gerekecek.'**
-  String get ccSetPayConfirmOff;
-
-  /// No description provided for @ccSetPayConfirmOn.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo ödeme AÇILACAK. Bireysel kullanıcılar ödeme yapmadan paket alabilecek.'**
-  String get ccSetPayConfirmOn;
-
-  /// No description provided for @ccSetPayConfirmTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo ödeme değişsin mi?'**
-  String get ccSetPayConfirmTitle;
-
-  /// No description provided for @ccSetPaymentsSection.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödeme'**
-  String get ccSetPaymentsSection;
 
   /// No description provided for @ccSetPhone1.
   ///
@@ -13298,48 +13250,6 @@ abstract class AppLocalizations {
   /// **'Telefonu {degrees}° sağa çevirin'**
   String kibleTurnRight(int degrees);
 
-  /// No description provided for @odemeDemoNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Demo sürüm: ödeme alınmaz, paket bu cihazda etkinleştirilir.'**
-  String get odemeDemoNote;
-
-  /// No description provided for @odemeFailed.
-  ///
-  /// In tr, this message translates to:
-  /// **'İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.'**
-  String get odemeFailed;
-
-  /// No description provided for @odemeFullNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödemenizden sonra yöneticimiz talebinizi onaylar ve yolculuk tarihlerinizi belirlemek için sizinle iletişime geçer.'**
-  String get odemeFullNote;
-
-  /// No description provided for @odemePay.
-  ///
-  /// In tr, this message translates to:
-  /// **'{price} öde'**
-  String odemePay(String price);
-
-  /// No description provided for @odemePoweredBy.
-  ///
-  /// In tr, this message translates to:
-  /// **'PayTR güvenli ödeme altyapısı'**
-  String get odemePoweredBy;
-
-  /// No description provided for @odemeProcessing.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödeme işleniyor'**
-  String get odemeProcessing;
-
-  /// No description provided for @odemeProcessingBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Lütfen bekleyin, sayfadan ayrılmayın.'**
-  String get odemeProcessingBody;
-
   /// No description provided for @odemeRowPackage.
   ///
   /// In tr, this message translates to:
@@ -13358,12 +13268,6 @@ abstract class AppLocalizations {
   /// **'Toplam'**
   String get odemeRowTotal;
 
-  /// No description provided for @odemeSecureNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödeme, PayTR güvenli ödeme sayfasında yapılır. Kart bilgileriniz uygulamada saklanmaz.'**
-  String get odemeSecureNote;
-
   /// No description provided for @odemeSuccess.
   ///
   /// In tr, this message translates to:
@@ -13381,18 +13285,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Talebiniz alındı. Yöneticimiz onay ve tarih belirleme için sizinle iletişime geçecek.'**
   String get odemeSuccessFull;
-
-  /// No description provided for @odemeSummary.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sipariş özeti'**
-  String get odemeSummary;
-
-  /// No description provided for @odemeTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödeme'**
-  String get odemeTitle;
 
   /// No description provided for @paketlerAgencyNote.
   ///
@@ -13433,32 +13325,8 @@ abstract class AppLocalizations {
   /// No description provided for @paketlerAilePrice.
   ///
   /// In tr, this message translates to:
-  /// **'799,99 TL'**
+  /// **'1.039,99 TL'**
   String get paketlerAilePrice;
-
-  /// No description provided for @paketlerBackToFree.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ücretsiz plana dön'**
-  String get paketlerBackToFree;
-
-  /// No description provided for @paketlerBackToFreeBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Paketiniz ve girdiğiniz yolculuk bilgileri bu cihazdan kaldırılacak.'**
-  String get paketlerBackToFreeBody;
-
-  /// No description provided for @paketlerBackToFreeDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ücretsiz plana geçildi.'**
-  String get paketlerBackToFreeDone;
-
-  /// No description provided for @paketlerBackToFreeTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ücretsiz plana dön'**
-  String get paketlerBackToFreeTitle;
 
   /// No description provided for @paketlerBestValue.
   ///
@@ -13483,6 +13351,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Vazgeç'**
   String get paketlerCancel;
+
+  /// No description provided for @paketlerCancelFullBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Full Umre Paketi talebiniz silinir. İsterseniz daha sonra yeniden talep oluşturabilirsiniz.'**
+  String get paketlerCancelFullBody;
+
+  /// No description provided for @paketlerCancelFullRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Full talebini geri çek'**
+  String get paketlerCancelFullRequest;
+
+  /// No description provided for @paketlerCancelFullTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep geri çekilsin mi?'**
+  String get paketlerCancelFullTitle;
 
   /// No description provided for @paketlerChooseSub.
   ///
@@ -13525,6 +13411,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tarih ve otel bilgilerimi düzenle'**
   String get paketlerEditPlan;
+
+  /// No description provided for @paketlerExtend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi uzat (+30 gün)'**
+  String get paketlerExtend;
 
   /// No description provided for @paketlerFootnote.
   ///
@@ -13754,6 +13646,18 @@ abstract class AppLocalizations {
   /// **'Önerilen'**
   String get paketlerRecommended;
 
+  /// No description provided for @paketlerRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımları geri yükle'**
+  String get paketlerRestore;
+
+  /// No description provided for @paketlerRestoreDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket bilgileriniz güncellendi.'**
+  String get paketlerRestoreDone;
+
   /// No description provided for @paketlerTitle.
   ///
   /// In tr, this message translates to:
@@ -13805,7 +13709,7 @@ abstract class AppLocalizations {
   /// No description provided for @paketlerUmrePrice.
   ///
   /// In tr, this message translates to:
-  /// **'349,99 TL'**
+  /// **'454,99 TL'**
   String get paketlerUmrePrice;
 
   /// No description provided for @paketlerYourPackage.
@@ -14413,6 +14317,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Destek'**
   String get rolesSupport;
+
+  /// No description provided for @sepetBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın Al · {price}'**
+  String sepetBuy(String price);
+
+  /// No description provided for @sepetErrFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'Full Umre talebiniz varken başka paket alınamaz.'**
+  String get sepetErrFull;
+
+  /// No description provided for @sepetErrGeneric.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Lütfen tekrar deneyin.'**
+  String get sepetErrGeneric;
+
+  /// No description provided for @sepetErrNetwork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucuya ulaşılamadı. Ödeme alındıysa, internet gelince paketiniz kendiliğinden açılır.'**
+  String get sepetErrNetwork;
+
+  /// No description provided for @sepetErrUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu satın alma başka bir hesaba ait. Satın alırken kullandığınız hesapla giriş yapın.'**
+  String get sepetErrUsed;
+
+  /// No description provided for @sepetExtendNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mevcut paketinizin kalan süresinin üstüne 30 gün eklenir.'**
+  String get sepetExtendNote;
+
+  /// No description provided for @sepetFullNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Full Umre Paketi\'nde ödeme uygulamada alınmaz. Talebinizden sonra yöneticimiz sizi arar; uçuş, vize ve otel planını birlikte yapar, ödemeyi görüşmede belirlersiniz.'**
+  String get sepetFullNote;
+
+  /// No description provided for @sepetFullRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep Oluştur'**
+  String get sepetFullRequest;
+
+  /// No description provided for @sepetFullRequested.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talebiniz alındı'**
+  String get sepetFullRequested;
+
+  /// No description provided for @sepetIndividualOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paketler bireysel kullanıcılar içindir. Acenteyle gelen hacılarımız tüm özellikleri acenteleri üzerinden kullanır.'**
+  String get sepetIndividualOnly;
+
+  /// No description provided for @sepetPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödemeniz onay bekliyor'**
+  String get sepetPending;
+
+  /// No description provided for @sepetPendingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza ödemeyi onaylayınca paketiniz kendiliğinden açılır. Bu ekrandan çıkabilirsiniz.'**
+  String get sepetPendingBody;
+
+  /// No description provided for @sepetRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get sepetRetry;
+
+  /// No description provided for @sepetRowUsage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım'**
+  String get sepetRowUsage;
+
+  /// No description provided for @sepetStoreNoteAndroid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme Google Play hesabınızdaki ödeme yönteminden alınır. Kart bilgileriniz uygulamaya gelmez.'**
+  String get sepetStoreNoteAndroid;
+
+  /// No description provided for @sepetStoreNoteIos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme Apple Kimliğinize bağlı ödeme yönteminden App Store üzerinden alınır. Kart bilgileriniz uygulamaya gelmez.'**
+  String get sepetStoreNoteIos;
+
+  /// No description provided for @sepetStoreUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza bağlantısı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'**
+  String get sepetStoreUnavailable;
+
+  /// No description provided for @sepetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sepetim'**
+  String get sepetTitle;
+
+  /// No description provided for @sepetUsageValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek seferlik, otomatik yenilenmez'**
+  String get sepetUsageValue;
+
+  /// No description provided for @sepetVerifying.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödemeniz doğrulanıyor'**
+  String get sepetVerifying;
+
+  /// No description provided for @sepetVerifyingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç saniye sürebilir. Lütfen bu ekranı kapatmayın.'**
+  String get sepetVerifyingBody;
 
   /// No description provided for @shopsAbout.
   ///
