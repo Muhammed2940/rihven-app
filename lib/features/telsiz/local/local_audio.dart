@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
@@ -56,22 +55,31 @@ class LocalMic {
   }
 }
 
-/// Hotspot modunda hoparlör: gelen çerçeveleri küçük bir tamponla çalar.
-/// 60 ms birikince başlar; 500 ms'yi aşan birikimde eskileri atar (gecikme büyümesin).
+/// Hotspot modunda hoparlör. Ses cihazı HİÇ durdurulmaz: [PcmJitterBuffer] veri yokken
+/// sessizlik verir, boşalmadan sonra yeniden yastık biriktirir ve geçişleri yumuşatır.
+/// (Eski oynatıcı tampon boşalınca durup yeniden başlıyordu: "tak tak" sesi ve kayıp heceler.)
 class LocalPlayer {
-  static const int _startFrames = 3;
-  static const int _maxFrames = 25;
-  static const int _keepFrames = 5;
+  /// Ses cihazında bekleyen ses hedefi: ~100 ms (5 çerçeve). Altına inince besleme istenir.
+  static const int _deviceTargetFrames = 5;
+  static const int _deviceLowFrames = 3;
 
-  final Queue<Uint8List> _q = Queue();
+  final PcmJitterBuffer _jb = PcmJitterBuffer();
   bool _ready = false;
-  bool _playing = false;
 
   /// true iken gelen ses atılır (misafir bas-konuş sırasında, yankı olmasın).
-  bool muted = false;
+  bool _muted = false;
+  bool get muted => _muted;
+  set muted(bool v) {
+    _muted = v;
+    if (v) _jb.clear();
+  }
 
   /// 0..2, 1 = normal.
   double gain = 1.0;
+
+  /// Teşhis: boşalma ve atılan çerçeve sayısı.
+  int get underruns => _jb.underruns;
+  int get dropped => _jb.dropped;
 
   Future<void> init() async {
     if (_ready) return;
@@ -82,36 +90,28 @@ class LocalPlayer {
       iosAudioCategory: IosAudioCategory.playAndRecord,
       iosAllowBackgroundAudio: true,
     );
-    await FlutterPcmSound.setFeedThreshold(LocalProtocol.samplesPerFrame * 3);
+    await FlutterPcmSound.setFeedThreshold(LocalProtocol.samplesPerFrame * _deviceLowFrames);
     FlutterPcmSound.setFeedCallback(_onFeed);
     _ready = true;
+    // Sürekli besleme başlar (ilk çerçeveler sessizlik; veri gelince ses).
+    if (!FlutterPcmSound.start()) _onFeed(0);
   }
 
   void push(Uint8List pcm) {
-    if (!_ready || muted) return;
-    _q.add(gain == 1.0 ? pcm : _scale(pcm, gain));
-    if (_q.length > _maxFrames) {
-      while (_q.length > _keepFrames) {
-        _q.removeFirst();
-      }
-    }
-    if (!_playing && _q.length >= _startFrames) {
-      _playing = true;
-      if (!FlutterPcmSound.start()) _onFeed(0);
-    }
+    if (!_ready || _muted) return;
+    _jb.push(gain == 1.0 ? pcm : _scale(pcm, gain));
   }
 
-  void clear() => _q.clear();
+  void clear() => _jb.clear();
 
   void _onFeed(int remaining) {
-    if (_q.isEmpty) {
-      if (remaining == 0) _playing = false;
-      return;
-    }
-    final n = _q.length.clamp(1, 3);
+    if (!_ready) return;
+    final spf = LocalProtocol.samplesPerFrame;
+    var n = ((_deviceTargetFrames * spf - remaining) / spf).ceil();
+    if (n < 1) n = 1;
     final b = BytesBuilder(copy: false);
     for (var i = 0; i < n; i++) {
-      b.add(_q.removeFirst());
+      b.add(_jb.next());
     }
     FlutterPcmSound.feed(PcmArrayInt16(bytes: ByteData.sublistView(b.takeBytes())));
   }
@@ -128,9 +128,9 @@ class LocalPlayer {
   }
 
   Future<void> dispose() async {
-    _q.clear();
-    _playing = false;
+    _jb.clear();
     if (!_ready) return;
+    debugPrint('TELSIZ yerel oynatıcı: boşalma ${_jb.underruns}, atılan ${_jb.dropped}');
     _ready = false;
     FlutterPcmSound.setFeedCallback(null);
     try {

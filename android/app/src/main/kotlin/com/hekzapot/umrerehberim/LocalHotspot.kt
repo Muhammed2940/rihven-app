@@ -29,6 +29,8 @@ import java.net.Inet4Address
  *  - connectWifi{ssid,password} → true/false. Android 10+: sistem "bağlanılsın mı?" sorar,
  *    onaylanınca uygulama bu ağa bağlanır (mobil veri ve diğer uygulamalar etkilenmez).
  *  - disconnectWifi → uygulamanın açtığı Wi-Fi isteğini bırakır.
+ *  - wifiLowLatency{on} → yayın sürerken Wi-Fi güç tasarrufunu kapatır (paketler yığın yığın
+ *    gelmesin; ses kesik/tıkırtılı olmasın). Android 10+ düşük gecikme, altı yüksek performans kilidi.
  *  - bindWifi{bind} → misafir: uygulama trafiğini internetsiz Wi-Fi'a bağlar (mobil veri
  *    açıkken Android yerel adresleri de mobil veriye yollayabiliyor). false ile çözülür.
  *
@@ -66,6 +68,10 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
             "sdkInt" -> result.success(Build.VERSION.SDK_INT)
             "bindWifi" -> result.success(bindWifi(call.argument<Boolean>("bind") ?: false))
             "wifiState" -> result.success(wifiState())
+            "wifiLowLatency" -> {
+                setLowLatency(call.argument<Boolean>("on") ?: false)
+                result.success(null)
+            }
             "connectWifi" -> connectWifi(call.argument<String>("ssid") ?: "", call.argument<String>("password") ?: "", result)
             "disconnectWifi" -> {
                 disconnectWifi()
@@ -152,6 +158,31 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
     }
 
     private var wifiCallback: ConnectivityManager.NetworkCallback? = null
+    private var wifiLock: WifiManager.WifiLock? = null
+
+    @Suppress("DEPRECATION")
+    private fun setLowLatency(on: Boolean) {
+        if (!on) {
+            try {
+                if (wifiLock?.isHeld == true) wifiLock?.release()
+            } catch (_: Exception) {
+            }
+            wifiLock = null
+            return
+        }
+        if (wifiLock?.isHeld == true) return
+        val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+        else WifiManager.WIFI_MODE_FULL_HIGH_PERF
+        try {
+            wifiLock = wifi.createWifiLock(mode, "umrerehberim:telsiz").apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        } catch (_: Exception) {
+            wifiLock = null
+        }
+    }
 
     private fun connectWifi(ssid: String, password: String, result: MethodChannel.Result) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || ssid.isEmpty()) {

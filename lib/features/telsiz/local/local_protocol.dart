@@ -110,3 +110,91 @@ class PcmFramer {
 
   void clear() => _buf.clear();
 }
+
+/// Hotspot modunda oynatıcı tamponu (ağ titremesine dayanıklı, ses cihazından bağımsız; test edilir).
+///
+/// Wi-Fi'da paketler düzensiz ve yığınlar halinde gelir (güç tasarrufu). Eski oynatıcı tampon
+/// boşalınca DURUP yeniden başlıyordu: her durup başlama "tak" sesi ve kayıp hece demekti.
+/// Bu tampon:
+/// - Hiç durmaz: veri yokken sessizlik verir; ses cihazı sürekli beslenir.
+/// - [startFrames] birikene kadar (başlangıçta ve her boşalmadan sonra) sessizlik verir; böylece
+///   bir sonraki titremeye karşı yastık oluşur.
+/// - Sesten sessizliğe ve sessizlikten sese geçişte kısa bir yumuşatma uygular (ani sıçrama = tık).
+/// - [maxFrames]'i aşan birikimde eskileri atıp [keepFrames]'e iner (gecikme büyümesin).
+class PcmJitterBuffer {
+  PcmJitterBuffer({this.startFrames = 8, this.maxFrames = 20, this.keepFrames = 8});
+
+  final int startFrames;
+  final int maxFrames;
+  final int keepFrames;
+
+  /// Yumuşatma uzunluğu (örnek): 16 kHz'de 4 ms.
+  static const int rampSamples = 64;
+
+  final _q = <Uint8List>[];
+  bool _buffering = true;
+  int _last = 0; // son verilen örnek (sessizliğe yumuşak iniş için)
+  bool _lastWasSilence = true;
+
+  /// Boşalma (sessizlik araya girdi) sayısı ve atılan çerçeve sayısı; teşhis/test için.
+  int underruns = 0;
+  int dropped = 0;
+
+  int get queued => _q.length;
+  bool get buffering => _buffering;
+
+  void push(Uint8List frame) {
+    if (frame.length != LocalProtocol.frameBytes) return;
+    _q.add(frame);
+    if (_q.length > maxFrames) {
+      final n = _q.length - keepFrames;
+      _q.removeRange(0, n);
+      dropped += n;
+    }
+  }
+
+  void clear() {
+    _q.clear();
+    _buffering = true;
+  }
+
+  /// Ses cihazına verilecek bir çerçeve (her zaman [LocalProtocol.frameBytes] bayt).
+  Uint8List next() {
+    if (_buffering && _q.length >= startFrames) _buffering = false;
+    if (_buffering || _q.isEmpty) {
+      if (!_buffering) {
+        _buffering = true; // boşaldı: yeniden yastık biriksin
+        underruns++;
+      }
+      return _silence();
+    }
+    final f = _q.removeAt(0);
+    final out = _lastWasSilence ? _fadeIn(f) : f;
+    final d = ByteData.sublistView(out);
+    _last = d.getInt16(out.length - 2, Endian.little);
+    _lastWasSilence = false;
+    return out;
+  }
+
+  Uint8List _silence() {
+    final out = Uint8List(LocalProtocol.frameBytes);
+    if (!_lastWasSilence && _last != 0) {
+      final d = ByteData.sublistView(out);
+      for (var i = 0; i < rampSamples; i++) {
+        d.setInt16(i * 2, (_last * (rampSamples - 1 - i) / rampSamples).round(), Endian.little);
+      }
+    }
+    _last = 0;
+    _lastWasSilence = true;
+    return out;
+  }
+
+  static Uint8List _fadeIn(Uint8List f) {
+    final out = Uint8List.fromList(f);
+    final d = ByteData.sublistView(out);
+    for (var i = 0; i < rampSamples; i++) {
+      d.setInt16(i * 2, (d.getInt16(i * 2, Endian.little) * i / rampSamples).round(), Endian.little);
+    }
+    return out;
+  }
+}

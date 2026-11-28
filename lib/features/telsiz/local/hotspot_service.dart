@@ -172,6 +172,17 @@ class HotspotService {
     }
   }
 
+  /// Yayın sürerken Wi-Fi güç tasarrufunu kapatır (Android). Ses paketleri yığın halinde
+  /// gelmesin diye; yayın bitince mutlaka `false` ile bırakılır (pil).
+  Future<void> wifiLowLatency(bool on) async {
+    if (!isSupported) return;
+    try {
+      await _ch.invokeMethod('wifiLowLatency', {'on': on});
+    } catch (e) {
+      debugPrint('TELSIZ Wi-Fi düşük gecikme: $e');
+    }
+  }
+
   Future<void> leaveWifi() async {
     if (!isSupported) return;
     try {

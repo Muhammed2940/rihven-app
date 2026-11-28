@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -64,6 +65,138 @@ void main() {
       expect(LocalProtocol.slotOf(q), 9);
       expect(LocalProtocol.slotOf(p), 7, reason: 'asıl paket değişmemeli');
       expect(LocalProtocol.isPacket(Uint8List.fromList([1, 2, 3])), isFalse);
+    });
+  });
+
+  group('PcmJitterBuffer (oynatıcı tamponu)', () {
+    /// [ms] süre boyunca: gönderen her 20 ms'de bir çerçeve üretir ama Wi-Fi bunları
+    /// [burstMs]'lik yığınlar halinde teslim eder; ses cihazı her 20 ms'de bir çerçeve çeker.
+    /// Başladıktan sonraki boşalma sayısını döner.
+    int simulate(PcmJitterBuffer jb, {required int burstMs, int ms = 10000}) {
+      final pending = <Uint8List>[];
+      var started = false;
+      var underrunsAtStart = 0;
+      for (var t = 0; t < ms; t += 20) {
+        pending.add(frame(1000));
+        if (t % burstMs == burstMs - 20) {
+          for (final f in pending) {
+            jb.push(f);
+          }
+          pending.clear();
+        }
+        final out = jb.next();
+        expect(out.length, LocalProtocol.frameBytes);
+        if (!started && !jb.buffering) {
+          started = true;
+          underrunsAtStart = jb.underruns;
+        }
+      }
+      return jb.underruns - underrunsAtStart;
+    }
+
+    test('100 ms yığınlarla gelen paketlerde kesinti yok (yeni ayar)', () {
+      expect(simulate(PcmJitterBuffer(), burstMs: 100), 0);
+    });
+
+    /// Gerçekçi Wi-Fi: her paket 0..[maxDelayMs] ms arasında (tekrarlanabilir rastgele) gecikir,
+    /// sıra korunur. Ses cihazı her 20 ms'de bir çerçeve çeker. Başladıktan sonraki boşalmalar.
+    int jitter(PcmJitterBuffer jb, {required int maxDelayMs, int ms = 20000}) {
+      final rnd = Random(42);
+      final arrivals = <int>[];
+      var prev = 0;
+      for (var t = 0; t < ms; t += 20) {
+        final a = max(prev, t + rnd.nextInt(maxDelayMs + 1));
+        arrivals.add(a);
+        prev = a;
+      }
+      var k = 0, started = false, base = 0;
+      for (var t = 0; t < ms; t += 20) {
+        while (k < arrivals.length && arrivals[k] <= t) {
+          jb.push(frame(1000));
+          k++;
+        }
+        jb.next();
+        if (!started && !jb.buffering) {
+          started = true;
+          base = jb.underruns;
+        }
+      }
+      return jb.underruns - base;
+    }
+
+    test('0-100 ve 0-150 ms rastgele gecikmede kesilmez (160 ms yastık)', () {
+      expect(jitter(PcmJitterBuffer(), maxDelayMs: 100), 0);
+      expect(jitter(PcmJitterBuffer(), maxDelayMs: 150), 0);
+    });
+
+    test('kesinti olursa ses cihazı durmaz: sessizlik verir ve yastık dolunca sürer', () {
+      final jb = PcmJitterBuffer();
+      for (var i = 0; i < jb.startFrames; i++) {
+        jb.push(frame(1000));
+      }
+      for (var i = 0; i < jb.startFrames; i++) {
+        jb.next();
+      }
+      // Ağ 300 ms sustu: her çekişte yine tam boy çerçeve (sessizlik) gelir.
+      for (var i = 0; i < 15; i++) {
+        expect(jb.next().length, LocalProtocol.frameBytes);
+      }
+      expect(jb.underruns, 1, reason: 'tek kesinti, her çekişte yeniden sayılmaz');
+      for (var i = 0; i < jb.startFrames; i++) {
+        jb.push(frame(1000));
+      }
+      expect(jb.buffering, isTrue);
+      final back = ByteData.sublistView(jb.next());
+      expect(jb.buffering, isFalse);
+      expect(back.getInt16(LocalProtocol.frameBytes - 2, Endian.little), 1000);
+    });
+
+    test('düzenli akışta kesinti yok, gecikme sınırlı', () {
+      final jb = PcmJitterBuffer();
+      expect(simulate(jb, burstMs: 20), 0);
+      expect(jb.queued, lessThanOrEqualTo(jb.maxFrames));
+    });
+
+    test('veri yokken sessizlik verir, durmaz', () {
+      final jb = PcmJitterBuffer();
+      for (var i = 0; i < 10; i++) {
+        final out = jb.next();
+        expect(out.length, LocalProtocol.frameBytes);
+        expect(out.every((b) => b == 0), isTrue);
+      }
+    });
+
+    test('birikim üst sınırı aşınca eskiler atılır', () {
+      final jb = PcmJitterBuffer();
+      for (var i = 0; i < 40; i++) {
+        jb.push(frame(i));
+      }
+      expect(jb.queued, lessThanOrEqualTo(jb.maxFrames));
+      expect(jb.dropped, greaterThan(0));
+    });
+
+    test('sessizlikten sese geçiş yumuşak başlar, sesten sessizliğe yumuşak iner (tık yok)', () {
+      final jb = PcmJitterBuffer();
+      for (var i = 0; i < jb.startFrames; i++) {
+        jb.push(frame(20000));
+      }
+      final first = ByteData.sublistView(jb.next());
+      expect(first.getInt16(0, Endian.little).abs(), lessThan(500), reason: 'ilk örnek sıfıra yakın');
+      expect(first.getInt16(LocalProtocol.frameBytes - 2, Endian.little), 20000);
+      for (var i = 1; i < jb.startFrames; i++) {
+        jb.next();
+      }
+      final sil = ByteData.sublistView(jb.next()); // tampon boşaldı → sessizlik
+      final s0 = sil.getInt16(0, Endian.little);
+      expect(s0, greaterThan(15000), reason: 'son örnekten aniden 0a düşmez');
+      expect(sil.getInt16(PcmJitterBuffer.rampSamples * 2, Endian.little), 0);
+      expect(jb.underruns, 1);
+    });
+
+    test('yanlış boyutlu çerçeve yok sayılır', () {
+      final jb = PcmJitterBuffer();
+      jb.push(Uint8List(10));
+      expect(jb.queued, 0);
     });
   });
 

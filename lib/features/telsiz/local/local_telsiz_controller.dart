@@ -160,6 +160,7 @@ class LocalTelsizController extends ChangeNotifier {
       );
       await hub.start();
       _hub = hub;
+      await HotspotService.instance.wifiLowLatency(true);
       await _player.init();
       micEnabled = true;
       await _mic.start((frame) {
@@ -303,6 +304,7 @@ class LocalTelsizController extends ChangeNotifier {
       );
       await client.connect(host);
       _client = client;
+      await HotspotService.instance.wifiLowLatency(true);
       guideName = client.guideName.isNotEmpty ? client.guideName : l10n.telsizGuide;
       await TelsizForegroundService.start(
         microphone: false,
@@ -448,6 +450,7 @@ class LocalTelsizController extends ChangeNotifier {
     await _client?.close();
     _client = null;
     await _player.dispose();
+    await HotspotService.instance.wifiLowLatency(false);
     if (role == LocalRole.guide && !manualHotspot) await HotspotService.instance.stop();
     if (_boundWifi) {
       await HotspotService.instance.bindToWifi(false);
