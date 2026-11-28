@@ -17,5 +17,16 @@
   "commonMecca": { "tr": "Mekke", "en": "Mecca", "ar": "مكة المكرمة" },
   "commonMedina": { "tr": "Medine", "en": "Medina", "ar": "المدينة المنورة" },
   "commonError": { "tr": "Bir hata oluştu.", "en": "An error occurred.", "ar": "حدث خطأ." },
-  "commonLanguageChanged": { "tr": "Dil değiştirildi", "en": "Language changed", "ar": "تم تغيير اللغة" }
+  "commonLanguageChanged": { "tr": "Dil değiştirildi", "en": "Language changed", "ar": "تم تغيير اللغة" },
+  "guestContinue": {"tr": "Giriş yapmadan devam et", "en": "Continue without signing in", "ar": "المتابعة دون تسجيل الدخول"},
+  "guestLoginButton": {"tr": "Giriş Yap", "en": "Sign In", "ar": "تسجيل الدخول"},
+  "guestLoginRequiredTitle": {"tr": "Bu özellik için giriş yapın", "en": "Sign in to use this feature", "ar": "سجّل الدخول لاستخدام هذه الميزة"},
+  "guestLoginRequiredBody": {"tr": "Acentenizle geldiyseniz rehberinizin verdiği Kullanıcı ID ile, bireysel kullanıcıysanız hesabınızla giriş yapın.", "en": "If you travel with an agency, sign in with the User ID your guide gave you; individual users sign in with their account.", "ar": "إن كنت مسافرًا مع وكالة فسجّل الدخول بمعرّف المستخدم الذي أعطاك إياه مرشدك؛ ويسجّل المستخدمون الأفراد الدخول بحساباتهم."},
+  "guestProfileTitle": {"tr": "Hoş geldiniz", "en": "Welcome", "ar": "أهلًا بك"},
+  "guestProfileBody": {"tr": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.", "en": "You can use prayers, the Quran, the tasbih counter, qibla and information screens without signing in. Sign in for journey details, radio, group khatm and packages.", "ar": "يمكنك استخدام الأدعية والقرآن والمسبحة والقبلة وشاشات المعلومات دون تسجيل الدخول. سجّل الدخول لمعلومات الرحلة واللاسلكي والختمة الجماعية والباقات."},
+  "guestAgencyTitle": {"tr": "Acenteyle mi geliyorsunuz?", "en": "Travelling with an agency?", "ar": "هل تسافر مع وكالة؟"},
+  "guestAgencyBody": {"tr": "Rehberiniz size bir Kullanıcı ID ve şifre verir. Giriş ekranında \"Misafir\" seçip bu bilgilerle girin.", "en": "Your guide gives you a User ID and password. Choose \"Guest\" on the sign-in screen and enter them.", "ar": "يعطيك مرشدك معرّف مستخدم وكلمة مرور. اختر \"ضيف\" في شاشة الدخول وأدخلهما."},
+  "guestIndividualTitle": {"tr": "Bireysel mi gidiyorsunuz?", "en": "Travelling on your own?", "ar": "هل تسافر بمفردك؟"},
+  "guestIndividualBody": {"tr": "Apple ya da Google hesabınızla birkaç saniyede hesap açın; paketleri satın alıp kendi yolculuk planınızı oluşturun.", "en": "Create an account in seconds with your Apple or Google account; buy packages and build your own journey plan.", "ar": "أنشئ حسابًا خلال ثوانٍ بحساب Apple أو Google؛ واشترِ الباقات وأنشئ خطة رحلتك."},
+  "guestSupport": {"tr": "Teknik destek", "en": "Technical support", "ar": "الدعم الفني"}
 }

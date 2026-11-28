@@ -5924,6 +5924,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafTxTitle => 'Yeni işlem';
 
   @override
+  String get guestAgencyBody =>
+      'Rehberiniz size bir Kullanıcı ID ve şifre verir. Giriş ekranında \"Misafir\" seçip bu bilgilerle girin.';
+
+  @override
+  String get guestAgencyTitle => 'Acenteyle mi geliyorsunuz?';
+
+  @override
+  String get guestContinue => 'Giriş yapmadan devam et';
+
+  @override
+  String get guestIndividualBody =>
+      'Apple ya da Google hesabınızla birkaç saniyede hesap açın; paketleri satın alıp kendi yolculuk planınızı oluşturun.';
+
+  @override
+  String get guestIndividualTitle => 'Bireysel mi gidiyorsunuz?';
+
+  @override
+  String get guestLoginButton => 'Giriş Yap';
+
+  @override
+  String get guestLoginRequiredBody =>
+      'Acentenizle geldiyseniz rehberinizin verdiği Kullanıcı ID ile, bireysel kullanıcıysanız hesabınızla giriş yapın.';
+
+  @override
+  String get guestLoginRequiredTitle => 'Bu özellik için giriş yapın';
+
+  @override
+  String get guestProfileBody =>
+      'Dualar, Kur\'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.';
+
+  @override
+  String get guestProfileTitle => 'Hoş geldiniz';
+
+  @override
+  String get guestSupport => 'Teknik destek';
+
+  @override
   String get hatimCancel => 'Vazgeç';
 
   @override

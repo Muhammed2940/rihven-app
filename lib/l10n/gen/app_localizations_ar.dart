@@ -5972,6 +5972,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get esnafTxTitle => 'عملية جديدة';
 
   @override
+  String get guestAgencyBody =>
+      'يعطيك مرشدك معرّف مستخدم وكلمة مرور. اختر \"ضيف\" في شاشة الدخول وأدخلهما.';
+
+  @override
+  String get guestAgencyTitle => 'هل تسافر مع وكالة؟';
+
+  @override
+  String get guestContinue => 'المتابعة دون تسجيل الدخول';
+
+  @override
+  String get guestIndividualBody =>
+      'أنشئ حسابًا خلال ثوانٍ بحساب Apple أو Google؛ واشترِ الباقات وأنشئ خطة رحلتك.';
+
+  @override
+  String get guestIndividualTitle => 'هل تسافر بمفردك؟';
+
+  @override
+  String get guestLoginButton => 'تسجيل الدخول';
+
+  @override
+  String get guestLoginRequiredBody =>
+      'إن كنت مسافرًا مع وكالة فسجّل الدخول بمعرّف المستخدم الذي أعطاك إياه مرشدك؛ ويسجّل المستخدمون الأفراد الدخول بحساباتهم.';
+
+  @override
+  String get guestLoginRequiredTitle => 'سجّل الدخول لاستخدام هذه الميزة';
+
+  @override
+  String get guestProfileBody =>
+      'يمكنك استخدام الأدعية والقرآن والمسبحة والقبلة وشاشات المعلومات دون تسجيل الدخول. سجّل الدخول لمعلومات الرحلة واللاسلكي والختمة الجماعية والباقات.';
+
+  @override
+  String get guestProfileTitle => 'أهلًا بك';
+
+  @override
+  String get guestSupport => 'الدعم الفني';
+
+  @override
   String get hatimCancel => 'إلغاء';
 
   @override

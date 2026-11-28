@@ -7,6 +7,7 @@ import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/info_screen/widgets/info_widgets.dart';
 import 'empty_state_widget.dart';
+import 'login_required.dart';
 
 /// Bireysel kullanıcıya acente özelliği yerine gösterilen kibar kart
 /// (tool/BIREYSEL_SEMA.md: "Bu özellik anlaşmalı acentelerle seyahat eden hacılara sunulur").
@@ -67,6 +68,9 @@ class AcenteOzelligiGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Girişsiz kullanıcı: önce giriş (acenteyle gelen kendi Kullanıcı ID'siyle girer).
+    final guest = context.select<AppStateProvider, bool>((a) => a.currentUser == null);
+    if (guest) return LoginRequiredScreen(title: title(context), icon: icon, showBack: showBack);
     final bireysel = context.select<AppStateProvider, bool>((a) => a.currentUser?.isBireysel ?? false);
     if (!bireysel) return child;
     return AcenteOzelligiScreen(title: title(context), icon: icon, showBack: showBack);

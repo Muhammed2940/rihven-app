@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common/widgets/empty_state_widget.dart';
+import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../providers/personal_plan_provider.dart';
@@ -18,6 +19,9 @@ class PaketGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.select<AppStateProvider, bool>((a) => a.currentUser == null)) {
+      return LoginRequiredScreen(title: title(context), icon: icon);
+    }
     final bireysel = context.select<AppStateProvider, bool>((a) => a.currentUser?.isBireysel ?? false);
     final ok = context.select<PersonalPlanProvider, bool>((p) => p.canUseDiscounts);
     if (!bireysel || ok) return child;

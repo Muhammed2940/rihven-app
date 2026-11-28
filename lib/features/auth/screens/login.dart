@@ -439,6 +439,15 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                   ),
                   const SizedBox(height: 24),
                   LoginButton(onPressed: _submit),
+                  const SizedBox(height: 14),
+                  // App Store 5.1.1: hesap gerektirmeyen içerik girişsiz açılır.
+                  TextButton(
+                    onPressed: () => context.read<AppStateProvider>().startGuest(),
+                    child: Text(
+                      context.l10n.guestContinue,
+                      style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
+                    ),
+                  ),
                 ],
               ),
             ),

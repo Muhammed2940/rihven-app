@@ -5972,6 +5972,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get esnafTxTitle => 'New transaction';
 
   @override
+  String get guestAgencyBody =>
+      'Your guide gives you a User ID and password. Choose \"Guest\" on the sign-in screen and enter them.';
+
+  @override
+  String get guestAgencyTitle => 'Travelling with an agency?';
+
+  @override
+  String get guestContinue => 'Continue without signing in';
+
+  @override
+  String get guestIndividualBody =>
+      'Create an account in seconds with your Apple or Google account; buy packages and build your own journey plan.';
+
+  @override
+  String get guestIndividualTitle => 'Travelling on your own?';
+
+  @override
+  String get guestLoginButton => 'Sign In';
+
+  @override
+  String get guestLoginRequiredBody =>
+      'If you travel with an agency, sign in with the User ID your guide gave you; individual users sign in with their account.';
+
+  @override
+  String get guestLoginRequiredTitle => 'Sign in to use this feature';
+
+  @override
+  String get guestProfileBody =>
+      'You can use prayers, the Quran, the tasbih counter, qibla and information screens without signing in. Sign in for journey details, radio, group khatm and packages.';
+
+  @override
+  String get guestProfileTitle => 'Welcome';
+
+  @override
+  String get guestSupport => 'Technical support';
+
+  @override
   String get hatimCancel => 'Cancel';
 
   @override

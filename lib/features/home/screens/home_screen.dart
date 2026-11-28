@@ -81,7 +81,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     return Consumer<HomeProvider>(
       builder: (context, home, _) {
         final userName = app.currentUser?.userName.trim() ?? '';
-        final bireysel = app.currentUser?.isBireysel ?? false;
+        // Girişsiz kullanıcı acentesiz bireysel gibi görünür (yolculuk/zil yok, paket kartı var).
+        final bireysel = (app.currentUser?.isBireysel ?? false) || app.isGuest;
         // Bireysel: Kutsal Yolculuk kartları yalnız paket seçiliyse, kullanıcının kendi
         // girdiği Mekke/Medine bilgisiyle (PersonalPlanProvider; ücretsizde bölüm yok).
         final plan = context.watch<PersonalPlanProvider>();

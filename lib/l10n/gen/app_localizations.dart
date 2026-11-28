@@ -10748,6 +10748,72 @@ abstract class AppLocalizations {
   /// **'Yeni işlem'**
   String get esnafTxTitle;
 
+  /// No description provided for @guestAgencyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberiniz size bir Kullanıcı ID ve şifre verir. Giriş ekranında \"Misafir\" seçip bu bilgilerle girin.'**
+  String get guestAgencyBody;
+
+  /// No description provided for @guestAgencyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteyle mi geliyorsunuz?'**
+  String get guestAgencyTitle;
+
+  /// No description provided for @guestContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş yapmadan devam et'**
+  String get guestContinue;
+
+  /// No description provided for @guestIndividualBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple ya da Google hesabınızla birkaç saniyede hesap açın; paketleri satın alıp kendi yolculuk planınızı oluşturun.'**
+  String get guestIndividualBody;
+
+  /// No description provided for @guestIndividualTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bireysel mi gidiyorsunuz?'**
+  String get guestIndividualTitle;
+
+  /// No description provided for @guestLoginButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş Yap'**
+  String get guestLoginButton;
+
+  /// No description provided for @guestLoginRequiredBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acentenizle geldiyseniz rehberinizin verdiği Kullanıcı ID ile, bireysel kullanıcıysanız hesabınızla giriş yapın.'**
+  String get guestLoginRequiredBody;
+
+  /// No description provided for @guestLoginRequiredTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu özellik için giriş yapın'**
+  String get guestLoginRequiredTitle;
+
+  /// No description provided for @guestProfileBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dualar, Kur\'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.'**
+  String get guestProfileBody;
+
+  /// No description provided for @guestProfileTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldiniz'**
+  String get guestProfileTitle;
+
+  /// No description provided for @guestSupport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teknik destek'**
+  String get guestSupport;
+
   /// No description provided for @hatimCancel.
   ///
   /// In tr, this message translates to:

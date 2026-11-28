@@ -53,7 +53,8 @@ class AppWrapper extends StatelessWidget {
           if (user == null && splash.adminLoginRequested) return const LoginScreen();
           return splash.appSettings.updateRequired ? const UpdateRequiredScreen() : const MaintenanceScreen();
         }
-        if (user == null) return const LoginScreen();
+        // Girişsiz kullanım: hesap gerektirmeyen içerikle ana ekran.
+        if (user == null) return app.guestBrowsing ? const MainScreen() : const LoginScreen();
         if (user.isMerchant) return const MerchantHomeScreen();
         if (user.usesControlCenter) return const ControlCenterScreen();
         if (user.isGlobalAdmin) return const SuperAdminDashboard();

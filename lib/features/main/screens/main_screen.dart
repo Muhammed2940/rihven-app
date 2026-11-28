@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 
 import '../../../common/widgets/acente_ozelligi_card.dart';
+import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../cuzdan/data/wallet_watcher.dart';
 import '../../home/screens/dualar.dart';
+import '../../home/screens/guest_profil.dart';
 import '../../home/screens/home_screen.dart';
 import '../../home/screens/info_screen.dart';
 import '../../home/screens/profil.dart';
 import '../../home/screens/takvim_screen.dart';
 
-/// Misafir kullanıcının alt menülü ana ekranı.
+/// Misafir kullanıcının alt menülü ana ekranı. Girişsiz kullanımda da açılır
+/// (Profil sekmesi giriş sayfası, acente sekmeleri "giriş yapın" gösterir).
 /// Not: Sekme ekranları kendi Scaffold'larını kullanır; geri tuşu göstermemeleri için
 /// AppBar'da `automaticallyImplyLeading: false` önerilir.
 class MainScreen extends StatefulWidget {
@@ -42,7 +46,7 @@ class _MainScreenState extends State<MainScreen> {
       child: const TakvimScreen(),
     ),
     const GeneralInfoScreen(),
-    const ProfilScreen(),
+    const _ProfileTab(),
   ];
 
   @override
@@ -78,5 +82,16 @@ class _MainScreenState extends State<MainScreen> {
         ),
       ),
     );
+  }
+}
+
+/// Giriş yapılmışsa profil, girişsiz kullanımda giriş sayfası.
+class _ProfileTab extends StatelessWidget {
+  const _ProfileTab();
+
+  @override
+  Widget build(BuildContext context) {
+    final guest = context.select<AppStateProvider, bool>((a) => a.currentUser == null);
+    return guest ? const GuestProfileScreen() : const ProfilScreen();
   }
 }

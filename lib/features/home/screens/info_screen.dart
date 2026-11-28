@@ -41,7 +41,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
   Widget build(BuildContext context) {
     final t = context.l10n;
     // Bireysel kullanıcının rehberi yok: "Rehber İletişim" kartı gösterilmez.
-    final bireysel = context.select<AppStateProvider, bool>((a) => a.currentUser?.isBireysel ?? false);
+    final bireysel = context.select<AppStateProvider, bool>((a) => (a.currentUser?.isBireysel ?? false) || a.isGuest);
     final cards = <InfoCardData>[
       InfoCardData(
         title: t.infoCardIhram,

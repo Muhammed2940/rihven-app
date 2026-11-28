@@ -67,6 +67,7 @@ import '../features/control_center/staff/cc_staff_screen.dart';
 import '../features/hatim/screens/hatim_create_screen.dart';
 import '../features/hatim/screens/hatim_group_screen.dart';
 import '../features/hatim/screens/hatim_home_screen.dart';
+import '../common/widgets/login_required.dart';
 import 'app_wrapper.dart';
 
 /// Rota adları orijinal uygulamayla aynı. Parametre gereken ekranlar
@@ -112,9 +113,9 @@ class AppRoutes {
         '/dualar': (_) => const Dualar(),
         '/kuran': (_) => const QuranPage(),
         // Toplu Hatim ('/hatim/create' düzenleme için HatimGroup, '/hatim/group' gid argümanı alır)
-        '/hatim': (_) => const HatimHomeScreen(),
-        '/hatim/create': (_) => const HatimCreateScreen(),
-        '/hatim/group': (_) => const HatimGroupScreen(),
+        '/hatim': (_) => LoginRequiredGate(title: (c) => c.l10n.hatimTitle, child: const HatimHomeScreen()),
+        '/hatim/create': (_) => LoginRequiredGate(title: (c) => c.l10n.hatimTitle, child: const HatimCreateScreen()),
+        '/hatim/group': (_) => LoginRequiredGate(title: (c) => c.l10n.hatimTitle, child: const HatimGroupScreen()),
         '/rehber_iletisim': (_) => AcenteOzelligiGate(
               title: (c) => c.l10n.homeContactGuide,
               icon: Icons.support_agent_rounded,
@@ -138,11 +139,20 @@ class AppRoutes {
         '/harem-kapilari': (_) => const HaremKapilariScreen(),
         '/ulasim': (_) => const UlasimScreen(),
         '/paketler': (_) => const PaketlerScreen(),
-        '/yolculuk-bilgilerim': (_) => const YolculukBilgilerimScreen(),
+        '/yolculuk-bilgilerim': (_) => LoginRequiredGate(
+              title: (c) => c.l10n.paketlerPlanTitle,
+              icon: Icons.flight_takeoff_rounded,
+              child: const YolculukBilgilerimScreen(),
+            ),
         '/rota-simulasyonu': (_) => const RotaSimulasyonuScreen(),
         '/tavaf-simulasyonu': (_) => const TavafSimulasyonuScreen(),
         // Anlaşmalı dükkan listesi herkese açık; indirim kodu ücretli pakette (ShopDetailScreen).
-        '/dukkanlar': (_) => const ShopsScreen(),
+        // Girişsiz kullanımda dükkan listesi okunamaz (kural: oturum şart) → giriş.
+        '/dukkanlar': (_) => LoginRequiredGate(
+              title: (c) => c.l10n.shopsTitle,
+              icon: Icons.storefront_rounded,
+              child: const ShopsScreen(),
+            ),
         '/admin/dukkanlar': (_) => const ShopsAdminPage(),
         '/admin/shops': (_) => const ShopsAdminPage(),
         '/admin/shops/edit': (_) => const ShopEditScreen(),

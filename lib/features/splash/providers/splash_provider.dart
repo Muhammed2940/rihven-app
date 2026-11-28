@@ -127,6 +127,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
       WidgetsBinding.instance.addObserver(this);
     }
     final started = DateTime.now();
+    await appState.loadGuestFlag();
     try {
       _status(l10n.authSplashCheckingInternet);
       final online = await checkInternetConnection();
