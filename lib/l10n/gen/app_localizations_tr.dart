@@ -3360,6 +3360,29 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get ccModerDelReqClose => 'Silindi, kapat';
+
+  @override
+  String get ccModerDelReqCloseBody =>
+      'Kullanıcının hesabını ve verilerini Kullanıcılar ekranından sildiyseniz talebi kapatın.';
+
+  @override
+  String get ccModerDelReqCloseTitle => 'Talep kapatılsın mı?';
+
+  @override
+  String get ccModerDelReqClosed => 'Talep kapatıldı.';
+
+  @override
+  String get ccModerDelReqEmpty => 'Bekleyen silme talebi yok.';
+
+  @override
+  String get ccModerDelReqSubtitle =>
+      'Acente hesaplarının silme talepleri (30 gün içinde)';
+
+  @override
+  String get ccModerDelReqTitle => 'Hesap Silme Talepleri';
+
+  @override
   String get ccModerDelete => 'Grubu sil';
 
   @override
@@ -3375,6 +3398,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccModerDeletedOk => 'Grup silindi';
+
+  @override
+  String get ccModerDismissReports => 'Şikayeti kapat';
 
   @override
   String get ccModerEmpty => 'Grup bulunamadı';
@@ -3427,6 +3453,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccModerPublic => 'Herkese açık';
+
+  @override
+  String ccModerReportCount(int count) {
+    return '$count şikayet';
+  }
+
+  @override
+  String get ccModerReportsDismissed => 'Şikayetler kapatıldı.';
 
   @override
   String ccModerRound(int round) {
@@ -5934,6 +5968,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guestSupport => 'Teknik destek';
 
   @override
+  String get hatimBlock => 'Bu kişiyi engelle';
+
+  @override
+  String hatimBlockConfirm(String name) {
+    return '$name adlı kişinin grupları artık size gösterilmeyecek. Devam edilsin mi?';
+  }
+
+  @override
+  String get hatimBlocked => 'Kişi engellendi.';
+
+  @override
   String get hatimCancel => 'Vazgeç';
 
   @override
@@ -5947,6 +5992,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hatimConfirm => 'Evet';
+
+  @override
+  String get hatimContentRules =>
+      'Herkese açık gruplarda uygunsuz ad, niyet ya da hakaret yasaktır; şikayet edilen içerik incelenip kaldırılır.';
 
   @override
   String get hatimCreateButton => 'Grubu oluştur';
@@ -6252,6 +6301,37 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get hatimReport => 'Şikayet et';
+
+  @override
+  String get hatimReportAbuse => 'Taciz, hakaret ya da nefret söylemi';
+
+  @override
+  String get hatimReportBody =>
+      'Şikayetiniz ekibimize iletilir ve 24 saat içinde incelenir. Uygunsuz içerik kaldırılır.';
+
+  @override
+  String get hatimReportInappropriate => 'Uygunsuz ad ya da niyet';
+
+  @override
+  String get hatimReportMisleading => 'Yanıltıcı ya da dolandırıcılık';
+
+  @override
+  String get hatimReportNoteHint => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get hatimReportOther => 'Diğer';
+
+  @override
+  String get hatimReportSend => 'Gönder';
+
+  @override
+  String get hatimReportSent => 'Şikayetiniz alındı. Teşekkür ederiz.';
+
+  @override
+  String get hatimReportTitle => 'Grubu şikayet et';
+
+  @override
   String hatimRound(int round) {
     return '$round. hatim';
   }
@@ -6371,6 +6451,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeDaysLeftLabel => 'gün kaldı';
+
+  @override
+  String get homeDeletionRequest => 'Hesabımın silinmesini talep et';
+
+  @override
+  String get homeDeletionRequestBody =>
+      'Hesabınız acenteniz tarafından açıldığı için silme işlemini ekibimiz yapar. Talebinizden sonra en geç 30 gün içinde hesabınız ve kişisel verileriniz (ad, konum, yolculuk ve oda bilgileri) silinir ve uygulamaya bu hesapla giremezsiniz.';
+
+  @override
+  String get homeDeletionRequestFailed =>
+      'Talep gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.';
+
+  @override
+  String get homeDeletionRequestPending =>
+      'Hesap silme talebiniz alındı; en geç 30 gün içinde işlenecek.';
+
+  @override
+  String get homeDeletionRequestSend => 'Talep gönder';
+
+  @override
+  String get homeDeletionRequestSent =>
+      'Talebiniz alındı. Hesabınız en geç 30 gün içinde silinecek.';
+
+  @override
+  String get homeDeletionRequestTitle => 'Hesap silme talebi';
 
   @override
   String get homeDhikrSection => 'Zikir';

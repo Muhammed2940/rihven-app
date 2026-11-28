@@ -555,6 +555,45 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Kullanıcı içeriği şikayetleri (App Store 1.2): herkese açık Toplu Hatim grupları.
+    // Oturumu olan herkes kendi adına şikayet açar; yalnız süper admin okur ve kapatır (siler).
+    match /reports/{id} {
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['type', 'target_id', 'target_name', 'target_owner_uid',
+                                                              'reason', 'note', 'reporter_uid', 'created_at'])
+                    && request.resource.data.keys().hasAll(['type', 'target_id', 'reason', 'reporter_uid', 'created_at'])
+                    && request.resource.data.type == 'hatim_group'
+                    && request.resource.data.reporter_uid == request.auth.uid
+                    && request.resource.data.target_id is string
+                    && request.resource.data.target_id.size() > 0 && request.resource.data.target_id.size() <= 128
+                    && request.resource.data.get('target_name', '') is string
+                    && request.resource.data.get('target_name', '').size() <= 120
+                    && request.resource.data.get('target_owner_uid', '') is string
+                    && request.resource.data.get('target_owner_uid', '').size() <= 128
+                    && request.resource.data.reason in ['uygunsuz', 'taciz', 'yaniltici', 'diger']
+                    && request.resource.data.get('note', '') is string
+                    && request.resource.data.get('note', '').size() <= 300
+                    && request.resource.data.created_at == request.time;
+      allow read, delete: if isSuper();
+      allow update: if false;
+    }
+
+    // Hesap silme talebi (App Store 5.1.1(v)): acenteye bağlı hesap (sosyal oturum değil; bireysel
+    // hesabını kendisi siler) kendi adına talep açar ve geri çekebilir; yönetim (süper admin, genel
+    // yönetici, destek) görür ve hesabı sildikten sonra kapatır.
+    match /deletion_requests/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid && !isSocial()
+                    && request.resource.data.keys().hasOnly(['uid', 'user_name', 'user_type', 'agency_id', 'login_id', 'created_at'])
+                    && request.resource.data.uid == uid
+                    && request.resource.data.user_name is string && request.resource.data.user_name.size() <= 60
+                    && request.resource.data.user_type == role()
+                    && request.resource.data.agency_id == agency()
+                    && request.resource.data.login_id is string && request.resource.data.login_id.size() <= 40
+                    && request.resource.data.created_at == request.time;
+      allow read, delete: if signedIn() && (request.auth.uid == uid || isGlobal() || isSupport());
+      allow update: if false;
+    }
+
     // Aile Takibi (docs/plan/AILE_TAKIBI_SOZLESME.md). Belge id'si = sha256(token) küçük hex;
     // token hiçbir sunucuda saklanmaz. Hak: Aile/Full paketli bireysel VEYA acente misafiri.
     function paidAile() {

@@ -21,6 +21,7 @@ class CcHatimModerationScreen extends StatefulWidget {
 
 class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
   Future<List<HatimGroup>>? _future;
+  Map<String, List<String>> _reports = const {};
   String _query = '';
   bool _busy = false;
 
@@ -32,7 +33,36 @@ class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
     });
   }
 
-  void _reload() => setState(() => _future = CcModerationService.instance.loadHatimGroups());
+  void _reload() {
+    setState(() => _future = CcModerationService.instance.loadHatimGroups());
+    _loadReports();
+  }
+
+  Future<void> _loadReports() async {
+    try {
+      final r = await CcModerationService.instance.loadHatimReports();
+      if (mounted) setState(() => _reports = r);
+    } catch (e) {
+      debugPrint('Şikayetler yüklenemedi: $e');
+    }
+  }
+
+  Future<void> _dismiss(HatimGroup g) async {
+    final me = context.read<AppStateProvider>().currentUser;
+    final l = context.l10n;
+    if (me == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await CcModerationService.instance.dismissHatimReports(actor: me, group: g);
+      GlobalSnackbar.showSuccess(l.ccModerReportsDismissed);
+      if (mounted) _reload();
+    } catch (e) {
+      debugPrint('CcHatimModerationScreen.dismiss: $e');
+      GlobalSnackbar.showError(l.ccModerDeleteError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   Future<bool> _confirm({
     required String title,
@@ -144,7 +174,9 @@ class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
                 : snap,
             errorText: l.ccModerLoadError,
             builder: (all) {
-              final list = all.where((g) => _query.isEmpty || g.name.toLowerCase().contains(_query)).toList();
+              // Şikayet edilenler en üstte (çok şikayet alan önce).
+              final list = all.where((g) => _query.isEmpty || g.name.toLowerCase().contains(_query)).toList()
+                ..sort((a, b) => (_reports[b.id]?.length ?? 0).compareTo(_reports[a.id]?.length ?? 0));
               if (list.isEmpty) return CcEmpty(icon: Icons.groups_outlined, message: l.ccModerEmpty);
               return Column(children: [for (final g in list) _tile(g)]);
             },
@@ -152,6 +184,16 @@ class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
         ],
       ),
     );
+  }
+
+  String _reasonLabel(String r) {
+    final l = context.l10n;
+    return switch (r) {
+      'uygunsuz' => l.hatimReportInappropriate,
+      'taciz' => l.hatimReportAbuse,
+      'yaniltici' => l.hatimReportMisleading,
+      _ => l.hatimReportOther,
+    };
   }
 
   Widget _tile(HatimGroup g) {
@@ -172,6 +214,30 @@ class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
               ),
             ],
           ),
+          if ((_reports[g.id] ?? const []).isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                CcBadge(
+                  text: l.ccModerReportCount(_reports[g.id]!.length),
+                  color: CcColors.danger,
+                  icon: Icons.flag_rounded,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _reports[g.id]!.toSet().map(_reasonLabel).join(', '),
+                    style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                TextButton(
+                  onPressed: _busy ? null : () => _dismiss(g),
+                  child: Text(l.ccModerDismissReports),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 6),
           Text(l.ccModerOwner(g.ownerName), style: const TextStyle(fontSize: 13)),
           Text(

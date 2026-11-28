@@ -6158,6 +6158,48 @@ abstract class AppLocalizations {
   /// **'Oluşturma: {date}'**
   String ccModerCreated(String date);
 
+  /// No description provided for @ccModerDelReqClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silindi, kapat'**
+  String get ccModerDelReqClose;
+
+  /// No description provided for @ccModerDelReqCloseBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcının hesabını ve verilerini Kullanıcılar ekranından sildiyseniz talebi kapatın.'**
+  String get ccModerDelReqCloseBody;
+
+  /// No description provided for @ccModerDelReqCloseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep kapatılsın mı?'**
+  String get ccModerDelReqCloseTitle;
+
+  /// No description provided for @ccModerDelReqClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep kapatıldı.'**
+  String get ccModerDelReqClosed;
+
+  /// No description provided for @ccModerDelReqEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen silme talebi yok.'**
+  String get ccModerDelReqEmpty;
+
+  /// No description provided for @ccModerDelReqSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acente hesaplarının silme talepleri (30 gün içinde)'**
+  String get ccModerDelReqSubtitle;
+
+  /// No description provided for @ccModerDelReqTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap Silme Talepleri'**
+  String get ccModerDelReqTitle;
+
   /// No description provided for @ccModerDelete.
   ///
   /// In tr, this message translates to:
@@ -6187,6 +6229,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Grup silindi'**
   String get ccModerDeletedOk;
+
+  /// No description provided for @ccModerDismissReports.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayeti kapat'**
+  String get ccModerDismissReports;
 
   /// No description provided for @ccModerEmpty.
   ///
@@ -6271,6 +6319,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Herkese açık'**
   String get ccModerPublic;
+
+  /// No description provided for @ccModerReportCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} şikayet'**
+  String ccModerReportCount(int count);
+
+  /// No description provided for @ccModerReportsDismissed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayetler kapatıldı.'**
+  String get ccModerReportsDismissed;
 
   /// No description provided for @ccModerRound.
   ///
@@ -10766,6 +10826,24 @@ abstract class AppLocalizations {
   /// **'Teknik destek'**
   String get guestSupport;
 
+  /// No description provided for @hatimBlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişiyi engelle'**
+  String get hatimBlock;
+
+  /// No description provided for @hatimBlockConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} adlı kişinin grupları artık size gösterilmeyecek. Devam edilsin mi?'**
+  String hatimBlockConfirm(String name);
+
+  /// No description provided for @hatimBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi engellendi.'**
+  String get hatimBlocked;
+
   /// No description provided for @hatimCancel.
   ///
   /// In tr, this message translates to:
@@ -10795,6 +10873,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Evet'**
   String get hatimConfirm;
+
+  /// No description provided for @hatimContentRules.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkese açık gruplarda uygunsuz ad, niyet ya da hakaret yasaktır; şikayet edilen içerik incelenip kaldırılır.'**
+  String get hatimContentRules;
 
   /// No description provided for @hatimCreateButton.
   ///
@@ -11294,6 +11378,66 @@ abstract class AppLocalizations {
   /// **'{name} adlı kişinin aldığı parça boşa çıkarılsın mı?'**
   String hatimReleaseOtherConfirm(String name);
 
+  /// No description provided for @hatimReport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayet et'**
+  String get hatimReport;
+
+  /// No description provided for @hatimReportAbuse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taciz, hakaret ya da nefret söylemi'**
+  String get hatimReportAbuse;
+
+  /// No description provided for @hatimReportBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayetiniz ekibimize iletilir ve 24 saat içinde incelenir. Uygunsuz içerik kaldırılır.'**
+  String get hatimReportBody;
+
+  /// No description provided for @hatimReportInappropriate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygunsuz ad ya da niyet'**
+  String get hatimReportInappropriate;
+
+  /// No description provided for @hatimReportMisleading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıltıcı ya da dolandırıcılık'**
+  String get hatimReportMisleading;
+
+  /// No description provided for @hatimReportNoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama (isteğe bağlı)'**
+  String get hatimReportNoteHint;
+
+  /// No description provided for @hatimReportOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get hatimReportOther;
+
+  /// No description provided for @hatimReportSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get hatimReportSend;
+
+  /// No description provided for @hatimReportSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayetiniz alındı. Teşekkür ederiz.'**
+  String get hatimReportSent;
+
+  /// No description provided for @hatimReportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grubu şikayet et'**
+  String get hatimReportTitle;
+
   /// No description provided for @hatimRound.
   ///
   /// In tr, this message translates to:
@@ -11509,6 +11653,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'gün kaldı'**
   String get homeDaysLeftLabel;
+
+  /// No description provided for @homeDeletionRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabımın silinmesini talep et'**
+  String get homeDeletionRequest;
+
+  /// No description provided for @homeDeletionRequestBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabınız acenteniz tarafından açıldığı için silme işlemini ekibimiz yapar. Talebinizden sonra en geç 30 gün içinde hesabınız ve kişisel verileriniz (ad, konum, yolculuk ve oda bilgileri) silinir ve uygulamaya bu hesapla giremezsiniz.'**
+  String get homeDeletionRequestBody;
+
+  /// No description provided for @homeDeletionRequestFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.'**
+  String get homeDeletionRequestFailed;
+
+  /// No description provided for @homeDeletionRequestPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap silme talebiniz alındı; en geç 30 gün içinde işlenecek.'**
+  String get homeDeletionRequestPending;
+
+  /// No description provided for @homeDeletionRequestSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep gönder'**
+  String get homeDeletionRequestSend;
+
+  /// No description provided for @homeDeletionRequestSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talebiniz alındı. Hesabınız en geç 30 gün içinde silinecek.'**
+  String get homeDeletionRequestSent;
+
+  /// No description provided for @homeDeletionRequestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap silme talebi'**
+  String get homeDeletionRequestTitle;
 
   /// No description provided for @homeDhikrSection.
   ///

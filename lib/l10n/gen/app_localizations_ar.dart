@@ -3381,6 +3381,29 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ccModerDelReqClose => 'تم الحذف، إغلاق';
+
+  @override
+  String get ccModerDelReqCloseBody =>
+      'أغلق الطلب بعد حذف حساب المستخدم وبياناته من شاشة المستخدمين.';
+
+  @override
+  String get ccModerDelReqCloseTitle => 'هل تريد إغلاق الطلب؟';
+
+  @override
+  String get ccModerDelReqClosed => 'تم إغلاق الطلب.';
+
+  @override
+  String get ccModerDelReqEmpty => 'لا توجد طلبات حذف معلقة.';
+
+  @override
+  String get ccModerDelReqSubtitle =>
+      'طلبات حذف حسابات الوكالات (خلال 30 يومًا)';
+
+  @override
+  String get ccModerDelReqTitle => 'طلبات حذف الحساب';
+
+  @override
   String get ccModerDelete => 'حذف المجموعة';
 
   @override
@@ -3396,6 +3419,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccModerDeletedOk => 'تم حذف المجموعة';
+
+  @override
+  String get ccModerDismissReports => 'إغلاق البلاغات';
 
   @override
   String get ccModerEmpty => 'لا توجد مجموعات';
@@ -3448,6 +3474,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccModerPublic => 'عامة';
+
+  @override
+  String ccModerReportCount(int count) {
+    return '$count بلاغات';
+  }
+
+  @override
+  String get ccModerReportsDismissed => 'تم إغلاق البلاغات.';
 
   @override
   String ccModerRound(int round) {
@@ -5982,6 +6016,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guestSupport => 'الدعم الفني';
 
   @override
+  String get hatimBlock => 'حظر هذا الشخص';
+
+  @override
+  String hatimBlockConfirm(String name) {
+    return 'لن تُعرض عليك مجموعات $name بعد الآن. هل تريد المتابعة؟';
+  }
+
+  @override
+  String get hatimBlocked => 'تم حظر الشخص.';
+
+  @override
   String get hatimCancel => 'إلغاء';
 
   @override
@@ -5995,6 +6040,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hatimConfirm => 'نعم';
+
+  @override
+  String get hatimContentRules =>
+      'يُمنع الاسم أو النية غير اللائقة أو الإهانة في المجموعات العامة، ويُراجع المحتوى المُبلَّغ عنه ويُزال.';
 
   @override
   String get hatimCreateButton => 'إنشاء المجموعة';
@@ -6299,6 +6348,37 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get hatimReport => 'إبلاغ';
+
+  @override
+  String get hatimReportAbuse => 'تحرش أو إهانة أو خطاب كراهية';
+
+  @override
+  String get hatimReportBody =>
+      'يصل بلاغك إلى فريقنا ويُراجع خلال 24 ساعة، ويُزال المحتوى غير اللائق.';
+
+  @override
+  String get hatimReportInappropriate => 'اسم أو نية غير لائقة';
+
+  @override
+  String get hatimReportMisleading => 'مضلل أو احتيال';
+
+  @override
+  String get hatimReportNoteHint => 'تفاصيل (اختياري)';
+
+  @override
+  String get hatimReportOther => 'أخرى';
+
+  @override
+  String get hatimReportSend => 'إرسال';
+
+  @override
+  String get hatimReportSent => 'تم استلام بلاغك. شكرًا لك.';
+
+  @override
+  String get hatimReportTitle => 'الإبلاغ عن المجموعة';
+
+  @override
   String hatimRound(int round) {
     return 'الختمة رقم $round';
   }
@@ -6417,6 +6497,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeDaysLeftLabel => 'أيام متبقية';
+
+  @override
+  String get homeDeletionRequest => 'طلب حذف الحساب';
+
+  @override
+  String get homeDeletionRequestBody =>
+      'لأن حسابك أنشأته وكالتك، يتولى فريقنا الحذف. خلال 30 يومًا من طلبك يُحذف حسابك وبياناتك الشخصية (الاسم والموقع وبيانات الرحلة والغرفة) ولن تتمكن من الدخول بهذا الحساب.';
+
+  @override
+  String get homeDeletionRequestFailed =>
+      'تعذّر إرسال الطلب. تحقّق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get homeDeletionRequestPending =>
+      'تم استلام طلب حذف حسابك وسيُعالج خلال 30 يومًا.';
+
+  @override
+  String get homeDeletionRequestSend => 'إرسال الطلب';
+
+  @override
+  String get homeDeletionRequestSent =>
+      'تم استلام طلبك. سيُحذف حسابك خلال 30 يومًا.';
+
+  @override
+  String get homeDeletionRequestTitle => 'طلب حذف الحساب';
 
   @override
   String get homeDhikrSection => 'الذكر';

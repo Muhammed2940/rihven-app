@@ -3384,6 +3384,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ccModerDelReqClose => 'Deleted, close';
+
+  @override
+  String get ccModerDelReqCloseBody =>
+      'Close the request once you have deleted the user\'s account and data from the Users screen.';
+
+  @override
+  String get ccModerDelReqCloseTitle => 'Close the request?';
+
+  @override
+  String get ccModerDelReqClosed => 'Request closed.';
+
+  @override
+  String get ccModerDelReqEmpty => 'No pending deletion requests.';
+
+  @override
+  String get ccModerDelReqSubtitle =>
+      'Deletion requests from agency accounts (within 30 days)';
+
+  @override
+  String get ccModerDelReqTitle => 'Account Deletion Requests';
+
+  @override
   String get ccModerDelete => 'Delete group';
 
   @override
@@ -3399,6 +3422,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccModerDeletedOk => 'Group deleted';
+
+  @override
+  String get ccModerDismissReports => 'Dismiss reports';
 
   @override
   String get ccModerEmpty => 'No groups found';
@@ -3451,6 +3477,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccModerPublic => 'Public';
+
+  @override
+  String ccModerReportCount(int count) {
+    return '$count reports';
+  }
+
+  @override
+  String get ccModerReportsDismissed => 'Reports dismissed.';
 
   @override
   String ccModerRound(int round) {
@@ -5982,6 +6016,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestSupport => 'Technical support';
 
   @override
+  String get hatimBlock => 'Block this person';
+
+  @override
+  String hatimBlockConfirm(String name) {
+    return 'Groups by $name will no longer be shown to you. Continue?';
+  }
+
+  @override
+  String get hatimBlocked => 'Person blocked.';
+
+  @override
   String get hatimCancel => 'Cancel';
 
   @override
@@ -5997,6 +6042,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hatimConfirm => 'Yes';
+
+  @override
+  String get hatimContentRules =>
+      'Inappropriate names, intentions or insults are not allowed in public groups; reported content is reviewed and removed.';
 
   @override
   String get hatimCreateButton => 'Create group';
@@ -6305,6 +6354,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hatimReport => 'Report';
+
+  @override
+  String get hatimReportAbuse => 'Harassment, insult or hate speech';
+
+  @override
+  String get hatimReportBody =>
+      'Your report goes to our team and is reviewed within 24 hours. Objectionable content is removed.';
+
+  @override
+  String get hatimReportInappropriate => 'Inappropriate name or intention';
+
+  @override
+  String get hatimReportMisleading => 'Misleading or scam';
+
+  @override
+  String get hatimReportNoteHint => 'Details (optional)';
+
+  @override
+  String get hatimReportOther => 'Other';
+
+  @override
+  String get hatimReportSend => 'Send';
+
+  @override
+  String get hatimReportSent => 'Your report was received. Thank you.';
+
+  @override
+  String get hatimReportTitle => 'Report group';
+
+  @override
   String hatimRound(int round) {
     return 'Khatm #$round';
   }
@@ -6424,6 +6504,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDaysLeftLabel => 'days left';
+
+  @override
+  String get homeDeletionRequest => 'Request account deletion';
+
+  @override
+  String get homeDeletionRequestBody =>
+      'Because your account was created by your agency, our team performs the deletion. Within 30 days of your request your account and personal data (name, location, trip and room details) are deleted and you can no longer sign in with this account.';
+
+  @override
+  String get homeDeletionRequestFailed =>
+      'The request could not be sent. Check your internet and try again.';
+
+  @override
+  String get homeDeletionRequestPending =>
+      'Your account deletion request was received and will be processed within 30 days.';
+
+  @override
+  String get homeDeletionRequestSend => 'Send request';
+
+  @override
+  String get homeDeletionRequestSent =>
+      'Your request was received. Your account will be deleted within 30 days.';
+
+  @override
+  String get homeDeletionRequestTitle => 'Account deletion request';
 
   @override
   String get homeDhikrSection => 'Dhikr';

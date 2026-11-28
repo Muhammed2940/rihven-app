@@ -16,6 +16,7 @@ import '../data/hatim_service.dart';
 import '../models/hatim_group.dart';
 import '../models/hatim_part.dart';
 import 'hatim_home_screen.dart' show HatimBadge;
+import '../data/hatim_moderasyon.dart';
 
 /// Grup ayrıntısı (argüman: gid). Üstte başlık/ilerleme, altta parça ızgarası.
 class HatimGroupScreen extends StatefulWidget {
@@ -25,7 +26,7 @@ class HatimGroupScreen extends StatefulWidget {
   State<HatimGroupScreen> createState() => _HatimGroupScreenState();
 }
 
-enum _Menu { invite, edit, newRound, leave, delete }
+enum _Menu { invite, edit, newRound, leave, delete, report, block }
 
 class _HatimGroupScreenState extends State<HatimGroupScreen> {
   final _service = HatimService();
@@ -228,7 +229,78 @@ class _HatimGroupScreenState extends State<HatimGroupScreen> {
           final ok = await _run(() => _service.delete(g));
           if (ok && mounted) Navigator.pop(context);
         }
+      case _Menu.report:
+        await _report(g, me);
+      case _Menu.block:
+        if (await _confirm(l.hatimBlockConfirm(g.ownerName), ok: l.hatimBlock, danger: true)) {
+          await hatimModerasyon.engelle(g.ownerUid);
+          GlobalSnackbar.showSuccess(l.hatimBlocked);
+          if (mounted) Navigator.pop(context);
+        }
     }
+  }
+
+  /// Şikayet: sebep seçimi + isteğe bağlı not; süper admin moderasyonuna düşer.
+  Future<void> _report(HatimGroup g, UserModel me) async {
+    final l = context.l10n;
+    final reasons = {
+      'uygunsuz': l.hatimReportInappropriate,
+      'taciz': l.hatimReportAbuse,
+      'yaniltici': l.hatimReportMisleading,
+      'diger': l.hatimReportOther,
+    };
+    var secili = 'uygunsuz';
+    final not = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          title: Text(l.hatimReportTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.hatimReportBody, style: const TextStyle(color: AppColors.textMuted)),
+                const SizedBox(height: 8),
+                RadioGroup<String>(
+                  groupValue: secili,
+                  onChanged: (v) => setD(() => secili = v ?? secili),
+                  child: Column(
+                    children: [
+                      for (final e in reasons.entries)
+                        RadioListTile<String>(value: e.key, title: Text(e.value), contentPadding: EdgeInsets.zero, dense: true),
+                    ],
+                  ),
+                ),
+                TextField(
+                  controller: not,
+                  maxLength: 300,
+                  maxLines: 3,
+                  decoration: InputDecoration(hintText: l.hatimReportNoteHint),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.commonCancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.hatimReportSend)),
+          ],
+        ),
+      ),
+    );
+    final text = not.text;
+    not.dispose();
+    if (ok != true || !mounted) return;
+    final sent = await _run(() => hatimModerasyon.sikayetEt(
+          reporterUid: me.id,
+          groupId: g.id,
+          groupName: g.name,
+          ownerUid: g.ownerUid,
+          sebep: secili,
+          not: text,
+        ));
+    if (sent) GlobalSnackbar.showSuccess(l.hatimReportSent);
   }
 
   @override
@@ -280,6 +352,11 @@ class _HatimGroupScreenState extends State<HatimGroupScreen> {
                       value: _Menu.delete,
                       child: Text(l.hatimDelete, style: const TextStyle(color: AppColors.error)),
                     ),
+                  // Başkasının grubu: şikayet et / kişiyi engelle (App Store 1.2).
+                  if (!isOwner) ...[
+                    PopupMenuItem(value: _Menu.report, child: Text(l.hatimReport)),
+                    PopupMenuItem(value: _Menu.block, child: Text(l.hatimBlock)),
+                  ],
                 ],
               ),
             ],

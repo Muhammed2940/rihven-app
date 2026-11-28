@@ -21,6 +21,7 @@ import '../audit/audit_labels.dart';
 import '../shared/audit_log.dart';
 import '../shared/cc_widgets.dart';
 import '../users/cc_users_screen.dart';
+import '../moderation/cc_deletion_requests_screen.dart';
 
 /// Kontrol Merkezi ana ekranı: süper admin, destek ve muhasebe buraya düşer.
 /// Üstte canlı KPI şeridi (count/sum toplama sorguları), altta role göre modül
@@ -220,14 +221,16 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
         () => open(page(const CcPrayerTimesScreen())));
     final reviews = _Module(t.ccModReviews, t.ccModReviewsDesc, Icons.rate_review_rounded, CcColors.info,
         () => open(page(const CcReviewsScreen())));
+    final deletions = _Module(t.ccModerDelReqTitle, t.ccModerDelReqSubtitle, Icons.person_remove_outlined,
+        CcColors.danger, () => open(page(const CcDeletionRequestsScreen())));
 
     if (u.isSuperAdmin) {
       return [
         agencies, shops, packages, reports, analytics, perf, loyalty, coupons, finance, risk, reviews, messages,
-        hatim, prayer, platform, audit, staff, migrate,
+        hatim, prayer, deletions, platform, audit, staff, migrate,
       ];
     }
-    if (u.isSupport) return [agencies, messages, risk];
+    if (u.isSupport) return [agencies, messages, risk, deletions];
     if (u.isFinance) return [finance, reports, perf, loyalty, coupons];
     return const [];
   }

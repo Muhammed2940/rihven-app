@@ -26,6 +26,7 @@ import '../widgets/location_button.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/quote_widget.dart';
 import '../../../core/config/magaza_config.dart';
+import '../../../common/services/silme_talebi_service.dart';
 
 /// Kullanıcı profili: kişisel bilgiler, Mekke/Medine sefer-otel-oda bilgileri, çıkış.
 class ProfilScreen extends StatefulWidget {
@@ -170,6 +171,39 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
       GlobalSnackbar.showError(l10n.homeLogoutFailed);
     } finally {
       if (mounted) setState(() => _loggingOut = false);
+    }
+  }
+
+  /// Acenteye bağlı hesap: silme talebi (hesabı yönetim siler; App Store 5.1.1(v)).
+  Future<void> _requestDeletion(UserModel user) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        icon: const Icon(Icons.person_remove_outlined, color: AppColors.error, size: 34),
+        title: Text(ctx.l10n.homeDeletionRequestTitle, textAlign: TextAlign.center),
+        content: SingleChildScrollView(
+          child: Text(ctx.l10n.homeDeletionRequestBody, style: const TextStyle(height: 1.4)),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.l10n.commonCancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l10n.homeDeletionRequestSend),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await SilmeTalebiService.instance.talepEt(user);
+      GlobalSnackbar.showSuccess(l.homeDeletionRequestSent);
+    } catch (e) {
+      debugPrint('Silme talebi: $e');
+      GlobalSnackbar.showError(l.homeDeletionRequestFailed);
     }
   }
 
@@ -332,6 +366,24 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                             style: TextButton.styleFrom(foregroundColor: AppColors.error),
                             icon: const Icon(Icons.delete_outline_rounded),
                             label: Text(l.bireyselDeleteAccount),
+                          ),
+                        ] else ...[
+                          // Acenteye bağlı hesap: silme talebi (yönetim siler).
+                          const SizedBox(height: 10),
+                          StreamBuilder<bool>(
+                            stream: SilmeTalebiService.instance.talepVarMi(user.id),
+                            builder: (context, snap) => snap.data == true
+                                ? Text(
+                                    l.homeDeletionRequestPending,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                                  )
+                                : TextButton.icon(
+                                    onPressed: () => _requestDeletion(user),
+                                    style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                                    icon: const Icon(Icons.person_remove_outlined),
+                                    label: Text(l.homeDeletionRequest),
+                                  ),
                           ),
                         ],
                         _selectedQuote,

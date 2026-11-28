@@ -1850,6 +1850,13 @@
       }
     }
   },
+  "ccModerDelReqClose": "Silindi, kapat",
+  "ccModerDelReqCloseBody": "Kullanıcının hesabını ve verilerini Kullanıcılar ekranından sildiyseniz talebi kapatın.",
+  "ccModerDelReqCloseTitle": "Talep kapatılsın mı?",
+  "ccModerDelReqClosed": "Talep kapatıldı.",
+  "ccModerDelReqEmpty": "Bekleyen silme talebi yok.",
+  "ccModerDelReqSubtitle": "Acente hesaplarının silme talepleri (30 gün içinde)",
+  "ccModerDelReqTitle": "Hesap Silme Talepleri",
   "ccModerDelete": "Grubu sil",
   "ccModerDeleteBody": "\"{name}\" grubu ve tüm parçaları kalıcı olarak silinecek.",
   "@ccModerDeleteBody": {
@@ -1862,6 +1869,7 @@
   "ccModerDeleteError": "Grup silinemedi",
   "ccModerDeleteTitle": "Grup silinsin mi?",
   "ccModerDeletedOk": "Grup silindi",
+  "ccModerDismissReports": "Şikayeti kapat",
   "ccModerEmpty": "Grup bulunamadı",
   "ccModerLoadError": "Gruplar yüklenemedi",
   "ccModerMembers": "{count} üye",
@@ -1910,6 +1918,15 @@
     }
   },
   "ccModerPublic": "Herkese açık",
+  "ccModerReportCount": "{count} şikayet",
+  "@ccModerReportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ccModerReportsDismissed": "Şikayetler kapatıldı.",
   "ccModerRound": "{round}. tur",
   "@ccModerRound": {
     "placeholders": {
@@ -3398,11 +3415,22 @@
   "guestProfileBody": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.",
   "guestProfileTitle": "Hoş geldiniz",
   "guestSupport": "Teknik destek",
+  "hatimBlock": "Bu kişiyi engelle",
+  "hatimBlockConfirm": "{name} adlı kişinin grupları artık size gösterilmeyecek. Devam edilsin mi?",
+  "@hatimBlockConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hatimBlocked": "Kişi engellendi.",
   "hatimCancel": "Vazgeç",
   "hatimCardSubtitle": "Birlikte hatim indirin, cüz cüz paylaşın",
   "hatimCompletedBadge": "Tamamlandı",
   "hatimCompletedBanner": "Hatim tamamlandı, Allah kabul etsin",
   "hatimConfirm": "Evet",
+  "hatimContentRules": "Herkese açık gruplarda uygunsuz ad, niyet ya da hakaret yasaktır; şikayet edilen içerik incelenip kaldırılır.",
   "hatimCreateButton": "Grubu oluştur",
   "hatimCreateTitle": "Yeni hatim grubu",
   "hatimCreated": "Hatim grubu oluşturuldu",
@@ -3663,6 +3691,16 @@
       }
     }
   },
+  "hatimReport": "Şikayet et",
+  "hatimReportAbuse": "Taciz, hakaret ya da nefret söylemi",
+  "hatimReportBody": "Şikayetiniz ekibimize iletilir ve 24 saat içinde incelenir. Uygunsuz içerik kaldırılır.",
+  "hatimReportInappropriate": "Uygunsuz ad ya da niyet",
+  "hatimReportMisleading": "Yanıltıcı ya da dolandırıcılık",
+  "hatimReportNoteHint": "Açıklama (isteğe bağlı)",
+  "hatimReportOther": "Diğer",
+  "hatimReportSend": "Gönder",
+  "hatimReportSent": "Şikayetiniz alındı. Teşekkür ederiz.",
+  "hatimReportTitle": "Grubu şikayet et",
   "hatimRound": "{round}. hatim",
   "@hatimRound": {
     "placeholders": {
@@ -3734,6 +3772,13 @@
     }
   },
   "homeDaysLeftLabel": "gün kaldı",
+  "homeDeletionRequest": "Hesabımın silinmesini talep et",
+  "homeDeletionRequestBody": "Hesabınız acenteniz tarafından açıldığı için silme işlemini ekibimiz yapar. Talebinizden sonra en geç 30 gün içinde hesabınız ve kişisel verileriniz (ad, konum, yolculuk ve oda bilgileri) silinir ve uygulamaya bu hesapla giremezsiniz.",
+  "homeDeletionRequestFailed": "Talep gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.",
+  "homeDeletionRequestPending": "Hesap silme talebiniz alındı; en geç 30 gün içinde işlenecek.",
+  "homeDeletionRequestSend": "Talep gönder",
+  "homeDeletionRequestSent": "Talebiniz alındı. Hesabınız en geç 30 gün içinde silinecek.",
+  "homeDeletionRequestTitle": "Hesap silme talebi",
   "homeDhikrSection": "Zikir",
   "homeDownloadContent": "İçerik indir",
   "homeDuaQuoteCallUpon": "Rabbiniz şöyle dedi: Bana dua edin, size karşılık vereyim.",

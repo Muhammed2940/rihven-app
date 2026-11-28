@@ -50,6 +50,33 @@ class CcModerationService {
   static const hatimLimit = 300;
   static const _batchSize = 100;
 
+  /// Şikayetler (reports, tür hatim_group): grup kimliği → sebepler.
+  Future<Map<String, List<String>>> loadHatimReports() async {
+    final snap = await _db.collection('reports').where('type', isEqualTo: 'hatim_group').limit(500).get();
+    final out = <String, List<String>>{};
+    for (final d in snap.docs) {
+      final m = d.data();
+      final id = m['target_id'] as String? ?? '';
+      if (id.isEmpty) continue;
+      (out[id] ??= []).add(m['reason'] as String? ?? 'diger');
+    }
+    return out;
+  }
+
+  /// Gruba ait tüm şikayetleri kapatır (siler); denetim kaydı yazılır.
+  Future<void> dismissHatimReports({required UserModel actor, required HatimGroup group}) async {
+    final snap = await _db.collection('reports').where('target_id', isEqualTo: group.id).get();
+    await _deleteRefs(snap.docs.map((d) => d.reference).toList());
+    await AuditLog.write(
+      action: AuditAction.hatimModerate,
+      actor: actor,
+      targetType: 'hatim_group',
+      targetId: group.id,
+      targetName: group.name,
+      details: {'op': 'dismiss_reports', 'count': snap.docs.length},
+    );
+  }
+
   Future<List<HatimGroup>> loadHatimGroups() async {
     final snap = await _db.collection('hatim_groups').orderBy('updated_at', descending: true).limit(hatimLimit).get();
     return snap.docs.map(HatimGroup.fromDoc).toList();

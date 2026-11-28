@@ -190,6 +190,21 @@ class _HatimCreateScreenState extends State<HatimCreateScreen> {
                 subtitle: l.hatimPrivateDesc,
                 onTap: () => setState(() => _isPublic = false),
               ),
+              // İçerik kuralı (App Store 1.2): herkese açık grupta ad ve niyet herkese görünür.
+              if (_isPublic) ...[
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.gpp_maybe_outlined, size: 18, color: AppColors.textMuted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(l.hatimContentRules,
+                          style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textMuted)),
+                    ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 16),
               _Card(
                 child: Row(

@@ -8,6 +8,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/hatim_service.dart';
 import '../models/hatim_group.dart';
+import '../data/hatim_moderasyon.dart';
 
 /// Toplu Hatim ana ekranı: "Gruplarım" / "Keşfet" sekmeleri ve yeni grup FAB'ı.
 class HatimHomeScreen extends StatefulWidget {
@@ -31,6 +32,7 @@ class _HatimHomeScreenState extends State<HatimHomeScreen> {
       _forUid = user.id;
       _mine = _service.myGroups(user.id);
       _discover = _service.discover(user.id, user.agencyId);
+      hatimModerasyon.yukle(user.id);
     }
   }
 
@@ -89,7 +91,12 @@ class _HatimHomeScreenState extends State<HatimHomeScreen> {
             : TabBarView(
                 children: [
                   _GroupList(stream: _mine, empty: l.hatimEmptyMine, emptyIcon: Icons.menu_book_rounded),
-                  _GroupList(stream: _discover, empty: l.hatimEmptyDiscover, emptyIcon: Icons.travel_explore_rounded),
+                  _GroupList(
+                    stream: _discover,
+                    empty: l.hatimEmptyDiscover,
+                    emptyIcon: Icons.travel_explore_rounded,
+                    hideBlocked: true,
+                  ),
                 ],
               ),
       ),
@@ -98,22 +105,29 @@ class _HatimHomeScreenState extends State<HatimHomeScreen> {
 }
 
 class _GroupList extends StatelessWidget {
-  const _GroupList({required this.stream, required this.empty, required this.emptyIcon});
+  const _GroupList({required this.stream, required this.empty, required this.emptyIcon, this.hideBlocked = false});
 
   final Stream<List<HatimGroup>>? stream;
   final String empty;
   final IconData emptyIcon;
 
+  /// Keşfet: engellenen kişilerin grupları gösterilmez.
+  final bool hideBlocked;
+
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<HatimGroup>>(
+    return ListenableBuilder(
+      listenable: hatimModerasyon,
+      builder: (context, _) => StreamBuilder<List<HatimGroup>>(
       stream: stream,
       builder: (context, snap) {
         if (snap.hasError) {
           return _Message(icon: Icons.cloud_off_rounded, text: context.l10n.hatimLoadError);
         }
         if (!snap.hasData) return const Center(child: CircularProgressIndicator());
-        final groups = snap.data!;
+        final groups = hideBlocked
+            ? snap.data!.where((g) => !hatimModerasyon.engelliMi(g.ownerUid)).toList()
+            : snap.data!;
         if (groups.isEmpty) return _Message(icon: emptyIcon, text: empty);
         return ListView.separated(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 96),
@@ -122,6 +136,7 @@ class _GroupList extends StatelessWidget {
           itemBuilder: (context, i) => HatimGroupCard(group: groups[i]),
         );
       },
+      ),
     );
   }
 }
