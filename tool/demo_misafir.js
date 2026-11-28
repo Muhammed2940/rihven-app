@@ -4,13 +4,16 @@
  * özellikleri yalnız acente hesabında çalışır (Google/Apple hesabı acenteye bağlanamaz).
  * Şablon: mevcut demo misafir (aynı acente, sefer, otel, oda). `demo_seed: true` ile işaretlenir.
  *
- *   UMRE_SA_ID=SP294054 UMRE_SA_SIFRE=... node tool/demo_misafir.js --ad "Emir Mert" --id 4040404 --sifre umre2026 [--email x@gmail.com]
+ *   UMRE_SA_ID=SP294054 UMRE_SA_SIFRE=... node tool/demo_misafir.js --ad "Emir Mert" --id 4040404 --sifre umre2026 [--email x@gmail.com] [--rol rehber]
  *   ... node tool/demo_misafir.js --sil 4040404
  */
 const K = require("./_kimlik_ortak");
 
 const RTDB = "https://umrerehberim-cc99e-default-rtdb.firebaseio.com";
-const SABLON_UID = "1FTr7aj5DQSr5uZaQt66FbEVb2B3"; // Ayşe Demir (demo misafir, Hekzapot)
+const SABLONLAR = {
+  misafir: "1FTr7aj5DQSr5uZaQt66FbEVb2B3", // Ayşe Demir (demo misafir, Hekzapot)
+  rehber: "xCGk6nMnKeZoXwOA97hM2VcvzkT2", // Ahmet Yılmaz (demo acente admini, Hekzapot)
+};
 const arg = (n) => {
   const i = process.argv.indexOf(n);
   return i >= 0 ? process.argv[i + 1] : undefined;
@@ -45,7 +48,9 @@ async function main() {
   const mevcut = await K.getDocument("login_ids", loginId.toUpperCase(), tok);
   if (mevcut && await K.getDocument("users", mevcut.data.uid, tok)) throw new Error(`${loginId} kullanımda, başka ID seçin`);
 
-  const sablon = await K.getDocument("users", SABLON_UID, tok);
+  const rol = arg("--rol") || "misafir";
+  if (!SABLONLAR[rol]) throw new Error("--rol misafir | rehber");
+  const sablon = await K.getDocument("users", SABLONLAR[rol], tok);
   if (!sablon) throw new Error("şablon misafir bulunamadı");
 
   let r = await K.signUp(K.loginIdToEmail(loginId), sifre);
@@ -68,8 +73,8 @@ async function main() {
     await K.commit([K.loginIdCreateWrite(loginId.toUpperCase(), uid)], tok);
   }
   await K.commit([{ update: { name: K.docName("users", uid), fields }, currentDocument: { exists: false } }], tok);
-  await rtdb("PUT", `roles/${uid}`, { role: "misafir", agencyId: d.agency_id }, tok);
-  console.log(`Açıldı: ${ad}  Kullanıcı ID ${loginId.toUpperCase()}  şifre ${sifre}  (acente ${d.agency_id})`);
+  await rtdb("PUT", `roles/${uid}`, { role: d.user_type, agencyId: d.agency_id }, tok);
+  console.log(`Açıldı (${d.user_type}): ${ad}  Kullanıcı ID ${loginId.toUpperCase()}  şifre ${sifre}  (acente ${d.agency_id})`);
 }
 
 main().catch((e) => { console.error("HATA:", e.message); process.exit(1); });
