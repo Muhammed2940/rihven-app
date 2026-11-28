@@ -3,6 +3,8 @@
 Paket kimliği iki mağazada aynı: `com.hekzapot.umrerehberim`.
 Sürüm `pubspec.yaml` (`version: 1.0.0+N`) ve `kAppBuildNumber` ile birlikte yönetilir:
 her yüklemeden önce `.\tool\surum_artir.ps1` çalıştırılır.
+Mağaza paketleri `MAGAZA=true` ile derlenir (`magaza_derle.ps1`, `codemagic.yaml`): uygulamanın
+içindeki yarım özellikler gizlenir (`lib/core/config/magaza_config.dart`). Test APK'ları (`derle.ps1`) etkilenmez.
 
 ## Hazır olanlar (kodda)
 
@@ -10,57 +12,85 @@ her yüklemeden önce `.\tool\surum_artir.ps1` çalıştırılır.
 |---|---|
 | Android yükleme anahtarı | `C:\dev\umrerehberim-gizli\umrerehberim-upload.jks` (git dışında). Şifre `android/key.properties` ve aynı klasördeki `key.properties.yedek` dosyasında. **Klasörü şifreli bir yere yedekleyin.** |
 | Google ile giriş (Android) | Yükleme anahtarının SHA-1/SHA-256 değerleri Firebase'e eklendi, `google-services.json` güncellendi. |
-| Android AAB | `.\magaza_derle.ps1` (bilgisayarda) ya da Codemagic `android-play` akışı |
-| iOS projesi | `ios/` oluşturuldu: iOS 15+, izin metinleri, arka plan modları (ses, konum, bildirim), push yetkisi, Google girişi URL şeması, `permission_handler` izin ayarları (`Podfile`) |
-| Firebase iOS | iOS uygulaması Firebase'e kaydedildi, `firebase_options.dart` iOS değerleri eklendi |
-| iOS derleme | Codemagic `ios-appstore` akışı (Mac gerekmez), TestFlight'a yükler |
-| Telsiz anahtarı | Mağaza paketine LiveKit gizli anahtarı **giremez** (derleme betikleri durdurur). Token sunucusu: `server/telsiz-token-worker` |
-| Apple kuralı 4.8 | iOS'ta Google ile giriş şimdilik gizli. "Apple ile giriş" eklenince açılacak. |
+| Apple ile giriş (iOS, kural 4.8) | Giriş ekranında Google'ın üstünde. Kurallarda Google ile aynı muamele (`isSocial`). Hesap silmede Apple belirteci iptal edilir. |
+| Mağaza içi satın alma (kural 3.1.1) | Umre (`umre_paketi_30g`, 454,99 TL) ve Aile (`aile_paketi_30g`, 1.039,99 TL): App Store / Google Play ödemesi, sunucuda doğrulama (`/purchase`), geri yükleme. Demo ödeme ve PayTR kaldırıldı. Full Umre mağazadan satılmaz (fiziksel hizmet): talep + yönetici iletişimi. |
+| Girişsiz kullanım (kural 5.1.1) | Dualar, Kur'an, zikirmatik, kıble, bilgi ekranları giriş istemez. |
+| Kullanıcı içeriği (kural 1.2) | Toplu Hatim: şikayet et, kişiyi engelle, içerik kuralı notu; şikayetler Kontrol Merkezi › Toplu Hatim Moderasyonu'nda. |
+| Hesap silme (kural 5.1.1(v)) | Bireysel: anında silme. Acente hesapları: silme talebi → Kontrol Merkezi › Hesap Silme Talepleri (30 gün içinde). |
+| Yarım içerik (kural 2.1) | Mağaza sürümünde adımsayar, Kıble AR, "acente eşleşme", hazır olmayan diller, E-SIM kutusu gizli. "Çok Yakında" duyuru bölümü kalır. |
+| iOS | iPhone'a özel (iPad kapalı), iOS 15+, izin metinleri, arka plan modları, push + Apple girişi yetkileri, gizlilik bildirimi (`PrivacyInfo.xcprivacy`). |
+| Firebase iOS | iOS uygulaması kayıtlı, `firebase_options.dart` iOS değerleri var. |
+| Derleme | Android: `.\magaza_derle.ps1` ya da Codemagic `android-play`. iOS: Codemagic `ios-appstore` → TestFlight. |
+| Telsiz anahtarı | Mağaza paketine LiveKit gizli anahtarı **giremez** (derleme betikleri durdurur). Token: `server/telsiz-token-worker` |
 
 ## Sizin yapacaklarınız
 
-### 1. Telsiz token sunucusu (iki mağaza için gerekli)
-`server/telsiz-token-worker/README.md`. Cloudflare hesabı + 4 komut. Çıkan adres `magaza.env.json`'a yazılır.
+### 1. Sunucu (Cloudflare Worker): telsiz token + satın alma doğrulama
+`server/telsiz-token-worker/README.md`. Çıkan adres `magaza.env.json`'a yazılır
+(`TELSIZ_TOKEN_ENDPOINT`, `UMRE_WORKER_URL`). Satın alma doğrulaması için 5 gizli anahtar
+gerekir (README'de nereden alınacağı yazılı).
 
-### 2. Gizlilik ve hesap silme sayfaları (iki mağaza zorunlu tutuyor)
-Web sitesinde hazır: `/yasal/gizlilik/`, `/yasal/kvkk/`, `/hesap-silme/`. Site henüz yayında değil
-(`umrerehberim-web/site/src/config.ts` → `ALAN`). Alan adı bağlanıp site yayınlanınca bu
-adresler mağaza formlarına girilir.
+### 2. Gizlilik ve hesap silme sayfaları
+Web sitesinde hazır: `/yasal/gizlilik/`, `/yasal/kvkk/`, `/yasal/kullanim-kosullari/`, `/hesap-silme/`.
+Site henüz yayında değil (`umrerehberim-web/site/src/config.ts` → `ALAN`). Yayınlanınca bu adresler
+iki mağazanın formlarına girilir. **Gizlilik politikasına** şunlar eklenmeli: Apple ile giriş,
+mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
 
-### 3. Google Play Console
+### 3. Firebase Console
+1. **Authentication → Sign-in method → Apple → Etkinleştir.** (iOS yerel giriş için yeterli.)
+2. Hesap silmede Apple belirteci iptali için aynı ekranda "OAuth code flow configuration":
+   Apple Developer'da bir **Services ID** ve **Sign in with Apple** anahtarı (.p8) oluşturup
+   Team ID, Key ID ve özel anahtar girilir. Girilmezse silme yine çalışır, yalnız iptal atlanır.
+
+### 4. Google Play Console
 1. **Uygulama oluştur**: ad "Umre Rehberim", paket `com.hekzapot.umrerehberim`.
-2. **Play App Signing** açık kalsın (varsayılan). İlk AAB yüklenince *Kurulum → Uygulama imzalama*
-   sayfasındaki **uygulama imzalama anahtarı SHA-1/SHA-256** Firebase'e eklenmeli, yoksa
-   mağazadan inen uygulamada Google ile giriş çalışmaz:
-   `firebase apps:android:sha:create 1:1067107936961:android:30ece9897e1fd7918e0240 <SHA>`
-   (bana SHA'yı verin, ekleyeyim).
-3. **Beyanlar** (Uygulama içeriği):
+2. **Ödeme profili** açılıp banka hesabı bağlanır (ücretli ürün için şart).
+3. **Para kazanma → Ürünler → Uygulama içi ürünler** (tek seferlik, tüketilebilir):
+   - `umre_paketi_30g`: "Umre Paketi (30 gün)", 454,99 TL
+   - `aile_paketi_30g`: "Aile/Arkadaş Paketi (30 gün)", 1.039,99 TL
+   Ürünler etkin olmalı. Diğer ülkelerin fiyatını Play kurla önerir.
+4. **Play App Signing** açık kalsın. İlk AAB yüklenince *Kurulum → Uygulama imzalama*
+   sayfasındaki **uygulama imzalama anahtarı SHA-1/SHA-256**'yı bana verin, Firebase'e
+   ekleyeyim (yoksa mağazadan inen uygulamada Google ile giriş çalışmaz).
+5. **Beyanlar** (Uygulama içeriği):
    - *Arka planda konum*: Aile takibi ve rehberin grubu bulması. Kısa bir ekran videosu isteniyor.
    - *Ön plan hizmeti türleri*: mikrofon (telsiz yayını), medya oynatma (telsiz dinleme, Kur'an),
      konum (konum paylaşımı).
-   - *Veri güvenliği*: konum, ad, telefon, kullanıcı kimliği; şifreli aktarım; hesap silme var.
+   - *Veri güvenliği*: konum, ad, e-posta, telefon, kullanıcı kimliği, satın alma geçmişi,
+     kullanıcı içeriği (hatim adı/niyeti), çökme kayıtları; şifreli aktarım; hesap silme var
+     (uygulama içinde + web sayfası).
    - *Hedef kitle*: 18+. *Reklam*: yok.
-4. İlk yükleme **iç test** kanalına (Codemagic taslak olarak gönderir).
-5. Codemagic'in yükleyebilmesi için: Google Cloud'da bir hizmet hesabı açılır, JSON anahtarı
-   indirilir. Play Console → *Kullanıcılar ve izinler*'de bu hesaba "Sürüm yöneticisi" verilir.
-   JSON, Codemagic'te `google_play` grubuna `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` olarak girilir.
+6. **Hizmet hesabı** (Codemagic yüklemesi + sunucunun satın alma doğrulaması, aynı hesap olabilir):
+   Google Cloud'da hizmet hesabı açılır, JSON anahtarı indirilir; Play Console → *Kullanıcılar ve
+   izinler*'de bu hesaba "Sürüm yöneticisi" + "Finansal verileri görüntüle / siparişleri yönet"
+   verilir. JSON: Codemagic `google_play` grubu ve Worker `PLAY_SA_JSON`.
+7. İlk yükleme **iç test** kanalına (Codemagic taslak olarak gönderir). Satın almayı denemek
+   için Play Console → *Lisans testi*'ne test hesabı eklenir (para çekilmez).
 
-### 4. Apple
-1. **App Store Connect → Uygulamalar → Yeni**: paket `com.hekzapot.umrerehberim`
-   (Certificates, Identifiers & Profiles'ta App ID yoksa önce orada oluşturulur).
-   App ID yetenekleri: **Push Notifications** açık.
-2. **APNs anahtarı** (bildirimler için): Developer → Keys → "+" → Apple Push Notifications
-   service. `.p8` dosyası Firebase Console → Proje ayarları → Cloud Messaging → Apple uygulaması
-   bölümüne yüklenir. (Key ID ve Team ID istenir.)
-3. **App Store Connect API anahtarı** (Codemagic için): Users and Access → Integrations →
-   App Store Connect API → "+" (rol: App Manager). `.p8`, Key ID ve Issuer ID Codemagic'e girilir.
+### 5. Apple
+1. **Agreements, Tax, and Banking → Paid Apps** sözleşmesi imzalanır, banka ve vergi bilgisi girilir
+   (imzalanmadan satın alma çalışmaz).
+2. **Certificates, Identifiers & Profiles → App ID** `com.hekzapot.umrerehberim`:
+   yetenekler **Push Notifications**, **Sign in with Apple**, **In-App Purchase** açık.
+3. **App Store Connect → Uygulamalar → Yeni**. Sonra **Uygulama İçi Satın Almalar**
+   (tür: **Yenilenmeyen Abonelik / Non-Renewing Subscription**):
+   - `umre_paketi_30g`: Umre Paketi (30 gün), 454,99 TL'ye en yakın fiyat noktası
+   - `aile_paketi_30g`: Aile/Arkadaş Paketi (30 gün), 1.039,99 TL'ye en yakın fiyat noktası
+   Her ürüne açıklama + inceleme ekran görüntüsü (sepet ekranı) eklenir; ilk sürümle birlikte incelemeye gönderilir.
+4. **APNs anahtarı** (bildirimler): Developer → Keys → "+" → Apple Push Notifications service.
+   `.p8` Firebase Console → Proje ayarları → Cloud Messaging → Apple uygulamasına yüklenir.
+5. **App Store Connect API anahtarı** (Codemagic): Users and Access → Integrations →
+   App Store Connect API → "+" (rol: App Manager).
+6. **Uygulama İçi Satın Alma anahtarı** (sunucunun doğrulaması): Users and Access → Integrations →
+   **In-App Purchase** → "+". `.p8`, Key ID ve Issuer ID Worker'a girilir (`ASC_*`).
+7. **App Privacy** formu `ios/Runner/PrivacyInfo.xcprivacy` ile aynı doldurulur (izleme yok).
+8. **İnceleme notu ve demo hesaplar**: `docs/APP_REVIEW_NOTLARI.md`.
 
-### 5. Codemagic (codemagic.com, GitHub ile giriş)
+### 6. Codemagic (codemagic.com, GitHub ile giriş)
 1. `Muhammed2940/umrerehberim` deposunu ekleyin; yapılandırma `codemagic.yaml`'dan okunur.
 2. Team settings:
-   - *Integrations → App Store Connect*: adı **umre_asc**, 4. adımdaki API anahtarı.
-   - *Code signing identities → iOS*: "Generate certificate" ile dağıtım sertifikası
-     (Codemagic API anahtarıyla kendisi üretir). Profiller otomatik alınır.
+   - *Integrations → App Store Connect*: adı **umre_asc**, 5.5'teki API anahtarı.
+   - *Code signing identities → iOS*: "Generate certificate" ile dağıtım sertifikası. Profiller otomatik.
    - *Code signing identities → Android keystores*: `umrerehberim-upload.jks`, referans adı
      **umre_upload_key**, şifreler `key.properties.yedek`'ten.
    - *Global variables*: grup **magaza_ortak** → `MAGAZA_ENV_JSON` = `magaza.env.json` içeriği;
@@ -68,12 +98,12 @@ adresler mağaza formlarına girilir.
 3. Yayın: `git tag v1.0.0 && git push origin v1.0.0` → iki akış çalışır
    (ya da Codemagic'te elle "Start new build").
 
-## Mağaza öncesi açık işler
-- **Apple ile giriş**: iOS'ta bireysel (Google) kullanıcı kaydı için gerekli. firebase_auth'un
-  `AppleAuthProvider`'ı ile; kurallarda `apple.com` sağlayıcısı Google gibi ele alınmalı.
-- **Ekran görüntüleri ve mağaza metinleri**: telefon (Play: en az 2; App Store: 6.7" ve 6.5")
+## Bilinen sınırlar / sonraki işler
+- **Ekran görüntüleri ve mağaza metinleri**: telefon (Play: en az 2; App Store: 6.9" ve 6.5")
   + kısa/uzun açıklama (TR, EN, AR).
 - **Hotspot modu iOS**: iPhone misafir uygulama içinden Wi-Fi'a katılamaz (QR'dan bilgi gösterilir),
-  ayarlardan bağlanır. NEHotspotConfiguration yetkisi sonra eklenebilir.
+  ayarlardan bağlanır.
 - İlk iOS derlemesi Codemagic'te denenmeden iOS'un derlendiği **doğrulanmış değildir**
-  (bu bilgisayarda Mac yok). Hata çıkarsa kayıt (log) bana verilir.
+  (bu bilgisayarda Mac yok). Hata çıkarsa kaydı (log) bana verin.
+- Satın alma akışı gerçek mağazada **denenmedi** (ürünler henüz tanımlı değil). Sunucu tarafı
+  Apple/Google/Firestore taklidiyle 20 testle doğrulandı.
