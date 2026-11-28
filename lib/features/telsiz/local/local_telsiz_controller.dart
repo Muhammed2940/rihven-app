@@ -306,10 +306,11 @@ class LocalTelsizController extends ChangeNotifier {
         uid: user.id,
         name: user.userName.isNotEmpty ? user.userName : l10n.telsizGuest,
         onState: _onGuestState,
+        // İki yönlü: konuşurken de rehberi duyar (merkez konuşana kendi sesini göndermez;
+        // yankıyı telefonun yankı gidericisi bastırır).
         onAudio: (pcm) {
-          if (talking) return;
           _player.push(pcm);
-          _showLevel(pcm);
+          if (!talking) _showLevel(pcm);
         },
         onClosed: _onGuestClosed,
       );
@@ -376,9 +377,6 @@ class LocalTelsizController extends ChangeNotifier {
     final c = _client;
     if (!canTalk || talking || c == null) return;
     talking = true;
-    _player
-      ..muted = true
-      ..clear();
     notifyListeners();
     try {
       await _mic.start((frame) {

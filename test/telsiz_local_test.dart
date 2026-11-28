@@ -256,20 +256,33 @@ void main() {
       expect(b.guideName, 'Rehber');
     });
 
+    // Karıştırıcı her 20 ms'de çerçeve gönderir (sessizlik dahil); testler içerik değerine bakar.
+    // Çerçevenin son örneği (yumuşatma yalnız başta) değeri taşır.
+    int last(Uint8List f) => ByteData.sublistView(f).getInt16(f.length - 2, Endian.little);
+    bool has(List<Uint8List> l, int v) => l.any((f) => last(f) == v);
+
+    /// [ms] boyunca 20 ms'de bir çerçeve: rehber [g], misafir a [s] (null ise göndermez).
+    Future<void> speak({int? g, int? s, int ms = 400}) async {
+      for (var t = 0; t < ms; t += 20) {
+        if (g != null) hub.sendGuideFrame(frame(g));
+        if (s != null) a.sendFrame(frame(s));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    }
+
     test('rehberin sesi herkese gider', () async {
-      hub.sendGuideFrame(frame(100));
-      await until(() => aAudio.isNotEmpty && bAudio.isNotEmpty);
-      expect(aAudio.first.length, LocalProtocol.frameBytes);
+      await speak(g: 100);
+      await until(() => has(aAudio, 100) && has(bAudio, 100));
     });
 
     test('söz verilmeyen misafirin sesi dağıtılmaz', () async {
-      a.sendFrame(frame(200));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-      expect(bAudio, isEmpty);
+      await speak(s: 200);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(has(bAudio, 200), isFalse);
       expect(guestAudioAtGuide, isEmpty);
     });
 
-    test('söz iste → izin ver → ses rehbere ve diğer misafire gider, konuşana geri gelmez', () async {
+    test('söz iste → izin ver → misafirin sesi rehbere ve diğer misafire gider, konuşana geri gelmez', () async {
       a.requestTalk();
       await until(() => hub.requests.any((r) => r.uid == 'g1'));
       expect(aStates.last['requested'], isTrue);
@@ -278,22 +291,29 @@ void main() {
       await until(() => aStates.isNotEmpty && aStates.last['speaker_uid'] == 'g1');
       expect(hub.requests, isEmpty);
 
-      for (var i = 0; i < 5; i++) {
-        a.sendFrame(frame(300));
-      }
-      await until(() => bAudio.isNotEmpty && guestAudioAtGuide.isNotEmpty);
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      expect(aAudio, isEmpty, reason: 'konuşan kendi sesini duymamalı');
+      await speak(s: 300);
+      await until(() => has(bAudio, 300) && has(guestAudioAtGuide, 300));
+      expect(has(aAudio, 300), isFalse, reason: 'konuşan kendi sesini duymamalı');
       expect(hub.guestTalking, isTrue);
-
-      // Misafir konuşurken rehber mikrofonu dağıtılmaz.
-      final before = bAudio.length;
-      hub.sendGuideFrame(frame(1));
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-      expect(bAudio.length, before);
 
       // Misafir susunca konuşuyor durumu düşer.
       await until(() => !hub.guestTalking, timeout: const Duration(seconds: 2));
+    });
+
+    test('rehber ve misafir AYNI ANDA konuşur: diğeri karışık sesi, konuşan yalnız rehberi duyar', () async {
+      hub.grant('g1');
+      await until(() => aStates.isNotEmpty && aStates.last['speaker_uid'] == 'g1');
+      await speak(g: 100, s: 300, ms: 600);
+      await until(() => has(bAudio, 400), timeout: const Duration(seconds: 3));
+      expect(has(aAudio, 100), isTrue, reason: 'konuşan misafir rehberi duymalı');
+      expect(has(aAudio, 400) || has(aAudio, 300), isFalse, reason: 'konuşana kendi sesi gitmemeli');
+      expect(has(guestAudioAtGuide, 300), isTrue, reason: 'rehber misafiri duymalı');
+    });
+
+    test('karıştırma taşmayı kırpar', () {
+      final m = LocalHub.mixPcm(frame(30000), frame(10000));
+      expect(last(m), 32767);
+      expect(last(LocalHub.mixPcm(frame(-30000), frame(-10000))), -32768);
     });
 
     test('başka misafir sözü bırakamaz; söz verilen bırakır', () async {
@@ -311,9 +331,9 @@ void main() {
       await until(() => hub.speakerUid == 'g1');
       hub.revoke();
       await until(() => aStates.last['speaker_uid'] == '');
-      a.sendFrame(frame(400));
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-      expect(bAudio, isEmpty);
+      await speak(s: 450);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(has(bAudio, 450), isFalse);
     });
 
     test('rehber çıkarırsa misafire kick gelir', () async {

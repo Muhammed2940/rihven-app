@@ -493,8 +493,8 @@ class TelsizController extends ChangeNotifier {
   Future<void> _applyVolume() async {
     final room = _room;
     if (room == null) return;
-    // Misafir konuşurken gelen ses kısılır.
-    final v = talking ? 0.0 : volume;
+    // İki yönlü: misafir konuşurken de rehberi duyar (WebRTC yankı gidericisi bastırır).
+    final v = volume;
     for (final p in room.remoteParticipants.values) {
       for (final pub in p.audioTrackPublications) {
         final t = pub.track;

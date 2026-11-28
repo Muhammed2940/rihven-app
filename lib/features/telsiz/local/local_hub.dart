@@ -37,6 +37,13 @@ class LocalTalkRequest {
 
 /// Rehber telefonundaki yerel merkez: denetim (WebSocket) + ses dağıtımı (UDP).
 /// Bkz. [LocalProtocol].
+///
+/// Ses KARIŞTIRICI (iki yönlü konuşma): kendi saatiyle her 20 ms'de rehberin bir çerçevesini
+/// ve söz verilen misafirin bir çerçevesini (ayrı tamponlardan) alır:
+/// - diğer misafirlere: rehber + konuşan misafir (karışık),
+/// - konuşan misafire: yalnız rehber (kendi sesi geri dönmez),
+/// - rehberin hoparlörüne: konuşan misafir ([onGuestAudio]).
+/// Rehber ve misafir AYNI ANDA konuşabilir; kimsenin sesi kesilmez.
 class LocalHub {
   LocalHub({required this.guideName, required this.onChanged, required this.onGuestAudio});
 
@@ -48,9 +55,15 @@ class LocalHub {
   /// Söz verilen misafirin sesi (rehber hoparlöründe çalınır).
   final void Function(Uint8List pcm) onGuestAudio;
 
-  /// Söz verilen misafirden son ses bu süreden yeniyse "konuşuyor" sayılır;
-  /// bu sırada rehberin mikrofonu dağıtılmaz (ses iki kez gitmesin).
+  /// Söz verilen misafirden son ses bu süreden yeniyse "konuşuyor" sayılır (gösterge).
   static const Duration _talkHold = Duration(milliseconds: 400);
+
+  /// Rehber mikrofonu (aynı cihaz, titreme az) ve konuşan misafir (Wi-Fi) tamponları.
+  final PcmJitterBuffer _guideJb = PcmJitterBuffer(startFrames: 2, resumeFrames: 1, maxFrames: 6);
+  final PcmJitterBuffer _spkJb = PcmJitterBuffer(startFrames: 4, resumeFrames: 3, maxFrames: 12);
+  final Stopwatch _clock = Stopwatch();
+  int _ticks = 0;
+  Timer? _mixer;
   static const Duration _peerTimeout = Duration(seconds: 20);
 
   HttpServer? _http;
@@ -85,6 +98,10 @@ class LocalHub {
     _http = await HttpServer.bind(InternetAddress.anyIPv4, LocalProtocol.controlPort, shared: true);
     _http!.listen(_onHttp, onError: (Object e) => debugPrint('TELSIZ yerel http: $e'));
     _watchdog = Timer.periodic(const Duration(milliseconds: 250), (_) => _tick());
+    // Karıştırıcı saati: 10 ms'de bir bakılır, geçen süre kadar 20 ms'lik çerçeve üretilir
+    // (zamanlayıcı gecikse de çerçeve hızı sabit kalır; çok gerideyse atlanır).
+    _clock.start();
+    _mixer = Timer.periodic(const Duration(milliseconds: 10), (_) => _runMixer());
     await _startBeacon();
     debugPrint('TELSIZ yerel merkez açıldı: tcp ${LocalProtocol.controlPort}, udp ${LocalProtocol.audioPort}, '
         'adresler $addresses');
@@ -143,6 +160,11 @@ class LocalHub {
   Future<void> stop() async {
     _watchdog?.cancel();
     _watchdog = null;
+    _mixer?.cancel();
+    _mixer = null;
+    _clock.stop();
+    _guideJb.clear();
+    _spkJb.clear();
     _beaconTimer?.cancel();
     _beaconTimer = null;
     _beacon?.close();
@@ -166,13 +188,46 @@ class LocalHub {
 
   // ------------------------------------------------------------ Rehber eylemleri
 
-  /// Rehberin mikrofon çerçevesi: herkese dağıtılır (misafir konuşurken değil).
-  void sendGuideFrame(Uint8List pcm) {
-    if (_guestTalking || _peers.isEmpty) return;
-    final pkt = LocalProtocol.packet(kind: LocalProtocol.kindGuide, slot: 0, seq: _seq++, pcm: pcm);
+  /// Rehberin mikrofon çerçevesi: karıştırıcıya girer (misafir konuşurken de dağıtılır).
+  void sendGuideFrame(Uint8List pcm) => _guideJb.push(pcm);
+
+  void _runMixer() {
+    final due = _clock.elapsedMilliseconds ~/ LocalProtocol.frameMs;
+    if (due - _ticks > 10) _ticks = due - 1; // çok geride kaldı (uygulama donmuştu): atla
+    while (_ticks < due) {
+      _ticks++;
+      _mixTick();
+    }
+  }
+
+  void _mixTick() {
+    final g = _guideJb.next();
+    final speaking = speakerUid.isNotEmpty;
+    final s = speaking ? _spkJb.next() : null;
+    if (s != null) onGuestAudio(s);
+    if (_peers.isEmpty) return;
+    final mixed = s == null ? g : mixPcm(g, s);
+    final seq = _seq++;
+    Uint8List? toOthers, toSpeaker;
     for (final p in _peers.values) {
+      final isSpeaker = speaking && p.uid == speakerUid;
+      final pkt = isSpeaker
+          ? (toSpeaker ??= LocalProtocol.packet(kind: LocalProtocol.kindGuide, slot: 0, seq: seq, pcm: g))
+          : (toOthers ??= LocalProtocol.packet(kind: LocalProtocol.kindGuide, slot: 0, seq: seq, pcm: mixed));
       _out?.send(pkt, p.address, p.udpPort);
     }
+  }
+
+  /// İki PCM16 çerçevenin toplamı (taşma kırpılır).
+  @visibleForTesting
+  static Uint8List mixPcm(Uint8List a, Uint8List b) {
+    final out = Uint8List(a.length);
+    final da = ByteData.sublistView(a), db = ByteData.sublistView(b), d = ByteData.sublistView(out);
+    for (var i = 0; i + 1 < a.length && i + 1 < b.length; i += 2) {
+      final v = da.getInt16(i, Endian.little) + db.getInt16(i, Endian.little);
+      d.setInt16(i, v.clamp(-32768, 32767), Endian.little);
+    }
+    return out;
   }
 
   void grant(String uid) {
@@ -180,6 +235,7 @@ class LocalHub {
     if (peer == null) return;
     speakerUid = uid;
     speakerName = peer.name;
+    _spkJb.clear();
     _requests.remove(uid);
     _broadcastState();
   }
@@ -192,6 +248,7 @@ class LocalHub {
   void revoke() {
     if (speakerUid.isEmpty) return;
     speakerUid = speakerName = '';
+    _spkJb.clear();
     _setGuestTalking(false);
     _broadcastState();
   }
@@ -295,8 +352,7 @@ class LocalHub {
     }
     if (e != RawSocketEvent.read) return;
     final udp = _udp;
-    final out = _out;
-    if (udp == null || out == null) return;
+    if (udp == null) return;
     Datagram? d;
     while ((d = udp.receive()) != null) {
       final b = d!.data;
@@ -307,11 +363,8 @@ class LocalHub {
       sender.lastSeen = DateTime.now();
       _lastGuestAudio = DateTime.now();
       _setGuestTalking(true);
-      final fwd = LocalProtocol.withSlot(b, LocalProtocol.kindGuest, sender.slot);
-      for (final p in _peers.values) {
-        if (p.slot != sender.slot) out.send(fwd, p.address, p.udpPort);
-      }
-      onGuestAudio(LocalProtocol.pcmOf(b));
+      // Karıştırıcı dağıtır (rehberin sesiyle birlikte); burada yalnız tampona girer.
+      _spkJb.push(Uint8List.fromList(LocalProtocol.pcmOf(b)));
     }
   }
 
