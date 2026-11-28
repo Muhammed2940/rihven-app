@@ -12,7 +12,12 @@ const GLOBAL = new Set(['super_admin', 'yonetici']);
 export function resolveRole(claims, userDoc) {
   const provider = claims?.firebase?.sign_in_provider ?? '';
   if (provider === 'password' && claims?.email === ROOT_EMAIL) return { role: 'super_admin', agency: '' };
-  if (provider === 'google.com' || provider === 'apple.com') return { role: 'misafir', agency: '' };
+  // Google/Apple: rol her zaman misafir; acente YALNIZ kendi bireysel belgesindeki (acente onaylı
+  // katılım). Acentenin açtığı hacı belgesi sosyal token'a acente vermez (hesap bağlama saldırısı).
+  if (provider === 'google.com' || provider === 'apple.com') {
+    const agency = userDoc?.account_kind === 'bireysel' ? String(userDoc?.agency_id ?? '') : '';
+    return { role: 'misafir', agency };
+  }
   return { role: String(userDoc?.user_type ?? ''), agency: String(userDoc?.agency_id ?? '') };
 }
 

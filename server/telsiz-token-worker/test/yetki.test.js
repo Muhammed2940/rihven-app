@@ -17,6 +17,15 @@ test('rol: kök e-posta süper admin, Google her zaman acentesiz misafir', () =>
     { role: 'misafir', agency: '' },
   );
   assert.deepEqual(resolveRole(pw('x@y'), { user_type: 'acente_admin', agency_id: A }), { role: 'acente_admin', agency: A });
+  // Acente onaylı katılım: bireysel belgedeki acente alınır; acentenin açtığı belge alınmaz.
+  assert.deepEqual(
+    resolveRole({ firebase: { sign_in_provider: 'google.com' } }, { user_type: 'misafir', account_kind: 'bireysel', agency_id: A }),
+    { role: 'misafir', agency: A },
+  );
+  assert.deepEqual(
+    resolveRole({ firebase: { sign_in_provider: 'google.com' } }, { user_type: 'misafir', agency_id: A }),
+    { role: 'misafir', agency: '' },
+  );
   assert.deepEqual(resolveRole(pw('x@y'), null), { role: '', agency: '' });
 });
 

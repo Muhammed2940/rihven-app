@@ -79,9 +79,7 @@ export default {
     }
 
     try {
-      const userDoc = ['google.com', 'apple.com'].includes(claims.firebase?.sign_in_provider)
-        ? null
-        : await firestoreGet(env, idToken, `users/${encodeURIComponent(uid)}`);
+      const userDoc = await firestoreGet(env, idToken, `users/${encodeURIComponent(uid)}`);
       const who = resolveRole(claims, userDoc);
       const verdict = authorize(who, body?.room);
       if (!verdict.ok) return json(verdict.status, { error: verdict.reason });
