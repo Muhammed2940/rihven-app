@@ -130,16 +130,20 @@ class PcmFramer {
 /// boşalınca DURUP yeniden başlıyordu: her durup başlama "tak" sesi ve kayıp hece demekti.
 /// Bu tampon:
 /// - Hiç durmaz: veri yokken sessizlik verir; ses cihazı sürekli beslenir.
-/// - [startFrames] birikene kadar (başlangıçta ve her boşalmadan sonra) sessizlik verir; böylece
-///   bir sonraki titremeye karşı yastık oluşur.
+/// - Başlangıçta [startFrames], her boşalmadan sonra [resumeFrames] birikene kadar sessizlik
+///   verir (yastık); yeniden başlama kısa tutulur ki boşalmalar uzun boşluk olmasın.
 /// - Sesten sessizliğe ve sessizlikten sese geçişte kısa bir yumuşatma uygular (ani sıçrama = tık).
-/// - [maxFrames]'i aşan birikimde eskileri atıp [keepFrames]'e iner (gecikme büyümesin).
+/// - Birikim [maxFrames]'i aşarsa her çekişte EN FAZLA bir eski çerçeve atılır (20 ms; fark
+///   edilmez). Eskiden bir seferde yüzlerce ms atılıyordu: "sesin yarısı duyulmuyor".
+///   [hardCap] yalnız bellek sınırıdır.
 class PcmJitterBuffer {
-  PcmJitterBuffer({this.startFrames = 8, this.maxFrames = 20, this.keepFrames = 8});
+  PcmJitterBuffer({this.startFrames = 6, this.resumeFrames = 4, this.maxFrames = 15, this.hardCap = 50});
 
   final int startFrames;
+  final int resumeFrames;
   final int maxFrames;
-  final int keepFrames;
+  final int hardCap;
+  bool _everStarted = false;
 
   /// Yumuşatma uzunluğu (örnek): 16 kHz'de 4 ms.
   static const int rampSamples = 64;
@@ -159,8 +163,8 @@ class PcmJitterBuffer {
   void push(Uint8List frame) {
     if (frame.length != LocalProtocol.frameBytes) return;
     _q.add(frame);
-    if (_q.length > maxFrames) {
-      final n = _q.length - keepFrames;
+    if (_q.length > hardCap) {
+      final n = _q.length - hardCap;
       _q.removeRange(0, n);
       dropped += n;
     }
@@ -169,11 +173,20 @@ class PcmJitterBuffer {
   void clear() {
     _q.clear();
     _buffering = true;
+    _everStarted = false;
   }
 
   /// Ses cihazına verilecek bir çerçeve (her zaman [LocalProtocol.frameBytes] bayt).
   Uint8List next() {
-    if (_buffering && _q.length >= startFrames) _buffering = false;
+    if (_buffering && _q.length >= (_everStarted ? resumeFrames : startFrames)) {
+      _buffering = false;
+      _everStarted = true;
+    }
+    // Gecikme birikti: bu çekişte bir eski çerçeve atlanır (yavaş yavaş yetişir).
+    if (!_buffering && _q.length > maxFrames) {
+      _q.removeAt(0);
+      dropped++;
+    }
     if (_buffering || _q.isEmpty) {
       if (!_buffering) {
         _buffering = true; // boşaldı: yeniden yastık biriksin

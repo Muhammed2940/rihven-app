@@ -167,13 +167,27 @@ void main() {
       }
     });
 
-    test('birikim üst sınırı aşınca eskiler atılır', () {
+    test('gecikme birikince her çekişte en fazla bir çerçeve atılır (büyük parça kaybı yok)', () {
       final jb = PcmJitterBuffer();
       for (var i = 0; i < 40; i++) {
         jb.push(frame(i));
       }
+      var prevDropped = jb.dropped;
+      for (var i = 0; i < 60; i++) {
+        jb.next();
+        expect(jb.dropped - prevDropped, lessThanOrEqualTo(1));
+        prevDropped = jb.dropped;
+      }
       expect(jb.queued, lessThanOrEqualTo(jb.maxFrames));
       expect(jb.dropped, greaterThan(0));
+    });
+
+    test('bellek sınırı: çok uzun birikim kesilir', () {
+      final jb = PcmJitterBuffer();
+      for (var i = 0; i < 200; i++) {
+        jb.push(frame(i));
+      }
+      expect(jb.queued, jb.hardCap);
     });
 
     test('sessizlikten sese geçiş yumuşak başlar, sesten sessizliğe yumuşak iner (tık yok)', () {

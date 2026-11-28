@@ -26,6 +26,12 @@ class LocalMic {
       echoCancel: true,
       noiseSuppress: true,
       autoGain: true,
+      // Ses odağı başka yere geçince (bildirim sesi, oynatıcı) kayıt DURMASIN. Varsayılan
+      // 'pause' mikrofonu duraklatıp bir daha açmıyordu: "rehberde ses gitmiyor".
+      audioInterruption: AudioInterruptionMode.none,
+      // 20 ms'lik parçalar: varsayılan (en küçük tamponun 2 katı) bazı telefonlarda 200 ms'yi
+      // aşıyor, ses karşıya yığın yığın gidip tamponu taşırıyordu ("kesik kesik").
+      streamBufferSize: LocalProtocol.frameBytes,
       androidConfig: AndroidRecordConfig(
         audioSource: AndroidAudioSource.voiceCommunication,
         speakerphone: true,
