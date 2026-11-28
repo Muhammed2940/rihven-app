@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../data/l10n_text.dart';
 import '../widgets/info_widgets.dart';
 import '../widgets/yakinda_widgets.dart';
+import '../../../core/config/magaza_config.dart';
 
 /// Rehberdeki tek madde: kalın başlık + metin.
 class _M {
@@ -456,7 +457,7 @@ class SeyahatRehberiScreen extends StatelessWidget {
       subtitle: b.subtitle.of(context),
       initiallyExpanded: ilk,
       children: [
-        if (b.yakinda != null) YakindaKutusu(baslik: b.yakinda!.$1.of(context), aciklama: b.yakinda!.$2.of(context)),
+        if (b.yakinda != null && !kMagazaSurumu) YakindaKutusu(baslik: b.yakinda!.$1.of(context), aciklama: b.yakinda!.$2.of(context)),
         for (final m in b.items) BulletText(m.text.of(context), bold: m.bold.of(context)),
         if (b.guncellik) InfoNote(context.l10n.infoCheckBeforeTravel, warning: true),
       ],

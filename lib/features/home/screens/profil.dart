@@ -25,6 +25,7 @@ import '../widgets/info_card.dart';
 import '../widgets/location_button.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/quote_widget.dart';
+import '../../../core/config/magaza_config.dart';
 
 /// Kullanıcı profili: kişisel bilgiler, Mekke/Medine sefer-otel-oda bilgileri, çıkış.
 class ProfilScreen extends StatefulWidget {
@@ -375,6 +376,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
             : const SizedBox.shrink(),
       ),
       // ChangeSecretTile'ın pasif görünümü + bilgi ekranlarının InfoChip rozeti.
+      // Mağaza sürümünde gizli (yakında olan özellik).
+      if (!kMagazaSurumu)
       Card(
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

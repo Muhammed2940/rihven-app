@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../info_screen/data/l10n_text.dart';
 import '../../info_screen/screens/ihram_restrictions_screen.dart';
 import '../../info_screen/widgets/yakinda_widgets.dart';
+import '../../../core/config/magaza_config.dart';
 
 class InfoCardData {
   const InfoCardData({
@@ -136,6 +137,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
         color: const Color(0xFF2F6655),
         onTap: () => Navigator.pushNamed(context, '/technical-support'),
       ),
+      if (!kMagazaSurumu)
       InfoCardData(
         title: t.infoCardPedometer,
         subtitle: t.infoCardPedometerSub,

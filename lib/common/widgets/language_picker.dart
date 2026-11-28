@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../core/config/magaza_config.dart';
 
 /// Dil seçme penceresi (alttan açılır). Hazır olmayan diller "Çok yakında" rozetiyle
 /// gri gösterilir ve seçilemez.
@@ -52,6 +53,7 @@ class _LanguageSheet extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
                 children: [
                   for (final l in LocaleProvider.languages)
+                    if (l.available || !kMagazaSurumu)
                     _LanguageTile(
                       lang: l,
                       selected: l.code == lp.locale.languageCode,

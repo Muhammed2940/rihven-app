@@ -12,6 +12,7 @@ import '../widgets/kible_cards.dart';
 import '../widgets/kible_compass.dart';
 import '../widgets/minare_painter.dart';
 import 'kible_harita_screen.dart';
+import '../../../core/config/magaza_config.dart';
 
 /// Kıble Yönü ekranı.
 class KibleScreen extends StatelessWidget {
@@ -194,6 +195,7 @@ class _KibleViewState extends State<_KibleView> with WidgetsBindingObserver {
                 onTap: () => _haritayiAc(p),
               ),
             ),
+            if (!kMagazaSurumu) ...[
             const SizedBox(width: 10),
             Expanded(
               child: KibleAksiyonButonu(
@@ -205,6 +207,7 @@ class _KibleViewState extends State<_KibleView> with WidgetsBindingObserver {
                   ..showSnackBar(SnackBar(content: Text(l.kibleArSoon))),
               ),
             ),
+            ],
           ],
         ),
       ],

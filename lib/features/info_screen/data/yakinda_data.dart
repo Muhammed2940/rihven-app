@@ -120,29 +120,6 @@ const kYakindaOzellikler = <YakindaOzellik>[
     ],
   ),
   YakindaOzellik(
-    icon: Icons.person_pin_circle_rounded,
-    renk: Color(0xFF8E5A9B),
-    baslik: L10nText(tr: 'Bireysel Paketler', en: 'Individual Packages', ar: 'باقات فردية'),
-    kisa: L10nText(
-      tr: 'Kafile beklemeden, size uygun tarihte umre',
-      en: 'Umrah on your own dates, no group needed',
-      ar: 'عمرة في الموعد الذي يناسبك دون انتظار مجموعة',
-    ),
-    aciklama: L10nText(
-      tr: 'Tek başına ya da ailenizle, istediğiniz tarihte ve sürede umreye gitmeniz için kişiye özel paketler. '
-          'Uygulamanın tüm rehberlik özellikleri yolculuğunuz boyunca yanınızda olacak.',
-      en: 'Personal packages so you can go on Umrah alone or with your family, on the dates and for the length you choose. '
-          'All of the app\'s guidance features will be with you throughout your journey.',
-      ar: 'باقات خاصة لتؤدي العمرة وحدك أو مع عائلتك في الموعد والمدة اللذين تختارهما، '
-          'مع جميع مزايا الإرشاد في التطبيق طوال رحلتك.',
-    ),
-    maddeler: [
-      L10nText(tr: 'Esnek tarih ve süre', en: 'Flexible dates and length', ar: 'مواعيد ومدة مرنة'),
-      L10nText(tr: 'Aile ve engelli dostu seçenekler', en: 'Family- and accessibility-friendly options', ar: 'خيارات مناسبة للعائلات وذوي الاحتياجات'),
-      L10nText(tr: 'Dijital rehber ve 7/24 destek', en: 'Digital guide and 24/7 support', ar: 'مرشد رقمي ودعم على مدار الساعة'),
-    ],
-  ),
-  YakindaOzellik(
     icon: Icons.airport_shuttle_rounded,
     renk: Color(0xFF3B6E5C),
     baslik: L10nText(tr: 'Transfer ve Ulaşım', en: 'Transfers and Transport', ar: 'النقل والتنقلات'),

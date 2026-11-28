@@ -33,7 +33,7 @@ if ($pubBuild -ne $constBuild) {
     exit 1
 }
 
-flutter build appbundle --release --dart-define-from-file=magaza.env.json
+flutter build appbundle --release --dart-define-from-file=magaza.env.json --dart-define=MAGAZA=true
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""
     Write-Host "AAB: $PSScriptRoot\build\app\outputs\bundle\release\app-release.aab (derleme $pubBuild)" -ForegroundColor Green

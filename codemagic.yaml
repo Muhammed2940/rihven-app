@@ -69,7 +69,7 @@ workflows:
       - name: Testler
         script: flutter test
       - name: App Bundle (AAB)
-        script: flutter build appbundle --release --dart-define-from-file=magaza.env.json
+        script: flutter build appbundle --release --dart-define-from-file=magaza.env.json --dart-define=MAGAZA=true
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/mapping/release/mapping.txt
@@ -112,6 +112,7 @@ workflows:
         script: |
           flutter build ipa --release \
             --dart-define-from-file=magaza.env.json \
+            --dart-define=MAGAZA=true \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
