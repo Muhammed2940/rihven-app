@@ -197,7 +197,7 @@ class LoginProvider extends ChangeNotifier {
       // İkinci savunma hattı: Google yolu (userType == null) yalnız bireysel belgeyle açılır.
       // E-postayla hesap bağlama bir Google oturumunu personel/acente hacısı belgesine
       // düşürürse (kurallar zaten yetki vermez) oturum kapatılır, "kullanıcı bulunamadı".
-      if (userType == null && !user.isBireysel) {
+      if (userType == null && !user.isKisiselHesap) {
         await _safeSignOut();
         _fail(_notFound());
         return false;
@@ -371,7 +371,7 @@ class LoginProvider extends ChangeNotifier {
       debugPrint('Konum servisi durdurulamadı: $e');
     }
     // Aile Takibi: çıkışta eski konum kaydı kalmasın (oturum açıkken silinmeli).
-    if (user != null && user.isBireysel) {
+    if (user != null && user.isKisiselHesap) {
       await LocationFirebaseService.removePersonalLocation(user.id).timeout(const Duration(seconds: 5), onTimeout: () {});
     }
     try {
@@ -380,7 +380,7 @@ class LoginProvider extends ChangeNotifier {
       debugPrint('Çıkış hatası: $e');
     }
     // Google oturumu da kapanır (bir sonraki girişte hesap yeniden sorulur).
-    if (user == null || user.authProvider == 'google' || user.authProvider == 'apple' || user.isBireysel) {
+    if (user == null || user.authProvider == 'google' || user.authProvider == 'apple' || user.isKisiselHesap) {
       await GoogleAuthService.signOut();
     }
     await _clearLocal();
@@ -447,7 +447,7 @@ class LoginProvider extends ChangeNotifier {
     final navigator = Navigator.of(context);
     final me = appState.currentUser;
     final authUser = FirebaseAuth.instance.currentUser;
-    if (isLoading || me == null || !me.isBireysel || authUser == null || authUser.uid != me.id) return false;
+    if (isLoading || me == null || !me.isKisiselHesap || authUser == null || authUser.uid != me.id) return false;
     errorMessage = null;
     _setLoading(true);
 

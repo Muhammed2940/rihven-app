@@ -141,6 +141,11 @@ class UserModel {
   bool get isBireysel =>
       userType == UserType.misafir && (agencyId ?? '').isEmpty && accountKind == AccountKind.bireysel;
 
+  /// Kullanıcının Google/Apple ile kendi açtığı kişisel hesap; "Acenteme katıl" ile acenteye
+  /// bağlansa da kişisel kalır (oturum, hesap silme, mağaza satın alma/geri yükleme bunu kullanır).
+  /// Acente özelliklerinin kapısı ise [isBireysel] (acentesiz).
+  bool get isKisiselHesap => userType == UserType.misafir && accountKind == AccountKind.bireysel;
+
   factory UserModel.fromMap(String id, Map<String, dynamic> d) => UserModel(
         id: id,
         userName: toStr(d['user_name']),

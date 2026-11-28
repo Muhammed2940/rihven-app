@@ -7329,6 +7329,113 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get katilimAdminBody =>
+      'Give this code to pilgrims with their own accounts. Approve requests here, then assign trip and room from Users.';
+
+  @override
+  String get katilimAdminTitle => 'Joining from the app';
+
+  @override
+  String get katilimApprove => 'Approve';
+
+  @override
+  String get katilimApproved => 'Your agency approved your request.';
+
+  @override
+  String katilimApprovedAdmin(String name) {
+    return '$name joined your agency';
+  }
+
+  @override
+  String get katilimCodeInvalid =>
+      'The code must be 6 characters (letters and digits).';
+
+  @override
+  String get katilimCodeLabel => 'Join code';
+
+  @override
+  String get katilimCodeNotFound =>
+      'No agency found for this code. Please check with your agency.';
+
+  @override
+  String get katilimCopied => 'Code copied';
+
+  @override
+  String get katilimCopy => 'Copy';
+
+  @override
+  String get katilimCreateCode => 'Create code';
+
+  @override
+  String get katilimFailed =>
+      'Could not complete. Check your connection and try again.';
+
+  @override
+  String get katilimFind => 'Find agency';
+
+  @override
+  String get katilimIntro =>
+      'Enter the 6-character join code your agency gave you. You\'ll see the agency name and send a request; once your agency approves, your trip, hotel, announcements and radio open in your account.';
+
+  @override
+  String get katilimLeave => 'Leave agency';
+
+  @override
+  String get katilimLeaveBody =>
+      'Your trip, hotel and room are removed from your account. Your package stays.';
+
+  @override
+  String get katilimLeaveTitle => 'Leave the agency?';
+
+  @override
+  String get katilimLinkedBody =>
+      'Trip, hotel, announcements and radio come from your agency.';
+
+  @override
+  String get katilimLinkedTitle => 'You\'re linked to your agency';
+
+  @override
+  String get katilimNewCode => 'New code';
+
+  @override
+  String get katilimNewCodeBody =>
+      'The old code stops working. Pending requests are not affected.';
+
+  @override
+  String get katilimNewCodeTitle => 'Create a new code?';
+
+  @override
+  String get katilimNoCode => 'No code yet';
+
+  @override
+  String get katilimNoRequests => 'No pending requests.';
+
+  @override
+  String get katilimNote =>
+      'Your package and payments stay in your personal account. You can leave the agency at any time.';
+
+  @override
+  String get katilimPendingBody =>
+      'Your account links automatically once your agency approves.';
+
+  @override
+  String katilimPendingTitle(String agency) {
+    return 'Waiting for $agency to approve';
+  }
+
+  @override
+  String get katilimReject => 'Reject';
+
+  @override
+  String get katilimSend => 'Send join request';
+
+  @override
+  String get katilimSent => 'Your request was sent to your agency.';
+
+  @override
+  String get katilimWithdraw => 'Withdraw request';
+
+  @override
   String get kibleArMode => 'AR Mode';
 
   @override

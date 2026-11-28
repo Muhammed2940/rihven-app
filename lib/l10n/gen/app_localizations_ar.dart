@@ -7362,6 +7362,112 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get katilimAdminBody =>
+      'أعطِ هذا الرمز للمعتمرين أصحاب الحسابات الشخصية. وافق على الطلبات هنا، ثم عيّن الرحلة والغرفة من المستخدمين.';
+
+  @override
+  String get katilimAdminTitle => 'المنضمون من التطبيق';
+
+  @override
+  String get katilimApprove => 'موافقة';
+
+  @override
+  String get katilimApproved => 'وافقت وكالتك على طلبك.';
+
+  @override
+  String katilimApprovedAdmin(String name) {
+    return 'انضم $name إلى وكالتك';
+  }
+
+  @override
+  String get katilimCodeInvalid =>
+      'يجب أن يتكون الرمز من 6 أحرف (حروف وأرقام).';
+
+  @override
+  String get katilimCodeLabel => 'رمز الانضمام';
+
+  @override
+  String get katilimCodeNotFound =>
+      'لم يتم العثور على وكالة لهذا الرمز. تحقق من وكالتك.';
+
+  @override
+  String get katilimCopied => 'تم نسخ الرمز';
+
+  @override
+  String get katilimCopy => 'نسخ';
+
+  @override
+  String get katilimCreateCode => 'إنشاء رمز';
+
+  @override
+  String get katilimFailed =>
+      'تعذر إكمال العملية. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get katilimFind => 'ابحث عن الوكالة';
+
+  @override
+  String get katilimIntro =>
+      'أدخل رمز الانضمام المكون من 6 أحرف الذي أعطتك إياه وكالتك. سترى اسم الوكالة وترسل طلبًا؛ وبعد موافقة الوكالة تُفتح رحلتك وفندقك والإعلانات واللاسلكي في حسابك.';
+
+  @override
+  String get katilimLeave => 'مغادرة الوكالة';
+
+  @override
+  String get katilimLeaveBody =>
+      'ستُزال معلومات الرحلة والفندق والغرفة من حسابك. تبقى باقتك.';
+
+  @override
+  String get katilimLeaveTitle => 'هل تريد مغادرة الوكالة؟';
+
+  @override
+  String get katilimLinkedBody =>
+      'الرحلة والفندق والإعلانات واللاسلكي تأتي من وكالتك.';
+
+  @override
+  String get katilimLinkedTitle => 'أنت مرتبط بوكالتك';
+
+  @override
+  String get katilimNewCode => 'رمز جديد';
+
+  @override
+  String get katilimNewCodeBody =>
+      'سيتوقف الرمز القديم عن العمل. لا تتأثر الطلبات المعلقة.';
+
+  @override
+  String get katilimNewCodeTitle => 'إنشاء رمز جديد؟';
+
+  @override
+  String get katilimNoCode => 'لا يوجد رمز بعد';
+
+  @override
+  String get katilimNoRequests => 'لا توجد طلبات معلقة.';
+
+  @override
+  String get katilimNote =>
+      'تبقى باقتك ومدفوعاتك في حسابك الشخصي. يمكنك مغادرة الوكالة في أي وقت.';
+
+  @override
+  String get katilimPendingBody => 'سيُربط حسابك تلقائيًا بعد موافقة وكالتك.';
+
+  @override
+  String katilimPendingTitle(String agency) {
+    return 'في انتظار موافقة $agency';
+  }
+
+  @override
+  String get katilimReject => 'رفض';
+
+  @override
+  String get katilimSend => 'إرسال طلب الانضمام';
+
+  @override
+  String get katilimSent => 'تم إرسال طلبك إلى وكالتك.';
+
+  @override
+  String get katilimWithdraw => 'سحب الطلب';
+
+  @override
   String get kibleArMode => 'الواقع المعزز';
 
   @override

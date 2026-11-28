@@ -181,7 +181,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
       // İkinci savunma hattı (kurallar zaten Google token'ına personel yetkisi vermez):
       // Google oturumu yalnız bireysel belgeyle açılır. E-postayla hesap bağlama yüzünden
       // personel/acente hacısı belgesine düşen Google oturumu kapatılır.
-      if (viaGoogle && !user.isBireysel) {
+      if (viaGoogle && !user.isKisiselHesap) {
         await _rejectGoogleSession();
         return;
       }
@@ -206,7 +206,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
       // Sunucuya ulaşılamadıysa önbellekle açmayı dene.
       final cached = await LocalCacheService.load();
       if (cached != null && cached.user.id == userId) {
-        if (!cached.user.isBireysel && await GoogleAuthService.isSocialSession(FirebaseAuth.instance.currentUser)) {
+        if (!cached.user.isKisiselHesap && await GoogleAuthService.isSocialSession(FirebaseAuth.instance.currentUser)) {
           await _rejectGoogleSession();
           return;
         }
@@ -243,7 +243,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
     }
 
     // Google oturumu yalnız bireysel belgeyle açılır (çevrimiçi yoldaki denetimle aynı).
-    if (!data.user.isBireysel && await GoogleAuthService.isSocialSession(authUser)) {
+    if (!data.user.isKisiselHesap && await GoogleAuthService.isSocialSession(authUser)) {
       await _rejectGoogleSession();
       return;
     }

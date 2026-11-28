@@ -4187,6 +4187,51 @@
       }
     }
   },
+  "katilimAdminBody": "Kendi hesabını açmış umrecilere bu kodu verin. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.",
+  "katilimAdminTitle": "Uygulamadan katılanlar",
+  "katilimApprove": "Onayla",
+  "katilimApproved": "Acenteniz katılımınızı onayladı.",
+  "katilimApprovedAdmin": "{name} acentenize katıldı",
+  "@katilimApprovedAdmin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "katilimCodeInvalid": "Kod 6 karakter olmalı (harf ve rakam).",
+  "katilimCodeLabel": "Katılım kodu",
+  "katilimCodeNotFound": "Bu koda ait acente bulunamadı. Kodu acentenize sorun.",
+  "katilimCopied": "Kod kopyalandı",
+  "katilimCopy": "Kopyala",
+  "katilimCreateCode": "Kod oluştur",
+  "katilimFailed": "İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+  "katilimFind": "Acenteyi bul",
+  "katilimIntro": "Acentenizin size verdiği 6 haneli katılım kodunu girin. Acente adını görüp talep gönderirsiniz; acenteniz onaylayınca seferiniz, oteliniz, duyurular ve telsiz hesabınıza açılır.",
+  "katilimLeave": "Acenteden ayrıl",
+  "katilimLeaveBody": "Sefer, otel ve oda bilgileriniz hesabınızdan kaldırılır. Paketiniz kişisel hesabınızda kalır.",
+  "katilimLeaveTitle": "Acenteden ayrılmak istiyor musunuz?",
+  "katilimLinkedBody": "Sefer, otel, duyuru ve telsiz acentenizden gelir.",
+  "katilimLinkedTitle": "Acentenize bağlısınız",
+  "katilimNewCode": "Yeni kod",
+  "katilimNewCodeBody": "Eski kod çalışmaz hale gelir. Bekleyen talepler etkilenmez.",
+  "katilimNewCodeTitle": "Yeni kod oluşturulsun mu?",
+  "katilimNoCode": "Henüz kod yok",
+  "katilimNoRequests": "Bekleyen talep yok.",
+  "katilimNote": "Paketiniz ve ödemeleriniz kişisel hesabınızda kalır. Acenteden istediğiniz zaman ayrılabilirsiniz.",
+  "katilimPendingBody": "Acenteniz talebinizi onaylayınca hesabınız otomatik bağlanır.",
+  "katilimPendingTitle": "{agency} onayı bekleniyor",
+  "@katilimPendingTitle": {
+    "placeholders": {
+      "agency": {
+        "type": "String"
+      }
+    }
+  },
+  "katilimReject": "Reddet",
+  "katilimSend": "Katılım talebi gönder",
+  "katilimSent": "Talebiniz acentenize iletildi.",
+  "katilimWithdraw": "Talebi geri çek",
   "kibleArMode": "AR Modu",
   "kibleArSoon": "AR modu yakında eklenecek",
   "kibleCalibrate": "Kalibre Et",

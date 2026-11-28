@@ -201,7 +201,7 @@ class _PaketlerScreenState extends State<PaketlerScreen> {
                 ],
               ),
               InfoNote(l.paketlerAgencyNote, icon: FlutterIslamicIcons.solidHadji),
-              if (context.watch<AppStateProvider>().currentUser?.isBireysel ?? false)
+              if (context.watch<AppStateProvider>().currentUser?.isKisiselHesap ?? false)
                 Center(
                   child: TextButton.icon(
                     onPressed: _restore,

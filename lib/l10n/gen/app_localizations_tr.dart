@@ -7274,6 +7274,112 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get katilimAdminBody =>
+      'Kendi hesabını açmış umrecilere bu kodu verin. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.';
+
+  @override
+  String get katilimAdminTitle => 'Uygulamadan katılanlar';
+
+  @override
+  String get katilimApprove => 'Onayla';
+
+  @override
+  String get katilimApproved => 'Acenteniz katılımınızı onayladı.';
+
+  @override
+  String katilimApprovedAdmin(String name) {
+    return '$name acentenize katıldı';
+  }
+
+  @override
+  String get katilimCodeInvalid => 'Kod 6 karakter olmalı (harf ve rakam).';
+
+  @override
+  String get katilimCodeLabel => 'Katılım kodu';
+
+  @override
+  String get katilimCodeNotFound =>
+      'Bu koda ait acente bulunamadı. Kodu acentenize sorun.';
+
+  @override
+  String get katilimCopied => 'Kod kopyalandı';
+
+  @override
+  String get katilimCopy => 'Kopyala';
+
+  @override
+  String get katilimCreateCode => 'Kod oluştur';
+
+  @override
+  String get katilimFailed =>
+      'İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get katilimFind => 'Acenteyi bul';
+
+  @override
+  String get katilimIntro =>
+      'Acentenizin size verdiği 6 haneli katılım kodunu girin. Acente adını görüp talep gönderirsiniz; acenteniz onaylayınca seferiniz, oteliniz, duyurular ve telsiz hesabınıza açılır.';
+
+  @override
+  String get katilimLeave => 'Acenteden ayrıl';
+
+  @override
+  String get katilimLeaveBody =>
+      'Sefer, otel ve oda bilgileriniz hesabınızdan kaldırılır. Paketiniz kişisel hesabınızda kalır.';
+
+  @override
+  String get katilimLeaveTitle => 'Acenteden ayrılmak istiyor musunuz?';
+
+  @override
+  String get katilimLinkedBody =>
+      'Sefer, otel, duyuru ve telsiz acentenizden gelir.';
+
+  @override
+  String get katilimLinkedTitle => 'Acentenize bağlısınız';
+
+  @override
+  String get katilimNewCode => 'Yeni kod';
+
+  @override
+  String get katilimNewCodeBody =>
+      'Eski kod çalışmaz hale gelir. Bekleyen talepler etkilenmez.';
+
+  @override
+  String get katilimNewCodeTitle => 'Yeni kod oluşturulsun mu?';
+
+  @override
+  String get katilimNoCode => 'Henüz kod yok';
+
+  @override
+  String get katilimNoRequests => 'Bekleyen talep yok.';
+
+  @override
+  String get katilimNote =>
+      'Paketiniz ve ödemeleriniz kişisel hesabınızda kalır. Acenteden istediğiniz zaman ayrılabilirsiniz.';
+
+  @override
+  String get katilimPendingBody =>
+      'Acenteniz talebinizi onaylayınca hesabınız otomatik bağlanır.';
+
+  @override
+  String katilimPendingTitle(String agency) {
+    return '$agency onayı bekleniyor';
+  }
+
+  @override
+  String get katilimReject => 'Reddet';
+
+  @override
+  String get katilimSend => 'Katılım talebi gönder';
+
+  @override
+  String get katilimSent => 'Talebiniz acentenize iletildi.';
+
+  @override
+  String get katilimWithdraw => 'Talebi geri çek';
+
+  @override
   String get kibleArMode => 'AR Modu';
 
   @override

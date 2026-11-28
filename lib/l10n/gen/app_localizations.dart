@@ -13124,6 +13124,192 @@ abstract class AppLocalizations {
   /// **'{minutes} dk yürüme'**
   String infoWalkMinutes(int minutes);
 
+  /// No description provided for @katilimAdminBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hesabını açmış umrecilere bu kodu verin. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.'**
+  String get katilimAdminBody;
+
+  /// No description provided for @katilimAdminTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamadan katılanlar'**
+  String get katilimAdminTitle;
+
+  /// No description provided for @katilimApprove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get katilimApprove;
+
+  /// No description provided for @katilimApproved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteniz katılımınızı onayladı.'**
+  String get katilimApproved;
+
+  /// No description provided for @katilimApprovedAdmin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} acentenize katıldı'**
+  String katilimApprovedAdmin(String name);
+
+  /// No description provided for @katilimCodeInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod 6 karakter olmalı (harf ve rakam).'**
+  String get katilimCodeInvalid;
+
+  /// No description provided for @katilimCodeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katılım kodu'**
+  String get katilimCodeLabel;
+
+  /// No description provided for @katilimCodeNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu koda ait acente bulunamadı. Kodu acentenize sorun.'**
+  String get katilimCodeNotFound;
+
+  /// No description provided for @katilimCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kopyalandı'**
+  String get katilimCopied;
+
+  /// No description provided for @katilimCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get katilimCopy;
+
+  /// No description provided for @katilimCreateCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod oluştur'**
+  String get katilimCreateCode;
+
+  /// No description provided for @katilimFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.'**
+  String get katilimFailed;
+
+  /// No description provided for @katilimFind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteyi bul'**
+  String get katilimFind;
+
+  /// No description provided for @katilimIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acentenizin size verdiği 6 haneli katılım kodunu girin. Acente adını görüp talep gönderirsiniz; acenteniz onaylayınca seferiniz, oteliniz, duyurular ve telsiz hesabınıza açılır.'**
+  String get katilimIntro;
+
+  /// No description provided for @katilimLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteden ayrıl'**
+  String get katilimLeave;
+
+  /// No description provided for @katilimLeaveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sefer, otel ve oda bilgileriniz hesabınızdan kaldırılır. Paketiniz kişisel hesabınızda kalır.'**
+  String get katilimLeaveBody;
+
+  /// No description provided for @katilimLeaveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteden ayrılmak istiyor musunuz?'**
+  String get katilimLeaveTitle;
+
+  /// No description provided for @katilimLinkedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sefer, otel, duyuru ve telsiz acentenizden gelir.'**
+  String get katilimLinkedBody;
+
+  /// No description provided for @katilimLinkedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acentenize bağlısınız'**
+  String get katilimLinkedTitle;
+
+  /// No description provided for @katilimNewCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kod'**
+  String get katilimNewCode;
+
+  /// No description provided for @katilimNewCodeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eski kod çalışmaz hale gelir. Bekleyen talepler etkilenmez.'**
+  String get katilimNewCodeBody;
+
+  /// No description provided for @katilimNewCodeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kod oluşturulsun mu?'**
+  String get katilimNewCodeTitle;
+
+  /// No description provided for @katilimNoCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kod yok'**
+  String get katilimNoCode;
+
+  /// No description provided for @katilimNoRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen talep yok.'**
+  String get katilimNoRequests;
+
+  /// No description provided for @katilimNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paketiniz ve ödemeleriniz kişisel hesabınızda kalır. Acenteden istediğiniz zaman ayrılabilirsiniz.'**
+  String get katilimNote;
+
+  /// No description provided for @katilimPendingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteniz talebinizi onaylayınca hesabınız otomatik bağlanır.'**
+  String get katilimPendingBody;
+
+  /// No description provided for @katilimPendingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{agency} onayı bekleniyor'**
+  String katilimPendingTitle(String agency);
+
+  /// No description provided for @katilimReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get katilimReject;
+
+  /// No description provided for @katilimSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katılım talebi gönder'**
+  String get katilimSend;
+
+  /// No description provided for @katilimSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talebiniz acentenize iletildi.'**
+  String get katilimSent;
+
+  /// No description provided for @katilimWithdraw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talebi geri çek'**
+  String get katilimWithdraw;
+
   /// No description provided for @kibleArMode.
   ///
   /// In tr, this message translates to:

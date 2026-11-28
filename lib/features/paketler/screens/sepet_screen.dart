@@ -162,7 +162,7 @@ class _SepetScreenState extends State<SepetScreen> {
     final l = context.l10n;
     final a = widget.args;
     final user = context.watch<AppStateProvider>().currentUser;
-    final bireysel = user?.isBireysel ?? false;
+    final bireysel = user?.isKisiselHesap ?? false;
     final storePrice = magazaOdeme.fiyat(a.id);
     final fiyat = _full ? a.fallbackPrice : (storePrice ?? a.fallbackPrice);
     final hazir = _full || magazaOdeme.urunHazir(a.id);

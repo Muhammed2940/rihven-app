@@ -3,6 +3,7 @@ import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../acente_katilim/screens/acente_katil_screen.dart';
 import '../../../common/services/firestore_service.dart';
 import '../../../common/widgets/change_secret_tile.dart';
 import '../../../common/widgets/language_picker.dart';
@@ -16,7 +17,6 @@ import '../../admin/models/trip_model.dart';
 import '../../auth/models/user_model.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../cuzdan/widgets/wallet_profile_card.dart';
-import '../../info_screen/widgets/info_widgets.dart' show InfoChip;
 import '../../paketler/providers/personal_plan_provider.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
 import '../providers/home_provider.dart';
@@ -25,7 +25,6 @@ import '../widgets/info_card.dart';
 import '../widgets/location_button.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/quote_widget.dart';
-import '../../../core/config/magaza_config.dart';
 import '../../../common/services/silme_talebi_service.dart';
 
 /// Kullanıcı profili: kişisel bilgiler, Mekke/Medine sefer-otel-oda bilgileri, çıkış.
@@ -296,6 +295,10 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                       children: [
                         _header(user),
                         if (user.isBireysel) ..._bireyselSections(user) else ...[
+                        if (user.isKisiselHesap) ...[
+                          _acenteKatilCard(user),
+                          const SizedBox(height: 10),
+                        ],
                         SectionHeader(title: l.homeSectionQuickAccess, icon: Icons.bolt_rounded),
                         QuickActionCard(
                           title: l.homeContactGuide,
@@ -359,7 +362,7 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                           icon: const Icon(Icons.logout_rounded),
                           label: Text(l.homeLogout),
                         ),
-                        if (user.isBireysel) ...[
+                        if (user.isKisiselHesap) ...[
                           const SizedBox(height: 10),
                           TextButton.icon(
                             onPressed: _confirmDeleteAccount,
@@ -392,6 +395,30 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                   ),
                 ),
     );
+  }
+
+  /// Acenteme katıl / acenteye bağlı: AcenteKatilScreen (kod + acente onayı, ayrılma).
+  Widget _acenteKatilCard(UserModel user) {
+    final l = context.l10n;
+    return Card(
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: ListTile(
+          leading: const CircleAvatar(
+            backgroundColor: AppColors.primaryLight,
+            child: Icon(Icons.group_add_rounded, color: AppColors.primary),
+          ),
+          title: Text(
+            (user.agencyId ?? '').isEmpty ? l.bireyselJoinAgency : l.katilimLinkedTitle,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          subtitle: Text((user.agencyId ?? '').isEmpty ? l.bireyselJoinAgencySub : l.katilimLinkedBody),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const AcenteKatilScreen()),
+          ),
+        ),
+      );
   }
 
   /// Aile Takibi girişi. Hakkı olmayan bireysel kullanıcı ekranda Paketler'e yönlendirilir.
@@ -427,26 +454,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
             ? const Padding(padding: EdgeInsets.only(bottom: 10), child: WalletProfileCard())
             : const SizedBox.shrink(),
       ),
-      // ChangeSecretTile'ın pasif görünümü + bilgi ekranlarının InfoChip rozeti.
-      // Mağaza sürümünde gizli (yakında olan özellik).
-      if (!kMagazaSurumu)
-      Card(
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: ListTile(
-          leading: const CircleAvatar(
-            backgroundColor: AppColors.divider,
-            child: Icon(Icons.group_add_rounded, color: AppColors.textMuted),
-          ),
-          title: Text(
-            l.bireyselJoinAgency,
-            style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textMuted),
-          ),
-          subtitle: Text(l.bireyselJoinAgencySub),
-          trailing: InfoChip(l.infoBadgeSoon),
-          onTap: () => GlobalSnackbar.showInfo(l.bireyselJoinAgencySnack),
-        ),
-      ),
+      _acenteKatilCard(user),
+      const SizedBox(height: 10),
       SectionHeader(title: l.homePersonalInfo, icon: Icons.badge_rounded),
       InfoCard(icon: Icons.mail_outline_rounded, title: l.bireyselEmail, value: _orDash(user.email)),
       InfoCard(
