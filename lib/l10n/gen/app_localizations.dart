@@ -15770,6 +15770,12 @@ abstract class AppLocalizations {
   /// **'Canlı yayında'**
   String get telsizLiveNow;
 
+  /// No description provided for @telsizLocalAddress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayın adresi: {ip}'**
+  String telsizLocalAddress(String ip);
+
   /// No description provided for @telsizLocalBadQr.
   ///
   /// In tr, this message translates to:

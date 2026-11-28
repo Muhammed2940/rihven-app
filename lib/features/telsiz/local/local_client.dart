@@ -41,8 +41,48 @@ class LocalClient {
 
   String? get host => _host?.address;
 
-  /// Hızlı yoklama (ekran açıkken arada bir): yalnız ağ geçidi ve x.x.x.1, kısa zaman aşımı.
+  /// Rehberin "ben buradayım" işaretini [wait] boyunca dinler; gönderenin adresi ya da null.
+  static Future<String?> listenBeacon({Duration wait = const Duration(milliseconds: 2500)}) async {
+    RawDatagramSocket? s;
+    await HotspotService.instance.multicastLock(true);
+    try {
+      s = await RawDatagramSocket.bind(InternetAddress.anyIPv4, LocalProtocol.beaconPort, reuseAddress: true);
+      s.broadcastEnabled = true;
+      final done = Completer<String?>();
+      s.listen((e) {
+        if (e != RawSocketEvent.read) return;
+        Datagram? d;
+        while ((d = s?.receive()) != null) {
+          if (LocalProtocol.isBeacon(d!.data) && !done.isCompleted) done.complete(d.address.address);
+        }
+      });
+      return await done.future.timeout(wait, onTimeout: () => null);
+    } catch (e) {
+      debugPrint('TELSIZ yerel işaret dinlenemedi: $e');
+      return null;
+    } finally {
+      s?.close();
+      await HotspotService.instance.multicastLock(false);
+    }
+  }
+
+  static Future<bool> _probe(String ip, Duration t) async {
+    try {
+      final s = await Socket.connect(ip, LocalProtocol.controlPort, timeout: t);
+      s.destroy();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Hızlı yoklama (ekran açıkken arada bir): işaret, ağ geçidi ve x.x.x.1; kısa zaman aşımı.
   static Future<String?> quickFind() async {
+    final b = await listenBeacon(wait: const Duration(milliseconds: 1500));
+    if (b != null && await _probe(b, const Duration(seconds: 2))) {
+      debugPrint('TELSIZ yerel rehber işaretle bulundu: $b');
+      return b;
+    }
     final cands = <String>{};
     final gw = await HotspotService.instance.wifiGateway();
     if (gw != null) cands.add(gw);
@@ -59,9 +99,17 @@ class LocalClient {
     return null;
   }
 
-  /// Rehberi bulur: önce Wi-Fi ağ geçidi (Android), sonra aynı /24 ağdaki adresler.
+  /// Rehberi bulur: önce işaret, sonra Wi-Fi ağ geçidi (Android), sonra aynı /24 ağdaki adresler.
   /// Bulunamazsa null.
   static Future<String?> discover() async {
+    final b = await listenBeacon();
+    if (b != null && await _probe(b, const Duration(seconds: 2))) {
+      debugPrint('TELSIZ yerel rehber işaretle bulundu: $b');
+      return b;
+    }
+    final own = await _ownWifiAddresses();
+    final gw0 = await HotspotService.instance.wifiGateway();
+    debugPrint('TELSIZ yerel arama: işaret yok, ağ geçidi $gw0, kendi adresler $own');
     final tried = <String>{};
     Future<bool> probe(String ip, Duration t) async {
       if (!tried.add(ip)) return false;
@@ -74,10 +122,9 @@ class LocalClient {
       }
     }
 
-    final gw = await HotspotService.instance.wifiGateway();
+    final gw = gw0;
     if (gw != null && await probe(gw, const Duration(seconds: 2))) return gw;
 
-    final own = await _ownWifiAddresses();
     for (final ip in own) {
       final prefix = ip.substring(0, ip.lastIndexOf('.') + 1);
       if (await probe('${prefix}1', const Duration(milliseconds: 800))) return '${prefix}1';
@@ -93,6 +140,7 @@ class LocalClient {
         if (idx >= 0) return batch[idx];
       }
     }
+    debugPrint('TELSIZ yerel rehber bulunamadı (işaret, ağ geçidi ve tarama).');
     return null;
   }
 

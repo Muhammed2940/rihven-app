@@ -464,9 +464,12 @@ class _ListenerViewState extends State<_ListenerView> {
                   _EndedBanner(onClose: _c.clearEnded),
                   const SizedBox(height: 16),
                 ],
-                if (lives.isEmpty && !listening)
-                  const _NotLive()
-                else ...[
+                if (lives.isEmpty && !listening) ...[
+                  // İnternetli yayın yok: önce internetsiz (hotspot) yayın, sonra bilgi kartı.
+                  HotspotGuestCard(user: widget.user),
+                  const SizedBox(height: 16),
+                  const _NotLive(),
+                ] else ...[
                   for (final b in lives) ...[
                     _BroadcastCard(
                       broadcast: b,
@@ -483,8 +486,10 @@ class _ListenerViewState extends State<_ListenerView> {
                   ],
                 ],
                 // İnternetsiz: rehberin hotspot yayını (QR ya da Wi-Fi'a bağlanınca kendiliğinden).
-                HotspotGuestCard(user: widget.user),
-                const SizedBox(height: 16),
+                if (!(lives.isEmpty && !listening)) ...[
+                  HotspotGuestCard(user: widget.user),
+                  const SizedBox(height: 16),
+                ],
                 TelsizHint(icon: Icons.headphones_rounded, text: context.l10n.telsizListenerHint),
               ],
             );

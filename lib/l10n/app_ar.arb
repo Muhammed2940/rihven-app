@@ -2610,6 +2610,7 @@
   "telsizListening": "جارٍ الاستماع",
   "telsizLiveBadge": "مباشر",
   "telsizLiveNow": "بث مباشر الآن",
+  "telsizLocalAddress": "عنوان البث: {ip}",
   "telsizLocalBadQr": "هذا ليس رمز Wi-Fi للاسلكي.",
   "telsizLocalBusyCloud": "أنهِ البث عبر الإنترنت أولاً.",
   "telsizLocalConnectFailed": "تعذّر الاتصال بالمرشد. حاول مرة أخرى.",

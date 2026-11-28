@@ -105,6 +105,9 @@ class LocalTelsizController extends ChangeNotifier {
   List<LocalPeer> get peers => _hub?.peers ?? const [];
   List<LocalTalkRequest> get requests => _hub?.requests ?? const [];
 
+  /// Rehber telefonunun yerel adresleri (teşhis için rehber ekranında).
+  List<String> get localAddresses => _hub?.addresses ?? const [];
+
   double get volume => _player.gain;
 
   // =================================================================== Rehber
@@ -220,7 +223,11 @@ class LocalTelsizController extends ChangeNotifier {
   /// Misafir: Telsiz ekranı açıkken arada bir çağrılır. Telefon rehberin (internetsiz)
   /// Wi-Fi'ına bağlıysa ve rehber yayındaysa dinlemeyi kendiliğinden başlatır.
   Future<void> autoDetect(UserModel user) async {
-    if (!autoJoinEnabled || _probing || role != LocalRole.none || phase != LocalPhase.idle) return;
+    if (!autoJoinEnabled || _probing) return;
+    // Boşta, ya da misafir olarak önceki deneme hata verdi / yayın bitti: yeniden aranır.
+    final idle = role == LocalRole.none && phase == LocalPhase.idle;
+    final retry = role == LocalRole.guest && (phase == LocalPhase.error || phase == LocalPhase.ended);
+    if (!idle && !retry) return;
     if (TelsizController.instance.isActive) return;
     _probing = true;
     var bound = false;
@@ -232,12 +239,16 @@ class LocalTelsizController extends ChangeNotifier {
         bound = await HotspotService.instance.bindToWifi(true);
       }
       final host = await LocalClient.quickFind();
-      if (host == null || role != LocalRole.none) {
+      if (host == null || (role != LocalRole.none && !retry)) {
         if (bound) await HotspotService.instance.bindToWifi(false);
         return;
       }
       _boundWifi = bound;
       bound = false;
+      if (retry) {
+        role = LocalRole.none;
+        phase = LocalPhase.idle;
+      }
       await startGuest(user: user, knownHost: host);
     } catch (e) {
       debugPrint('TELSIZ yerel otomatik: $e');

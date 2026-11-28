@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -53,6 +54,11 @@ class LocalHub {
   static const Duration _peerTimeout = Duration(seconds: 20);
 
   HttpServer? _http;
+  RawDatagramSocket? _beacon;
+  Timer? _beaconTimer;
+
+  /// Bu telefonun yerel (özel ağ) IPv4 adresleri: rehber ekranında gösterilir (teşhis).
+  List<String> addresses = const [];
   RawDatagramSocket? _udp;
   UdpSender? _out;
   Timer? _watchdog;
@@ -79,12 +85,68 @@ class LocalHub {
     _http = await HttpServer.bind(InternetAddress.anyIPv4, LocalProtocol.controlPort, shared: true);
     _http!.listen(_onHttp, onError: (Object e) => debugPrint('TELSIZ yerel http: $e'));
     _watchdog = Timer.periodic(const Duration(milliseconds: 250), (_) => _tick());
-    debugPrint('TELSIZ yerel merkez açıldı: tcp ${LocalProtocol.controlPort}, udp ${LocalProtocol.audioPort}');
+    await _startBeacon();
+    debugPrint('TELSIZ yerel merkez açıldı: tcp ${LocalProtocol.controlPort}, udp ${LocalProtocol.audioPort}, '
+        'adresler $addresses');
+  }
+
+  /// Saniyede bir "ben buradayım": hem genel yayın (255.255.255.255) hem her yerel ağın
+  /// kendi yayın adresi (x.y.z.255; genel yayın bazı telefonlarda yalnız varsayılan ağa çıkar).
+  Future<void> _startBeacon() async {
+    try {
+      _beacon = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0)..broadcastEnabled = true;
+    } catch (e) {
+      debugPrint('TELSIZ yerel işaret açılamadı: $e');
+      return;
+    }
+    final msg = utf8.encode(LocalProtocol.beacon());
+    Future<void> send() async {
+      final list = await localIPv4();
+      if (!listEquals(list, addresses)) {
+        addresses = list;
+        onChanged();
+      }
+      final targets = {'255.255.255.255', for (final a in list) '${a.substring(0, a.lastIndexOf('.'))}.255'};
+      for (final t in targets) {
+        try {
+          _beacon?.send(msg, InternetAddress(t), LocalProtocol.beaconPort);
+        } catch (_) {}
+      }
+    }
+
+    await send();
+    _beaconTimer = Timer.periodic(const Duration(seconds: 1), (_) => send());
+  }
+
+  /// Özel ağ IPv4 adresleri (mobil veri arayüzleri hariç).
+  static Future<List<String>> localIPv4() async {
+    final out = <String>[];
+    try {
+      for (final n in await NetworkInterface.list(type: InternetAddressType.IPv4)) {
+        final name = n.name.toLowerCase();
+        if (name.startsWith('rmnet') || name.startsWith('ccmni') || name.startsWith('pdp') || name.startsWith('lo')) {
+          continue;
+        }
+        for (final a in n.addresses) {
+          final p = a.address.split('.').map(int.tryParse).toList();
+          if (p.length != 4 || p.contains(null)) continue;
+          if (p[0] == 192 && p[1] == 168 || p[0] == 10 || (p[0] == 172 && p[1]! >= 16 && p[1]! <= 31)) {
+            out.add(a.address);
+          }
+        }
+      }
+    } catch (_) {}
+    out.sort();
+    return out;
   }
 
   Future<void> stop() async {
     _watchdog?.cancel();
     _watchdog = null;
+    _beaconTimer?.cancel();
+    _beaconTimer = null;
+    _beacon?.close();
+    _beacon = null;
     for (final p in _peers.values.toList()) {
       _send(p, {'t': 'end'});
       try {

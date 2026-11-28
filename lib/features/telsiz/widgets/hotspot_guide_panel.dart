@@ -157,6 +157,14 @@ class _HotspotGuidePanelState extends State<HotspotGuidePanel> {
               ),
               const SizedBox(height: 20),
               if (info != null) _QrCard(info: info),
+              if (_c.localAddresses.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l.telsizLocalAddress(_c.localAddresses.join(', ')),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                ),
+              ],
               const SizedBox(height: 16),
               _LiveStats(c: _c),
               const SizedBox(height: 16),

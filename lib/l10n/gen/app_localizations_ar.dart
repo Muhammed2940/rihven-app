@@ -8905,6 +8905,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizLiveNow => 'بث مباشر الآن';
 
   @override
+  String telsizLocalAddress(String ip) {
+    return 'عنوان البث: $ip';
+  }
+
+  @override
   String get telsizLocalBadQr => 'هذا ليس رمز Wi-Fi للاسلكي.';
 
   @override

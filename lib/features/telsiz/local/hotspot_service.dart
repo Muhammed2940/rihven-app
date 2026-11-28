@@ -183,6 +183,14 @@ class HotspotService {
     }
   }
 
+  /// Rehber işaretini dinlerken (Android): bazı telefonlar Wi-Fi'da yayın paketini kilitsiz atar.
+  Future<void> multicastLock(bool on) async {
+    if (!isSupported) return;
+    try {
+      await _ch.invokeMethod('multicastLock', {'on': on});
+    } catch (_) {}
+  }
+
   Future<void> leaveWifi() async {
     if (!isSupported) return;
     try {

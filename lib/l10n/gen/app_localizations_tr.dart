@@ -8778,6 +8778,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizLiveNow => 'Canlı yayında';
 
   @override
+  String telsizLocalAddress(String ip) {
+    return 'Yayın adresi: $ip';
+  }
+
+  @override
   String get telsizLocalBadQr => 'Bu bir telsiz Wi-Fi kodu değil.';
 
   @override

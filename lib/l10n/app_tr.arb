@@ -4989,6 +4989,14 @@
   "telsizListening": "Dinleniyor",
   "telsizLiveBadge": "CANLI",
   "telsizLiveNow": "Canlı yayında",
+  "telsizLocalAddress": "Yayın adresi: {ip}",
+  "@telsizLocalAddress": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
   "telsizLocalBadQr": "Bu bir telsiz Wi-Fi kodu değil.",
   "telsizLocalBusyCloud": "Önce internetli yayını bitirin.",
   "telsizLocalConnectFailed": "Rehbere bağlanılamadı. Tekrar deneyin.",

@@ -8841,6 +8841,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizLiveNow => 'Live now';
 
   @override
+  String telsizLocalAddress(String ip) {
+    return 'Broadcast address: $ip';
+  }
+
+  @override
   String get telsizLocalBadQr => 'This is not a radio Wi-Fi code.';
 
   @override

@@ -68,6 +68,10 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
             "sdkInt" -> result.success(Build.VERSION.SDK_INT)
             "bindWifi" -> result.success(bindWifi(call.argument<Boolean>("bind") ?: false))
             "wifiState" -> result.success(wifiState())
+            "multicastLock" -> {
+                setMulticast(call.argument<Boolean>("on") ?: false)
+                result.success(null)
+            }
             "wifiLowLatency" -> {
                 setLowLatency(call.argument<Boolean>("on") ?: false)
                 result.success(null)
@@ -159,6 +163,25 @@ object LocalHotspot : MethodChannel.MethodCallHandler {
 
     private var wifiCallback: ConnectivityManager.NetworkCallback? = null
     private var wifiLock: WifiManager.WifiLock? = null
+    private var mcLock: WifiManager.MulticastLock? = null
+
+    private fun setMulticast(on: Boolean) {
+        try {
+            if (!on) {
+                if (mcLock?.isHeld == true) mcLock?.release()
+                mcLock = null
+                return
+            }
+            if (mcLock?.isHeld == true) return
+            val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+            mcLock = wifi.createMulticastLock("umrerehberim:telsiz-isaret").apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        } catch (_: Exception) {
+            mcLock = null
+        }
+    }
 
     @Suppress("DEPRECATION")
     private fun setLowLatency(on: Boolean) {

@@ -20,6 +20,19 @@ class LocalProtocol {
   static const int version = 1;
   static const int controlPort = 47800;
   static const int audioPort = 47801;
+
+  /// Rehberin "ben buradayım" işareti (UDP yayın, saniyede bir). Misafir adresi tahmin etmez,
+  /// işareti gönderenin adresine bağlanır. İçerik: `UR-TELSIZ|<sürüm>|<denetim portu>`.
+  static const int beaconPort = 47802;
+  static const String beaconPrefix = 'UR-TELSIZ|';
+  static String beacon() => '$beaconPrefix$version|$controlPort';
+  static bool isBeacon(List<int> data) {
+    try {
+      return utf8.decode(data, allowMalformed: false).startsWith(beaconPrefix);
+    } catch (_) {
+      return false;
+    }
+  }
   static const String path = '/telsiz';
 
   static const int sampleRate = 16000;

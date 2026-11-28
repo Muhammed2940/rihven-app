@@ -26,6 +26,7 @@ Future<void> until(bool Function() cond, {Duration timeout = const Duration(seco
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   group('Wi-Fi QR', () {
     test('üret → çöz aynı bilgiyi verir (özel karakterler dahil)', () {
       const info = HotspotInfo('Umre;Grup:1', r'şi\fre,"x"');
@@ -228,6 +229,12 @@ void main() {
       await a.close();
       await b.close();
       await hub.stop();
+    });
+
+    test('rehber işareti duyulur ve adresi yoklanabilir (adres tahmini gerekmez)', () async {
+      final ip = await LocalClient.listenBeacon(wait: const Duration(seconds: 4));
+      expect(ip, isNotNull, reason: 'işaret 4 sn içinde gelmeli');
+      expect(LocalProtocol.isBeacon(LocalProtocol.beacon().codeUnits), isTrue);
     });
 
     test('karşılama: rehber adı gelir', () {

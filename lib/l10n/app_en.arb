@@ -2610,6 +2610,7 @@
   "telsizListening": "Listening",
   "telsizLiveBadge": "LIVE",
   "telsizLiveNow": "Live now",
+  "telsizLocalAddress": "Broadcast address: {ip}",
   "telsizLocalBadQr": "This is not a radio Wi-Fi code.",
   "telsizLocalBusyCloud": "End the online broadcast first.",
   "telsizLocalConnectFailed": "Could not connect to the guide. Try again.",
