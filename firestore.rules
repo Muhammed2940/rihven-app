@@ -12,11 +12,12 @@ service cloud.firestore {
     // TODO root uid: kök hesabın uid'si belli olunca e-posta yerine
     // request.auth.uid == '<kök uid>' kullanılmalı (sunucuda config 'root_uid' ile aynı).
     // E-posta eşleşmesi şimdilik seed/bootstrap için korunuyor.
-    // Oturumun giriş sağlayıcısı (password / custom / google.com). get(): alan yoksa
+    // Oturumun giriş sağlayıcısı (password / custom / google.com / apple.com). get(): alan yoksa
     // (ör. bazı custom token'lar) kural hata verip tümden reddetmesin.
     function provider() { return request.auth.token.get('firebase', {}).get('sign_in_provider', ''); }
-    // Google ile giriş (bireysel kullanıcı, tool/BIREYSEL_SEMA.md).
-    function isGoogle() { return signedIn() && provider() == 'google.com'; }
+    // Sosyal giriş: Google ya da Apple (bireysel kullanıcı, tool/BIREYSEL_SEMA.md). İkisi de
+    // her yerde aynı muameleyi görür: rol her zaman 'misafir', acente '' (personel yetkisi açılmaz).
+    function isSocial() { return signedIn() && provider() in ['google.com', 'apple.com']; }
 
     // Kök: YALNIZ e-posta/şifre oturumu. Google token'ı aynı e-postayı taşısa bile
     // (umrerehberim.app posta kutusu/alan adı ele geçirilirse doğrulanmış Google hesabı
@@ -24,7 +25,7 @@ service cloud.firestore {
     function isRoot() {
       // get(): e-postası olmayan token'larda kural hata verip tümden reddetmesin.
       return signedIn()
-          && !isGoogle()
+          && !isSocial()
           && provider() == 'password'
           && request.auth.token.get('email', '') == '10000000146@umrerehberim.app';
     }
@@ -35,12 +36,12 @@ service cloud.firestore {
     // belgesinin uid'sini verse bile personel yetkisi açılmaz. Tüm rol fonksiyonları
     // (isSuper/isManager/isAgencyAdmin/isSupport/isFinance/isMerchant) role()'den türer.
     function role()   {
-      return isRoot() ? 'super_admin' : (isGoogle() ? 'misafir' : me().get('user_type', ''));
+      return isRoot() ? 'super_admin' : (isSocial() ? 'misafir' : me().get('user_type', ''));
     }
     // Genel yöneticinin acentesi olmayabilir; get() ile hata vermez.
     // Google oturumu acentesiz sayılır (bireysel belgelerde zaten ''): bağlanmış bir
     // acente hacısı belgesi Google token'ına acente verisini açmasın.
-    function agency() { return isGoogle() ? '' : me().get('agency_id', ''); }
+    function agency() { return isSocial() ? '' : me().get('agency_id', ''); }
     // Acentesi olan kullanıcı mı? Boş acente ('' = bireysel kullanıcı, platform personeli)
     // HİÇBİR "aynı acente" karşılaştırmasında eşleşmemeli; tüm acente kontrolleri bunu ister.
     function hasAgency() { return agency() != ''; }
@@ -114,7 +115,7 @@ service cloud.firestore {
         let keys = ['user_name', 'user_type', 'account_kind', 'agency_id', 'email', 'auth_provider',
                     'kvkk_version', 'kvkk_accepted_at', 'location_consent', 'created_at', 'updated_at'];
         return request.auth.uid == uid
-            && isGoogle()
+            && isSocial()
             && request.auth.token.email_verified == true
             && d.keys().hasOnly(keys)
             && d.keys().hasAll(keys)
@@ -123,7 +124,9 @@ service cloud.firestore {
             && d.account_kind == 'bireysel'
             && d.agency_id == ''
             && d.email is string && d.email == request.auth.token.email
-            && d.auth_provider == 'google'
+            // Belgedeki sağlayıcı oturumunkiyle aynı olmalı (Apple oturumu 'google' yazamaz).
+            && ((provider() == 'google.com' && d.auth_provider == 'google')
+                || (provider() == 'apple.com' && d.auth_provider == 'apple'))
             && d.kvkk_version is string && d.kvkk_version.size() >= 1 && d.kvkk_version.size() <= 20
             && d.kvkk_accepted_at == request.time
             && d.location_consent is bool
@@ -524,7 +527,7 @@ service cloud.firestore {
     }
     function paidBireysel() {
       let e = /databases/$(database)/documents/entitlements/$(request.auth.uid);
-      return isGoogle() && agency() == '' && exists(e)
+      return isSocial() && agency() == '' && exists(e)
           && get(e).data.get('paket', '') in ['umre', 'aile', 'full']
           && get(e).data.status == 'active'
           && get(e).data.paid_until > request.time;
@@ -532,7 +535,7 @@ service cloud.firestore {
     match /entitlements/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isSuper());
       allow create, update: if isSuper()
-                    || (request.auth.uid == uid && isGoogle() && demoPayments()
+                    || (request.auth.uid == uid && isSocial() && demoPayments()
                         && request.resource.data.keys().hasOnly(['paket', 'status', 'paid_until', 'source', 'updated_at'])
                         && request.resource.data.source == 'demo'
                         && request.resource.data.updated_at == request.time
@@ -541,20 +544,20 @@ service cloud.firestore {
                         && request.resource.data.paid_until <= request.time + duration.value(31, 'd')
                         && ((request.resource.data.paket in ['umre', 'aile'] && request.resource.data.status == 'active')
                             || (request.resource.data.paket == 'full' && request.resource.data.status == 'pending_approval')));
-      allow delete: if isSuper() || (request.auth.uid == uid && isGoogle() && demoPayments());
+      allow delete: if isSuper() || (request.auth.uid == uid && isSocial() && demoPayments());
     }
 
     // Aile Takibi (docs/plan/AILE_TAKIBI_SOZLESME.md). Belge id'si = sha256(token) küçük hex;
     // token hiçbir sunucuda saklanmaz. Hak: Aile/Full paketli bireysel VEYA acente misafiri.
     function paidAile() {
       let e = /databases/$(database)/documents/entitlements/$(request.auth.uid);
-      return isGoogle() && agency() == '' && exists(e)
+      return isSocial() && agency() == '' && exists(e)
           && get(e).data.get('paket', '') in ['aile', 'full']
           && get(e).data.status == 'active'
           && get(e).data.paid_until > request.time;
     }
     function agencyGuest() {
-      return signedIn() && !isGoogle() && role() == 'misafir' && hasAgency();
+      return signedIn() && !isSocial() && role() == 'misafir' && hasAgency();
     }
     match /tracking_links/{hash} {
       function tlKeys() {

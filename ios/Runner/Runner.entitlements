@@ -5,5 +5,10 @@
 	<!-- Push bildirimleri (FCM, APNs üzerinden). App ID'de "Push Notifications" açık olmalı. -->
 	<key>aps-environment</key>
 	<string>production</string>
+	<!-- Apple ile giriş. App ID'de "Sign in with Apple" açık olmalı. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 </dict>
 </plist>

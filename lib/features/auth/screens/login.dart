@@ -14,6 +14,7 @@ import '../../../core/utils/global_snackbar.dart';
 import '../models/user_model.dart';
 import '../providers/login_provider.dart';
 import 'kayit_tamamla.dart';
+import '../widgets/apple_sign_in_button.dart';
 import '../widgets/google_sign_in_button.dart';
 import '../widgets/kvkk_dialog.dart';
 import '../widgets/login_button.dart';
@@ -145,6 +146,17 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
   /// Bireysel (Google) giriş. KVKK onayı yeni hesapta Kayıt Tamamla ekranında alınır;
   /// kayıtlı hesap onayı zaten vermiştir.
+  Future<void> _appleLogin() async {
+    final login = context.read<LoginProvider>();
+    final ok = await login.handleAppleLogin(appState: context.read<AppStateProvider>());
+    if (ok || !mounted) return;
+    final pending = login.pendingGoogleUser;
+    if (pending == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => KayitTamamlaScreen(googleUser: pending)),
+    );
+  }
+
   Future<void> _googleLogin() async {
     FocusScope.of(context).unfocus();
     final login = context.read<LoginProvider>();
@@ -253,6 +265,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                   const SizedBox(height: 24),
                   // Bireysel hacı: Google ile kendi hesabını açar / girer.
                   if (_userType == UserType.misafir && GoogleAuthService.isAvailable) ...[
+                    // iOS: Apple ile giriş Google'ın üstünde ve aynı boyda (App Store 4.8).
+                    if (GoogleAuthService.appleAvailable) ...[
+                      AppleSignInButton(
+                        onPressed: _appleLogin,
+                        loading: context.watch<LoginProvider>().isLoading,
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     GoogleSignInButton(
                       onPressed: _googleLogin,
                       loading: context.watch<LoginProvider>().isLoading,

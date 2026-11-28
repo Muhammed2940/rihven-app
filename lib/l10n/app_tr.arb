@@ -1075,6 +1075,8 @@
   "bireyselAccountBadge": "Bireysel hesap",
   "bireyselAgencyOnlyBody": "Bu özellik anlaşmalı acentelerle seyahat eden hacılara sunulur.",
   "bireyselAgencyOnlyTitle": "Acente hacılarına özel",
+  "bireyselAppleContinue": "Apple ile Giriş Yap",
+  "bireyselAppleErrUnavailable": "Apple ile giriş şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
   "bireyselConsentSaveFailed": "Tercihiniz kaydedilemedi. Lütfen tekrar deneyin.",
   "bireyselDeleteAccount": "Hesabımı sil",
   "bireyselDeleteAccountSub": "Hesabınız ve bilgileriniz kalıcı olarak silinir",
@@ -1109,6 +1111,14 @@
   "bireyselRegisterTitle": "Kaydı Tamamla",
   "bireyselSignedInAs": "Google hesabı: {email}",
   "@bireyselSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bireyselSignedInAsApple": "Apple hesabı: {email}",
+  "@bireyselSignedInAsApple": {
     "placeholders": {
       "email": {
         "type": "String"

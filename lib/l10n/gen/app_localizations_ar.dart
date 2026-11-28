@@ -1906,6 +1906,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bireyselAgencyOnlyTitle => 'خاص بحجاج الوكالات';
 
   @override
+  String get bireyselAppleContinue => 'تسجيل الدخول باستخدام Apple';
+
+  @override
+  String get bireyselAppleErrUnavailable =>
+      'تسجيل الدخول باستخدام Apple غير متاح حاليًا. يرجى المحاولة لاحقًا.';
+
+  @override
   String get bireyselConsentSaveFailed =>
       'تعذّر حفظ تفضيلك. يرجى المحاولة مرة أخرى.';
 
@@ -2021,6 +2028,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String bireyselSignedInAs(String email) {
     return 'حساب Google: $email';
+  }
+
+  @override
+  String bireyselSignedInAsApple(String email) {
+    return 'حساب Apple: $email';
   }
 
   @override

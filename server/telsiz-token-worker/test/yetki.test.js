@@ -12,6 +12,10 @@ test('rol: kök e-posta süper admin, Google her zaman acentesiz misafir', () =>
     resolveRole({ firebase: { sign_in_provider: 'google.com' } }, { user_type: 'yonetici', agency_id: A }),
     { role: 'misafir', agency: '' },
   );
+  assert.deepEqual(
+    resolveRole({ firebase: { sign_in_provider: 'apple.com' } }, { user_type: 'super_admin', agency_id: '' }),
+    { role: 'misafir', agency: '' },
+  );
   assert.deepEqual(resolveRole(pw('x@y'), { user_type: 'acente_admin', agency_id: A }), { role: 'acente_admin', agency: A });
   assert.deepEqual(resolveRole(pw('x@y'), null), { role: '', agency: '' });
 });

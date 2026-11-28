@@ -33,15 +33,67 @@ class GoogleAuthException implements Exception {
 /// sağlayıcısı açılıp json yeniden indirilmezse bu kaynak oluşmaz ve giriş
 /// [bireyselErrUnavailable] mesajıyla reddedilir.
 ///
-/// iOS'ta ileride "Apple ile giriş" de eklenecek; o akış da [_firebaseSignIn] ile aynı
-/// biçimde bir `AuthCredential` üretip buraya bağlanabilir.
+/// Apple ile giriş (yalnız iOS): Firebase `AppleAuthProvider` yerel Apple penceresini açar.
+/// App Store kuralı 4.8: Google ile giriş sunan uygulama iOS'ta Apple ile girişi de sunmalı.
+/// Google ve Apple oturumları her yerde aynı muameleyi görür ("sosyal" oturum): kurallarda
+/// `isSocial()`, rol her zaman bireysel misafir.
 class GoogleAuthService {
   GoogleAuthService._();
 
-  /// Giriş ekranında Google butonu gösterilsin mi. iOS'ta şimdilik kapalı: App Store
-  /// kuralı 4.8, Google ile giriş sunan uygulamada "Apple ile giriş"i de şart koşar.
-  /// Apple ile giriş eklenince burada iOS da açılır (docs/MAGAZA_YAYIN.md).
-  static bool get isAvailable => defaultTargetPlatform != TargetPlatform.iOS;
+  /// Giriş ekranında Google butonu gösterilsin mi (iOS'ta Apple butonuyla birlikte).
+  static bool get isAvailable => true;
+
+  /// Apple ile giriş yalnız iOS'ta sunulur (Android'de zorunlu değil).
+  static bool get appleAvailable => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  static const _socialProviders = {'google.com', 'apple.com'};
+
+  /// Apple ile giriş. Ad yalnız İLK yetkilendirmede gelir; [lastAppleName]'e yazılır
+  /// (Kayıt Tamamla'da ad alanını doldurmak için).
+  static Future<UserCredential> signInWithApple() async {
+    final provider = AppleAuthProvider()
+      ..addScope('email')
+      ..addScope('name');
+    try {
+      final cred = await FirebaseAuth.instance.signInWithProvider(provider);
+      final profileName = cred.user?.displayName ?? '';
+      lastAppleName = profileName.trim().isEmpty ? null : profileName.trim();
+      return cred;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Apple → Firebase girişi: ${e.code} ${e.message}');
+      if (_isCancel(e)) throw const GoogleAuthCancelled();
+      throw GoogleAuthException(e.code, appleMessage(e.code));
+    }
+  }
+
+  /// Son Apple girişinde gelen ad (yoksa null).
+  static String? lastAppleName;
+
+  static bool _isCancel(FirebaseAuthException e) {
+    final c = e.code.toLowerCase();
+    final m = (e.message ?? '').toLowerCase();
+    return c.contains('cancel') || m.contains('cancel') || c == 'web-context-canceled' || m.contains('1001');
+  }
+
+  /// Oturumun sağlayıcısı: 'google.com', 'apple.com', 'password', 'custom' ya da null.
+  static Future<String?> sessionProvider(User? user) async {
+    if (user == null) return null;
+    try {
+      final r = await user.getIdTokenResult().timeout(const Duration(seconds: 10));
+      final p = r.signInProvider;
+      if (p != null && p.isNotEmpty) return p;
+    } catch (e) {
+      debugPrint('Oturum sağlayıcısı: $e');
+    }
+    for (final p in user.providerData) {
+      if (_socialProviders.contains(p.providerId)) return p.providerId;
+    }
+    return null;
+  }
+
+  /// `users/{uid}.auth_provider` değeri: 'google' ya da 'apple'.
+  static Future<String> authProviderField(User user) async =>
+      await sessionProvider(user) == 'apple.com' ? 'apple' : 'google';
 
   static Future<void>? _init;
 
@@ -64,8 +116,31 @@ class GoogleAuthService {
   }
 
   /// Hesap silme öncesi "yakın zamanda giriş" şartı için yeniden doğrulama.
-  /// Farklı bir Google hesabı seçilirse Firebase `user-mismatch` döner.
+  /// Farklı bir hesap seçilirse Firebase `user-mismatch` döner.
+  /// Apple: App Store kuralı 5.1.1(v) gereği hesap silinirken Apple belirteci de iptal edilir
+  /// (revokeTokenWithAuthorizationCode; Firebase Apple sağlayıcısında "OAuth code flow"
+  /// yapılandırması gerekir, yoksa iptal atlanır ve silme sürer).
   static Future<void> reauthenticate(User user) async {
+    if (await sessionProvider(user) == 'apple.com') {
+      final provider = AppleAuthProvider()..addScope('email');
+      try {
+        final cred = await user.reauthenticateWithProvider(provider);
+        final code = cred.additionalUserInfo?.authorizationCode;
+        if (code != null && code.isNotEmpty) {
+          try {
+            await FirebaseAuth.instance.revokeTokenWithAuthorizationCode(code);
+          } catch (e) {
+            debugPrint('Apple belirteci iptal edilemedi (silme sürer): $e');
+          }
+        }
+        return;
+      } on FirebaseAuthException catch (e) {
+        debugPrint('Apple yeniden doğrulama: ${e.code} ${e.message}');
+        if (_isCancel(e)) throw const GoogleAuthCancelled();
+        if (e.code == 'user-mismatch') throw GoogleAuthException(e.code, l10n.bireyselDeleteWrongAccount);
+        throw GoogleAuthException(e.code, appleMessage(e.code));
+      }
+    }
     final credential = await _googleCredential();
     try {
       await user.reauthenticateWithCredential(credential);
@@ -78,20 +153,19 @@ class GoogleAuthService {
     }
   }
 
-  /// Mevcut Firebase oturumu Google ile mi açıldı? Kurallarla aynı ölçüt: ID token'ın
-  /// `firebase.sign_in_provider` alanı (önbellekteki token; süresi dolmuşsa yenilenir).
-  /// Token okunamazsa (ör. çevrimdışı ve süresi dolmuş) temkinli davranılır: hesapta
-  /// google.com sağlayıcısı varsa Google sayılır.
-  static Future<bool> isGoogleSession(User? user) async {
+  /// Mevcut Firebase oturumu sosyal (Google ya da Apple) mı? Kurallarla aynı ölçüt: ID
+  /// token'ın `firebase.sign_in_provider` alanı. Token okunamazsa (ör. çevrimdışı ve süresi
+  /// dolmuş) temkinli davranılır: hesapta google.com/apple.com sağlayıcısı varsa sosyal sayılır.
+  static Future<bool> isSocialSession(User? user) async {
     if (user == null) return false;
     try {
       final r = await user.getIdTokenResult().timeout(const Duration(seconds: 10));
       final p = r.signInProvider;
-      if (p != null && p.isNotEmpty) return p == 'google.com';
+      if (p != null && p.isNotEmpty) return _socialProviders.contains(p);
     } catch (e) {
-      debugPrint('Google oturum denetimi: $e');
+      debugPrint('Sosyal oturum denetimi: $e');
     }
-    return user.providerData.any((p) => p.providerId == 'google.com');
+    return user.providerData.any((p) => _socialProviders.contains(p.providerId));
   }
 
   /// Firebase ve Google oturumlarını kapatır; hata fırlatmaz.
@@ -111,7 +185,7 @@ class GoogleAuthService {
   /// (önbellek/ağ hatası ya da bağlanmış bir personel hesabı yanlışlıkla silinmesin).
   static Future<void> discardUnregistered() async {
     final user = FirebaseAuth.instance.currentUser;
-    if (user != null && await isGoogleSession(user)) {
+    if (user != null && await isSocialSession(user)) {
       try {
         final doc = await FirestoreService.instance.usersCollection
             .doc(user.uid)
@@ -166,6 +240,18 @@ class GoogleAuthService {
           }
           throw GoogleAuthException(e.code.name, l10n.bireyselErrGeneric);
       }
+    }
+  }
+
+  /// Apple ile girişteki hata kodlarının mesajı.
+  static String appleMessage(String code) {
+    switch (code) {
+      case 'operation-not-allowed': // konsolda Apple sağlayıcısı kapalı
+      case 'invalid-credential':
+      case 'app-not-authorized':
+        return l10n.bireyselAppleErrUnavailable;
+      default:
+        return firebaseMessage(code);
     }
   }
 

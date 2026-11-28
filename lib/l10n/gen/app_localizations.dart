@@ -3434,6 +3434,18 @@ abstract class AppLocalizations {
   /// **'Acente hacılarına özel'**
   String get bireyselAgencyOnlyTitle;
 
+  /// No description provided for @bireyselAppleContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple ile Giriş Yap'**
+  String get bireyselAppleContinue;
+
+  /// No description provided for @bireyselAppleErrUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple ile giriş şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.'**
+  String get bireyselAppleErrUnavailable;
+
   /// No description provided for @bireyselConsentSaveFailed.
   ///
   /// In tr, this message translates to:
@@ -3631,6 +3643,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Google hesabı: {email}'**
   String bireyselSignedInAs(String email);
+
+  /// No description provided for @bireyselSignedInAsApple.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple hesabı: {email}'**
+  String bireyselSignedInAsApple(String email);
 
   /// No description provided for @ccActAgencyCreate.
   ///

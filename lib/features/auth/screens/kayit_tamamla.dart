@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common/services/google_auth_service.dart';
 import '../../../common/widgets/language_picker.dart';
 import '../../../common/widgets/text_field.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -14,7 +15,7 @@ import '../widgets/kvkk_dialog.dart';
 import '../widgets/login_button.dart';
 import '../widgets/section_title.dart';
 
-/// İlk Google girişinden sonra (users/{uid} yokken) açılır: ad soyad, KVKK aydınlatma
+/// İlk Google ya da Apple girişinden sonra (users/{uid} yokken) açılır: ad soyad, KVKK aydınlatma
 /// onayı (zorunlu) ve konum için açık rıza (isteğe bağlı). Görünüm giriş ekranının
 /// kardeşidir: aynı zemin, logo, başlık, alan, KVKK satırı ve düğme.
 /// Kaydedince normal giriş sonrası akışa geçilir ve AppWrapper MainScreen'i gösterir.
@@ -40,7 +41,11 @@ class _KayitTamamlaScreenState extends State<KayitTamamlaScreen> {
   @override
   void initState() {
     super.initState();
-    final display = (widget.googleUser.displayName ?? '').trim();
+    // Apple adı yalnız ilk yetkilendirmede verir; Firebase profiline yazılmamış olabilir.
+    final display = ((widget.googleUser.displayName ?? '').trim().isNotEmpty
+            ? widget.googleUser.displayName!
+            : (GoogleAuthService.lastAppleName ?? ''))
+        .trim();
     _name = TextEditingController(text: display.length > 60 ? display.substring(0, 60) : display);
   }
 
@@ -147,7 +152,11 @@ class _KayitTamamlaScreenState extends State<KayitTamamlaScreen> {
                   ),
                   const SizedBox(height: 36),
                   if (email.isNotEmpty) ...[
-                    SectionTitle(title: l.bireyselSignedInAs(email)),
+                    SectionTitle(
+                      title: widget.googleUser.providerData.any((p) => p.providerId == 'apple.com')
+                          ? l.bireyselSignedInAsApple(email)
+                          : l.bireyselSignedInAs(email),
+                    ),
                     const SizedBox(height: 12),
                   ],
                   AppTextField(

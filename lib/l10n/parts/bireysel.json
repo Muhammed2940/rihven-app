@@ -183,5 +183,8 @@
     "tr": "Hesap silmek için internet bağlantısı gerekir. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
     "en": "An internet connection is required to delete your account. Please check your connection and try again.",
     "ar": "يلزم الاتصال بالإنترنت لحذف حسابك. يرجى التحقق من الاتصال والمحاولة مرة أخرى."
-  }
+  },
+  "bireyselAppleContinue": {"tr": "Apple ile Giriş Yap", "en": "Sign in with Apple", "ar": "تسجيل الدخول باستخدام Apple"},
+  "bireyselSignedInAsApple": {"tr": "Apple hesabı: {email}", "en": "Apple account: {email}", "ar": "حساب Apple: {email}", "placeholders": {"email": {"type": "String"}}},
+  "bireyselAppleErrUnavailable": {"tr": "Apple ile giriş şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.", "en": "Sign in with Apple is currently unavailable. Please try again later.", "ar": "تسجيل الدخول باستخدام Apple غير متاح حاليًا. يرجى المحاولة لاحقًا."}
 }

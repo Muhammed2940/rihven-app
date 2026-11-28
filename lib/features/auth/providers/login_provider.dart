@@ -92,6 +92,18 @@ class LoginProvider extends ChangeNotifier {
     );
   }
 
+  /// Bireysel giriş (iOS): Apple → Firebase `AppleAuthProvider`. Akış Google ile aynı:
+  /// belge yoksa [pendingGoogleUser] dolar ve Kayıt Tamamla açılır.
+  Future<bool> handleAppleLogin({required AppStateProvider appState}) {
+    pendingGoogleUser = null;
+    return _signInAndComplete(
+      () async => (await GoogleAuthService.signInWithApple()).user?.uid,
+      userType: null,
+      appState: appState,
+      allowRegistration: true,
+    );
+  }
+
   /// Kayıt Tamamla: kendi users/{uid} belgesini sözleşmedeki alanlarla oluşturur,
   /// sonra normal giriş sonrası akışa devam eder.
   Future<bool> completeGoogleRegistration({
@@ -113,6 +125,7 @@ class LoginProvider extends ChangeNotifier {
             userName: userName,
             email: email,
             locationConsent: locationConsent,
+            authProvider: await GoogleAuthService.authProviderField(authUser),
           ));
         } on FirebaseException catch (e) {
           // Belge zaten varsa (önceki denemenin yazımı sunucuya ulaştı ama yanıt kayboldu,
@@ -367,7 +380,9 @@ class LoginProvider extends ChangeNotifier {
       debugPrint('Çıkış hatası: $e');
     }
     // Google oturumu da kapanır (bir sonraki girişte hesap yeniden sorulur).
-    if (user == null || user.authProvider == 'google' || user.isBireysel) await GoogleAuthService.signOut();
+    if (user == null || user.authProvider == 'google' || user.authProvider == 'apple' || user.isBireysel) {
+      await GoogleAuthService.signOut();
+    }
     await _clearLocal();
 
     errorMessage = null;

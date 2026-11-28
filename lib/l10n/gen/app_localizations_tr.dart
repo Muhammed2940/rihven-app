@@ -1882,6 +1882,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bireyselAgencyOnlyTitle => 'Acente hacılarına özel';
 
   @override
+  String get bireyselAppleContinue => 'Apple ile Giriş Yap';
+
+  @override
+  String get bireyselAppleErrUnavailable =>
+      'Apple ile giriş şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
   String get bireyselConsentSaveFailed =>
       'Tercihiniz kaydedilemedi. Lütfen tekrar deneyin.';
 
@@ -1997,6 +2004,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String bireyselSignedInAs(String email) {
     return 'Google hesabı: $email';
+  }
+
+  @override
+  String bireyselSignedInAsApple(String email) {
+    return 'Apple hesabı: $email';
   }
 
   @override

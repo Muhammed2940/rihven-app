@@ -1903,6 +1903,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bireyselAgencyOnlyTitle => 'For agency pilgrims';
 
   @override
+  String get bireyselAppleContinue => 'Sign in with Apple';
+
+  @override
+  String get bireyselAppleErrUnavailable =>
+      'Sign in with Apple is currently unavailable. Please try again later.';
+
+  @override
   String get bireyselConsentSaveFailed =>
       'Your preference could not be saved. Please try again.';
 
@@ -2020,6 +2027,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String bireyselSignedInAs(String email) {
     return 'Google account: $email';
+  }
+
+  @override
+  String bireyselSignedInAsApple(String email) {
+    return 'Apple account: $email';
   }
 
   @override

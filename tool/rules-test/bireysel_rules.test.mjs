@@ -57,6 +57,10 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 const google = (uid, over = {}) => env.authenticatedContext(uid, {
   email: `${uid}@gmail.test`, email_verified: true, firebase: { sign_in_provider: 'google.com' }, ...over,
 }).firestore();
+// Apple ile giriş (iOS). Firebase Apple token'ında e-posta doğrulanmış gelir (gizli e-posta da olabilir).
+const apple = (uid, over = {}) => env.authenticatedContext(uid, {
+  email: `${uid}@privaterelay.appleid.com`, email_verified: true, firebase: { sign_in_provider: 'apple.com' }, ...over,
+}).firestore();
 const as = (uid) => env.authenticatedContext(uid, { email: `${uid}@x.test` }).firestore();
 let pass = 0, fail = 0;
 async function t(name, fn) {
@@ -302,6 +306,30 @@ await t('aynı uid custom token ile acente admini kendi seferini okur', () => as
 await t('Google bireysel kendi belgesini okumaya devam eder', () => assertSucceeds(getDoc(doc(google('bir1'), 'users', 'bir1'))));
 await t('Google bireysel herkese açık hatim grubunu okumaya devam eder', () =>
   assertSucceeds(getDoc(doc(google('bir1'), 'hatim_groups', 'pub'))));
+
+console.log('Apple ile giriş (Google ile aynı muamele):');
+const appleValid = (uid, over = {}) => valid(uid, { email: `${uid}@privaterelay.appleid.com`, auth_provider: 'apple', ...over });
+await t('Apple kaydı kendi belgesini oluşturur', () =>
+  assertSucceeds(setDoc(doc(apple('ap1'), 'users', 'ap1'), appleValid('ap1'))));
+await t('Apple oturumu auth_provider google yazamaz', () =>
+  assertFails(setDoc(doc(apple('ap2'), 'users', 'ap2'), appleValid('ap2', { auth_provider: 'google' }))));
+await t('Google oturumu auth_provider apple yazamaz', () =>
+  assertFails(setDoc(doc(google('ap3'), 'users', 'ap3'), valid('ap3', { auth_provider: 'apple' }))));
+await t('Apple: e-posta doğrulanmamışsa oluşturamaz', () =>
+  assertFails(setDoc(doc(apple('ap4', { email_verified: false }), 'users', 'ap4'), appleValid('ap4'))));
+await t('Apple: acenteye kendini bağlayamaz', () =>
+  assertFails(setDoc(doc(apple('ap5'), 'users', 'ap5'), appleValid('ap5', { agency_id: A }))));
+await t('Apple: yönetici olarak kaydolamaz', () =>
+  assertFails(setDoc(doc(apple('ap6'), 'users', 'ap6'), appleValid('ap6', { user_type: 'yonetici' }))));
+await t('Apple kullanıcısı kendi belgesini okur', () => assertSucceeds(getDoc(doc(apple('ap1'), 'users', 'ap1'))));
+for (const [uid, label] of [['lnk_sa', 'super_admin'], ['lnk_mg', 'yonetici'], ['lnk_aa', 'acente_admin'], ['lnk_ds', 'destek']]) {
+  await t(`Apple + ${label} belgeli uid users listeleyemez`, () => assertFails(getDocs(collection(apple(uid), 'users'))));
+  await t(`Apple + ${label} belgeli uid acente hacısını okuyamaz`, () => assertFails(getDoc(doc(apple(uid), 'users', 'g1'))));
+  await t(`Apple + ${label} belgeli uid acente seferini okuyamaz`, () => assertFails(getDoc(doc(apple(uid), 'trips', 'tA'))));
+  await t(`Apple + ${label} belgeli uid kendi rolünü değiştiremez`, () =>
+    assertFails(updateDoc(doc(apple(uid), 'users', uid), { user_type: label === 'super_admin' ? 'yonetici' : 'super_admin' })));
+}
+await t('Apple + acente hacısı belgeli uid acente seferini okuyamaz', () => assertFails(getDoc(doc(apple('lnk_g'), 'trips', 'tA'))));
 
 console.log(`\nSonuç: ${pass} geçti, ${fail} başarısız`);
 await env.cleanup();

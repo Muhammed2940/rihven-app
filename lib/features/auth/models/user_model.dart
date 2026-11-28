@@ -69,7 +69,7 @@ class UserModel {
   /// Google hesabının e-postası (yalnız bireysel).
   final String? email;
 
-  /// `auth_provider`: 'google' (yalnız bireysel).
+  /// `auth_provider`: 'google' ya da 'apple' (yalnız bireysel).
   final String? authProvider;
 
   /// Konum için açık rıza (`location_consent`, yalnız bireysel).
@@ -211,6 +211,7 @@ class UserModel {
     required String userName,
     required String email,
     required bool locationConsent,
+    String authProvider = 'google',
   }) =>
       {
         'user_name': userName.trim(),
@@ -218,7 +219,8 @@ class UserModel {
         'account_kind': AccountKind.bireysel,
         'agency_id': '',
         'email': email,
-        'auth_provider': 'google',
+        // Kural: oturumun sağlayıcısıyla aynı olmalı (google.com → 'google', apple.com → 'apple').
+        'auth_provider': authProvider,
         'kvkk_version': currentKvkkVersion,
         'kvkk_accepted_at': FieldValue.serverTimestamp(),
         'location_consent': locationConsent,

@@ -6,13 +6,13 @@ const GLOBAL = new Set(['super_admin', 'yonetici']);
 
 /**
  * Firebase ID token yükü + users/{uid} belgesinden rol ve acente.
- * Kurallardaki gibi: kök e-posta (parola girişi) süper admin; Google oturumu her zaman
+ * Kurallardaki gibi: kök e-posta (parola girişi) süper admin; Google/Apple oturumu her zaman
  * acentesiz misafir (hesap bağlama yönetici yetkisi açmaz).
  */
 export function resolveRole(claims, userDoc) {
   const provider = claims?.firebase?.sign_in_provider ?? '';
   if (provider === 'password' && claims?.email === ROOT_EMAIL) return { role: 'super_admin', agency: '' };
-  if (provider === 'google.com') return { role: 'misafir', agency: '' };
+  if (provider === 'google.com' || provider === 'apple.com') return { role: 'misafir', agency: '' };
   return { role: String(userDoc?.user_type ?? ''), agency: String(userDoc?.agency_id ?? '') };
 }
 

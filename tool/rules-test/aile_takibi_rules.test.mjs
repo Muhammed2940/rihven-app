@@ -192,6 +192,9 @@ await t('bireysel kendi konumunu siler', () => assertSucceeds(remove(ref(rdb('ba
 await t('ServerValue.timestamp ile yazar (uygulamanın kullandığı biçim)', () =>
   assertSucceeds(set(ref(rdb('baile'), P), { latitude: 21.4, longitude: 39.8, accuracy: 12.5, timestamp: rtdbNow() })));
 await t('accuracy olmadan da yazar', () => { const l = loc(); delete l.accuracy; return assertSucceeds(set(ref(rdb('baile'), P), l)); });
+await t('bireysel (apple) kendi konumunu yazar', () =>
+  assertSucceeds(set(ref(rdb('bapple', 'apple.com'), 'personal_locations/bapple'), loc())));
+await t('apple oturumu başkasının konumunu YAZAMAZ', () => assertFails(set(ref(rdb('bapple', 'apple.com'), P), loc())));
 await t('başkasının konumunu YAZAMAZ', () => assertFails(set(ref(rdb('bother'), P), loc())));
 await t('başkasının konumunu OKUYAMAZ', () => assertFails(get(ref(rdb('bother'), P))));
 await t('google olmayan (password) YAZAMAZ', () => assertFails(set(ref(rdb('g1', 'password'), 'personal_locations/g1'), loc())));

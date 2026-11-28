@@ -68,7 +68,7 @@ export default {
     }
 
     try {
-      const userDoc = claims.firebase?.sign_in_provider === 'google.com'
+      const userDoc = ['google.com', 'apple.com'].includes(claims.firebase?.sign_in_provider)
         ? null
         : await firestoreGet(env, idToken, `users/${encodeURIComponent(uid)}`);
       const who = resolveRole(claims, userDoc);

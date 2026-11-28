@@ -162,7 +162,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
     _status(l10n.authSplashLoadingUser);
     try {
       final user = await FirestoreService.instance.getUserByToken(userId).timeout(const Duration(seconds: 15));
-      final viaGoogle = await GoogleAuthService.isGoogleSession(FirebaseAuth.instance.currentUser);
+      final viaGoogle = await GoogleAuthService.isSocialSession(FirebaseAuth.instance.currentUser);
       if (user == null) {
         if (viaGoogle) {
           // Google ile girip Kayıt Tamamla'yı bitirmeden çıkan kullanıcı: Auth kaydı
@@ -205,7 +205,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
       // Sunucuya ulaşılamadıysa önbellekle açmayı dene.
       final cached = await LocalCacheService.load();
       if (cached != null && cached.user.id == userId) {
-        if (!cached.user.isBireysel && await GoogleAuthService.isGoogleSession(FirebaseAuth.instance.currentUser)) {
+        if (!cached.user.isBireysel && await GoogleAuthService.isSocialSession(FirebaseAuth.instance.currentUser)) {
           await _rejectGoogleSession();
           return;
         }
@@ -242,7 +242,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
     }
 
     // Google oturumu yalnız bireysel belgeyle açılır (çevrimiçi yoldaki denetimle aynı).
-    if (!data.user.isBireysel && await GoogleAuthService.isGoogleSession(authUser)) {
+    if (!data.user.isBireysel && await GoogleAuthService.isSocialSession(authUser)) {
       await _rejectGoogleSession();
       return;
     }
