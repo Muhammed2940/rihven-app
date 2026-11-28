@@ -1,4 +1,4 @@
-# Umre Rehberim telsiz token sunucusu. Kurulum: README.md
+# Umre Rehberim sunucusu: telsiz token (/token) + mağaza ödemesi doğrulama (/purchase). Kurulum: README.md
 name = "umre-telsiz-token"
 main = "src/index.js"
 compatibility_date = "2025-11-01"
@@ -6,7 +6,10 @@ compatibility_date = "2025-11-01"
 [vars]
 FIREBASE_PROJECT_ID = "umrerehberim-cc99e"
 LIVEKIT_URL = "wss://umrerehberim-4y16m8km.livekit.cloud"
+ANDROID_PACKAGE = "com.hekzapot.umrerehberim"
+IOS_BUNDLE_ID = "com.hekzapot.umrerehberim"
 
 # Gizliler koda yazılmaz:
 #   npx wrangler secret put LIVEKIT_API_KEY
 #   npx wrangler secret put LIVEKIT_API_SECRET
+# Mağaza ödemesi (/purchase): FIREBASE_SA_JSON, PLAY_SA_JSON, ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY

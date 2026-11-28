@@ -1,5 +1,6 @@
 // Umre Rehberim telsiz token sunucusu (Cloudflare Worker).
 //
+// POST /purchase  mağaza satın almasını doğrular, paket hakkını yazar (src/odeme.js).
 // POST /token   Authorization: Bearer <Firebase ID token>   {"room": "...", "name": "..."}
 //   → 200 {"token": "<LiveKit JWT>", "url": "wss://..."}
 //
@@ -17,6 +18,7 @@
 
 import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
 import { authorize, broadcastIdOf, checkBroadcast, cleanName, resolveRole } from './yetki.js';
+import { handlePurchase } from './odeme.js';
 
 const JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'),
@@ -41,7 +43,7 @@ async function firestoreGet(env, idToken, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== '/token') return json(404, { error: 'not_found' });
+    if (url.pathname !== '/token' && url.pathname !== '/purchase') return json(404, { error: 'not_found' });
     if (request.method !== 'POST') return json(405, { error: 'method' });
 
     const auth = request.headers.get('authorization') ?? '';
@@ -59,6 +61,15 @@ export default {
     }
     const uid = claims.sub;
     if (!uid) return json(401, { error: 'bad_token' });
+
+    if (url.pathname === '/purchase') {
+      try {
+        return await handlePurchase(request, env, claims);
+      } catch (e) {
+        console.error('purchase', e);
+        return json(502, { error: 'upstream' });
+      }
+    }
 
     let body;
     try {

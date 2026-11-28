@@ -70,43 +70,61 @@ async function record(merchant, tokenId, data) {
   await b.commit();
 }
 
-console.log('Paket hakkı (demo açıkken):');
-await t('bireysel kendi Umre hakkını yazar', () => assertSucceeds(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent())));
-await t('bireysel Aile hakkını yazar', () => assertSucceeds(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paket: 'aile' }))));
-await t('bireysel Full\'ü onay bekliyor olarak yazar', () =>
-  assertSucceeds(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paket: 'full', status: 'pending_approval' }))));
-await t('Full\'ü kendisi aktif YAPAMAZ', () =>
-  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paket: 'full', status: 'active' }))));
-await t('Umre\'yi onay bekliyor yazamaz', () =>
-  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ status: 'pending_approval' }))));
-await t('31 günden uzun süre yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paid_until: gun(40) }))));
-await t('geçmiş tarih yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paid_until: gun(-1) }))));
-await t('bilinmeyen paket yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paket: 'vip' }))));
-await t('source demo dışında yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ source: 'paytr' }))));
-await t('fazladan alan yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ discount: 100 }))));
-await t('updated_at sunucu saati olmalı', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ updated_at: ts }))));
-await t('başkasının hakkını yazamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bf'), ent())));
-await t('acente hacısı (şifreli) hak yazamaz', () => assertFails(setDoc(doc(as('g1'), 'entitlements', 'g1'), ent())));
+console.log('Paket hakkı (Umre/Aile yalnız sunucu; istemci yalnız Full talebi):');
+const req = (over = {}) => ent({ paket: 'full', status: 'pending_approval', source: 'request', paid_until: gun(30), ...over });
+await t('bireysel Umre hakkını kendisi YAZAMAZ (ödeme sunucuda doğrulanır)', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent())));
+await t('bireysel Aile hakkını kendisi YAZAMAZ', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ paket: 'aile' }))));
+await t('demo kaynağıyla da YAZAMAZ (demo ödeme kaldırıldı)', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), ent({ source: 'demo' }))));
+await t('bireysel Full talebi açar (onay bekliyor)', () =>
+  assertSucceeds(setDoc(doc(google('bx'), 'entitlements', 'bx'), req())));
+await t('Full talebi varken üzerine yazamaz (güncelleme yalnız admin)', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req())));
+await t('bireysel Full talebini geri çeker', () => assertSucceeds(deleteDoc(doc(google('bx'), 'entitlements', 'bx'))));
+await t('Full\'ü kendisi aktif açamaz', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ status: 'active' }))));
+await t('Full talebi source request olmalı', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ source: 'app_store' }))));
+await t('Full talebi 31 günden uzun olamaz', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ paid_until: gun(40) }))));
+await t('Full talebi geçmiş tarihli olamaz', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ paid_until: gun(-1) }))));
+await t('Full talebinde fazladan alan olamaz', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ discount: 100 }))));
+await t('Full talebi updated_at sunucu saati olmalı', () =>
+  assertFails(setDoc(doc(google('bx'), 'entitlements', 'bx'), req({ updated_at: ts }))));
+await t('başkası adına talep açamaz', () => assertFails(setDoc(doc(google('bx'), 'entitlements', 'bf'), req())));
+await t('acente hacısı (şifreli) talep açamaz', () => assertFails(setDoc(doc(as('g1'), 'entitlements', 'g1'), req())));
+await t('Apple bireysel de Full talebi açar', () =>
+  assertSucceeds(setDoc(doc(env.authenticatedContext('bdemo', { email: 'bdemo@x.test', email_verified: true,
+    firebase: { sign_in_provider: 'apple.com' } }).firestore(), 'entitlements', 'bdemo'), req())));
+await admin((db) => deleteDoc(doc(db, 'entitlements', 'bdemo')));
 await t('kendi hakkını okur', () => assertSucceeds(getDoc(doc(google('bp'), 'entitlements', 'bp'))));
 await t('başkasının hakkını okuyamaz', () => assertFails(getDoc(doc(google('bx'), 'entitlements', 'bp'))));
 await t('süper admin okur', () => assertSucceeds(getDoc(doc(as('sa'), 'entitlements', 'bp'))));
 await t('süper admin Full\'ü onaylar', () => assertSucceeds(updateDoc(doc(as('sa'), 'entitlements', 'bfull'), { status: 'active' })));
+await t('onaylanmış Full\'ü bireysel silemez', () => assertFails(deleteDoc(doc(google('bfull'), 'entitlements', 'bfull'))));
 await admin((db) => updateDoc(doc(db, 'entitlements', 'bfull'), { status: 'pending_approval' }));
-await t('bireysel kendi hakkını siler (ücretsize dönüş)', () => assertSucceeds(deleteDoc(doc(google('bx'), 'entitlements', 'bx'))));
+await t('ücretli (aktif) hakkını bireysel silemez', () => assertFails(deleteDoc(doc(google('bp'), 'entitlements', 'bp'))));
+await t('ücretli hakkını bireysel güncelleyemez', () =>
+  assertFails(updateDoc(doc(google('bp'), 'entitlements', 'bp'), { paid_until: gun(300) })));
 await t('başkasının hakkını silemez', () => assertFails(deleteDoc(doc(google('bx'), 'entitlements', 'bp'))));
-
-console.log('Paket hakkı (demo KAPALI):');
-await admin((db) => setDoc(doc(db, 'platform_settings', 'payments'), { demo_payments: false }));
-await t('demo kapalıyken bireysel hak yazamaz', () => assertFails(setDoc(doc(google('bdemo'), 'entitlements', 'bdemo'), ent())));
-await t('demo kapalıyken hakkını güncelleyemez', () => assertFails(setDoc(doc(google('bp'), 'entitlements', 'bp'), ent())));
-await t('demo kapalıyken hakkını silemez', () => assertFails(deleteDoc(doc(google('bp'), 'entitlements', 'bp'))));
-await t('süper admin demo kapalıyken de yazar', () => assertSucceeds(setDoc(doc(as('sa'), 'entitlements', 'bdemo'), ent({ source: 'admin' }))));
+await t('süper admin hak yazar', () => assertSucceeds(setDoc(doc(as('sa'), 'entitlements', 'bdemo'), ent({ source: 'admin' }))));
 await admin((db) => deleteDoc(doc(db, 'entitlements', 'bdemo')));
-await admin((db) => deleteDoc(doc(db, 'platform_settings', 'payments')));
-await t('ayar belgesi yokken bireysel hak yazamaz', () => assertFails(setDoc(doc(google('bdemo'), 'entitlements', 'bdemo'), ent())));
+
+console.log('Satın alma kayıtları (yalnız sunucu):');
+await admin((db) => setDoc(doc(db, 'purchases', 'ios_1'), { uid: 'bp', product: 'umre_paketi_30g' }));
+await t('bireysel satın alma kaydı yazamaz', () =>
+  assertFails(setDoc(doc(google('bp'), 'purchases', 'ios_2'), { uid: 'bp', product: 'umre_paketi_30g' })));
+await t('bireysel satın alma kaydını okuyamaz', () => assertFails(getDoc(doc(google('bp'), 'purchases', 'ios_1'))));
+await t('bireysel satın alma kaydını silemez', () => assertFails(deleteDoc(doc(google('bp'), 'purchases', 'ios_1'))));
+await t('süper admin satın alma kaydını okur', () => assertSucceeds(getDoc(doc(as('sa'), 'purchases', 'ios_1'))));
+await t('süper admin de satın alma kaydı yazamaz', () =>
+  assertFails(setDoc(doc(as('sa'), 'purchases', 'ios_3'), { uid: 'bp' })));
 await t('bireysel ödeme ayarını değiştiremez', () =>
   assertFails(setDoc(doc(google('bp'), 'platform_settings', 'payments'), { demo_payments: true })));
-await admin((db) => setDoc(doc(db, 'platform_settings', 'payments'), { demo_payments: true }));
 
 console.log('Platform ayarları:');
 await admin((db) => setDoc(doc(db, 'platform_settings', 'app'), { maintenance_mode: false, min_build: 1 }));

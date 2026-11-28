@@ -518,13 +518,11 @@ service cloud.firestore {
     // BİREYSEL PAKET HAKKI (tool/BIREYSEL_SEMA.md "Paketler") ------------------
     // entitlements/{uid}: { paket: umre|aile|full, status: active|pending_approval,
     //   paid_until: timestamp, source, updated_at }.
-    // Gerçek ödemede (PayTR) YALNIZ sunucu yazar. Demo döneminde
-    // platform_settings/payments.demo_payments == true iken bireysel kendi hakkını yazar
-    // (ödeme alınmaz); süper admin anahtarı kapatınca bu yol kapanır.
-    // Full paket "pending_approval" ile açılır; süper admin onaylayıp "active" yapar.
-    function demoPayments() {
-      return get(/databases/$(database)/documents/platform_settings/payments).data.get('demo_payments', false) == true;
-    }
+    // Umre/Aile: YALNIZ sunucu yazar (server/telsiz-token-worker /purchase: App Store / Google
+    // Play satın alması doğrulanınca, hizmet hesabıyla; kurallar sunucuya uygulanmaz).
+    // İstemci yalnız Full Umre TALEBİ açar: ödeme uygulamada alınmaz (uçak/otel/vize = fiziksel
+    // hizmet, mağaza ödemesiyle satılamaz); "pending_approval" ile açılır, süper admin iletişim
+    // ve ödemeden sonra "active" yapar. Talep yalnız onay beklerken geri çekilebilir.
     function paidBireysel() {
       let e = /databases/$(database)/documents/entitlements/$(request.auth.uid);
       return isSocial() && agency() == '' && exists(e)
@@ -534,17 +532,27 @@ service cloud.firestore {
     }
     match /entitlements/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isSuper());
-      allow create, update: if isSuper()
-                    || (request.auth.uid == uid && isSocial() && demoPayments()
+      allow update: if isSuper();
+      allow create: if isSuper()
+                    // Full Umre talebi: yalnız hak yokken (ücretli hakkın üzerine yazılamaz).
+                    || (request.auth.uid == uid && isSocial() && agency() == ''
                         && request.resource.data.keys().hasOnly(['paket', 'status', 'paid_until', 'source', 'updated_at'])
-                        && request.resource.data.source == 'demo'
+                        && request.resource.data.paket == 'full'
+                        && request.resource.data.status == 'pending_approval'
+                        && request.resource.data.source == 'request'
                         && request.resource.data.updated_at == request.time
                         && request.resource.data.paid_until is timestamp
                         && request.resource.data.paid_until > request.time
-                        && request.resource.data.paid_until <= request.time + duration.value(31, 'd')
-                        && ((request.resource.data.paket in ['umre', 'aile'] && request.resource.data.status == 'active')
-                            || (request.resource.data.paket == 'full' && request.resource.data.status == 'pending_approval')));
-      allow delete: if isSuper() || (request.auth.uid == uid && isSocial() && demoPayments());
+                        && request.resource.data.paid_until <= request.time + duration.value(31, 'd'));
+      allow delete: if isSuper()
+                    || (request.auth.uid == uid && isSocial()
+                        && resource.data.paket == 'full' && resource.data.status == 'pending_approval');
+    }
+
+    // Mağaza satın alma kayıtları (aynı satın alma iki kez kullanılmasın). Yalnız sunucu yazar.
+    match /purchases/{id} {
+      allow read: if isSuper();
+      allow write: if false;
     }
 
     // Aile Takibi (docs/plan/AILE_TAKIBI_SOZLESME.md). Belge id'si = sha256(token) küçük hex;
