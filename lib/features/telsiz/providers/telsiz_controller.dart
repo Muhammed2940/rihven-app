@@ -11,6 +11,7 @@ import '../../../common/services/telsiz_foreground_service.dart';
 import '../../../common/services/telsiz_status_service.dart';
 import '../../../common/services/telsiz_token_provider.dart';
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/utils/global_snackbar.dart';
 import '../../auth/models/user_model.dart';
 import '../models/telsiz_broadcast.dart';
 import '../telsiz_config.dart';
@@ -28,18 +29,29 @@ enum TelsizPhase {
   error,
 }
 
-/// Telsiz oturumu (tek yönlü canlı ses). Ekran kapansa da yaşaması için
+/// Telsiz oturumu (canlı ses). Ekran kapansa da yaşaması için
 /// uygulama genelinde tek örnek; ekran [ListenableBuilder] ile dinler.
 ///
-/// - Rehber: mikrofonu yayınlar, Firestore `telsiz` belgesini canlı tutar.
-/// - Misafir: yalnız abone olur, hiçbir track yayınlamaz.
+/// - Rehber: mikrofonu yayınlar, Firestore `telsiz` belgesini canlı tutar,
+///   söz isteyen misafirlerden birine söz verir (`speaker_uid`).
+/// - Misafir: dinler; "Söz İste" der, rehber izin verirse bas-konuş ile
+///   mikrofonu açar (basılıyken gelen ses kısılır, yankı olmasın).
 class TelsizController extends ChangeNotifier {
   TelsizController._();
   static final TelsizController instance = TelsizController._();
 
   static const Duration _heartbeatEvery = Duration(seconds: 60);
-  /// Odadaki yayıncı: ses track'i yayınlayan katılımcı (yalnız rehber yayınlar).
-  static bool _isPublisher(lk.RemoteParticipant p) => p.audioTrackPublications.isNotEmpty;
+
+  /// Odadaki rehber: kimliği yayın belgesindeki `guide_id`. Eski belgede yoksa
+  /// ses yayınlayan ilk katılımcı sayılır.
+  bool _isGuide(lk.RemoteParticipant p) {
+    final g = _guideIdentity;
+    if (g != null && g.isNotEmpty) return p.identity == g;
+    return p.audioTrackPublications.isNotEmpty;
+  }
+
+  /// Mikrofonu açık (sessize alınmamış ses track'i olan) katılımcı.
+  static bool _isSpeaking(lk.RemoteParticipant p) => p.audioTrackPublications.any((t) => !t.muted);
 
   TelsizMode mode = TelsizMode.none;
   TelsizPhase phase = TelsizPhase.idle;
@@ -55,7 +67,24 @@ class TelsizController extends ChangeNotifier {
   bool micEnabled = true;
   int listenerCount = 0;
   bool guidePresent = false;
-  double level = 0;
+
+  /// Rehberin söz verdiği misafir (boş: kimse).
+  String speakerUid = '';
+  String speakerName = '';
+
+  /// Şu an mikrofonu açık olan misafirlerin adları (rehber hariç).
+  List<String> guestTalkers = const [];
+
+  /// Misafir: söz isteği bekliyor mu, şu an konuşuyor mu.
+  bool talkRequested = false;
+  bool talking = false;
+
+  /// Ses seviyesi (0..1) ve geçen süre. Sık değiştikleri için ayrı notifier:
+  /// yalnız gösterge/süre yeniden çizilir; ekranın tamamı ve controller'ı
+  /// dinleyen servisler (Kur'an, sesli rehber) saniyede 4 kez uyanmaz.
+  final ValueNotifier<double> levelNotifier = ValueNotifier(0);
+  final ValueNotifier<Duration> elapsedNotifier = ValueNotifier(Duration.zero);
+  double get level => levelNotifier.value;
 
   /// Misafir dinleme sesi (WebRTC kazancı, 1.0 = normal).
   double volume = 1.0;
@@ -66,6 +95,8 @@ class TelsizController extends ChangeNotifier {
   Timer? _ticker;
   Timer? _reconnectTimer;
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _docSub;
+  StreamSubscription<bool>? _requestSub;
+  String? _guideIdentity;
   bool _wantConnected = false;
   bool _busy = false;
   int _retries = 0;
@@ -80,6 +111,9 @@ class TelsizController extends ChangeNotifier {
   bool get isGuideLive => mode == TelsizMode.guide && isActive;
   String? get broadcastId => (agencyId != null && tripId != null) ? TelsizBroadcast.docId(agencyId!, tripId!) : null;
   Duration get elapsed => startedAt == null ? Duration.zero : DateTime.now().difference(startedAt!);
+
+  /// Misafir: rehber bu kullanıcıya söz verdi mi.
+  bool get canTalk => mode == TelsizMode.listener && speakerUid.isNotEmpty && speakerUid == _identity;
 
   // ---------------------------------------------------------------- Rehber
 
@@ -134,6 +168,12 @@ class TelsizController extends ChangeNotifier {
         guideId: user.id,
         guideName: _displayName!,
       );
+      final bid = broadcastId!;
+      unawaited(TelsizStatusService.instance.clearRequests(bid).catchError((Object e) {
+        debugPrint('Telsiz eski istekler silinemedi: $e');
+      }));
+      speakerUid = speakerName = '';
+      _watchBroadcastDoc(bid);
       startedAt = DateTime.now();
       phase = TelsizPhase.live;
       _heartbeat = Timer.periodic(_heartbeatEvery, (_) => _sendHeartbeat());
@@ -204,6 +244,11 @@ class TelsizController extends ChangeNotifier {
     _identity = user.id;
     _displayName = user.userName.isNotEmpty ? user.userName : l10n.telsizGuest;
     _roomName = broadcast.room;
+    _guideIdentity = broadcast.guideId;
+    speakerUid = broadcast.speakerUid;
+    speakerName = broadcast.speakerName;
+    talkRequested = false;
+    talking = false;
     notifyListeners();
     try {
       await _requestSidePermissions();
@@ -218,6 +263,11 @@ class TelsizController extends ChangeNotifier {
       startedAt = DateTime.now();
       phase = TelsizPhase.live;
       _watchBroadcastDoc(broadcast.id);
+      _requestSub = TelsizStatusService.instance.watchMyRequest(broadcast.id, user.id).listen((v) {
+        if (v == talkRequested) return;
+        talkRequested = v;
+        notifyListeners();
+      }, onError: (Object e) => debugPrint('Telsiz söz isteği dinleme: $e'));
       _startTicker();
       _busy = false;
       notifyListeners();
@@ -256,12 +306,154 @@ class TelsizController extends ChangeNotifier {
     _docSub?.cancel();
     _docSub = FirebaseFirestore.instance.collection('telsiz').doc(id).snapshots().listen((snap) {
       if (!snap.exists) {
+        debugPrint('TELSIZ belge yok id=$id');
         _endedByGuide();
         return;
       }
       final b = TelsizBroadcast.fromFirestore(snap);
-      if (!b.live) _endedByGuide();
+      if (!b.live) {
+        debugPrint('TELSIZ belge live=false (rehber bitirdi) id=$id');
+        _endedByGuide();
+        return;
+      }
+      _onSpeakerChanged(b.speakerUid, b.speakerName);
     }, onError: (Object e) => debugPrint('Telsiz belge dinleme: $e'));
+  }
+
+  void _onSpeakerChanged(String uid, String name) {
+    if (uid == speakerUid && name == speakerName) return;
+    final wasMine = canTalk;
+    speakerUid = uid;
+    speakerName = name;
+    if (mode == TelsizMode.listener) {
+      if (!wasMine && canTalk) {
+        GlobalSnackbar.showSuccess(l10n.telsizTalkGranted);
+      } else if (wasMine && !canTalk) {
+        if (talking) stopTalking();
+        GlobalSnackbar.showInfo(l10n.telsizTalkRevoked);
+      }
+    }
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- Söz isteme
+
+  /// Misafir: rehberden söz ister. Mikrofon iznini baştan alır ki
+  /// söz verildiğinde bas-konuş hemen çalışsın.
+  Future<bool> requestTalk() async {
+    final bid = broadcastId, uid = _identity;
+    if (mode != TelsizMode.listener || !isActive || bid == null || uid == null) return false;
+    final mic = await Permission.microphone.request();
+    if (!mic.isGranted) {
+      GlobalSnackbar.showError(mic.isPermanentlyDenied ? l10n.telsizMicPermanentlyDenied : l10n.telsizMicRequired);
+      if (mic.isPermanentlyDenied) await openAppSettings();
+      return false;
+    }
+    talkRequested = true;
+    notifyListeners();
+    try {
+      await TelsizStatusService.instance.requestTalk(bid, uid, _displayName ?? l10n.telsizGuest);
+      return true;
+    } catch (e) {
+      debugPrint('Telsiz söz isteği: $e');
+      talkRequested = false;
+      notifyListeners();
+      GlobalSnackbar.showError(l10n.telsizTalkRequestFailed);
+      return false;
+    }
+  }
+
+  /// Misafir: bekleyen isteğini geri çeker.
+  Future<void> cancelTalkRequest() async {
+    final bid = broadcastId, uid = _identity;
+    if (bid == null || uid == null) return;
+    talkRequested = false;
+    notifyListeners();
+    try {
+      await TelsizStatusService.instance.deleteRequest(bid, uid);
+    } catch (e) {
+      debugPrint('Telsiz söz isteği iptal: $e');
+    }
+  }
+
+  /// Misafir: sözü rehbere geri verir.
+  Future<void> releaseTalk() async {
+    final bid = broadcastId;
+    if (!canTalk || bid == null) return;
+    await stopTalking();
+    try {
+      await TelsizStatusService.instance.clearSpeaker(bid);
+    } catch (e) {
+      debugPrint('Telsiz söz bırakma: $e');
+    }
+  }
+
+  /// Misafir: bas-konuş butonuna basıldı.
+  Future<void> startTalking() async {
+    final p = _room?.localParticipant;
+    if (!canTalk || talking || p == null || phase != TelsizPhase.live) return;
+    talking = true;
+    notifyListeners();
+    // Yankı olmasın: konuşurken gelen sesi kıs (telsizdeki gibi sırayla konuşma).
+    await _applyVolume();
+    try {
+      await p.setMicrophoneEnabled(true);
+      // Buton, mikrofon açılırken bırakıldıysa hemen kapat.
+      if (!talking) await p.setMicrophoneEnabled(false);
+    } catch (e) {
+      debugPrint('Telsiz mikrofon açılamadı: $e');
+      talking = false;
+      notifyListeners();
+      await _applyVolume();
+      GlobalSnackbar.showError(l10n.telsizConnectFailed);
+    }
+  }
+
+  /// Misafir: bas-konuş butonu bırakıldı.
+  Future<void> stopTalking() async {
+    if (!talking) return;
+    talking = false;
+    notifyListeners();
+    try {
+      await _room?.localParticipant?.setMicrophoneEnabled(false);
+    } catch (e) {
+      debugPrint('Telsiz mikrofon kapatılamadı: $e');
+    }
+    await _applyVolume();
+  }
+
+  /// Rehber: söz verir (aynı anda tek misafir; öncekinin sözü kalkar).
+  Future<void> grantTalk(String uid, String name) async {
+    final bid = broadcastId;
+    if (mode != TelsizMode.guide || bid == null) return;
+    try {
+      await TelsizStatusService.instance.grantTalk(bid, uid, name);
+    } catch (e) {
+      debugPrint('Telsiz söz verme: $e');
+      GlobalSnackbar.showError(l10n.telsizStatusSaveDenied);
+    }
+  }
+
+  /// Rehber: isteği reddeder.
+  Future<void> rejectTalk(String uid) async {
+    final bid = broadcastId;
+    if (mode != TelsizMode.guide || bid == null) return;
+    try {
+      await TelsizStatusService.instance.deleteRequest(bid, uid);
+    } catch (e) {
+      debugPrint('Telsiz istek reddi: $e');
+    }
+  }
+
+  /// Rehber: verdiği sözü geri alır.
+  Future<void> revokeTalk() async {
+    final bid = broadcastId;
+    if (mode != TelsizMode.guide || bid == null) return;
+    try {
+      await TelsizStatusService.instance.clearSpeaker(bid);
+    } catch (e) {
+      debugPrint('Telsiz söz geri alma: $e');
+    }
   }
 
   Future<void> _endedByGuide() async {
@@ -274,12 +466,14 @@ class TelsizController extends ChangeNotifier {
   Future<void> _applyVolume() async {
     final room = _room;
     if (room == null) return;
+    // Misafir konuşurken gelen ses kısılır.
+    final v = talking ? 0.0 : volume;
     for (final p in room.remoteParticipants.values) {
       for (final pub in p.audioTrackPublications) {
         final t = pub.track;
         if (t == null) continue;
         try {
-          await rtc.Helper.setVolume(volume, t.mediaStreamTrack);
+          await rtc.Helper.setVolume(v, t.mediaStreamTrack);
         } catch (e) {
           debugPrint('Telsiz ses seviyesi: $e');
         }
@@ -330,7 +524,8 @@ class TelsizController extends ChangeNotifier {
     final details = await provider.fetch(
       roomName: _roomName!,
       identity: _identity!,
-      canPublish: mode == TelsizMode.guide,
+      // Misafir de mikrofon yayınlayabilir; açması rehberin söz vermesine bağlı.
+      canPublish: true,
       name: _displayName!,
     );
     final room = lk.Room(
@@ -357,11 +552,17 @@ class TelsizController extends ChangeNotifier {
         _syncParticipants();
         _applyVolume();
       })
-      ..on<lk.TrackUnsubscribedEvent>((_) => _syncParticipants());
+      ..on<lk.TrackUnsubscribedEvent>((_) => _syncParticipants())
+      ..on<lk.TrackPublishedEvent>((_) => _syncParticipants())
+      ..on<lk.TrackUnpublishedEvent>((_) => _syncParticipants())
+      ..on<lk.TrackMutedEvent>((_) => _syncParticipants())
+      ..on<lk.TrackUnmutedEvent>((_) => _syncParticipants());
 
     _room = room;
     _events = events;
+    debugPrint('TELSIZ connect: mode=$mode room=$_roomName identity=$_identity');
     await room.connect(details.serverUrl, details.token);
+    debugPrint('TELSIZ connected: remotes=${room.remoteParticipants.length}');
     _retries = 0;
     _syncParticipants();
   }
@@ -370,13 +571,25 @@ class TelsizController extends ChangeNotifier {
     final room = _room;
     if (room == null) return;
     final remotes = room.remoteParticipants.values;
-    // Rehber tarafında tüm uzak katılımcılar dinleyicidir.
-    listenerCount = remotes.where((p) => !_isPublisher(p)).length;
-    guidePresent = remotes.any(_isPublisher);
+    final guide = mode == TelsizMode.guide;
+    // Rehber tarafında tüm uzak katılımcılar dinleyicidir (konuşan misafir dahil).
+    final count = guide ? remotes.length : remotes.where((p) => !_isGuide(p)).length;
+    final present = guide || remotes.any(_isGuide);
+    final talkers = [
+      for (final p in remotes)
+        if ((guide || !_isGuide(p)) && _isSpeaking(p)) p.name.isNotEmpty ? p.name : l10n.telsizGuest,
+    ];
+    if (count == listenerCount && present == guidePresent && listEquals(talkers, guestTalkers)) return;
+    listenerCount = count;
+    guidePresent = present;
+    guestTalkers = talkers;
     notifyListeners();
   }
 
   void _onDisconnected(lk.DisconnectReason? reason) {
+    // Teşhis: logcat'te `TELSIZ` ile aranır (release'te de yazılır).
+    debugPrint('TELSIZ disconnect: mode=$mode reason=$reason want=$_wantConnected '
+        'room=$_roomName identity=$_identity');
     if (!_wantConnected) return;
     if (reason == lk.DisconnectReason.clientInitiated) return;
     // Rehber başka cihazdan aynı kimlikle girdiyse yeniden bağlanma.
@@ -423,15 +636,22 @@ class TelsizController extends ChangeNotifier {
       if (room != null) {
         if (mode == TelsizMode.guide) {
           l = micEnabled ? (room.localParticipant?.audioLevel ?? 0) : 0;
+        } else if (talking) {
+          l = room.localParticipant?.audioLevel ?? 0;
         } else {
           for (final p in room.remoteParticipants.values) {
-            if (_isPublisher(p) && p.audioLevel > l) l = p.audioLevel;
+            if (p.audioLevel > l) l = p.audioLevel;
           }
         }
       }
       // Yumuşatma: ani düşüşleri yavaşlat.
-      level = l > level ? l : level * 0.7 + l * 0.3;
-      notifyListeners();
+      final prev = levelNotifier.value;
+      var next = l > prev ? l : prev * 0.7 + l * 0.3;
+      if (next < 0.005) next = 0;
+      // Fark gözle görülmeyecek kadar küçükse yeniden çizdirme.
+      if ((next - prev).abs() > 0.01 || (next == 0 && prev != 0)) levelNotifier.value = next;
+      final e = elapsed;
+      if (e.inSeconds != elapsedNotifier.value.inSeconds) elapsedNotifier.value = e;
     });
   }
 
@@ -452,6 +672,8 @@ class TelsizController extends ChangeNotifier {
   }
 
   Future<void> _teardown({required bool endFirestore, bool keepMode = false}) async {
+    debugPrint('TELSIZ teardown: mode=$mode endFirestore=$endFirestore keepMode=$keepMode '
+        '${StackTrace.current.toString().split('\n').take(6).join(' | ')}');
     _wantConnected = false;
     _heartbeat?.cancel();
     _ticker?.cancel();
@@ -459,7 +681,19 @@ class TelsizController extends ChangeNotifier {
     _heartbeat = _ticker = _reconnectTimer = null;
     await _docSub?.cancel();
     _docSub = null;
+    await _requestSub?.cancel();
+    _requestSub = null;
     final a = agencyId, t = tripId;
+    final bid = broadcastId, me = _identity;
+    if (mode == TelsizMode.listener && bid != null && me != null) {
+      // Ayrılan misafirin bekleyen isteği ve sözü kalmasın (en iyi çaba).
+      if (talkRequested) {
+        unawaited(TelsizStatusService.instance.deleteRequest(bid, me).catchError((Object _) {}));
+      }
+      if (speakerUid == me) {
+        unawaited(TelsizStatusService.instance.clearSpeaker(bid).catchError((Object _) {}));
+      }
+    }
     if (endFirestore && mode == TelsizMode.guide && a != null && t != null) {
       try {
         await TelsizStatusService.instance.end(a, t);
@@ -469,9 +703,15 @@ class TelsizController extends ChangeNotifier {
     }
     await _disposeRoom();
     await TelsizForegroundService.stop();
-    level = 0;
+    levelNotifier.value = 0;
+    elapsedNotifier.value = Duration.zero;
     listenerCount = 0;
     guidePresent = false;
+    guestTalkers = const [];
+    speakerUid = speakerName = '';
+    talkRequested = false;
+    talking = false;
+    _guideIdentity = null;
     startedAt = null;
     if (!keepMode) {
       mode = TelsizMode.none;

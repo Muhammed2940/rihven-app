@@ -8438,6 +8438,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizBroadcastGroup => 'Yayın yapılacak grup';
 
   @override
+  String get telsizCancelRequest => 'İsteği Geri Al';
+
+  @override
   String get telsizCheckInternet => 'İnternet bağlantınızı kontrol edin.';
 
   @override
@@ -8474,6 +8477,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizEnded => 'Yayın sona erdi';
 
   @override
+  String get telsizGrant => 'İzin Ver';
+
+  @override
   String get telsizGuest => 'Misafir';
 
   @override
@@ -8492,6 +8498,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizGuideVoice => 'Rehberin sesi';
+
+  @override
+  String get telsizHoldToTalk => 'Basılı tutun ve konuşun';
+
+  @override
+  String telsizIsTalking(String name) {
+    return '$name konuşuyor';
+  }
 
   @override
   String get telsizListen => 'Dinle';
@@ -8543,6 +8557,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizNoPermission => 'Telsiz için yetkiniz yok.';
 
   @override
+  String get telsizNoTalkRequests => 'Şu an söz isteyen yok.';
+
+  @override
   String get telsizNotConfiguredBody =>
       'Canlı ses sunucusu bilgileri henüz girilmedi. Lütfen teknik destek ile iletişime geçin.';
 
@@ -8589,9 +8606,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizReconnecting => 'Bağlantı yeniden kuruluyor…';
 
   @override
+  String get telsizReject => 'Reddet';
+
+  @override
+  String get telsizReleaseTalk => 'Sözü Bırak';
+
+  @override
+  String get telsizRequestTalk => 'Söz İste';
+
+  @override
+  String get telsizRevoke => 'Sözü Al';
+
+  @override
   String telsizServerDenied(int code) {
     return 'Telsiz sunucusundan izin alınamadı ($code).';
   }
+
+  @override
+  String get telsizSpeakerLabel => 'Söz verilen';
+
+  @override
+  String get telsizSpeakerSilent => 'Mikrofonu kapalı';
+
+  @override
+  String get telsizSpeakerTalking => 'Konuşuyor';
 
   @override
   String get telsizStartBroadcast => 'Yayını Başlat';
@@ -8604,6 +8642,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizStop => 'Durdur';
+
+  @override
+  String get telsizTalkGranted =>
+      'Rehber size söz verdi. Konuşmak için butona basılı tutun.';
+
+  @override
+  String get telsizTalkGuideHint =>
+      'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.';
+
+  @override
+  String get telsizTalkRequestFailed => 'Söz isteği gönderilemedi.';
+
+  @override
+  String get telsizTalkRequests => 'Söz İstekleri';
+
+  @override
+  String get telsizTalkRevoked => 'Söz hakkınız sona erdi.';
+
+  @override
+  String get telsizTalkingNow => 'Konuşuyorsunuz…';
 
   @override
   String get telsizTitle => 'Telsiz';
@@ -8623,6 +8681,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get telsizVolumeKeysHint =>
       'Telefonunuzun ses tuşlarını da kullanabilirsiniz.';
+
+  @override
+  String get telsizWaitingApproval => 'Rehberin onayı bekleniyor…';
 
   @override
   String get telsizWaitingGuide => 'Bağlandı, rehberin sesi bekleniyor…';

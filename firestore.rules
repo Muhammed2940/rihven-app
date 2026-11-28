@@ -269,9 +269,31 @@ service cloud.firestore {
       allow read: if isGlobal() || myAgency(resource.data);
       allow create: if sameAgency(request.resource.data)
                     && id == request.resource.data.agency_id + '_' + request.resource.data.trip_id;
-      allow update: if sameAgency(resource.data) && sameAgency(request.resource.data)
-                    && id == request.resource.data.agency_id + '_' + request.resource.data.trip_id;
+      allow update: if (sameAgency(resource.data) && sameAgency(request.resource.data)
+                        && id == request.resource.data.agency_id + '_' + request.resource.data.trip_id)
+                    // Söz verilen misafir yalnız kendi sözünü bırakabilir (speaker_uid → '').
+                    || (myAgency(resource.data)
+                        && resource.data.get('speaker_uid', '') == request.auth.uid
+                        && changed().hasOnly(['speaker_uid', 'speaker_name'])
+                        && request.resource.data.speaker_uid == ''
+                        && request.resource.data.get('speaker_name', '') == '');
       allow delete: if sameAgency(resource.data);
+
+      // Söz istekleri: telsiz/{id}/talk_requests/{uid}. Misafir yalnız kendi adına,
+      // yayın canlıyken ve aynı acentedeyse ister/geri çeker; rehber (yönetici) okur ve siler.
+      // Söz vermek üst belgedeki speaker_uid ile olur (yalnız yönetici yazar).
+      match /talk_requests/{uid} {
+        function bcast() { return get(/databases/$(database)/documents/telsiz/$(id)).data; }
+        allow read: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast());
+        allow create: if signedIn() && request.auth.uid == uid
+                      && myAgency(bcast()) && bcast().live == true
+                      && request.resource.data.keys().hasOnly(['uid', 'name', 'requested_at'])
+                      && request.resource.data.uid == uid
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() <= 80
+                      && request.resource.data.requested_at == request.time;
+        allow delete: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast());
+      }
     }
 
     // Anlaşmalı dükkanlar (shops). agency_id == 'all' ise tüm acentelere açıktır.

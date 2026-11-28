@@ -364,3 +364,72 @@ class TelsizHint extends StatelessWidget {
     );
   }
 }
+
+/// Bas-konuş butonu: basılı tutulduğu sürece [onStart]…[onStop].
+/// Parmak butondan kayıp bırakılsa da (iptal) [onStop] çağrılır.
+class TelsizTalkButton extends StatelessWidget {
+  final bool talking;
+  final String label;
+  final VoidCallback onStart;
+  final VoidCallback onStop;
+  final double size;
+
+  const TelsizTalkButton({
+    super.key,
+    required this.talking,
+    required this.label,
+    required this.onStart,
+    required this.onStop,
+    this.size = 132,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Listener(
+          onPointerDown: (_) => onStart(),
+          onPointerUp: (_) => onStop(),
+          onPointerCancel: (_) => onStop(),
+          child: AnimatedScale(
+            scale: talking ? 1.08 : 1,
+            duration: const Duration(milliseconds: 120),
+            child: Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: talking
+                    ? const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFFEF5350), Color(0xFFC62828)],
+                      )
+                    : AppColors.primaryGradient,
+                boxShadow: [
+                  BoxShadow(
+                    color: (talking ? AppColors.error : AppColors.primary).withValues(alpha: talking ? 0.5 : 0.3),
+                    blurRadius: talking ? 28 : 16,
+                    spreadRadius: talking ? 4 : 0,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Icon(Icons.mic_rounded, color: Colors.white, size: size * 0.42),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            color: talking ? AppColors.error : AppColors.text,
+          ),
+        ),
+      ],
+    );
+  }
+}

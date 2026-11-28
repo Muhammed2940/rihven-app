@@ -4855,6 +4855,7 @@
   "simWhatToDo": "Ne yapılır?",
   "telsizAllAgency": "Tüm acente",
   "telsizBroadcastGroup": "Yayın yapılacak grup",
+  "telsizCancelRequest": "İsteği Geri Al",
   "telsizCheckInternet": "İnternet bağlantınızı kontrol edin.",
   "telsizConnectFailed": "Bağlantı kurulamadı. Lütfen tekrar deneyin.",
   "telsizConnecting": "Bağlanıyor…",
@@ -4866,12 +4867,22 @@
   "telsizEndBroadcastConfirm": "Canlı yayın sona erecek. Emin misiniz?",
   "telsizEndBroadcastTitle": "Yayını bitir",
   "telsizEnded": "Yayın sona erdi",
+  "telsizGrant": "İzin Ver",
   "telsizGuest": "Misafir",
   "telsizGuide": "Rehber",
   "telsizGuideHint": "Ekranı kapatsanız da yayın sürer. Yayını bitirmeyi unutmayın; misafirleriniz yalnızca dinler, konuşamaz.",
   "telsizGuideNotLive": "Rehberiniz şu an yayında değil",
   "telsizGuideNotLiveBody": "Rehberiniz telsiz yayını başlattığında burada görünecek. Gezilerde ve kalabalık alanlarda rehberinizi buradan canlı dinleyebilirsiniz.",
   "telsizGuideVoice": "Rehberin sesi",
+  "telsizHoldToTalk": "Basılı tutun ve konuşun",
+  "telsizIsTalking": "{name} konuşuyor",
+  "@telsizIsTalking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "telsizListen": "Dinle",
   "telsizListenerHint": "Kulaklık takmanız önerilir. Ekran kapalıyken de dinlemeye devam edebilirsiniz.",
   "telsizListeners": "Dinleyici",
@@ -4887,6 +4898,7 @@
   "telsizNoAgencyHint": "Telsiz, acentenize bağlı hesaplarda kullanılabilir.",
   "telsizNoInternet": "İnternet bağlantısı yok veya sunucuya ulaşılamıyor.",
   "telsizNoPermission": "Telsiz için yetkiniz yok.",
+  "telsizNoTalkRequests": "Şu an söz isteyen yok.",
   "telsizNotConfiguredBody": "Canlı ses sunucusu bilgileri henüz girilmedi. Lütfen teknik destek ile iletişime geçin.",
   "telsizNotConfiguredError": "Telsiz yapılandırılmadı.",
   "telsizNotConfiguredTitle": "Telsiz yapılandırılmadı",
@@ -4908,6 +4920,10 @@
   "telsizOnAir": "Yayındasınız",
   "telsizOnAirMuted": "Yayında – mikrofon kapalı",
   "telsizReconnecting": "Bağlantı yeniden kuruluyor…",
+  "telsizReject": "Reddet",
+  "telsizReleaseTalk": "Sözü Bırak",
+  "telsizRequestTalk": "Söz İste",
+  "telsizRevoke": "Sözü Al",
   "telsizServerDenied": "Telsiz sunucusundan izin alınamadı ({code}).",
   "@telsizServerDenied": {
     "placeholders": {
@@ -4916,15 +4932,25 @@
       }
     }
   },
+  "telsizSpeakerLabel": "Söz verilen",
+  "telsizSpeakerSilent": "Mikrofonu kapalı",
+  "telsizSpeakerTalking": "Konuşuyor",
   "telsizStartBroadcast": "Yayını Başlat",
   "telsizStatusError": "Yayın bilgisi alınamadı.",
   "telsizStatusSaveDenied": "Yayın durumu kaydedilemedi: yetki yok.",
   "telsizStop": "Durdur",
+  "telsizTalkGranted": "Rehber size söz verdi. Konuşmak için butona basılı tutun.",
+  "telsizTalkGuideHint": "Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.",
+  "telsizTalkRequestFailed": "Söz isteği gönderilemedi.",
+  "telsizTalkRequests": "Söz İstekleri",
+  "telsizTalkRevoked": "Söz hakkınız sona erdi.",
+  "telsizTalkingNow": "Konuşuyorsunuz…",
   "telsizTitle": "Telsiz",
   "telsizToAllAgency": "Tüm acenteye yayın",
   "telsizToYourTrip": "Seferinize yayın",
   "telsizTrip": "Sefer",
   "telsizUnmute": "Sesi Aç",
   "telsizVolumeKeysHint": "Telefonunuzun ses tuşlarını da kullanabilirsiniz.",
+  "telsizWaitingApproval": "Rehberin onayı bekleniyor…",
   "telsizWaitingGuide": "Bağlandı, rehberin sesi bekleniyor…"
 }

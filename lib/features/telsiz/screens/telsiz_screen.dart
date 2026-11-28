@@ -20,7 +20,8 @@ import '../providers/telsiz_controller.dart';
 import '../telsiz_config.dart';
 import '../widgets/telsiz_widgets.dart';
 
-/// Telsiz: rehberden misafirlere tek yönlü canlı ses (LiveKit).
+/// Telsiz: rehberden misafirlere canlı ses (LiveKit). Rehber izin verirse
+/// misafir de bas-konuş ile konuşabilir.
 /// Kullanıcı tipine göre rehber (yayın) ya da misafir (dinleme) görünümü.
 class TelsizScreen extends StatelessWidget {
   const TelsizScreen({super.key});
@@ -28,8 +29,12 @@ class TelsizScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AppStateProvider>().currentUser;
-    // Başka hesapla girildiyse eski oturumu kapat.
-    TelsizController.instance.resetForUser(user?.id);
+    // Başka hesapla girildiyse eski oturumu kapat. build sırasında değil,
+    // kare çizildikten sonra (aksi hâlde çizim ortasında notifyListeners).
+    final c = TelsizController.instance;
+    if (c.ownerUid != null && c.ownerUid != user?.id) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => c.resetForUser(user?.id));
+    }
 
     final l = context.l10n;
     Widget body;
@@ -212,9 +217,15 @@ class _GuideViewState extends State<_GuideView> {
         final reconnecting = _c.mode == TelsizMode.guide && _c.phase == TelsizPhase.reconnecting;
         final onAir = live && !busy;
         final l = context.l10n;
+        final err = _c.mode != TelsizMode.listener && _c.phase == TelsizPhase.error ? _c.errorMessage : null;
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
           children: [
+            // Yayın kendiliğinden düştüyse sebebi ekranda kalsın (snackbar kaçabiliyor).
+            if (err != null) ...[
+              _ErrorBanner(text: err, onClose: _c.clearEnded),
+              const SizedBox(height: 16),
+            ],
             TelsizCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,16 +302,23 @@ class _GuideViewState extends State<_GuideView> {
                       ),
                       Container(width: 1, height: 40, color: AppColors.divider),
                       Expanded(
-                        child: TelsizStat(
-                          icon: Icons.timer_outlined,
-                          label: l.telsizDuration,
-                          value: onAir ? formatTelsizDuration(_c.elapsed) : '00:00',
+                        child: ValueListenableBuilder<Duration>(
+                          valueListenable: _c.elapsedNotifier,
+                          builder: (context, elapsed, _) => TelsizStat(
+                            icon: Icons.timer_outlined,
+                            label: l.telsizDuration,
+                            value: onAir ? formatTelsizDuration(elapsed) : '00:00',
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 18),
-                  TelsizLevelMeter(level: onAir && _c.micEnabled ? _c.level : 0, label: l.telsizMicLevel),
+                  ValueListenableBuilder<double>(
+                    valueListenable: _c.levelNotifier,
+                    builder: (context, level, _) =>
+                        TelsizLevelMeter(level: onAir && _c.micEnabled ? level : 0, label: l.telsizMicLevel),
+                  ),
                   const SizedBox(height: 18),
                   SizedBox(
                     width: double.infinity,
@@ -321,8 +339,14 @@ class _GuideViewState extends State<_GuideView> {
                 ],
               ),
             ),
+            if (onAir && _c.broadcastId != null) ...[
+              const SizedBox(height: 16),
+              _TalkRequestsCard(key: ValueKey(_c.broadcastId), broadcastId: _c.broadcastId!, controller: _c),
+            ],
             const SizedBox(height: 16),
             TelsizHint(icon: Icons.info_outline_rounded, text: l.telsizGuideHint),
+            const SizedBox(height: 10),
+            TelsizHint(icon: Icons.front_hand_outlined, text: l.telsizTalkGuideHint),
           ],
         );
       },
@@ -473,6 +497,34 @@ class _NotLive extends StatelessWidget {
   }
 }
 
+class _ErrorBanner extends StatelessWidget {
+  final String text;
+  final VoidCallback onClose;
+  const _ErrorBanner({required this.text, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: AppColors.error.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.error_outline_rounded, color: AppColors.error),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.text)),
+          ),
+          IconButton(onPressed: onClose, icon: const Icon(Icons.close, size: 20)),
+        ],
+      ),
+    );
+  }
+}
+
 class _EndedBanner extends StatelessWidget {
   final VoidCallback onClose;
   const _EndedBanner({required this.onClose});
@@ -593,7 +645,10 @@ class _BroadcastCard extends StatelessWidget {
           TelsizStatusChip(text: status, color: statusColor, pulsing: listening && c.phase == TelsizPhase.live),
           if (listening) ...[
             const SizedBox(height: 18),
-            TelsizLevelMeter(level: c.level, label: l.telsizGuideVoice),
+            ValueListenableBuilder<double>(
+              valueListenable: c.levelNotifier,
+              builder: (context, level, _) => TelsizLevelMeter(level: level, label: l.telsizGuideVoice),
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -613,7 +668,214 @@ class _BroadcastCard extends StatelessWidget {
               ],
             ),
             Text(l.telsizVolumeKeysHint, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+            if (c.phase == TelsizPhase.live) ...[
+              const SizedBox(height: 18),
+              const Divider(height: 1, color: AppColors.divider),
+              const SizedBox(height: 18),
+              _GuestTalkSection(controller: c),
+            ],
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Misafir: Söz İste → (rehber onayı) → Bas-Konuş.
+class _GuestTalkSection extends StatelessWidget {
+  final TelsizController controller;
+  const _GuestTalkSection({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final l = context.l10n;
+    final others = c.talking ? const <String>[] : c.guestTalkers;
+    return Column(
+      children: [
+        if (others.isNotEmpty) ...[
+          TelsizStatusChip(text: l.telsizIsTalking(others.join(', ')), color: AppColors.accent, pulsing: true),
+          const SizedBox(height: 14),
+        ],
+        if (c.canTalk) ...[
+          TelsizTalkButton(
+            talking: c.talking,
+            label: c.talking ? l.telsizTalkingNow : l.telsizHoldToTalk,
+            onStart: c.startTalking,
+            onStop: c.stopTalking,
+          ),
+          if (c.talking) ...[
+            const SizedBox(height: 12),
+            ValueListenableBuilder<double>(
+              valueListenable: c.levelNotifier,
+              builder: (context, level, _) => TelsizLevelMeter(level: level, label: l.telsizMicLevel),
+            ),
+          ],
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: c.talking ? null : c.releaseTalk,
+            icon: const Icon(Icons.pan_tool_alt_outlined, size: 18),
+            label: Text(l.telsizReleaseTalk),
+            style: TextButton.styleFrom(foregroundColor: AppColors.textMuted),
+          ),
+        ] else if (c.talkRequested) ...[
+          TelsizStatusChip(text: l.telsizWaitingApproval, color: AppColors.warning, pulsing: true),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: c.cancelTalkRequest,
+              icon: const Icon(Icons.close_rounded),
+              label: Text(l.telsizCancelRequest),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.textMuted,
+                side: const BorderSide(color: AppColors.divider),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+            ),
+          ),
+        ] else
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: c.requestTalk,
+              icon: const Icon(Icons.front_hand_rounded),
+              label: Text(l.telsizRequestTalk),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.accent,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Rehber: söz verilen misafir ve bekleyen söz istekleri.
+class _TalkRequestsCard extends StatefulWidget {
+  final String broadcastId;
+  final TelsizController controller;
+  const _TalkRequestsCard({super.key, required this.broadcastId, required this.controller});
+
+  @override
+  State<_TalkRequestsCard> createState() => _TalkRequestsCardState();
+}
+
+class _TalkRequestsCardState extends State<_TalkRequestsCard> {
+  late final Stream<List<TelsizTalkRequest>> _stream =
+      TelsizStatusService.instance.watchRequests(widget.broadcastId);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final l = context.l10n;
+    return TelsizCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.front_hand_rounded, color: AppColors.accent),
+              const SizedBox(width: 8),
+              Text(l.telsizTalkRequests, style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.text)),
+            ],
+          ),
+          if (c.speakerUid.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    c.guestTalkers.isNotEmpty ? Icons.mic_rounded : Icons.mic_off_rounded,
+                    color: c.guestTalkers.isNotEmpty ? AppColors.error : AppColors.textMuted,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${l.telsizSpeakerLabel}: ${c.speakerName}',
+                          style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.text),
+                        ),
+                        Text(
+                          c.guestTalkers.isNotEmpty ? l.telsizSpeakerTalking : l.telsizSpeakerSilent,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: c.guestTalkers.isNotEmpty ? AppColors.error : AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: c.revokeTalk,
+                    child: Text(l.telsizRevoke, style: const TextStyle(color: AppColors.error)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          StreamBuilder<List<TelsizTalkRequest>>(
+            stream: _stream,
+            builder: (context, snap) {
+              final list = snap.data ?? const <TelsizTalkRequest>[];
+              if (list.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(l.telsizNoTalkRequests, style: const TextStyle(color: AppColors.textMuted)),
+                );
+              }
+              return Column(
+                children: [
+                  for (final r in list)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: 18,
+                            backgroundColor: AppColors.primaryLight,
+                            child: Icon(Icons.person_rounded, color: AppColors.primary, size: 20),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              r.name.isNotEmpty ? r.name : l.telsizGuest,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.text),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: l.telsizReject,
+                            onPressed: () => c.rejectTalk(r.uid),
+                            icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
+                          ),
+                          FilledButton(
+                            onPressed: () => c.grantTalk(r.uid, r.name.isNotEmpty ? r.name : l.telsizGuest),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            child: Text(l.telsizGrant),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );

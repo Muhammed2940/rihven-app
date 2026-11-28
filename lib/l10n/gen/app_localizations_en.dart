@@ -8499,6 +8499,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizBroadcastGroup => 'Broadcast group';
 
   @override
+  String get telsizCancelRequest => 'Cancel Request';
+
+  @override
   String get telsizCheckInternet => 'Check your internet connection.';
 
   @override
@@ -8534,6 +8537,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizEnded => 'The broadcast has ended';
 
   @override
+  String get telsizGrant => 'Allow';
+
+  @override
   String get telsizGuest => 'Guest';
 
   @override
@@ -8552,6 +8558,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizGuideVoice => 'Guide\'s voice';
+
+  @override
+  String get telsizHoldToTalk => 'Hold to talk';
+
+  @override
+  String telsizIsTalking(String name) {
+    return '$name is speaking';
+  }
 
   @override
   String get telsizListen => 'Listen';
@@ -8604,6 +8618,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizNoPermission => 'You are not authorized to use the radio.';
 
   @override
+  String get telsizNoTalkRequests => 'No one is asking to speak right now.';
+
+  @override
   String get telsizNotConfiguredBody =>
       'Live audio server details have not been entered yet. Please contact technical support.';
 
@@ -8650,9 +8667,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizReconnecting => 'Reconnecting…';
 
   @override
+  String get telsizReject => 'Decline';
+
+  @override
+  String get telsizReleaseTalk => 'Give Up the Floor';
+
+  @override
+  String get telsizRequestTalk => 'Request to Speak';
+
+  @override
+  String get telsizRevoke => 'Take Back';
+
+  @override
   String telsizServerDenied(int code) {
     return 'Could not get authorization from the radio server ($code).';
   }
+
+  @override
+  String get telsizSpeakerLabel => 'Has the floor';
+
+  @override
+  String get telsizSpeakerSilent => 'Mic off';
+
+  @override
+  String get telsizSpeakerTalking => 'Speaking';
 
   @override
   String get telsizStartBroadcast => 'Start Broadcast';
@@ -8666,6 +8704,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizStop => 'Stop';
+
+  @override
+  String get telsizTalkGranted =>
+      'The guide gave you the floor. Hold the button to talk.';
+
+  @override
+  String get telsizTalkGuideHint =>
+      'Guests ask with \"Request to Speak\". The guest you allow can talk while holding the button; only one guest has the floor at a time.';
+
+  @override
+  String get telsizTalkRequestFailed => 'Could not send the request to speak.';
+
+  @override
+  String get telsizTalkRequests => 'Requests to Speak';
+
+  @override
+  String get telsizTalkRevoked => 'Your turn to speak has ended.';
+
+  @override
+  String get telsizTalkingNow => 'You are speaking…';
 
   @override
   String get telsizTitle => 'Radio';
@@ -8685,6 +8743,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get telsizVolumeKeysHint =>
       'You can also use your phone\'s volume buttons.';
+
+  @override
+  String get telsizWaitingApproval => 'Waiting for the guide\'s approval…';
 
   @override
   String get telsizWaitingGuide => 'Connected, waiting for the guide\'s voice…';

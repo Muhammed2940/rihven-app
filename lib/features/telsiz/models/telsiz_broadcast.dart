@@ -20,6 +20,10 @@ class TelsizBroadcast {
   final DateTime? startedAt;
   final DateTime? updatedAt;
 
+  /// Rehberin söz verdiği misafir (boş: kimseye söz verilmedi). Aynı anda tek kişi.
+  final String speakerUid;
+  final String speakerName;
+
   const TelsizBroadcast({
     required this.id,
     required this.agencyId,
@@ -30,6 +34,8 @@ class TelsizBroadcast {
     required this.live,
     this.startedAt,
     this.updatedAt,
+    this.speakerUid = '',
+    this.speakerName = '',
   });
 
   static String docId(String agencyId, String tripId) => '${agencyId}_$tripId';
@@ -60,6 +66,8 @@ class TelsizBroadcast {
       live: d['live'] == true,
       startedAt: ts(d['started_at']),
       updatedAt: ts(d['updated_at']),
+      speakerUid: d['speaker_uid'] as String? ?? '',
+      speakerName: d['speaker_name'] as String? ?? '',
     );
   }
 }

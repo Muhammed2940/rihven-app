@@ -25,7 +25,9 @@ class TelsizTokenException implements Exception {
 /// Token alımı bu arayüzün arkasında. Uygulama [TelsizConfig]'e göre seçilir:
 /// önce [EndpointTokenProvider], yoksa [LocalDevTokenProvider].
 abstract class TelsizTokenProvider {
-  /// [identity] kullanıcının uid'si, [canPublish] yalnız rehberde true.
+  /// [identity] kullanıcının uid'si. [canPublish]: rehber ve (söz verilirse konuşabilmesi
+  /// için) misafir true; yalnız mikrofon yayınlanabilir. Misafirin mikrofonu açması
+  /// uygulamada `telsiz/{id}.speaker_uid` ile sınırlanır.
   Future<TelsizConnectionDetails> fetch({
     required String roomName,
     required String identity,
@@ -113,6 +115,7 @@ class LocalDevTokenProvider implements TelsizTokenProvider {
           'roomJoin': true,
           'room': roomName,
           'canPublish': canPublish,
+          'canPublishSources': ['microphone'],
           'canSubscribe': true,
           'canPublishData': false,
         },

@@ -8570,6 +8570,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizBroadcastGroup => 'مجموعة البث';
 
   @override
+  String get telsizCancelRequest => 'إلغاء الطلب';
+
+  @override
   String get telsizCheckInternet => 'تحقق من اتصالك بالإنترنت.';
 
   @override
@@ -8603,6 +8606,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizEnded => 'انتهى البث';
 
   @override
+  String get telsizGrant => 'سماح';
+
+  @override
   String get telsizGuest => 'ضيف';
 
   @override
@@ -8621,6 +8627,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizGuideVoice => 'صوت المرشد';
+
+  @override
+  String get telsizHoldToTalk => 'اضغط مع الاستمرار للتحدث';
+
+  @override
+  String telsizIsTalking(String name) {
+    return '$name يتحدث';
+  }
 
   @override
   String get telsizListen => 'استمع';
@@ -8671,6 +8685,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizNoPermission => 'ليست لديك صلاحية لاستخدام اللاسلكي.';
 
   @override
+  String get telsizNoTalkRequests => 'لا يوجد من يطلب الكلام حاليًا.';
+
+  @override
   String get telsizNotConfiguredBody =>
       'لم يتم إدخال بيانات خادم الصوت المباشر بعد. يرجى التواصل مع الدعم الفني.';
 
@@ -8717,9 +8734,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizReconnecting => 'جارٍ إعادة الاتصال…';
 
   @override
+  String get telsizReject => 'رفض';
+
+  @override
+  String get telsizReleaseTalk => 'إنهاء الكلام';
+
+  @override
+  String get telsizRequestTalk => 'طلب الكلام';
+
+  @override
+  String get telsizRevoke => 'سحب الكلام';
+
+  @override
   String telsizServerDenied(int code) {
     return 'تعذّر الحصول على إذن من خادم اللاسلكي ($code).';
   }
+
+  @override
+  String get telsizSpeakerLabel => 'صاحب الكلمة';
+
+  @override
+  String get telsizSpeakerSilent => 'الميكروفون مغلق';
+
+  @override
+  String get telsizSpeakerTalking => 'يتحدث';
 
   @override
   String get telsizStartBroadcast => 'بدء البث';
@@ -8732,6 +8770,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizStop => 'إيقاف';
+
+  @override
+  String get telsizTalkGranted =>
+      'منحك المرشد الكلام. اضغط مع الاستمرار على الزر للتحدث.';
+
+  @override
+  String get telsizTalkGuideHint =>
+      'يطلب الضيوف الإذن عبر \"طلب الكلام\". يمكن للضيف المسموح له التحدث طالما يضغط على الزر؛ ضيف واحد فقط في كل مرة.';
+
+  @override
+  String get telsizTalkRequestFailed => 'تعذّر إرسال طلب الكلام.';
+
+  @override
+  String get telsizTalkRequests => 'طلبات الكلام';
+
+  @override
+  String get telsizTalkRevoked => 'انتهى دورك في الكلام.';
+
+  @override
+  String get telsizTalkingNow => 'أنت تتحدث…';
 
   @override
   String get telsizTitle => 'اللاسلكي';
@@ -8751,6 +8809,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get telsizVolumeKeysHint =>
       'يمكنك أيضًا استخدام أزرار الصوت في هاتفك.';
+
+  @override
+  String get telsizWaitingApproval => 'في انتظار موافقة المرشد…';
 
   @override
   String get telsizWaitingGuide => 'تم الاتصال، في انتظار صوت المرشد…';

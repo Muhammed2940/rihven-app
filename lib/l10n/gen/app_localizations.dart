@@ -15176,6 +15176,12 @@ abstract class AppLocalizations {
   /// **'Yayın yapılacak grup'**
   String get telsizBroadcastGroup;
 
+  /// No description provided for @telsizCancelRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteği Geri Al'**
+  String get telsizCancelRequest;
+
   /// No description provided for @telsizCheckInternet.
   ///
   /// In tr, this message translates to:
@@ -15242,6 +15248,12 @@ abstract class AppLocalizations {
   /// **'Yayın sona erdi'**
   String get telsizEnded;
 
+  /// No description provided for @telsizGrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin Ver'**
+  String get telsizGrant;
+
   /// No description provided for @telsizGuest.
   ///
   /// In tr, this message translates to:
@@ -15277,6 +15289,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Rehberin sesi'**
   String get telsizGuideVoice;
+
+  /// No description provided for @telsizHoldToTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Basılı tutun ve konuşun'**
+  String get telsizHoldToTalk;
+
+  /// No description provided for @telsizIsTalking.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} konuşuyor'**
+  String telsizIsTalking(String name);
 
   /// No description provided for @telsizListen.
   ///
@@ -15368,6 +15392,12 @@ abstract class AppLocalizations {
   /// **'Telsiz için yetkiniz yok.'**
   String get telsizNoPermission;
 
+  /// No description provided for @telsizNoTalkRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an söz isteyen yok.'**
+  String get telsizNoTalkRequests;
+
   /// No description provided for @telsizNotConfiguredBody.
   ///
   /// In tr, this message translates to:
@@ -15452,11 +15482,53 @@ abstract class AppLocalizations {
   /// **'Bağlantı yeniden kuruluyor…'**
   String get telsizReconnecting;
 
+  /// No description provided for @telsizReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get telsizReject;
+
+  /// No description provided for @telsizReleaseTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözü Bırak'**
+  String get telsizReleaseTalk;
+
+  /// No description provided for @telsizRequestTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz İste'**
+  String get telsizRequestTalk;
+
+  /// No description provided for @telsizRevoke.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözü Al'**
+  String get telsizRevoke;
+
   /// No description provided for @telsizServerDenied.
   ///
   /// In tr, this message translates to:
   /// **'Telsiz sunucusundan izin alınamadı ({code}).'**
   String telsizServerDenied(int code);
+
+  /// No description provided for @telsizSpeakerLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz verilen'**
+  String get telsizSpeakerLabel;
+
+  /// No description provided for @telsizSpeakerSilent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikrofonu kapalı'**
+  String get telsizSpeakerSilent;
+
+  /// No description provided for @telsizSpeakerTalking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşuyor'**
+  String get telsizSpeakerTalking;
 
   /// No description provided for @telsizStartBroadcast.
   ///
@@ -15481,6 +15553,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Durdur'**
   String get telsizStop;
+
+  /// No description provided for @telsizTalkGranted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber size söz verdi. Konuşmak için butona basılı tutun.'**
+  String get telsizTalkGranted;
+
+  /// No description provided for @telsizTalkGuideHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.'**
+  String get telsizTalkGuideHint;
+
+  /// No description provided for @telsizTalkRequestFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz isteği gönderilemedi.'**
+  String get telsizTalkRequestFailed;
+
+  /// No description provided for @telsizTalkRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz İstekleri'**
+  String get telsizTalkRequests;
+
+  /// No description provided for @telsizTalkRevoked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz hakkınız sona erdi.'**
+  String get telsizTalkRevoked;
+
+  /// No description provided for @telsizTalkingNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşuyorsunuz…'**
+  String get telsizTalkingNow;
 
   /// No description provided for @telsizTitle.
   ///
@@ -15517,6 +15625,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Telefonunuzun ses tuşlarını da kullanabilirsiniz.'**
   String get telsizVolumeKeysHint;
+
+  /// No description provided for @telsizWaitingApproval.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberin onayı bekleniyor…'**
+  String get telsizWaitingApproval;
 
   /// No description provided for @telsizWaitingGuide.
   ///
