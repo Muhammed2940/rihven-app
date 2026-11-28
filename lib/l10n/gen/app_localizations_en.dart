@@ -8563,6 +8563,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telsizHoldToTalk => 'Hold to talk';
 
   @override
+  String get telsizHotspotFailed =>
+      'Could not start the hotspot. Please try again.';
+
+  @override
+  String get telsizHotspotHint =>
+      'Use when there is no internet. Your phone opens a Wi-Fi network only for the radio (no internet sharing). Guests scan the QR code to join.';
+
+  @override
+  String get telsizHotspotIncompatible =>
+      'Could not start the hotspot: the phone\'s own hotspot or Wi-Fi sharing may be on. Turn it off and try again.';
+
+  @override
+  String get telsizHotspotLocationOff =>
+      'Turn on the phone\'s location for the hotspot.';
+
+  @override
+  String get telsizHotspotNetwork => 'Network';
+
+  @override
+  String get telsizHotspotPassword => 'Password';
+
+  @override
+  String get telsizHotspotPermission =>
+      'The \"Nearby devices\" permission (location on older Android) is required for the hotspot.';
+
+  @override
+  String get telsizHotspotScanBody =>
+      'Scanning with the phone camera joins the Wi-Fi network. Or they can enter the network name and password manually.';
+
+  @override
+  String get telsizHotspotScanTitle => 'Guests scan this code';
+
+  @override
+  String get telsizHotspotStart => 'Start Hotspot';
+
+  @override
+  String get telsizHotspotStop => 'Stop Hotspot';
+
+  @override
+  String get telsizHotspotStoppedBySystem =>
+      'The hotspot was stopped by the phone.';
+
+  @override
+  String get telsizHotspotUnsupported =>
+      'This device does not support opening a hotspot from the app. Hotspot mode requires the guide\'s Android phone.';
+
+  @override
   String telsizIsTalking(String name) {
     return '$name is speaking';
   }
@@ -8599,6 +8646,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get telsizMicRequired =>
       'Microphone permission is required to broadcast.';
+
+  @override
+  String get telsizModeHotspot => 'Hotspot (offline)';
+
+  @override
+  String get telsizModeInternet => 'Online';
 
   @override
   String get telsizMute => 'Mute';
@@ -8662,6 +8715,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizOnAirMuted => 'On air – microphone off';
+
+  @override
+  String get telsizOpenSettings => 'Settings';
 
   @override
   String get telsizReconnecting => 'Reconnecting…';

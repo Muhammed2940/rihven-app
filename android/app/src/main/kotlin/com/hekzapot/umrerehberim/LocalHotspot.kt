@@ -1,0 +1,158 @@
+package com.hekzapot.umrerehberim
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import io.flutter.plugin.common.BinaryMessenger
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import java.net.Inet4Address
+
+/**
+ * Telsiz "Hotspot modu": Android'in yalnız yerel (internet paylaşmayan) hotspot'u.
+ * Ağ adı ve şifreyi sistem üretir; Flutter tarafı QR olarak gösterir.
+ *
+ * Kanal: `umrerehberim/hotspot`
+ *  - start  → {ssid, password}  (hata: kod + mesaj)
+ *  - stop   → null
+ *  - status → {active, ssid?, password?}
+ *  - wifiGateway → "192.168.x.1" ya da null (misafir: bağlı Wi-Fi'ın ağ geçidi = rehber)
+ *  - sdkInt → Android API düzeyi (izin seçimi için)
+ *
+ * İzin: Android 13+ NEARBY_WIFI_DEVICES, altı ACCESS_FINE_LOCATION + konum açık.
+ * İzinleri Flutter tarafı (permission_handler) önceden ister.
+ */
+/// Tek örnek: Flutter motoru önbelleğe alındığı için (AudioServiceActivity) etkinlik
+/// yeniden kurulsa da hotspot rezervasyonu kaybolmasın; kanal yeniden bağlanır.
+object LocalHotspot : MethodChannel.MethodCallHandler {
+
+    private lateinit var context: Context
+    private var channel: MethodChannel? = null
+    private val main = Handler(Looper.getMainLooper())
+    private var reservation: WifiManager.LocalOnlyHotspotReservation? = null
+    private var ssid: String? = null
+    private var password: String? = null
+
+    fun attach(appContext: Context, messenger: BinaryMessenger) {
+        context = appContext.applicationContext
+        channel?.setMethodCallHandler(null)
+        channel = MethodChannel(messenger, "umrerehberim/hotspot").also { it.setMethodCallHandler(this) }
+    }
+
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "start" -> start(result)
+            "stop" -> {
+                stop()
+                result.success(null)
+            }
+            "status" -> result.success(
+                mapOf("active" to (reservation != null), "ssid" to ssid, "password" to password)
+            )
+            "wifiGateway" -> result.success(wifiGateway())
+            "sdkInt" -> result.success(Build.VERSION.SDK_INT)
+            else -> result.notImplemented()
+        }
+    }
+
+    private fun start(result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            result.error("unsupported", "Android 8.0 veya üstü gerekir", null)
+            return
+        }
+        if (reservation != null) {
+            result.success(mapOf("ssid" to ssid, "password" to password))
+            return
+        }
+        val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        var replied = false
+        fun reply(block: () -> Unit) {
+            if (replied) return
+            replied = true
+            block()
+        }
+        try {
+            wifi.startLocalOnlyHotspot(object : WifiManager.LocalOnlyHotspotCallback() {
+                override fun onStarted(res: WifiManager.LocalOnlyHotspotReservation) {
+                    reservation = res
+                    readCredentials(res)
+                    reply { result.success(mapOf("ssid" to ssid, "password" to password)) }
+                }
+
+                override fun onStopped() {
+                    reservation = null
+                    ssid = null
+                    password = null
+                    main.post { channel?.invokeMethod("stopped", null) }
+                }
+
+                override fun onFailed(reason: Int) {
+                    val code = when (reason) {
+                        ERROR_TETHERING_DISALLOWED -> "disallowed"
+                        ERROR_INCOMPATIBLE_MODE -> "incompatible"
+                        ERROR_NO_CHANNEL -> "no_channel"
+                        else -> "generic"
+                    }
+                    reply { result.error(code, "Hotspot açılamadı ($reason)", null) }
+                }
+            }, main)
+        } catch (e: SecurityException) {
+            reply { result.error("permission", e.message, null) }
+        } catch (e: IllegalStateException) {
+            // Uygulama zaten bir istek bekliyorsa.
+            reply { result.error("busy", e.message, null) }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun readCredentials(res: WifiManager.LocalOnlyHotspotReservation) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val c = res.softApConfiguration
+            ssid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                c.wifiSsid?.toString()?.trim('"')
+            } else {
+                c.ssid
+            }
+            password = c.passphrase
+        } else {
+            val c = res.wifiConfiguration
+            ssid = c?.SSID?.trim('"')
+            password = c?.preSharedKey?.trim('"')
+        }
+    }
+
+    fun stop() {
+        try {
+            reservation?.close()
+        } catch (_: Exception) {
+        }
+        reservation = null
+        ssid = null
+        password = null
+    }
+
+    /** Bağlı Wi-Fi ağının ağ geçidi (hotspot'ta rehber telefonu). */
+    private fun wifiGateway(): String? {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            for (n in cm.allNetworks) {
+                val caps = cm.getNetworkCapabilities(n) ?: continue
+                if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue
+                val lp = cm.getLinkProperties(n) ?: continue
+                for (r in lp.routes) {
+                    val gw = r.gateway
+                    if (r.isDefaultRoute && gw is Inet4Address && !gw.isAnyLocalAddress) return gw.hostAddress
+                }
+            }
+        }
+        @Suppress("DEPRECATION")
+        val dhcp = (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).dhcpInfo
+        val g = dhcp?.gateway ?: 0
+        if (g == 0) return null
+        return "${g and 0xff}.${g shr 8 and 0xff}.${g shr 16 and 0xff}.${g shr 24 and 0xff}"
+    }
+}

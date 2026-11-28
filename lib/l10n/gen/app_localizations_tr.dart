@@ -8503,6 +8503,52 @@ class AppLocalizationsTr extends AppLocalizations {
   String get telsizHoldToTalk => 'Basılı tutun ve konuşun';
 
   @override
+  String get telsizHotspotFailed => 'Hotspot açılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get telsizHotspotHint =>
+      'İnternet yokken kullanın. Telefonunuz yalnız telsiz için bir Wi-Fi ağı açar (internet paylaşmaz). Misafirler ekrandaki QR kodu okutup bu ağa bağlanır.';
+
+  @override
+  String get telsizHotspotIncompatible =>
+      'Hotspot açılamadı: telefonun kendi hotspot\'u ya da Wi-Fi paylaşımı açık olabilir. Kapatıp tekrar deneyin.';
+
+  @override
+  String get telsizHotspotLocationOff =>
+      'Hotspot için telefonun konumunu açın.';
+
+  @override
+  String get telsizHotspotNetwork => 'Ağ';
+
+  @override
+  String get telsizHotspotPassword => 'Şifre';
+
+  @override
+  String get telsizHotspotPermission =>
+      'Hotspot için \"Yakındaki cihazlar\" (eski Android\'de konum) izni gerekli.';
+
+  @override
+  String get telsizHotspotScanBody =>
+      'Telefon kamerasıyla okutunca Wi-Fi ağına bağlanırlar. Ya da ağ adı ve şifreyi elle girebilirler.';
+
+  @override
+  String get telsizHotspotScanTitle => 'Misafirler bu kodu okutsun';
+
+  @override
+  String get telsizHotspotStart => 'Hotspot\'u Aç';
+
+  @override
+  String get telsizHotspotStop => 'Hotspot\'u Kapat';
+
+  @override
+  String get telsizHotspotStoppedBySystem =>
+      'Hotspot telefon tarafından kapatıldı.';
+
+  @override
+  String get telsizHotspotUnsupported =>
+      'Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modu için rehberin Android telefonu gerekir.';
+
+  @override
   String telsizIsTalking(String name) {
     return '$name konuşuyor';
   }
@@ -8538,6 +8584,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizMicRequired => 'Yayın için mikrofon izni gerekli.';
+
+  @override
+  String get telsizModeHotspot => 'Hotspot (internetsiz)';
+
+  @override
+  String get telsizModeInternet => 'İnternetli';
 
   @override
   String get telsizMute => 'Sesi Kapat';
@@ -8601,6 +8653,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizOnAirMuted => 'Yayında – mikrofon kapalı';
+
+  @override
+  String get telsizOpenSettings => 'Ayarlar';
 
   @override
   String get telsizReconnecting => 'Bağlantı yeniden kuruluyor…';

@@ -15296,6 +15296,84 @@ abstract class AppLocalizations {
   /// **'Basılı tutun ve konuşun'**
   String get telsizHoldToTalk;
 
+  /// No description provided for @telsizHotspotFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot açılamadı. Lütfen tekrar deneyin.'**
+  String get telsizHotspotFailed;
+
+  /// No description provided for @telsizHotspotHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yokken kullanın. Telefonunuz yalnız telsiz için bir Wi-Fi ağı açar (internet paylaşmaz). Misafirler ekrandaki QR kodu okutup bu ağa bağlanır.'**
+  String get telsizHotspotHint;
+
+  /// No description provided for @telsizHotspotIncompatible.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot açılamadı: telefonun kendi hotspot\'u ya da Wi-Fi paylaşımı açık olabilir. Kapatıp tekrar deneyin.'**
+  String get telsizHotspotIncompatible;
+
+  /// No description provided for @telsizHotspotLocationOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot için telefonun konumunu açın.'**
+  String get telsizHotspotLocationOff;
+
+  /// No description provided for @telsizHotspotNetwork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ağ'**
+  String get telsizHotspotNetwork;
+
+  /// No description provided for @telsizHotspotPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre'**
+  String get telsizHotspotPassword;
+
+  /// No description provided for @telsizHotspotPermission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot için \"Yakındaki cihazlar\" (eski Android\'de konum) izni gerekli.'**
+  String get telsizHotspotPermission;
+
+  /// No description provided for @telsizHotspotScanBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon kamerasıyla okutunca Wi-Fi ağına bağlanırlar. Ya da ağ adı ve şifreyi elle girebilirler.'**
+  String get telsizHotspotScanBody;
+
+  /// No description provided for @telsizHotspotScanTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafirler bu kodu okutsun'**
+  String get telsizHotspotScanTitle;
+
+  /// No description provided for @telsizHotspotStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot\'u Aç'**
+  String get telsizHotspotStart;
+
+  /// No description provided for @telsizHotspotStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot\'u Kapat'**
+  String get telsizHotspotStop;
+
+  /// No description provided for @telsizHotspotStoppedBySystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot telefon tarafından kapatıldı.'**
+  String get telsizHotspotStoppedBySystem;
+
+  /// No description provided for @telsizHotspotUnsupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modu için rehberin Android telefonu gerekir.'**
+  String get telsizHotspotUnsupported;
+
   /// No description provided for @telsizIsTalking.
   ///
   /// In tr, this message translates to:
@@ -15361,6 +15439,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yayın için mikrofon izni gerekli.'**
   String get telsizMicRequired;
+
+  /// No description provided for @telsizModeHotspot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot (internetsiz)'**
+  String get telsizModeHotspot;
+
+  /// No description provided for @telsizModeInternet.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternetli'**
+  String get telsizModeInternet;
 
   /// No description provided for @telsizMute.
   ///
@@ -15475,6 +15565,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yayında – mikrofon kapalı'**
   String get telsizOnAirMuted;
+
+  /// No description provided for @telsizOpenSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get telsizOpenSettings;
 
   /// No description provided for @telsizReconnecting.
   ///

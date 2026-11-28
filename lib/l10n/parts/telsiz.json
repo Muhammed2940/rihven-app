@@ -83,5 +83,21 @@
   "telsizSpeakerTalking": {"tr": "Konuşuyor", "en": "Speaking", "ar": "يتحدث"},
   "telsizSpeakerSilent": {"tr": "Mikrofonu kapalı", "en": "Mic off", "ar": "الميكروفون مغلق"},
   "telsizIsTalking": {"tr": "{name} konuşuyor", "en": "{name} is speaking", "ar": "{name} يتحدث", "placeholders": {"name": {"type": "String"}}},
-  "telsizTalkGuideHint": {"tr": "Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.", "en": "Guests ask with \"Request to Speak\". The guest you allow can talk while holding the button; only one guest has the floor at a time.", "ar": "يطلب الضيوف الإذن عبر \"طلب الكلام\". يمكن للضيف المسموح له التحدث طالما يضغط على الزر؛ ضيف واحد فقط في كل مرة."}
+  "telsizTalkGuideHint": {"tr": "Misafirler \"Söz İste\" ile izin ister. İzin verdiğiniz misafir butona basılı tuttuğu sürece konuşabilir; aynı anda tek misafire söz verilir.", "en": "Guests ask with \"Request to Speak\". The guest you allow can talk while holding the button; only one guest has the floor at a time.", "ar": "يطلب الضيوف الإذن عبر \"طلب الكلام\". يمكن للضيف المسموح له التحدث طالما يضغط على الزر؛ ضيف واحد فقط في كل مرة."},
+  "telsizModeInternet": {"tr": "İnternetli", "en": "Online", "ar": "عبر الإنترنت"},
+  "telsizModeHotspot": {"tr": "Hotspot (internetsiz)", "en": "Hotspot (offline)", "ar": "نقطة اتصال (بدون إنترنت)"},
+  "telsizHotspotStart": {"tr": "Hotspot'u Aç", "en": "Start Hotspot", "ar": "تشغيل نقطة الاتصال"},
+  "telsizHotspotStop": {"tr": "Hotspot'u Kapat", "en": "Stop Hotspot", "ar": "إيقاف نقطة الاتصال"},
+  "telsizHotspotHint": {"tr": "İnternet yokken kullanın. Telefonunuz yalnız telsiz için bir Wi-Fi ağı açar (internet paylaşmaz). Misafirler ekrandaki QR kodu okutup bu ağa bağlanır.", "en": "Use when there is no internet. Your phone opens a Wi-Fi network only for the radio (no internet sharing). Guests scan the QR code to join.", "ar": "استخدمه عند عدم توفر الإنترنت. يفتح هاتفك شبكة Wi-Fi للاسلكي فقط (دون مشاركة الإنترنت). يمسح الضيوف رمز QR للانضمام."},
+  "telsizHotspotScanTitle": {"tr": "Misafirler bu kodu okutsun", "en": "Guests scan this code", "ar": "ليمسح الضيوف هذا الرمز"},
+  "telsizHotspotScanBody": {"tr": "Telefon kamerasıyla okutunca Wi-Fi ağına bağlanırlar. Ya da ağ adı ve şifreyi elle girebilirler.", "en": "Scanning with the phone camera joins the Wi-Fi network. Or they can enter the network name and password manually.", "ar": "عند المسح بكاميرا الهاتف يتصلون بشبكة Wi-Fi. أو يمكنهم إدخال اسم الشبكة وكلمة المرور يدويًا."},
+  "telsizHotspotNetwork": {"tr": "Ağ", "en": "Network", "ar": "الشبكة"},
+  "telsizHotspotPassword": {"tr": "Şifre", "en": "Password", "ar": "كلمة المرور"},
+  "telsizHotspotPermission": {"tr": "Hotspot için \"Yakındaki cihazlar\" (eski Android'de konum) izni gerekli.", "en": "The \"Nearby devices\" permission (location on older Android) is required for the hotspot.", "ar": "يلزم إذن \"الأجهزة المجاورة\" (الموقع في إصدارات Android الأقدم) لنقطة الاتصال."},
+  "telsizHotspotLocationOff": {"tr": "Hotspot için telefonun konumunu açın.", "en": "Turn on the phone's location for the hotspot.", "ar": "شغّل موقع الهاتف لنقطة الاتصال."},
+  "telsizHotspotUnsupported": {"tr": "Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modu için rehberin Android telefonu gerekir.", "en": "This device does not support opening a hotspot from the app. Hotspot mode requires the guide's Android phone.", "ar": "هذا الجهاز لا يدعم فتح نقطة اتصال من التطبيق. يتطلب وضع نقطة الاتصال هاتف Android للمرشد."},
+  "telsizHotspotIncompatible": {"tr": "Hotspot açılamadı: telefonun kendi hotspot'u ya da Wi-Fi paylaşımı açık olabilir. Kapatıp tekrar deneyin.", "en": "Could not start the hotspot: the phone's own hotspot or Wi-Fi sharing may be on. Turn it off and try again.", "ar": "تعذّر تشغيل نقطة الاتصال: قد تكون نقطة اتصال الهاتف أو مشاركة Wi-Fi قيد التشغيل. أوقفها وحاول مرة أخرى."},
+  "telsizHotspotFailed": {"tr": "Hotspot açılamadı. Lütfen tekrar deneyin.", "en": "Could not start the hotspot. Please try again.", "ar": "تعذّر تشغيل نقطة الاتصال. يرجى المحاولة مرة أخرى."},
+  "telsizHotspotStoppedBySystem": {"tr": "Hotspot telefon tarafından kapatıldı.", "en": "The hotspot was stopped by the phone.", "ar": "أوقف الهاتف نقطة الاتصال."},
+  "telsizOpenSettings": {"tr": "Ayarlar", "en": "Settings", "ar": "الإعدادات"}
 }

@@ -17,7 +17,9 @@ import '../../admin/providers/admin_provider.dart';
 import '../../auth/models/user_model.dart';
 import '../models/telsiz_broadcast.dart';
 import '../providers/telsiz_controller.dart';
+import '../local/local_telsiz_controller.dart';
 import '../telsiz_config.dart';
+import '../widgets/hotspot_guide_panel.dart';
 import '../widgets/telsiz_widgets.dart';
 
 /// Telsiz: rehberden misafirlere canlı ses (LiveKit). Rehber izin verirse
@@ -119,6 +121,9 @@ class _GuideViewState extends State<_GuideView> {
   bool _loadingTrips = true;
   String _selected = TelsizBroadcast.allTrips;
 
+  /// false: internetli (LiveKit), true: hotspot (internetsiz, yerel).
+  bool _hotspotMode = LocalTelsizController.instance.isLive;
+
   @override
   void initState() {
     super.initState();
@@ -210,7 +215,7 @@ class _GuideViewState extends State<_GuideView> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: _c,
+      listenable: Listenable.merge([_c, LocalTelsizController.instance]),
       builder: (context, _) {
         final live = _c.isGuideLive;
         final busy = _c.isBusy || (_c.mode == TelsizMode.guide && _c.phase == TelsizPhase.connecting);
@@ -218,9 +223,32 @@ class _GuideViewState extends State<_GuideView> {
         final onAir = live && !busy;
         final l = context.l10n;
         final err = _c.mode != TelsizMode.listener && _c.phase == TelsizPhase.error ? _c.errorMessage : null;
+        final localLive = LocalTelsizController.instance.isLive || LocalTelsizController.instance.isBusy;
+        final modeSelector = SegmentedButton<bool>(
+          segments: [
+            ButtonSegment(value: false, icon: const Icon(Icons.public_rounded), label: Text(l.telsizModeInternet)),
+            ButtonSegment(value: true, icon: const Icon(Icons.wifi_tethering_rounded), label: Text(l.telsizModeHotspot)),
+          ],
+          selected: {_hotspotMode},
+          showSelectedIcon: false,
+          // Yayın sürerken mod değiştirilemez.
+          onSelectionChanged: live || busy || localLive ? null : (v) => setState(() => _hotspotMode = v.first),
+        );
+        if (_hotspotMode) {
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+            children: [
+              SizedBox(width: double.infinity, child: modeSelector),
+              const SizedBox(height: 20),
+              const HotspotGuidePanel(),
+            ],
+          );
+        }
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
           children: [
+            SizedBox(width: double.infinity, child: modeSelector),
+            const SizedBox(height: 16),
             // Yayın kendiliğinden düştüyse sebebi ekranda kalsın (snackbar kaçabiliyor).
             if (err != null) ...[
               _ErrorBanner(text: err, onClose: _c.clearEnded),

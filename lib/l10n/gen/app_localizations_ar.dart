@@ -8632,6 +8632,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get telsizHoldToTalk => 'اضغط مع الاستمرار للتحدث';
 
   @override
+  String get telsizHotspotFailed =>
+      'تعذّر تشغيل نقطة الاتصال. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get telsizHotspotHint =>
+      'استخدمه عند عدم توفر الإنترنت. يفتح هاتفك شبكة Wi-Fi للاسلكي فقط (دون مشاركة الإنترنت). يمسح الضيوف رمز QR للانضمام.';
+
+  @override
+  String get telsizHotspotIncompatible =>
+      'تعذّر تشغيل نقطة الاتصال: قد تكون نقطة اتصال الهاتف أو مشاركة Wi-Fi قيد التشغيل. أوقفها وحاول مرة أخرى.';
+
+  @override
+  String get telsizHotspotLocationOff => 'شغّل موقع الهاتف لنقطة الاتصال.';
+
+  @override
+  String get telsizHotspotNetwork => 'الشبكة';
+
+  @override
+  String get telsizHotspotPassword => 'كلمة المرور';
+
+  @override
+  String get telsizHotspotPermission =>
+      'يلزم إذن \"الأجهزة المجاورة\" (الموقع في إصدارات Android الأقدم) لنقطة الاتصال.';
+
+  @override
+  String get telsizHotspotScanBody =>
+      'عند المسح بكاميرا الهاتف يتصلون بشبكة Wi-Fi. أو يمكنهم إدخال اسم الشبكة وكلمة المرور يدويًا.';
+
+  @override
+  String get telsizHotspotScanTitle => 'ليمسح الضيوف هذا الرمز';
+
+  @override
+  String get telsizHotspotStart => 'تشغيل نقطة الاتصال';
+
+  @override
+  String get telsizHotspotStop => 'إيقاف نقطة الاتصال';
+
+  @override
+  String get telsizHotspotStoppedBySystem => 'أوقف الهاتف نقطة الاتصال.';
+
+  @override
+  String get telsizHotspotUnsupported =>
+      'هذا الجهاز لا يدعم فتح نقطة اتصال من التطبيق. يتطلب وضع نقطة الاتصال هاتف Android للمرشد.';
+
+  @override
   String telsizIsTalking(String name) {
     return '$name يتحدث';
   }
@@ -8667,6 +8712,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizMicRequired => 'يلزم إذن الميكروفون للبث.';
+
+  @override
+  String get telsizModeHotspot => 'نقطة اتصال (بدون إنترنت)';
+
+  @override
+  String get telsizModeInternet => 'عبر الإنترنت';
 
   @override
   String get telsizMute => 'كتم الصوت';
@@ -8729,6 +8780,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizOnAirMuted => 'على الهواء – الميكروفون مغلق';
+
+  @override
+  String get telsizOpenSettings => 'الإعدادات';
 
   @override
   String get telsizReconnecting => 'جارٍ إعادة الاتصال…';
