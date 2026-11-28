@@ -15,6 +15,15 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// flutter_pcm_sound (Telsiz hotspot modu) compileSdk 33 ile geliyor; androidx bağımlılıkları
+// 34+ istiyor (checkReleaseAarMetadata hatası). Eklentinin dosyasına dokunmadan yükseltilir.
+subprojects {
+    if (project.name == "flutter_pcm_sound") {
+        project.afterEvaluate {
+            extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)?.compileSdk = 36
+        }
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
