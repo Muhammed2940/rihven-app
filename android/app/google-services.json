@@ -23,6 +23,14 @@
           }
         },
         {
+          "client_id": "1067107936961-v334e3r3otbn3phi32rfvi7acb7b6m4c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hekzapot.umrerehberim",
+            "certificate_hash": "380d18708f5a852c30d1ac38967fd527f345af32"
+          }
+        },
+        {
           "client_id": "1067107936961-c1jge0tvio4vlbehv2u915g3m29dd7n2.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -38,6 +46,13 @@
             {
               "client_id": "1067107936961-c1jge0tvio4vlbehv2u915g3m29dd7n2.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "1067107936961-u5kh79v538h909h3hhetrbkj3tg0k0ua.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hekzapot.umrerehberim"
+              }
             }
           ]
         }

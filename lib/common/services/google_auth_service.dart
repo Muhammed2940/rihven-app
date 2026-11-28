@@ -38,6 +38,11 @@ class GoogleAuthException implements Exception {
 class GoogleAuthService {
   GoogleAuthService._();
 
+  /// Giriş ekranında Google butonu gösterilsin mi. iOS'ta şimdilik kapalı: App Store
+  /// kuralı 4.8, Google ile giriş sunan uygulamada "Apple ile giriş"i de şart koşar.
+  /// Apple ile giriş eklenince burada iOS da açılır (docs/MAGAZA_YAYIN.md).
+  static bool get isAvailable => defaultTargetPlatform != TargetPlatform.iOS;
+
   static Future<void>? _init;
 
   static Future<void> _ensureInit() => _init ??= GoogleSignIn.instance.initialize().catchError((Object e) {

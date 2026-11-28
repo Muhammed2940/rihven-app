@@ -1,0 +1,122 @@
+# Umre Rehberim — mağaza derlemeleri (Codemagic, Mac gerektirmez).
+# Kurulum adımları: docs/MAGAZA_YAYIN.md
+#
+# Codemagic'te tanımlanacaklar:
+#   Ortam değişkeni grupları (Team settings → Global variables):
+#     magaza_ortak : MAGAZA_ENV_JSON  (magaza.env.json içeriği; LIVEKIT_DEV_* OLMAMALI)
+#     google_play  : GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (Play Console hizmet hesabı JSON)
+#   Android yükleme anahtarı: Team settings → Code signing identities → Android keystores,
+#     referans adı `umre_upload_key` (C:/dev/umrerehberim-gizli/umrerehberim-upload.jks).
+#   App Store Connect: Team settings → Integrations → App Store Connect (API anahtarı),
+#     adı `umre_asc`.
+# Tetikleme: `v1.0.0` gibi bir etiket (tag) gönderilince iki akış da çalışır; elle de başlatılabilir.
+
+definitions:
+  scripts:
+    - &env_store
+      name: Mağaza ortam dosyası (gizli anahtarsız)
+      script: |
+        set -e
+        echo "$MAGAZA_ENV_JSON" > magaza.env.json
+        # Güvenlik kapısı: LiveKit gizli anahtarı mağaza paketine GİRMEZ.
+        if grep -q "LIVEKIT_DEV_API" magaza.env.json; then
+          echo "HATA: magaza.env.json LIVEKIT_DEV_API_* içeriyor. Token sunucusu (TELSIZ_TOKEN_ENDPOINT) kullanın."
+          exit 1
+        fi
+        if ! grep -q "TELSIZ_TOKEN_ENDPOINT" magaza.env.json; then
+          echo "UYARI: TELSIZ_TOKEN_ENDPOINT yok; mağaza sürümünde internetli telsiz 'yapılandırılmadı' der."
+        fi
+    - &version_check
+      name: Sürüm kontrolü (pubspec ile kAppBuildNumber aynı olmalı)
+      script: |
+        set -e
+        PUB=$(grep -E '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
+        CONST=$(grep -E 'kAppBuildNumber\s*=' lib/features/control_center/settings/platform_settings_service.dart | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+        if [ "$PUB" != "$CONST" ]; then echo "HATA: pubspec +$PUB, kAppBuildNumber $CONST"; exit 1; fi
+        echo "Derleme numarası: $PUB"
+
+workflows:
+  # ---------------------------------------------------------------- Android → Google Play
+  android-play:
+    name: Android → Google Play (iç test)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+      groups:
+        - magaza_ortak
+        - google_play
+      android_signing:
+        - umre_upload_key
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'v*'
+    scripts:
+      - *env_store
+      - *version_check
+      - name: İmza (key.properties, Codemagic anahtarından)
+        script: |
+          {
+            echo "storePassword=$CM_KEYSTORE_PASSWORD"
+            echo "keyPassword=$CM_KEY_PASSWORD"
+            echo "keyAlias=$CM_KEY_ALIAS"
+            echo "storeFile=$CM_KEYSTORE_PATH"
+          } > android/key.properties
+      - name: Paketler
+        script: flutter pub get
+      - name: Testler
+        script: flutter test
+      - name: App Bundle (AAB)
+        script: flutter build appbundle --release --dart-define-from-file=magaza.env.json
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
+
+  # ---------------------------------------------------------------- iOS → TestFlight / App Store
+  ios-appstore:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: umre_asc
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - magaza_ortak
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.hekzapot.umrerehberim
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'v*'
+    scripts:
+      - *env_store
+      - *version_check
+      - name: Paketler
+        script: flutter pub get
+      - name: CocoaPods
+        script: cd ios && pod install --repo-update
+      - name: İmzalama profillerini projeye uygula
+        script: xcode-project use-profiles
+      - name: IPA
+        script: |
+          flutter build ipa --release \
+            --dart-define-from-file=magaza.env.json \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

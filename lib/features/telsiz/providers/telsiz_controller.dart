@@ -327,6 +327,9 @@ class TelsizController extends ChangeNotifier {
     speakerName = name;
     if (mode == TelsizMode.listener) {
       if (!wasMine && canTalk) {
+        // Token sunucusu misafire mikrofon iznini token anında verir (söz verilmişse):
+        // söz gelince yeni token ile yeniden bağlan.
+        if (TelsizConfig.useEndpoint) _reconnectForPublish();
         GlobalSnackbar.showSuccess(l10n.telsizTalkGranted);
       } else if (wasMine && !canTalk) {
         if (talking) stopTalking();
@@ -334,6 +337,22 @@ class TelsizController extends ChangeNotifier {
       }
     }
     notifyListeners();
+  }
+
+  Future<void> _reconnectForPublish() async {
+    if (!_wantConnected || mode != TelsizMode.listener) return;
+    phase = TelsizPhase.reconnecting;
+    notifyListeners();
+    try {
+      await _disposeRoom();
+      await _connect();
+      await _applyVolume();
+      phase = TelsizPhase.live;
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Telsiz söz için yeniden bağlanma: $e');
+      if (_wantConnected) _scheduleReconnect();
+    }
   }
 
   // ---------------------------------------------------------------- Söz isteme

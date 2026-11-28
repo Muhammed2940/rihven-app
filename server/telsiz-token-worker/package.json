@@ -1,0 +1,16 @@
+{
+  "name": "umre-telsiz-token",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/yetki.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

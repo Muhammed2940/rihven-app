@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common/services/auth_api_service.dart';
+import '../../../common/services/google_auth_service.dart';
 import '../../../common/widgets/language_picker.dart';
 import '../../../common/widgets/text_field.dart';
 import '../../../core/config/auth_api_config.dart';
@@ -251,7 +252,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                   ),
                   const SizedBox(height: 24),
                   // Bireysel hacı: Google ile kendi hesabını açar / girer.
-                  if (_userType == UserType.misafir) ...[
+                  if (_userType == UserType.misafir && GoogleAuthService.isAvailable) ...[
                     GoogleSignInButton(
                       onPressed: _googleLogin,
                       loading: context.watch<LoginProvider>().isLoading,

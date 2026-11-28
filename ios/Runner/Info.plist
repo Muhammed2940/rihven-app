@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>tr</string>
+		<string>en</string>
+		<string>ar</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>Umre Rehberim</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Umre Rehberim</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- Şifreleme: yalnız standart HTTPS/TLS (ihracat beyanı gerekmez). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+
+	<!-- Google ile giriş (google_sign_in 7): iOS istemcisi + Firebase'in doğruladığı web istemcisi. -->
+	<key>GIDClientID</key>
+	<string>1067107936961-u5kh79v538h909h3hhetrbkj3tg0k0ua.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>1067107936961-c1jge0tvio4vlbehv2u915g3m29dd7n2.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.1067107936961-u5kh79v538h909h3hhetrbkj3tg0k0ua</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+		<string>mailto</string>
+		<string>https</string>
+		<string>whatsapp</string>
+	</array>
+
+	<!-- İzin açıklamaları (App Store incelemesi bunları okur; neden gerektiği açık yazılmalı). -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Telsiz ile rehberin konuşabilmesi ve izin verildiğinde sizin rehbere konuşabilmeniz için mikrofon kullanılır.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Anlaşmalı dükkanların ve rehberin telsiz Wi-Fi'ının QR kodunu okutmak, dükkan logosu çekmek için kamera kullanılır.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Dükkan logosu ya da profil görseli seçmek için fotoğraflarınıza erişilir.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Kıble yönünü, ezan vakitlerini, yakındaki yerleri göstermek ve rehberinizin grubu bulabilmesi için konumunuz kullanılır.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Uygulama kapalıyken de rehberinizin ve izin verdiğiniz ailenizin sizi kalabalıkta bulabilmesi için konumunuz paylaşılır. İstediğiniz an kapatabilirsiniz.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Tavaf ve sa'y sırasında attığınız adımları saymak için hareket verisi kullanılır.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>İnternet olmadığında rehberin telefonundaki telsiz yayınına Wi-Fi üzerinden bağlanmak için yerel ağ kullanılır.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Telsiz sesini Bluetooth kulaklıktan dinleyebilmeniz için Bluetooth kullanılır.</string>
+
+	<!-- Arka plan: telsiz/Kur'an sesi, konum paylaşımı, bildirimler. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>location</string>
+		<string>remote-notification</string>
+	</array>
+
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
