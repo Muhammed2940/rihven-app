@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firestore_utils.dart';
+import '../../features/sos/data/sos_watcher.dart';
 import 'local_notification_service.dart';
 
 /// Sunucusuz duyuru bildirimi: Firestore `notifications` koleksiyonunu dinler,
@@ -21,6 +22,7 @@ class NotificationWatcher {
     required this.agencyId,
     this.isGuest = true,
     this.tripIds = const {},
+    this.watchSos = false,
   });
 
   static const lastSeenKey = 'last_seen_notification_ms';
@@ -29,6 +31,10 @@ class NotificationWatcher {
   final String agencyId;
   final bool isGuest;
   final Set<String> tripIds;
+
+  /// Rehber / acente yöneticisi: acentenin SOS uyarılarını da dinle (lib/features/sos).
+  final bool watchSos;
+  SosWatcher? _sos;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
   bool get isRunning => _sub != null;
@@ -42,6 +48,7 @@ class NotificationWatcher {
       uid: uid,
       agencyId: agency,
       isGuest: type == 'misafir',
+      watchSos: const {'acente_admin', 'yonetici', 'super_admin'}.contains(type),
       tripIds: {
         for (final k in ['mekke_seferi_id', 'medine_seferi_id'])
           if ((u[k]?.toString() ?? '').isNotEmpty) u[k].toString(),
@@ -51,6 +58,7 @@ class NotificationWatcher {
 
   void start() {
     if (_sub != null) return;
+    if (watchSos) _sos = SosWatcher(agencyId: agencyId)..start();
     _sub = FirebaseFirestore.instance
         .collection('notifications')
         .where('agency_id', isEqualTo: agencyId)
@@ -61,6 +69,8 @@ class NotificationWatcher {
   }
 
   Future<void> stop() async {
+    await _sos?.stop();
+    _sos = null;
     await _sub?.cancel();
     _sub = null;
   }

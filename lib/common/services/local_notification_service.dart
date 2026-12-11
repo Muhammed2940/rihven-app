@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -15,6 +17,13 @@ class LocalNotificationService {
   /// Arka plan konum servisinin kalıcı bildirimi.
   static const String locationChannelId = 'location_service_channel';
   static String get locationChannelName => l10n.coreChannelLocation;
+
+  /// SOS – Kayboldum: rehber/yönetici telefonunda en yüksek öncelikli, sesli ve titreşimli
+  /// uyarı (lib/features/sos). Kanal ayarı bir kez oluşunca Android'de değiştirilemez.
+  static const String sosChannelId = 'sos_alert_channel';
+  static const String sosChannelName = 'Acil SOS uyarıları';
+  static const String _sosChannelDesc = 'Misafir "Kayboldum" butonuna bastığında yüksek sesli uyarı';
+  static final Int64List _sosVibration = Int64List.fromList([0, 800, 400, 800, 400, 800]);
 
   static final FlutterLocalNotificationsPlugin plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
@@ -46,6 +55,18 @@ class LocalNotificationService {
         importance: Importance.low,
         playSound: false,
         enableVibration: false,
+      ));
+      await android?.createNotificationChannel(AndroidNotificationChannel(
+        sosChannelId,
+        sosChannelName,
+        description: _sosChannelDesc,
+        importance: Importance.max,
+        playSound: true,
+        enableVibration: true,
+        vibrationPattern: _sosVibration,
+        enableLights: true,
+        ledColor: const Color(0xFFC0392B),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
       ));
       _initialized = true;
     } catch (e) {
@@ -87,6 +108,55 @@ class LocalNotificationService {
       );
     } catch (e) {
       debugPrint('LocalNotificationService.show: $e');
+    }
+  }
+
+  /// SOS uyarısı (alarm kategorisi, en yüksek öncelik, kilit ekranında görünür).
+  /// Aynı [key] ile tekrar çağrılırsa bildirim güncellenir, ikinci kez ötmez.
+  static Future<void> showSos(String title, String body, {required String key}) async {
+    await init();
+    final id = key.hashCode & 0x7fffffff;
+    try {
+      await plugin.show(
+        id: id,
+        title: title,
+        body: body,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            sosChannelId,
+            sosChannelName,
+            channelDescription: _sosChannelDesc,
+            importance: Importance.max,
+            priority: Priority.max,
+            category: AndroidNotificationCategory.alarm,
+            visibility: NotificationVisibility.public,
+            playSound: true,
+            enableVibration: true,
+            vibrationPattern: _sosVibration,
+            audioAttributesUsage: AudioAttributesUsage.alarm,
+            color: const Color(0xFF6E1823),
+            onlyAlertOnce: true,
+            ticker: title,
+            styleInformation: BigTextStyleInformation(body),
+          ),
+          iOS: const DarwinNotificationDetails(
+            presentAlert: true,
+            presentSound: true,
+            interruptionLevel: InterruptionLevel.timeSensitive,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('LocalNotificationService.showSos: $e');
+    }
+  }
+
+  /// [show]/[showSos] ile aynı [key] verilen bildirimi kaldırır.
+  static Future<void> cancelKey(String key) async {
+    try {
+      await plugin.cancel(id: key.hashCode & 0x7fffffff);
+    } catch (e) {
+      debugPrint('LocalNotificationService.cancelKey: $e');
     }
   }
 }

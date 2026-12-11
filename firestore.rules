@@ -241,34 +241,62 @@ service cloud.firestore {
     }
 
     // ACENTEYE KATILIM (bireysel kullanıcı → acente onayı) ------------------------------
-    // agency_codes/{kod}: acentenin katılım kodu (6 karakter). Kodu bilen oturumlu kullanıcı TEK
-    // belgeyi okur (acente adını görür); liste yalnız kendi acentesinin admini için.
+    // agency_codes/{kod}: acentenin katılım kodu (6 karakter). TEK KULLANIMLIK ve SÜRELİ
+    // (expires_at, en çok 7 gün). Kodu bilen oturumlu kullanıcı TEK belgeyi okur (acente adını
+    // görür); liste yalnız kendi acentesinin admini için. Talep açan kullanıcı kodu AYNI yazımda
+    // siler (kod tükenir); bunu yalnız kendi talebi o kodla oluşuyorsa yapabilir.
     match /agency_codes/{code} {
       allow get: if signedIn();
       allow list: if signedIn() && sameAgency(resource.data);
       allow create: if sameAgency(request.resource.data)
                     && code.matches('^[A-HJ-NP-Z2-9]{6}$')
-                    && request.resource.data.keys().hasOnly(['agency_id', 'agency_name', 'created_at'])
+                    && request.resource.data.keys().hasOnly(['agency_id', 'agency_name', 'created_at',
+                                                              'expires_at', 'note'])
                     && request.resource.data.agency_name is string
                     && request.resource.data.agency_name.size() <= 80
                     && request.resource.data.created_at == request.time
+                    && request.resource.data.expires_at is timestamp
+                    && request.resource.data.expires_at > request.time
+                    && request.resource.data.expires_at <= request.time + duration.value(7, 'd')
+                    && request.resource.data.get('note', '') is string
+                    && request.resource.data.get('note', '').size() <= 60
                     && exists(/databases/$(database)/documents/agencies/$(request.resource.data.agency_id));
-      allow delete: if sameAgency(resource.data);
+      allow delete: if sameAgency(resource.data)
+                    || (signedIn()
+                        && existsAfter(/databases/$(database)/documents/agency_link_requests/$(request.auth.uid))
+                        && getAfter(/databases/$(database)/documents/agency_link_requests/$(request.auth.uid)).data.code == code);
       allow update: if false;
     }
     // agency_link_requests/{uid}: bireysel (Google/Apple, acentesiz) kullanıcı kendi adına bir
     // acenteye katılım ister; o acentenin admini görür, onaylar (users.agency_id) ya da reddeder.
+    // Kod: o acentenin, süresi dolmamış kodu olmalı ve AYNI yazımda silinmeli (tek kullanımlık).
+    // Talepte acentenin onay ekranında göreceği kısa profil bilgileri bulunur (hepsi isteğe bağlı).
+    function shortStr(d, k, n) { return d.get(k, '') is string && d.get(k, '').size() <= n; }
+    function linkCodeOk(d) {
+      let c = get(/databases/$(database)/documents/agency_codes/$(d.code)).data;
+      return c.agency_id == d.agency_id
+          && c.get('expires_at', request.time) > request.time
+          && d.get('code_note', '') == c.get('note', '')
+          && !existsAfter(/databases/$(database)/documents/agency_codes/$(d.code));
+    }
     match /agency_link_requests/{uid} {
       allow create: if signedIn() && request.auth.uid == uid && isSocial()
                     && me().get('account_kind', '') == 'bireysel' && agency() == ''
-                    && request.resource.data.keys().hasOnly(['uid', 'agency_id', 'agency_name', 'code',
-                                                              'user_name', 'email', 'created_at'])
+                    && request.resource.data.keys().hasOnly(['uid', 'agency_id', 'agency_name', 'code', 'code_note',
+                                                              'user_name', 'email', 'phone', 'provider', 'gender',
+                                                              'birth_date', 'lang', 'account_created', 'created_at'])
                     && request.resource.data.uid == uid
                     && request.resource.data.agency_id is string && request.resource.data.agency_id != ''
-                    && get(/databases/$(database)/documents/agency_codes/$(request.resource.data.code)).data.agency_id
-                       == request.resource.data.agency_id
+                    && linkCodeOk(request.resource.data)
                     && request.resource.data.user_name is string && request.resource.data.user_name.size() <= 60
                     && request.resource.data.email is string && request.resource.data.email.size() <= 120
+                    && shortStr(request.resource.data, 'phone', 30)
+                    && shortStr(request.resource.data, 'provider', 20)
+                    && shortStr(request.resource.data, 'gender', 20)
+                    && shortStr(request.resource.data, 'birth_date', 30)
+                    && shortStr(request.resource.data, 'lang', 5)
+                    && (request.resource.data.get('account_created', null) == null
+                        || request.resource.data.account_created is timestamp)
                     && request.resource.data.created_at == request.time;
       allow get: if signedIn() && (request.auth.uid == uid || sameAgency(resource.data));
       allow list: if signedIn() && sameAgency(resource.data);
@@ -602,7 +630,7 @@ service cloud.firestore {
           && get(e).data.paid_until > request.time;
     }
     match /entitlements/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isSuper());
+      allow read: if signedIn() && (request.auth.uid == uid || isSuper() || isFinance());
       allow update: if isSuper();
       allow create: if isSuper()
                     // Full Umre talebi: yalnız hak yokken (ücretli hakkın üzerine yazılamaz).
@@ -622,7 +650,7 @@ service cloud.firestore {
 
     // Mağaza satın alma kayıtları (aynı satın alma iki kez kullanılmasın). Yalnız sunucu yazar.
     match /purchases/{id} {
-      allow read: if isSuper();
+      allow read: if isSuper() || isFinance();
       allow write: if false;
     }
 
@@ -734,6 +762,78 @@ service cloud.firestore {
         allow delete: if signedIn()
             && get(/databases/$(database)/documents/tracking_links/$(hash)).data.owner_uid == request.auth.uid;
       }
+    }
+
+    // SOS – Kayboldum (lib/features/sos). Acente hacısı yalnız KENDİ adına ve KENDİ acentesine
+    // açar; kendi AKTİF uyarısında yalnız konumu günceller ya da kapatır ("Bulundum / İptal").
+    // Acente admini (rehber) kendi acentesinin, genel adminler tüm uyarıları okur; "gördüm"
+    // işaretler ve çözer. Liste sorguları: hacı where uid == <kendi uid>, acente admini
+    // where agency_id == <acente> içermeli. Silme yalnız süper admin (kayıt tutulur).
+    match /sos_alerts/{id} {
+      function sosStr(d, k, n) { return d.get(k, '') is string && d.get(k, '').size() <= n; }
+      function sosLocOk(d) {
+        return ((d.get('latitude', null) == null && d.get('longitude', null) == null)
+                || (d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+                    && d.longitude is number && d.longitude >= -180 && d.longitude <= 180))
+            && (d.get('accuracy', null) == null || (d.accuracy is number && d.accuracy >= 0))
+            && (d.get('location_at', null) == null || d.location_at is timestamp);
+      }
+      function sosCreateOk() {
+        let d = request.resource.data;
+        return agencyGuest()
+            && d.keys().hasOnly(['uid', 'agency_id', 'user_name', 'user_tel', 'trip_id', 'trip_name',
+                                 'hotel_name', 'status', 'latitude', 'longitude', 'accuracy',
+                                 'location_at', 'created_at', 'updated_at'])
+            && d.uid == request.auth.uid
+            && d.agency_id == agency()
+            && d.status == 'active'
+            && d.created_at == request.time
+            && d.updated_at == request.time
+            && sosStr(d, 'user_name', 100) && sosStr(d, 'user_tel', 30) && sosStr(d, 'trip_id', 100)
+            && sosStr(d, 'trip_name', 150) && sosStr(d, 'hotel_name', 150)
+            && sosLocOk(d);
+      }
+      // Hacı: konum güncelleme (status active kalır) ya da kendi kapatması (found / cancelled).
+      function sosSelfUpdateOk() {
+        let d = request.resource.data;
+        return signedIn()
+            && resource.data.uid == request.auth.uid
+            && resource.data.status == 'active'
+            && changed().hasOnly(['latitude', 'longitude', 'accuracy', 'location_at', 'updated_at',
+                                  'status', 'resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
+            && d.updated_at == request.time
+            && sosLocOk(d)
+            && (d.status == 'active'
+                ? !changed().hasAny(['resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
+                : (d.status == 'resolved'
+                   && d.resolved_by == request.auth.uid
+                   && d.resolved_at == request.time
+                   && d.resolution in ['found', 'cancelled']
+                   && sosStr(d, 'resolved_by_name', 100)));
+      }
+      // Rehber / acente admini / genel admin: "gördüm" (status active) ya da "çözüldü".
+      function sosStaffUpdateOk() {
+        let d = request.resource.data;
+        return sameAgency(resource.data)
+            && resource.data.status == 'active'
+            && changed().hasOnly(['status', 'updated_at', 'acked_by', 'acked_by_name', 'acked_at',
+                                  'resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
+            && d.updated_at == request.time
+            && (d.status == 'active'
+                ? (d.acked_by == request.auth.uid
+                   && d.acked_at == request.time
+                   && sosStr(d, 'acked_by_name', 100)
+                   && !changed().hasAny(['resolved_by', 'resolved_by_name', 'resolved_at', 'resolution']))
+                : (d.status == 'resolved'
+                   && d.resolved_by == request.auth.uid
+                   && d.resolved_at == request.time
+                   && d.resolution == 'resolved'
+                   && sosStr(d, 'resolved_by_name', 100)));
+      }
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || sameAgency(resource.data));
+      allow create: if sosCreateOk();
+      allow update: if sosSelfUpdateOk() || sosStaffUpdateOk();
+      allow delete: if isSuper();
     }
 
     // Risk alarmı incelemeleri (alarm id'si istemcide üretilir).
@@ -1119,6 +1219,171 @@ service cloud.firestore {
     match /content/{doc=**} {
       allow read: if signedIn();
       allow write: if isSuper();
+    }
+
+    // WEB YÖNETİM PANELİ (umrerehberim-web/docs/YONETIM_SOZLESME.md) ------------
+    // Panel, giriş yapmış personelin hesabıyla Firestore'a doğrudan yazar. Sosyal (Google/Apple)
+    // oturum role() ile 'misafir' olduğundan hiçbir kuralı geçemez. leads oluşturma ve e-posta
+    // gönderim durumu yalnız sunucuda (servis hesabı, kurallar uygulanmaz) yapılır.
+    function ynStr(d, k, max) { return d[k] is string && d[k].size() <= max; }
+    function ynStrIf(d, k, max) { return !(k in d) || ynStr(d, k, max); }
+    function ynTrMap(m) {
+      return m is map && m.keys().hasOnly(['tr', 'en', 'ar'])
+          && (!('tr' in m) || (m.tr is string && m.tr.size() <= 2000))
+          && (!('en' in m) || (m.en is string && m.en.size() <= 2000))
+          && (!('ar' in m) || (m.ar is string && m.ar.size() <= 2000));
+    }
+
+    // Site başvuruları: oluşturmayı yalnız sunucu yapar; personel durum/atama/okundu günceller.
+    match /leads/{id} {
+      allow read: if isHq();
+      allow create: if false;
+      allow update: if isHq()
+          && changed().hasOnly(['durum', 'okundu', 'atanan_uid', 'atanan_ad', 'son_islem', 'updated_at'])
+          && request.resource.data.durum in ['yeni', 'inceleniyor', 'iletisimde', 'olumlu', 'olumsuz', 'kapandi']
+          && (!('okundu' in request.resource.data) || request.resource.data.okundu is bool)
+          && ynStrIf(request.resource.data, 'atanan_uid', 128)
+          && ynStrIf(request.resource.data, 'atanan_ad', 120)
+          && ynStrIf(request.resource.data, 'son_islem', 200)
+          && request.resource.data.updated_at == request.time;
+      allow delete: if isSuper();
+
+      match /olaylar/{oid} {
+        allow read: if isHq();
+        allow create: if isHq()
+            && request.resource.data.keys().hasOnly(['tip', 'metin', 'yazan_uid', 'yazan_ad', 'zaman'])
+            && request.resource.data.keys().hasAll(['tip', 'metin', 'yazan_uid', 'yazan_ad', 'zaman'])
+            && request.resource.data.tip in ['not', 'durum', 'eposta']
+            && ynStr(request.resource.data, 'metin', 4000) && request.resource.data.metin.size() >= 1
+            && request.resource.data.yazan_uid == request.auth.uid
+            && ynStr(request.resource.data, 'yazan_ad', 120)
+            && request.resource.data.zaman == request.time;
+        allow update: if false;
+        allow delete: if isSuper();
+      }
+    }
+
+    // Giden e-posta kuyruğu: panel 'bekliyor' ile ekler; gönderip durumu güncelleyen sunucudur.
+    match /email_outbox/{id} {
+      allow read: if isHq();
+      allow create: if isHq()
+          && request.resource.data.keys().hasOnly(['kime', 'kime_ad', 'konu', 'govde', 'lead_id', 'durum',
+                                                    'hata', 'olusturan_uid', 'olusturan_ad', 'created_at'])
+          && request.resource.data.keys().hasAll(['kime', 'kime_ad', 'konu', 'govde', 'lead_id', 'durum',
+                                                   'hata', 'olusturan_uid', 'olusturan_ad', 'created_at'])
+          && ynStr(request.resource.data, 'kime', 254)
+          && request.resource.data.kime.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+          && ynStr(request.resource.data, 'kime_ad', 120)
+          && ynStr(request.resource.data, 'konu', 200) && request.resource.data.konu.size() >= 1
+          && ynStr(request.resource.data, 'govde', 20000) && request.resource.data.govde.size() >= 1
+          && ynStr(request.resource.data, 'lead_id', 128)
+          && request.resource.data.durum == 'bekliyor'
+          && request.resource.data.hata == ''
+          && request.resource.data.olusturan_uid == request.auth.uid
+          && ynStr(request.resource.data, 'olusturan_ad', 120)
+          && request.resource.data.created_at == request.time;
+      allow update: if false;
+      allow delete: if isSuper();
+    }
+
+    // Site metin üzerine yazmaları (+ _yayin: yayın isteği kaydı). Herkes okur (derleme REST ile).
+    match /site_icerik/{sayfa} {
+      allow read: if true;
+      allow create, update: if isGlobal()
+          && request.resource.data.keys().hasOnly(['tr', 'en', 'ar', 'updated_at', 'updated_by_uid',
+                                                    'updated_by_ad', 'istendi_at', 'istendi_by_ad', 'not'])
+          && (!('tr' in request.resource.data) || request.resource.data.tr is map)
+          && (!('en' in request.resource.data) || request.resource.data.en is map)
+          && (!('ar' in request.resource.data) || request.resource.data.ar is map)
+          && (!('updated_by_uid' in request.resource.data) || request.resource.data.updated_by_uid == request.auth.uid)
+          && ynStrIf(request.resource.data, 'updated_by_ad', 120)
+          && ynStrIf(request.resource.data, 'istendi_by_ad', 120)
+          && ynStrIf(request.resource.data, 'not', 1000)
+          && (!('updated_at' in request.resource.data) || request.resource.data.updated_at == request.time)
+          && (!('istendi_at' in request.resource.data) || request.resource.data.istendi_at == request.time);
+      allow delete: if isSuper();
+    }
+
+    // Paket fiyat/metinleri: herkes okur, yalnız süper admin yazar. Belge yoksa istemci paketler.json'a düşer.
+    match /paketler/{id} {
+      allow read: if true;
+      allow create, update: if isSuper()
+          && id in ['ucretsiz', 'umre', 'aile', 'full']
+          && request.resource.data.keys().hasOnly(['sira', 'aktif', 'ad', 'rozet', 'sure_metni', 'fiyat', 'para',
+                                                    'sure_gun', 'kisi', 'maddeler', 'magaza_urun',
+                                                    'updated_at', 'updated_by_uid', 'updated_by_ad'])
+          && request.resource.data.keys().hasAll(['sira', 'aktif', 'ad', 'fiyat', 'para', 'maddeler', 'updated_at'])
+          && request.resource.data.sira is int
+          && request.resource.data.aktif is bool
+          && ynTrMap(request.resource.data.ad)
+          && (!('rozet' in request.resource.data) || ynTrMap(request.resource.data.rozet))
+          && (!('sure_metni' in request.resource.data) || ynTrMap(request.resource.data.sure_metni))
+          && request.resource.data.fiyat is number && request.resource.data.fiyat >= 0
+          && request.resource.data.para in ['TRY', 'USD']
+          && (!('sure_gun' in request.resource.data) || (request.resource.data.sure_gun is int && request.resource.data.sure_gun >= 0))
+          && (!('kisi' in request.resource.data) || (request.resource.data.kisi is int && request.resource.data.kisi >= 0))
+          && request.resource.data.maddeler is list
+          && request.resource.data.maddeler.size() >= 1 && request.resource.data.maddeler.size() <= 12
+          && (!('magaza_urun' in request.resource.data) || request.resource.data.magaza_urun is map)
+          && (!('updated_by_uid' in request.resource.data) || request.resource.data.updated_by_uid == request.auth.uid)
+          && ynStrIf(request.resource.data, 'updated_by_ad', 120)
+          && request.resource.data.updated_at == request.time;
+      allow delete: if isSuper();
+    }
+
+    // KASVİA web muhasebesi. Tutarlar TL kuruş, erişim yalnız etkin muhasebe ve süper admin.
+    function webMuhasebe() {
+      return (isSuper() || isFinance()) && (isRoot() || me().get('disabled', false) != true);
+    }
+    function muhasebeTutar(v) { return v is int && v > 0 && v <= 100000000000; }
+    function muhasebeAcente(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128
+          && exists(/databases/$(database)/documents/agencies/$(id));
+    }
+
+    match /acente_ucretleri/{id} {
+      allow read: if webMuhasebe();
+      allow create, update: if isSuper() && webMuhasebe() && muhasebeAcente(id)
+          && request.resource.data.keys().hasOnly(['donem', 'tutar', 'duzenleyen_uid', 'zaman'])
+          && request.resource.data.donem in ['aylik', 'yillik']
+          && muhasebeTutar(request.resource.data.tutar)
+          && request.resource.data.duzenleyen_uid == request.auth.uid
+          && request.resource.data.zaman == request.time;
+    }
+
+    match /muhasebe_hareketleri/{id} {
+      function yeniHareket(d) {
+        return d.keys().hasOnly(['tur', 'kategori', 'acente_id', 'aciklama', 'tutar',
+                                 'tarih', 'odenen', 'ekleyen_uid', 'ekleyen_ad', 'olusturuldu'])
+          && d.tur in ['gelir', 'gider', 'borc', 'acente_borcu', 'acente_tahsilati']
+          && d.kategori in ['diger', 'vergi', 'calisan']
+          && d.aciklama is string && d.aciklama.size() >= 1 && d.aciklama.size() <= 240
+          && d.tarih is string && d.tarih.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+          && muhasebeTutar(d.tutar)
+          && d.odenen == 0
+          && d.ekleyen_uid == request.auth.uid && ynStr(d, 'ekleyen_ad', 120)
+          && d.olusturuldu == request.time;
+      }
+      function acenteHareketi(d) {
+        let ucret = /databases/$(database)/documents/acente_ucretleri/$(d.acente_id);
+        return muhasebeAcente(d.acente_id) && d.kategori == 'diger'
+          && (d.tur == 'acente_tahsilati'
+              || (exists(ucret) && get(ucret).data.tutar == d.tutar
+                  && id == ('acente_' + d.acente_id + '_' +
+                     (get(ucret).data.donem == 'yillik' ? d.tarih.split('-')[0]
+                        : d.tarih.split('-')[0] + '-' + d.tarih.split('-')[1]))));
+      }
+      allow read: if webMuhasebe();
+      allow create: if webMuhasebe() && yeniHareket(request.resource.data)
+          && (request.resource.data.tur in ['acente_borcu', 'acente_tahsilati']
+                ? acenteHareketi(request.resource.data) : request.resource.data.acente_id == '');
+      allow update: if webMuhasebe() && resource.data.tur == 'borc'
+          && changed().hasOnly(['odenen', 'guncelleyen_uid', 'guncelleyen_ad', 'guncellendi'])
+          && request.resource.data.odenen is int && request.resource.data.odenen > resource.data.odenen
+          && request.resource.data.odenen <= resource.data.tutar
+          && request.resource.data.guncelleyen_uid == request.auth.uid
+          && ynStr(request.resource.data, 'guncelleyen_ad', 120)
+          && request.resource.data.guncellendi == request.time;
     }
   }
 }

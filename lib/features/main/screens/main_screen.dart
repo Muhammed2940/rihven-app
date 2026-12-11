@@ -13,6 +13,7 @@ import '../../home/screens/home_screen.dart';
 import '../../home/screens/info_screen.dart';
 import '../../home/screens/profil.dart';
 import '../../home/screens/takvim_screen.dart';
+import '../../sos/widgets/sos_fab.dart';
 
 /// Misafir kullanıcının alt menülü ana ekranı. Girişsiz kullanımda da açılır
 /// (Profil sekmesi giriş sayfası, acente sekmeleri "giriş yapın" gösterir).
@@ -58,6 +59,9 @@ class _MainScreenState extends State<MainScreen> {
       },
       child: Scaffold(
         body: IndexedStack(index: _currentIndex, children: _screens),
+        // SOS – Kayboldum: yalnız giriş yapmış misafirlere görünür (SosFab kendisi gizlenir).
+        floatingActionButton: const SosFab(),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         bottomNavigationBar: Container(
           decoration: const BoxDecoration(
             color: Colors.white,

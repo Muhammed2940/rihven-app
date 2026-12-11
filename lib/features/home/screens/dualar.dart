@@ -6,15 +6,18 @@ import 'package:provider/provider.dart';
 
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../dualar/data/hadis_data.dart';
 import '../../dualar/screens/kayitli_zikirlerim.dart';
 import '../../dualar/screens/savt_dualari_page.dart';
 import '../../dualar/screens/say_dualari_page.dart';
 import '../../dualar/screens/zikirmatik.dart';
 import '../../dualar/widgets/content_download_dialog.dart';
+import '../../dualar/widgets/dualar_widgets.dart';
+import '../../info_screen/widgets/info_widgets.dart' show InfoSectionLabel;
 
-/// Dualar sekmesi: Tavaf / Sa'y duaları, Zikirmatik, Kayıtlı Zikirler, Kur'an-ı Kerim.
+/// Dualar sekmesi: en üstte ayet, altında günün hadisi, sonra alt alta liste
+/// (Kur'an, Ayet Ara, Hatim · Tavaf / Sa'y duaları, Sayaç · Zikirmatik,
+/// Kayıtlı Zikirler · Esmâ, Hicri Takvim).
 class Dualar extends StatefulWidget {
   const Dualar({super.key});
 
@@ -37,17 +40,28 @@ class _DualarState extends State<Dualar> {
 
   late final int _selectedQuote;
 
+  /// Gösterilen hadis: güne göre başlar, yenile düğmesiyle sıradakine geçer.
+  late int _hadisIndex;
+
   @override
   void initState() {
     super.initState();
     _selectedQuote = Random().nextInt(5);
+    _hadisIndex = hadisIndexOfTheDay();
   }
 
   void _push(Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
 
+  void _nextHadis() => setState(() => _hadisIndex = (_hadisIndex + 1) % hadisler.length);
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final quote = _quotes(context)[_selectedQuote];
+    final hadis = hadisler[_hadisIndex];
+    final isMerchant = context.watch<AppStateProvider>().currentUser?.isMerchant == true;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -61,195 +75,98 @@ class _DualarState extends State<Dualar> {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildModernCard(
-                icon: FlutterIslamicIcons.solidQuran2,
-                title: l.homeQuickQuran,
-                subtitle: l.homeDuasQuranSubtitle,
-                colors: const [AppColors.emerald900, AppColors.emerald700],
-                onTap: () => Navigator.pushNamed(context, '/kuran'),
-              ),
-              // Toplu Hatim (esnaf hesapları bu ekranı görmez; yine de gizli).
-              if (context.watch<AppStateProvider>().currentUser?.isMerchant != true)
-                _buildModernCard(
-                  icon: Icons.groups_rounded,
-                  title: l.hatimTitle,
-                  subtitle: l.hatimCardSubtitle,
-                  colors: const [AppColors.emerald600, AppColors.emerald800],
-                  onTap: () => Navigator.pushNamed(context, '/hatim'),
-                ),
-              const SizedBox(height: 12),
-              _buildQuote(),
-              const SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
-                child: Text(l.homeDuasUmrahSection, style: AppTextStyles.sectionTitle),
-              ),
-              _buildModernCard(
-                icon: FlutterIslamicIcons.solidKaaba,
-                title: l.homeDuasTawaf,
-                subtitle: l.homeTapToRead,
-                colors: const [AppColors.primary, AppColors.primaryDark],
-                onTap: () => _push(const SavtDualariPage()),
-              ),
-              _buildModernCard(
-                icon: FlutterIslamicIcons.solidHadji,
-                title: l.homeDuasSai,
-                subtitle: _splitIntoTwoLines(l.homeDuasSaiSubtitle),
-                colors: const [AppColors.emerald700, Color(0xFF2F6655)],
-                onTap: () => _push(const SayDualariPage()),
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
-                child: Text(l.homeDhikrSection, style: AppTextStyles.sectionTitle),
-              ),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: _buildTile(
-                        icon: FlutterIslamicIcons.solidTasbih2,
-                        title: l.homeTasbihCounter,
-                        subtitle: l.homeTasbihSubtitle,
-                        onTap: () => _push(const ZikirCek()),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildTile(
-                        icon: Icons.bookmarks_rounded,
-                        title: l.homeSavedDhikrs,
-                        subtitle: l.homeSavedDhikrsSubtitle,
-                        onTap: () => _push(const Zikirlerim()),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+          children: [
+            DualarAyetCard(title: DualarTexts.ayetTitle(lang), text: quote.$1, source: quote.$2),
+            const SizedBox(height: 12),
+            DualarHadisCard(
+              title: DualarTexts.hadisTitle(lang),
+              text: hadis.text(lang),
+              source: hadis.source(lang),
+              arabic: lang == 'ar',
+              onNext: _nextHadis,
+              nextTooltip: DualarTexts.nextHadis(lang),
+            ),
 
-  /// Uzun metinleri iki satıra böler (orijinaldeki gibi).
-  String _splitIntoTwoLines(String text) {
-    final words = text.split(' ');
-    if (words.length < 4) return text;
-    final mid = (words.length / 2).ceil();
-    return '${words.sublist(0, mid).join(' ')}\n${words.sublist(mid).join(' ')}';
-  }
-
-  Widget _buildQuote() {
-    final quote = _quotes(context)[_selectedQuote];
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.accent.withValues(alpha: 0.35)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.format_quote_rounded, color: AppColors.accent, size: 30),
-          const SizedBox(height: 4),
-          Text(
-            quote.$1,
-            style: AppTextStyles.body.copyWith(fontSize: 15, height: 1.5, fontStyle: FontStyle.italic),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(quote.$2, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildModernCard({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required List<Color> colors,
-    required VoidCallback onTap,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: colors, begin: Alignment.topLeft, end: Alignment.bottomRight),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 6))],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(16)),
-                child: Icon(icon, color: Colors.white, size: 34),
+            // Kur'an
+            InfoSectionLabel(l.homeQuickQuran, icon: FlutterIslamicIcons.quran2),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidQuran2,
+              title: l.homeQuickQuran,
+              subtitle: l.homeDuasQuranSubtitle,
+              onTap: () => Navigator.pushNamed(context, '/kuran'),
+            ),
+            DualarMenuRow(
+              icon: Icons.manage_search_rounded,
+              title: l.ayetAraTitle,
+              subtitle: l.ayetAraCardSubtitle,
+              onTap: () => Navigator.pushNamed(context, '/ayet-ara'),
+            ),
+            // Toplu Hatim (esnaf hesapları bu ekranı görmez).
+            if (!isMerchant)
+              DualarMenuRow(
+                icon: Icons.groups_rounded,
+                title: l.hatimTitle,
+                subtitle: l.hatimCardSubtitle,
+                tone: DualarTone.gold,
+                onTap: () => Navigator.pushNamed(context, '/hatim'),
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4),
-                    Text(subtitle, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13)),
-                  ],
-                ),
-              ),
-              const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 18),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
-  Widget _buildTile({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-  }) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20),
-      elevation: 2,
-      shadowColor: Colors.black12,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(14)),
-                child: Icon(icon, color: AppColors.primary, size: 30),
-              ),
-              const SizedBox(height: 14),
-              Text(title, style: AppTextStyles.cardTitle),
-              const SizedBox(height: 4),
-              Text(subtitle, style: AppTextStyles.muted.copyWith(fontSize: 12), maxLines: 2),
-            ],
-          ),
+            // Umre duaları
+            InfoSectionLabel(l.homeDuasUmrahSection, icon: FlutterIslamicIcons.kaaba),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidKaaba,
+              title: l.homeDuasTawaf,
+              subtitle: l.homeTapToRead,
+              onTap: () => _push(const SavtDualariPage()),
+            ),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidHadji,
+              title: l.homeDuasSai,
+              subtitle: l.homeDuasSaiSubtitle,
+              onTap: () => _push(const SayDualariPage()),
+            ),
+            DualarMenuRow(
+              icon: Icons.touch_app_rounded,
+              title: l.sayacTitle,
+              subtitle: l.sayacCardSubtitle,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/sayac'),
+            ),
+
+            // Zikir
+            InfoSectionLabel(l.homeDhikrSection, icon: FlutterIslamicIcons.tasbih2),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidTasbih2,
+              title: l.homeTasbihCounter,
+              subtitle: l.homeTasbihSubtitle,
+              onTap: () => _push(const ZikirCek()),
+            ),
+            DualarMenuRow(
+              icon: Icons.bookmarks_rounded,
+              title: l.homeSavedDhikrs,
+              subtitle: l.homeSavedDhikrsSubtitle,
+              tone: DualarTone.gold,
+              onTap: () => _push(const Zikirlerim()),
+            ),
+
+            // İbadet
+            InfoSectionLabel(l.ibadetSection, icon: FlutterIslamicIcons.allah),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidAllah,
+              title: l.esmaTitle,
+              subtitle: l.esmaCardSubtitle,
+              onTap: () => Navigator.pushNamed(context, '/esma'),
+            ),
+            DualarMenuRow(
+              icon: Icons.calendar_month_rounded,
+              title: l.hicriTitle,
+              subtitle: l.hicriCardSubtitle,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/hicri-takvim'),
+            ),
+          ],
         ),
       ),
     );

@@ -28,13 +28,13 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
   static const int _maxSayi = 99999;
   static const List<Color> _renkler = [
     AppColors.primary,
-    Color(0xFF1565C0),
-    Color(0xFF163832),
-    Color(0xFFC62828),
-    Color(0xFFEF6C00),
-    Color(0xFF00838F),
-    Color(0xFF4E342E),
-    Color(0xFF0B2B26),
+    AppColors.emerald700,
+    AppColors.emerald900,
+    AppColors.bordo,
+    AppColors.gold,
+    AppColors.goldDark,
+    AppColors.antrasit,
+    AppColors.textMuted,
   ];
 
   final TextEditingController _controller = TextEditingController();

@@ -7,6 +7,7 @@ import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../control_center/messages/agency_inbox_screen.dart';
+import '../../sos/widgets/sos_alerts_card.dart';
 import '../providers/admin_provider.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/drawer.dart';
@@ -75,6 +76,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     style: const TextStyle(color: AppColors.textMuted),
                   ),
                 ],
+                // SOS – Kayboldum: acentenin aktif uyarıları en üstte (yoksa görünmez).
+                // Genel admin: seçili acente (yoksa tümü); acente admini: kendi acentesi.
+                if (user != null && (user.isGlobalAdmin || (user.isAgencyAdmin && (user.agencyId ?? '').isNotEmpty)))
+                  SosAlertsCard(agencyId: user.isGlobalAdmin ? (p.overrideAgencyId ?? user.agencyId) : user.agencyId),
                 // Acente admini: Merkezden okunmamış mesaj şeridi (yoksa görünmez).
                 if (user != null && user.isAgencyAdmin && (user.agencyId ?? '').isNotEmpty)
                   AgencyInboxBanner(agencyId: user.agencyId!),
@@ -106,21 +111,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       title: t.adminStatTrip,
                       value: '${p.trips.length}',
                       icon: Icons.flight_takeoff,
-                      color: const Color(0xFF3B6E5C),
+                      color: AppColors.gold,
                       onTap: () => Navigator.pushNamed(context, '/admin/trips'),
                     ),
                     StatCard(
                       title: t.adminStatHotel,
                       value: '${p.hotels.length}',
                       icon: Icons.hotel,
-                      color: const Color(0xFF163832),
+                      color: AppColors.emerald700,
                       onTap: () => Navigator.pushNamed(context, '/admin/hotels'),
                     ),
                     StatCard(
                       title: t.adminStatRoom,
                       value: '${p.rooms.length}',
                       icon: Icons.meeting_room,
-                      color: const Color(0xFFE65100),
+                      color: AppColors.bordo,
                       onTap: () => Navigator.pushNamed(context, '/admin/hotels'),
                     ),
                   ],

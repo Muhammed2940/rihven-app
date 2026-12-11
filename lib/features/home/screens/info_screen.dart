@@ -9,7 +9,6 @@ import '../../../core/theme/app_theme.dart';
 import '../../info_screen/data/l10n_text.dart';
 import '../../info_screen/screens/ihram_restrictions_screen.dart';
 import '../../info_screen/widgets/yakinda_widgets.dart';
-import '../../../core/config/magaza_config.dart';
 
 class InfoCardData {
   const InfoCardData({
@@ -55,7 +54,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
         title: t.infoCardPlaces,
         subtitle: t.infoTapForDetails,
         icon: FlutterIslamicIcons.solidMosque,
-        color: const Color(0xFF2E7D9A),
+        color: AppColors.emerald700,
         onTap: () => Navigator.pushNamed(context, '/general/places'),
       ),
       InfoCardData(
@@ -66,7 +65,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
           ar: 'أبواب المسجد الحرام والمسجد النبوي ومواقعها وتاريخها',
         ).of(context),
         icon: Icons.door_front_door_rounded,
-        color: const Color(0xFF8A6D1F),
+        color: AppColors.goldDark,
         onTap: () => Navigator.pushNamed(context, '/harem-kapilari'),
       ),
       InfoCardData(
@@ -77,7 +76,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
           ar: 'خطوط الحافلات والقطار وسيارات الأجرة: المحطات والمواعيد والأسعار',
         ).of(context),
         icon: Icons.directions_bus_rounded,
-        color: const Color(0xFF2E7D9A),
+        color: AppColors.emerald700,
         onTap: () => Navigator.pushNamed(context, '/ulasim'),
       ),
       InfoCardData(
@@ -93,6 +92,13 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
         icon: Icons.route_rounded,
         color: AppColors.emerald700,
         onTap: () => Navigator.pushNamed(context, '/rota-simulasyonu'),
+      ),
+      InfoCardData(
+        title: _ihramTr(context) ? 'İhrama Girme' : 'Entering Ihram',
+        subtitle: _ihramTr(context) ? 'Aşama aşama, konuma göre' : 'Step by step, location aware',
+        icon: Icons.checkroom_rounded,
+        color: AppColors.gold,
+        onTap: () => Navigator.pushNamed(context, '/ihrama-girme'),
       ),
       InfoCardData(
         title: t.infoCardTawafSim,
@@ -134,19 +140,15 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
         title: t.infoCardTechSupport,
         subtitle: t.infoTapForDetails,
         icon: Icons.headset_mic_rounded,
-        color: const Color(0xFF2F6655),
+        color: AppColors.emerald600,
         onTap: () => Navigator.pushNamed(context, '/technical-support'),
       ),
-      if (!kMagazaSurumu)
       InfoCardData(
         title: t.infoCardPedometer,
         subtitle: t.infoCardPedometerSub,
         icon: Icons.directions_walk_rounded,
-        color: const Color(0xFFEF6C00),
-        badge: t.infoBadgeSoon,
-        onTap: () => ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(t.infoPedometerNextVersion))),
+        color: AppColors.gold,
+        onTap: () => Navigator.pushNamed(context, '/adim-sayar'),
       ),
     ];
 
@@ -231,3 +233,5 @@ class InfoCard extends StatelessWidget {
     );
   }
 }
+
+bool _ihramTr(BuildContext context) => Localizations.localeOf(context).languageCode == 'tr';

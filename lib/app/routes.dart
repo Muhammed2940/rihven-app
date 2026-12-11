@@ -45,8 +45,22 @@ import '../features/info_screen/screens/mikat_screen.dart';
 import '../features/info_screen/screens/otel_restoran_screen.dart';
 import '../features/info_screen/screens/harem_kapilari_screen.dart';
 import '../features/info_screen/screens/ulasim_screen.dart';
+import '../features/cuma/screens/cuma_screen.dart';
+import '../features/otelim/screens/onemli_yerler_screen.dart';
+import '../features/haremeyn_canli/screens/haremeyn_canli_screen.dart';
+import '../features/ibadet/screens/ayet_ara_screen.dart';
+import '../features/adimsayar/screens/adim_sayar_screen.dart';
+import '../features/tercuman/screens/tercuman_screen.dart';
+import '../features/tercuman/screens/offline_merkezi_screen.dart';
+import '../features/tercuman/screens/konusma_screen.dart';
+import '../features/otelim/screens/acil_kart_screen.dart';
+import '../features/ibadet/screens/tavaf_say_sayaci_screen.dart';
+import '../features/ibadet/screens/esma_screen.dart';
+import '../features/ibadet/screens/hicri_takvim_screen.dart';
+import '../features/cuma/screens/cuma_duzenle_screen.dart';
 import '../features/simulasyon/screens/rota_simulasyonu_screen.dart';
 import '../features/simulasyon/screens/tavaf_simulasyonu_screen.dart';
+import '../features/ihram/screens/ihrama_girme_screen.dart';
 import '../features/shops/screens/admin_shops_page.dart';
 import '../features/shops/screens/shop_edit_screen.dart';
 import '../features/shops/screens/shops_screen.dart';
@@ -138,6 +152,19 @@ class AppRoutes {
         '/otel-restoran': (_) => const OtelRestoranScreen(),
         '/harem-kapilari': (_) => const HaremKapilariScreen(),
         '/ulasim': (_) => const UlasimScreen(),
+        '/cuma': (_) => const CumaScreen(),
+        '/onemli-yerler': (_) => const OnemliYerlerScreen(),
+        '/haremeyn-canli': (_) => const HaremeynCanliScreen(),
+        '/esma': (_) => const EsmaScreen(),
+        '/hicri-takvim': (_) => const HicriTakvimScreen(),
+        '/ayet-ara': (_) => const AyetAraScreen(),
+        '/adim-sayar': (_) => const AdimSayarScreen(),
+        '/tercuman': (_) => const TercumanScreen(),
+        '/offline': (_) => const OfflineMerkeziScreen(),
+        '/konusma': (_) => const KonusmaScreen(),
+        '/acil-kart': (_) => const AcilKartScreen(),
+        '/sayac': (_) => const TavafSaySayaciScreen(),
+        '/super-admin/cuma': (_) => const CumaDuzenleScreen(),
         '/paketler': (_) => const PaketlerScreen(),
         '/yolculuk-bilgilerim': (_) => LoginRequiredGate(
               title: (c) => c.l10n.paketlerPlanTitle,
@@ -146,6 +173,7 @@ class AppRoutes {
             ),
         '/rota-simulasyonu': (_) => const RotaSimulasyonuScreen(),
         '/tavaf-simulasyonu': (_) => const TavafSimulasyonuScreen(),
+        '/ihrama-girme': (_) => const IhramaGirmeScreen(),
         // Anlaşmalı dükkanlar herkese açık (girişsiz de); indirim kodu ücretli pakette (ShopDetailScreen).
         '/dukkanlar': (_) => const ShopsScreen(),
         '/admin/dukkanlar': (_) => const ShopsAdminPage(),
