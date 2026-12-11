@@ -137,7 +137,7 @@ class TelsizController extends ChangeNotifier {
             : l10n.telsizMicRequired);
       }
       await _requestSidePermissions();
-      await _ensureLiveKit(publisher: true);
+      await _ensureLiveKit();
 
       mode = TelsizMode.guide;
       phase = TelsizPhase.connecting;
@@ -253,7 +253,7 @@ class TelsizController extends ChangeNotifier {
     notifyListeners();
     try {
       await _requestSidePermissions();
-      await _ensureLiveKit(publisher: false);
+      await _ensureLiveKit();
       await TelsizForegroundService.start(
         microphone: false,
         title: l10n.telsizNotifListeningTitle,
@@ -518,17 +518,17 @@ class TelsizController extends ChangeNotifier {
     }
   }
 
-  Future<void> _ensureLiveKit({required bool publisher}) async {
+  Future<void> _ensureLiveKit() async {
     if (_lkInitialized) return;
     try {
-      // Android'de WebRTC'nin çıkış ses özellikleri başlatılırken belirlenir:
-      // rehber iki yönlü (iletişim, yankı giderme), misafir medya (kulaklık/hoparlör, medya ses tuşları).
+      // Android'de WebRTC'nin çıkış ses özellikleri YALNIZ başlatılırken belirlenir (sonradan
+      // değişmez). Herkes iletişim (görüşme) yolunda: misafir de söz alıp konuşabiliyor
+      // (iki yönlü). Misafir medya yolunda kalırsa telefonun yankı gidericisi hoparlörden
+      // çıkan rehber sesini tanımıyor; mikrofon onu yakalayıp geri gönderiyor ve rehber
+      // kendi sesini yankı olarak duyuyordu. Hoparlör tercihi LiveKit'te varsayılan açık.
       await lk.LiveKitClient.initialize(
-        initialAudioSessionOptions: publisher
-            // ignore: experimental_member_use
-            ? const lk.AudioSessionOptions.communication()
-            // ignore: experimental_member_use
-            : const lk.AudioSessionOptions.mediaPlayback(),
+        // ignore: experimental_member_use
+        initialAudioSessionOptions: const lk.AudioSessionOptions.communication(),
       );
     } catch (e) {
       debugPrint('LiveKit initialize: $e');
