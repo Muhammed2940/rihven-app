@@ -9,6 +9,96 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get acilKartAllergy => 'Alerjiler';
+
+  @override
+  String get acilKartBlood => 'Kan grubu';
+
+  @override
+  String get acilKartCardSubtitle =>
+      'Kan grubu, alerji, acil kişi — Arapça başlıklarla';
+
+  @override
+  String get acilKartContact => 'Acil durumda aranacak kişi';
+
+  @override
+  String get acilKartContactPhone => 'Acil kişinin telefonu';
+
+  @override
+  String get acilKartEdit => 'Düzenle';
+
+  @override
+  String get acilKartGuidePhone => 'Rehber telefonu';
+
+  @override
+  String get acilKartHealth => 'Hastalıklar ve kullanılan ilaçlar';
+
+  @override
+  String get acilKartName => 'Ad soyad';
+
+  @override
+  String get acilKartPrivacy =>
+      'Bu bilgiler yalnız telefonunuzda saklanır ve hiçbir yere gönderilmez. Acil durumda kartı sağlık görevlisine ya da polise gösterin.';
+
+  @override
+  String get acilKartTitle => 'Acil Durum Kartı';
+
+  @override
+  String get adimCalories => 'Kalori';
+
+  @override
+  String get adimDailyAvg => 'Günlük Ortalama';
+
+  @override
+  String get adimDistance => 'Mesafe';
+
+  @override
+  String get adimDuration => 'Süre';
+
+  @override
+  String adimGoalOf(String goal) {
+    return 'Hedef: $goal';
+  }
+
+  @override
+  String get adimGoalTitle => 'Günlük hedef';
+
+  @override
+  String adimHourMin(int h, int m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String get adimLast7 => 'Son 7 Gün';
+
+  @override
+  String adimMin(int m) {
+    return '$m dk';
+  }
+
+  @override
+  String get adimNoPermission =>
+      'Adımlarınızı saymak için \"Fiziksel aktivite\" izni gerekiyor.';
+
+  @override
+  String get adimNoSensor => 'Bu telefonda adım sensörü bulunamadı.';
+
+  @override
+  String get adimNote =>
+      'Adımlar telefonun adım sensöründen sayılır; mesafe ve kalori ortalama adım uzunluğuyla tahmin edilir. Veriler yalnız telefonunuzda tutulur.';
+
+  @override
+  String get adimOpenSettings => 'İzin ver';
+
+  @override
+  String adimSteps(String count) {
+    return '$count adım';
+  }
+
+  @override
+  String get adimStepsWord => 'adım';
+
+  @override
   String get adminActive => 'Aktif';
 
   @override
@@ -474,7 +564,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String adminEsnafShareMessage(String shop, String code, String pin) {
-    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق Umre Rehberim.\n1) ثبّت تطبيق Umre Rehberim على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için Umre Rehberim esnaf hesabınız açıldı.\n1) Umre Rehberim uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
+    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق KASVİA.\n1) ثبّت تطبيق KASVİA على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için KASVİA esnaf hesabınız açıldı.\n1) KASVİA uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
   }
 
   @override
@@ -1345,7 +1435,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String aileShareMessage(String url) {
-    return 'Umre Rehberim: Konumumu bu bağlantıdan takip edebilirsin: $url';
+    return 'KASVİA: Konumumu bu bağlantıdan takip edebilirsin: $url';
   }
 
   @override
@@ -1384,7 +1474,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aileViewsTitle => 'Kim baktı';
 
   @override
-  String get appTitle => 'Umre Rehberim';
+  String get appTitle => 'KASVİA';
 
   @override
   String get authAccountIsAdmin => 'Bu hesap yönetici hesabıdır.';
@@ -1681,7 +1771,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authApiSave => 'Kaydet';
 
   @override
-  String get authApiShareIntro => 'Umre Rehberim giriş bilgileriniz';
+  String get authApiShareIntro => 'KASVİA giriş bilgileriniz';
 
   @override
   String get authApiShareWhatsapp => 'WhatsApp ile paylaş';
@@ -1785,7 +1875,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@umrerehberim.com adresine iletebilirsiniz.';
+      'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@kasvia.com adresine iletebilirsiniz.';
 
   @override
   String get authKvkkRightsTitle => 'KVKK Kapsamındaki Haklarınız:';
@@ -1873,6 +1963,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authUserNotFound => 'Kullanıcı bulunamadı. Lütfen kayıt olun.';
+
+  @override
+  String get ayetAraCardSubtitle => 'Arapça metinle Kur\'an\'da ara';
+
+  @override
+  String ayetAraCount(int count) {
+    return '$count ayet';
+  }
+
+  @override
+  String ayetAraCountLimited(int total, int shown) {
+    return '$total ayet bulundu, ilk $shown gösteriliyor';
+  }
+
+  @override
+  String get ayetAraEmpty =>
+      'Eşleşen ayet bulunamadı. Daha kısa ya da farklı bir kelime deneyin.';
+
+  @override
+  String get ayetAraHint => 'Arapça kelime yazın (ör. الرحمن)';
+
+  @override
+  String get ayetAraIntro =>
+      'Ayetin içinden birkaç kelimeyi Arapça yazın; hareke koymanız gerekmez. Arama internetsiz çalışır, sonuca dokununca mushafta o ayet açılır.';
+
+  @override
+  String get ayetAraSource =>
+      'Metin: Tanzil Quran Text (Uthmani), CC BY 3.0 — tanzil.net. Metin değiştirilmeden gösterilir.';
+
+  @override
+  String get ayetAraTitle => 'Ayet Ara';
 
   @override
   String get bireyselAccountBadge => 'Bireysel hesap';
@@ -2013,6 +2134,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String bireyselSignedInAsApple(String email) {
     return 'Apple hesabı: $email';
   }
+
+  @override
+  String get canliBadge => 'CANLI';
+
+  @override
+  String get canliCardSubtitle => 'Mekke ve Medine\'den 24 saat canlı yayın';
+
+  @override
+  String get canliChannelMecca => 'KSA Qur\'an TV — resmî kanal';
+
+  @override
+  String get canliChannelMedina =>
+      'Sunnah TV — resmî kanal (Suudi Radyo ve TV Kurumu)';
+
+  @override
+  String get canliDataNote =>
+      'Yayın YouTube\'da, resmî kanalda açılır ve internet gerektirir. Mobil veride yüksek kalitede saatte yüzlerce MB harcayabilir.';
+
+  @override
+  String get canliError => 'Yayın şu an açılamadı.';
+
+  @override
+  String get canliFullscreen => 'Tam ekran';
+
+  @override
+  String get canliOfficialNote =>
+      'KASVİA yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.';
+
+  @override
+  String get canliPaused => 'KAPALI';
+
+  @override
+  String get canliPausedLong => 'Yayın geçici olarak kapalı';
+
+  @override
+  String get canliTitle => 'Haremeyn Canlı';
+
+  @override
+  String get canliWatch => 'Resmî kanalda canlı izle';
 
   @override
   String get ccActAgencyCreate => 'Acente eklendi';
@@ -2951,7 +3111,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccFinStmtPeriod => 'Dönem';
 
   @override
-  String get ccFinStmtPlatform => 'Umre Rehberim · Anlaşmalı Esnaf Programı';
+  String get ccFinStmtPlatform => 'KASVİA · Anlaşmalı Esnaf Programı';
 
   @override
   String get ccFinStmtRate => 'Komisyon oranı';
@@ -3543,7 +3703,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccMsgHq => 'Merkez';
 
   @override
-  String get ccMsgHqSub => 'Umre Rehberim Merkez Ofis';
+  String get ccMsgHqSub => 'KASVİA Merkez Ofis';
 
   @override
   String ccMsgInboxBannerBody(int count) {
@@ -3669,10 +3829,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccMsgTplWelcomeBody =>
-      'Değerli iş ortağımız, Umre Rehberim ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.';
+      'Değerli iş ortağımız, KASVİA ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.';
 
   @override
-  String get ccMsgTplWelcomeTitle => 'Umre Rehberim\'e hoş geldiniz';
+  String get ccMsgTplWelcomeTitle => 'KASVİA\'ya hoş geldiniz';
 
   @override
   String ccMsgUnreadTotal(int count) {
@@ -3931,6 +4091,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccPrayerLoadError => 'Vakitler yüklenemedi';
 
   @override
+  String get ccPrayerManual =>
+      'Bu gün elle düzeltilmiş. Otomatik hesaba dönmek için aşağıdaki düğmeyi kullanın.';
+
+  @override
   String get ccPrayerMedine => 'Medine';
 
   @override
@@ -3938,10 +4102,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccPrayerNewDoc =>
-      'Bu tarih için kayıt yok; kaydedince yeni oluşturulur.';
+      'Bu gün otomatik hesaplanıyor. Değiştirip kaydederseniz yalnız bu gün için düzeltme olarak kullanılır.';
 
   @override
   String get ccPrayerOgle => 'Öğle';
+
+  @override
+  String get ccPrayerReset => 'Otomatiğe dön';
+
+  @override
+  String get ccPrayerResetDone => 'Bu gün yeniden otomatik hesaplanıyor';
 
   @override
   String get ccPrayerSave => 'Kaydet';
@@ -3953,7 +4123,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccPrayerSaved => 'Vakitler kaydedildi';
 
   @override
-  String get ccPrayerSubtitle => 'Mekke ve Medine günlük vakitleri';
+  String get ccPrayerSubtitle =>
+      'Vakitler otomatik hesaplanır (Ümmü\'l-Kurâ); gerekirse bir günü düzeltin';
 
   @override
   String get ccPrayerTitle => 'Ezan Vakitleri';
@@ -4762,6 +4933,157 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coreUnknownPage => 'Bilinmeyen sayfa';
 
   @override
+  String get cumaArchive => 'Önceki hutbeler';
+
+  @override
+  String cumaBackup(String name) {
+    return 'Yedek: $name';
+  }
+
+  @override
+  String cumaCardImam(String name) {
+    return 'Bu Cuma: $name';
+  }
+
+  @override
+  String get cumaCardSubtitle =>
+      'Cumayı kıldıracak imam, haftanın hutbesi ve yakındaki camiler';
+
+  @override
+  String get cumaCrowdNote =>
+      'Cuma günü Harem çok kalabalık olur. Ezandan en az 1-2 saat önce gidin ve buluşma için bir kapı numarası belirleyin.';
+
+  @override
+  String get cumaEditDate => 'Cuma tarihi';
+
+  @override
+  String cumaEditFailed(String error) {
+    return 'Kaydedilemedi: $error';
+  }
+
+  @override
+  String get cumaEditHint =>
+      'Bilgiler tüm kullanıcılara görünür. Her hafta Cuma\'dan önce güncelleyin.';
+
+  @override
+  String get cumaEditImam => 'İmam adı';
+
+  @override
+  String get cumaEditImamAr => 'İmam adı (Arapça)';
+
+  @override
+  String get cumaEditSave => 'Kaydet';
+
+  @override
+  String get cumaEditSaved => 'Cuma bilgisi kaydedildi';
+
+  @override
+  String get cumaEditSermonSummary => 'Hutbe özeti';
+
+  @override
+  String get cumaEditSermonTitle => 'Hutbe başlığı';
+
+  @override
+  String get cumaEditSermonUrl => 'Hutbe bağlantısı (isteğe bağlı)';
+
+  @override
+  String get cumaEditTitle => 'Cuma bilgisini düzenle';
+
+  @override
+  String get cumaImamLabel => 'Cumayı kıldıracak imam';
+
+  @override
+  String get cumaImamNotYet =>
+      'Cuma hatibi genellikle Perşembe günü açıklanır. Hutbe okunduktan sonra burada kendiliğinden görünür.';
+
+  @override
+  String get cumaImamUnknown => 'Bu haftanın imamı henüz açıklanmadı.';
+
+  @override
+  String cumaKhatib(String name) {
+    return 'Hatip: $name';
+  }
+
+  @override
+  String get cumaKhatibLabel => 'Bu Cuma hutbeyi okuyan';
+
+  @override
+  String cumaLastSermon(String date) {
+    return 'Son Cuma hutbesi · $date';
+  }
+
+  @override
+  String get cumaMosqueMecca => 'Mescid-i Haram';
+
+  @override
+  String get cumaMosqueMedina => 'Mescid-i Nebevi';
+
+  @override
+  String get cumaNearbyNoLocation =>
+      'Mesafeleri görmek için konum iznini açın.';
+
+  @override
+  String get cumaNearbyTitle => 'Yakındaki önemli camiler';
+
+  @override
+  String get cumaPrayerAksam => 'Akşam';
+
+  @override
+  String get cumaPrayerIkindi => 'İkindi';
+
+  @override
+  String get cumaPrayerOgle => 'Öğle';
+
+  @override
+  String get cumaPrayerSabah => 'Sabah';
+
+  @override
+  String get cumaPrayerYatsi => 'Yatsı';
+
+  @override
+  String get cumaScheduleEmpty =>
+      'İmam programı şu an alınamadı. İnternet bağlantınızı kontrol edip sayfayı aşağı çekerek yenileyin.';
+
+  @override
+  String cumaScheduleRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get cumaScheduleTitle => 'Haftalık imam programı';
+
+  @override
+  String get cumaSermonEmpty => 'Haftanın hutbesi henüz eklenmedi.';
+
+  @override
+  String get cumaSermonEnglish =>
+      'Özet, İngilizce kaynaktan olduğu gibi alınmıştır.';
+
+  @override
+  String get cumaSermonLabel => 'Haftanın hutbesi';
+
+  @override
+  String get cumaSermonOpen => 'Hutbeyi oku';
+
+  @override
+  String cumaSource(String date) {
+    return 'Kaynak: The Gate to Haramain (Haremeyn İşleri Başkanlığı duyurusu) · Güncelleme: $date';
+  }
+
+  @override
+  String cumaStaleNote(String date) {
+    return 'Bu haftanın bilgisi henüz girilmedi. Gösterilen bilgi $date Cuması\'na ait.';
+  }
+
+  @override
+  String cumaThisFriday(String date) {
+    return 'Bu Cuma · $date';
+  }
+
+  @override
+  String get cumaTitle => 'Cuma Namazı';
+
+  @override
   String get cuzdanAdjustmentReason => 'Açıklama';
 
   @override
@@ -4783,7 +5105,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cuzdanCancelledShort => 'İptal';
 
   @override
-  String get cuzdanCardBrand => 'Umre Rehberim';
+  String get cuzdanCardBrand => 'KASVİA';
 
   @override
   String get cuzdanCardHolder => 'KART SAHİBİ';
@@ -5147,6 +5469,53 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cuzdanYesterday => 'Dün';
 
   @override
+  String get dinleAgain => 'Tekrar dinle';
+
+  @override
+  String get dinleCandidates => 'Olası ayetler';
+
+  @override
+  String get dinleCardSub =>
+      'Telefonu okuyuşa doğru tutun; okunan ayet ekranda belirsin.';
+
+  @override
+  String get dinleCardTitle => 'İmamı dinlet, ayeti bul';
+
+  @override
+  String get dinleKeepListening =>
+      'Dinlemeye devam ediyor; aday ayetler güncelleniyor.';
+
+  @override
+  String get dinleListening => 'Dinleniyor… Telefonu okuyuşa doğru tutun.';
+
+  @override
+  String get dinleNoArabic =>
+      'Arapça tanıma için internet bağlantısı gerekiyor. İnternetsiz kullanmak için telefon ayarlarında Google konuşma tanıma bölümünden Arapça çevrimdışı paketi indirebilirsiniz.';
+
+  @override
+  String get dinleNoPermission =>
+      'Mikrofon ya da konuşma tanıma izni verilmedi. Telefon ayarlarından izin verip tekrar deneyin.';
+
+  @override
+  String get dinleNothing =>
+      'Ayet bulunamadı. Okuyuşa daha yakın durup tekrar deneyin.';
+
+  @override
+  String get dinlePossible => 'Olası';
+
+  @override
+  String get dinlePreparing => 'Mikrofon hazırlanıyor…';
+
+  @override
+  String get dinleStop => 'Durdur';
+
+  @override
+  String get dinleStopped => 'Bulunan olası ayetler aşağıda.';
+
+  @override
+  String get dinleStrong => 'Güçlü eşleşme';
+
+  @override
   String get dualarAllFilesDownloaded => 'Tüm dosyalar başarıyla indirildi!';
 
   @override
@@ -5474,6 +5843,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dualarZikirmatik => 'Zikirmatik';
 
   @override
+  String get esmaCardSubtitle => 'Allah\'ın 99 güzel ismi';
+
+  @override
+  String esmaCount(int count) {
+    return '$count isim';
+  }
+
+  @override
+  String get esmaDraftNote =>
+      'Bu içerik din hizmetleri editörünün onayını bekliyor. Okunuş ve anlamlar kısa açıklamadır.';
+
+  @override
+  String get esmaEmpty => 'Eşleşen isim yok.';
+
+  @override
+  String get esmaFavorite => 'Favori';
+
+  @override
+  String esmaFavorites(int count) {
+    return 'Favoriler ($count)';
+  }
+
+  @override
+  String get esmaListen => 'Dinle';
+
+  @override
+  String get esmaNoVoice =>
+      'Bu cihazda bu dil için ses paketi yok. Telefon ayarlarında \"Metin okuma\" bölümünden eklenebilir.';
+
+  @override
+  String get esmaSearchHint => 'İsim, okunuş ya da anlam ara';
+
+  @override
+  String get esmaTitle => 'Esmaül Hüsna';
+
+  @override
+  String get esmaVoiceHint =>
+      'Telefonunuzdaki seslerden birini dinleyip seçin. Seçiminiz hatırlanır.';
+
+  @override
+  String esmaVoiceN(int n) {
+    return 'Ses $n';
+  }
+
+  @override
+  String get esmaVoiceTitle => 'Ses seç';
+
+  @override
   String get esnafAllTransactions => 'Tüm işlemler';
 
   @override
@@ -5687,7 +6104,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafErrNotFound => 'Kod bulunamadı';
 
   @override
-  String get esnafErrNotOurs => 'Bu bir Umre Rehberim kodu değil';
+  String get esnafErrNotOurs => 'Bu bir KASVİA kodu değil';
 
   @override
   String get esnafErrNotOursBody =>
@@ -5842,7 +6259,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafReportCancelled => 'İptal edilen işlem';
 
   @override
-  String get esnafReportFooter => 'Umre Rehberim – Esnaf Paneli';
+  String get esnafReportFooter => 'KASVİA – Esnaf Paneli';
 
   @override
   String esnafReportHeader(String shop) {
@@ -6176,7 +6593,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String hatimInviteText(String name) {
-    return '\"$name\" hatim grubuna sen de katıl! Umre Rehberim uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.';
+    return '\"$name\" hatim grubuna sen de katıl! KASVİA uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.';
   }
 
   @override
@@ -6400,6 +6817,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hatimVisibilityLabel => 'Kimler görebilir?';
+
+  @override
+  String get hicriCardSubtitle => 'Bugünün hicri tarihi ve dini günler';
+
+  @override
+  String hicriDaysLeft(int days) {
+    return '$days gün';
+  }
+
+  @override
+  String get hicriEveBefore => 'önceki akşam';
+
+  @override
+  String get hicriMethodNote =>
+      'Tarihler Ümmü\'l-Kurâ takvimine göre hesaplanmıştır. Resmî hilal ilanıyla ±1 gün fark olabilir; Ramazan ve bayram tarihleri için resmî duyuruyu esas alın.';
+
+  @override
+  String get hicriTitle => 'Hicri Takvim';
+
+  @override
+  String get hicriToday => 'Bugün';
+
+  @override
+  String get hicriTodayShort => 'Bugün';
+
+  @override
+  String get hicriUpcoming => 'Yaklaşan dini günler';
 
   @override
   String get homeAnnouncement => 'Duyuru';
@@ -6949,6 +7393,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeYourGuide => 'Rehberiniz';
 
   @override
+  String get hutbeAutoTranslated =>
+      'Otomatik çeviri; anlamı kontrol ederek okuyun.';
+
+  @override
+  String get hutbeDownloading => 'İnternet yok: çeviri paketi hazırlanıyor…';
+
+  @override
+  String get hutbeLarger => 'Yazıyı büyüt';
+
+  @override
+  String get hutbeShowOriginal => 'Orijinal';
+
+  @override
+  String get hutbeShowTranslation => 'Çeviri';
+
+  @override
+  String get hutbeShowingOriginal => 'Orijinal metin gösteriliyor';
+
+  @override
+  String get hutbeShowingTranslation => 'Türkçe gösteriliyor';
+
+  @override
+  String get hutbeSmaller => 'Yazıyı küçült';
+
+  @override
+  String get hutbeSource => 'Kaynak: The Gate to Haramain (hutbe özeti).';
+
+  @override
+  String get hutbeTranslateFailed =>
+      'Çeviri için internet bağlantısı gerekiyor.';
+
+  @override
+  String hutbeTranslating(int done, int total) {
+    return 'Çevriliyor… $done/$total';
+  }
+
+  @override
+  String get ibadetSection => 'İbadet';
+
+  @override
   String get infoAudioGuideLocked => 'Sesli rehber abonelere özel';
 
   @override
@@ -7274,8 +7758,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get katilimActiveCodes => 'Açık kodlar';
+
+  @override
   String get katilimAdminBody =>
-      'Kendi hesabını açmış umrecilere bu kodu verin. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.';
+      'Kendi hesabını açmış umrecilere tek kullanımlık kod verin. Her kod yalnız bir kişi içindir ve seçtiğiniz süre dolunca geçersiz olur. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.';
 
   @override
   String get katilimAdminTitle => 'Uygulamadan katılanlar';
@@ -7292,6 +7779,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get katilimCancelCode => 'Kodu iptal et';
+
+  @override
+  String get katilimCodeCanceled => 'Kod iptal edildi';
+
+  @override
   String get katilimCodeInvalid => 'Kod 6 karakter olmalı (harf ve rakam).';
 
   @override
@@ -7299,7 +7792,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get katilimCodeNotFound =>
-      'Bu koda ait acente bulunamadı. Kodu acentenize sorun.';
+      'Kod geçersiz, daha önce kullanılmış ya da süresi dolmuş. Acentenizden yeni bir kod isteyin.';
 
   @override
   String get katilimCopied => 'Kod kopyalandı';
@@ -7308,7 +7801,64 @@ class AppLocalizationsTr extends AppLocalizations {
   String get katilimCopy => 'Kopyala';
 
   @override
+  String katilimCopyCodeText(String code) {
+    return 'KASVİA acente katılım kodunuz: $code\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.';
+  }
+
+  @override
   String get katilimCreateCode => 'Kod oluştur';
+
+  @override
+  String get katilimDetailAccount => 'Hesap açılışı';
+
+  @override
+  String get katilimDetailBirth => 'Doğum tarihi';
+
+  @override
+  String get katilimDetailCheck =>
+      'Onaylamadan önce kişinin sizin umreciniz olduğundan emin olun; gerekirse arayın. Onaydan sonra sefer ve odayı Kullanıcılar ekranından atayın.';
+
+  @override
+  String get katilimDetailCode => 'Kullandığı kod';
+
+  @override
+  String get katilimDetailEmail => 'E-posta';
+
+  @override
+  String get katilimDetailGender => 'Cinsiyet';
+
+  @override
+  String get katilimDetailLang => 'Uygulama dili';
+
+  @override
+  String get katilimDetailNote => 'Kod kimin içindi';
+
+  @override
+  String get katilimDetailPhone => 'Telefon';
+
+  @override
+  String get katilimDetailProvider => 'Giriş yöntemi';
+
+  @override
+  String get katilimDetailRequested => 'Başvuru zamanı';
+
+  @override
+  String get katilimDetailTitle => 'Başvuru ayrıntıları';
+
+  @override
+  String get katilimDur1h => '1 saat';
+
+  @override
+  String get katilimDur24h => '24 saat';
+
+  @override
+  String get katilimDur3d => '3 gün';
+
+  @override
+  String get katilimDur7d => '7 gün';
+
+  @override
+  String get katilimDuration => 'Geçerlilik süresi';
 
   @override
   String get katilimFailed =>
@@ -7332,6 +7882,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get katilimLeaveTitle => 'Acenteden ayrılmak istiyor musunuz?';
 
   @override
+  String katilimLeftDays(int n) {
+    return '$n gün kaldı';
+  }
+
+  @override
+  String katilimLeftHours(int n) {
+    return '$n saat kaldı';
+  }
+
+  @override
+  String katilimLeftMinutes(int n) {
+    return '$n dakika kaldı';
+  }
+
+  @override
   String get katilimLinkedBody =>
       'Sefer, otel, duyuru ve telsiz acentenizden gelir.';
 
@@ -7343,13 +7908,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get katilimNewCodeBody =>
-      'Eski kod çalışmaz hale gelir. Bekleyen talepler etkilenmez.';
+      'Kod tek kullanımlıktır: bir kişi kullanınca biter. Seçtiğiniz süre dolunca da geçersiz olur.';
 
   @override
-  String get katilimNewCodeTitle => 'Yeni kod oluşturulsun mu?';
+  String get katilimNewCodeTitle => 'Yeni katılım kodu';
 
   @override
-  String get katilimNoCode => 'Henüz kod yok';
+  String get katilimNoCode => 'Açık kod yok';
 
   @override
   String get katilimNoRequests => 'Bekleyen talep yok.';
@@ -7357,6 +7922,12 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get katilimNote =>
       'Paketiniz ve ödemeleriniz kişisel hesabınızda kalır. Acenteden istediğiniz zaman ayrılabilirsiniz.';
+
+  @override
+  String get katilimNoteHint => 'Örn. Ahmet Yılmaz';
+
+  @override
+  String get katilimNoteLabel => 'Kimin için? (isteğe bağlı)';
 
   @override
   String get katilimPendingBody =>
@@ -7371,10 +7942,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get katilimReject => 'Reddet';
 
   @override
+  String get katilimRequestsTitle => 'Bekleyen talepler';
+
+  @override
   String get katilimSend => 'Katılım talebi gönder';
 
   @override
   String get katilimSent => 'Talebiniz acentenize iletildi.';
+
+  @override
+  String get katilimTapHint => 'Ayrıntılar için kişiye dokunun.';
 
   @override
   String get katilimWithdraw => 'Talebi geri çek';
@@ -7565,6 +8142,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get konusmaListening => 'Dinleniyor…';
+
+  @override
+  String get konusmaTapToSpeak => 'Bas ve konuş';
+
+  @override
+  String get konusmaTitle => 'Sesli konuşma';
+
+  @override
   String get odemeRowPackage => 'Paket';
 
   @override
@@ -7583,6 +8169,125 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get odemeSuccessFull =>
       'Talebiniz alındı. Yöneticimiz onay ve tarih belirleme için sizinle iletişime geçecek.';
+
+  @override
+  String get offlineBuiltIn => 'Uygulamayla gelenler';
+
+  @override
+  String get offlineDelete => 'Sil';
+
+  @override
+  String get offlineReady => 'Hazır';
+
+  @override
+  String get offlineTitle => 'Offline Merkezi';
+
+  @override
+  String get offlineTranslation => 'Çeviri paketleri';
+
+  @override
+  String get olusturucuTitle => 'Cümle kur';
+
+  @override
+  String get onemliAmbulance => 'Ambulans';
+
+  @override
+  String get onemliCardSubtitle => 'Hastane, sağlık ocağı, eczane, konsolosluk';
+
+  @override
+  String get onemliCivilDefence => 'Sivil savunma';
+
+  @override
+  String get onemliClinic => 'Sağlık ocağı';
+
+  @override
+  String get onemliEmergency911 => 'Birleşik acil';
+
+  @override
+  String get onemliEmergencyTitle => 'Acil numaralar';
+
+  @override
+  String get onemliHospital => 'Hastane';
+
+  @override
+  String get onemliHospitalsTitle => 'Harem\'e yakın büyük hastaneler';
+
+  @override
+  String get onemliLostNote =>
+      'Kaybolursanız sakin olun: Harem görevlilerine bulunduğunuz kapı numarasını söyleyin, rehberinizi arayın ya da \"Otelime Götür\"ü kullanın.';
+
+  @override
+  String get onemliMissionsTitle => 'Türk temsilcilikleri';
+
+  @override
+  String get onemliNearestHint =>
+      'Google Haritalar bulunduğunuz yerin çevresinde arar.';
+
+  @override
+  String get onemliNearestTitle => 'En yakını bul';
+
+  @override
+  String get onemliPharmacy => 'Eczane';
+
+  @override
+  String get onemliPolice => 'Polis';
+
+  @override
+  String get onemliPoliceStation => 'Karakol';
+
+  @override
+  String get onemliTitle => 'Acil ve Önemli Yerler';
+
+  @override
+  String get otelAddressCopied => 'Otel adı ve adresi kopyalandı';
+
+  @override
+  String get otelCall => 'Oteli ara';
+
+  @override
+  String get otelChooseTitle => 'Hangi otelinize gitmek istiyorsunuz?';
+
+  @override
+  String get otelCopyAddress => 'Adresi kopyala';
+
+  @override
+  String get otelCurrentBadge => 'Şu an';
+
+  @override
+  String get otelDriverHint => 'Bu ekranı taksi şoförüne gösterin.';
+
+  @override
+  String get otelGoSubtitle => 'Yol tarifi Google Haritalar\'da açılır';
+
+  @override
+  String get otelGoTitle => 'Otelime Götür';
+
+  @override
+  String get otelInfoTitle => 'Otel Bilgilerim';
+
+  @override
+  String get otelLocationHelp =>
+      'Google Haritalar\'daki uzun bağlantıyı yapıştırın ya da \"21.4189, 39.8256\" biçiminde yazın. Boş kalırsa \"Otelime götür\" otel adı ve adresiyle arar.';
+
+  @override
+  String get otelLocationInvalid =>
+      'Konum okunamadı. \"enlem, boylam\" yazın ya da uzun Google Haritalar bağlantısını yapıştırın (kısa bağlantı koordinat içermez).';
+
+  @override
+  String get otelLocationLabel => 'Otel konumu (isteğe bağlı)';
+
+  @override
+  String get otelNone =>
+      'Kayıtlı otel bilginiz yok. Otel atandığında burada görünecek.';
+
+  @override
+  String get otelPhoneLabel => 'Otel telefonu (isteğe bağlı)';
+
+  @override
+  String get otelShowDriver => 'Taksiciye göster';
+
+  @override
+  String get otelTakeMe => 'Götür';
 
   @override
   String get paketlerAgencyNote =>
@@ -8183,6 +8888,52 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rolesSupport => 'Destek';
 
   @override
+  String get sayacCardSubtitle => 'Şavtları dokunarak sayın';
+
+  @override
+  String get sayacDone => '7 şavt tamamlandı';
+
+  @override
+  String get sayacMerveSafa => 'Merve → Safa';
+
+  @override
+  String sayacNext(int n, String yon) {
+    return '$n. şavt: $yon';
+  }
+
+  @override
+  String sayacNextTawaf(int n) {
+    return '$n. şavt';
+  }
+
+  @override
+  String get sayacReset => 'Sıfırla';
+
+  @override
+  String get sayacResetBody => 'Bu sayımdaki şavtlar silinecek.';
+
+  @override
+  String get sayacResetTitle => 'Sayaç sıfırlansın mı?';
+
+  @override
+  String get sayacSafaMerve => 'Safa → Merve';
+
+  @override
+  String get sayacSai => 'Sa\'y';
+
+  @override
+  String get sayacTap => 'Şavtı tamamlayınca dokunun';
+
+  @override
+  String get sayacTawaf => 'Tavaf';
+
+  @override
+  String get sayacTitle => 'Tavaf ve Sa\'y Sayacı';
+
+  @override
+  String get sayacUndo => 'Geri al';
+
+  @override
   String sepetBuy(String price) {
     return 'Satın Al · $price';
   }
@@ -8340,7 +9091,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopsCityOther => 'Diğer';
 
   @override
-  String get shopsCodeGuestTitle => 'Umre Rehberim Misafiri';
+  String get shopsCodeGuestTitle => 'KASVİA Misafiri';
 
   @override
   String get shopsCodeShowAtCheckout =>
@@ -8452,7 +9203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shopsInfoBanner =>
-      'Bu dükkanlarda Umre Rehberim misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.';
+      'Bu dükkanlarda KASVİA misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.';
 
   @override
   String get shopsInvalid => 'Geçersiz';
@@ -9126,4 +9877,147 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get telsizWaitingGuide => 'Bağlandı, rehberin sesi bekleniyor…';
+
+  @override
+  String get tercumanAutoNote =>
+      'Otomatik çeviri, telefonunuzda yapılır (Google ML Kit); metniniz hiçbir yere gönderilmez. Sağlık, dini ve resmî konularda hazır cümleleri tercih edin.';
+
+  @override
+  String get tercumanCardSubtitle => 'Türkçe ↔ Arapça, internet olmadan';
+
+  @override
+  String get tercumanCopied => 'Çeviri kopyalandı';
+
+  @override
+  String get tercumanCopy => 'Kopyala';
+
+  @override
+  String get tercumanDownload => 'İndir';
+
+  @override
+  String get tercumanDownloadFailed =>
+      'Paket indirilemedi. İnternet bağlantınızı kontrol edin.';
+
+  @override
+  String get tercumanFailed => 'Çeviri yapılamadı.';
+
+  @override
+  String get tercumanFullscreen => 'Büyük göster';
+
+  @override
+  String get tercumanHint => 'Çevrilecek metni yazın ya da mikrofona konuşun';
+
+  @override
+  String get tercumanLangAr => 'Arapça';
+
+  @override
+  String get tercumanLangEn => 'İngilizce';
+
+  @override
+  String get tercumanLangTr => 'Türkçe';
+
+  @override
+  String get tercumanNoInternet =>
+      'Çeviri için internet ya da çeviri paketi gerekiyor.';
+
+  @override
+  String get tercumanNoSpeech =>
+      'Bu dilde konuşma tanıma için internet bağlantısı gerekiyor.';
+
+  @override
+  String tercumanPackNeeded(String a, String b) {
+    return 'İnternet yok. İnternetsiz çeviri için $a ve $b paketlerini bir kez indirin (dil başına ~30 MB).';
+  }
+
+  @override
+  String get tercumanPhraseSearch => 'Hazır cümlelerde ara';
+
+  @override
+  String get tercumanPhrases => 'Hazır cümleler';
+
+  @override
+  String get tercumanPhrasesDraft =>
+      'Hazır cümleler Arapça editör onayını bekliyor. Dokununca büyük yazıyla gösterilir.';
+
+  @override
+  String get tercumanResultHint => 'Çeviri burada görünecek';
+
+  @override
+  String get tercumanSpeak => 'Konuşarak yaz';
+
+  @override
+  String get tercumanTitle => 'İnternetsiz Tercüman';
+
+  @override
+  String get weatherClear => 'Açık';
+
+  @override
+  String get weatherCloudy => 'Bulutlu';
+
+  @override
+  String get weatherColdTip =>
+      'Geceler serin geçiyor: yanınıza ince bir hırka ya da şal alın.';
+
+  @override
+  String get weatherDrizzle => 'Çisenti';
+
+  @override
+  String weatherFeels(String temp) {
+    return 'Hissedilen $temp°';
+  }
+
+  @override
+  String get weatherFog => 'Sisli';
+
+  @override
+  String get weatherForecast => '5 günlük tahmin';
+
+  @override
+  String get weatherHeatTip =>
+      'Çok sıcak: bol su için, şemsiye ve açık renkli kıyafet kullanın, öğle saatlerinde gölgede kalın.';
+
+  @override
+  String weatherHumidity(String value) {
+    return 'Nem %$value';
+  }
+
+  @override
+  String get weatherPartlyCloudy => 'Parçalı bulutlu';
+
+  @override
+  String get weatherRain => 'Yağmurlu';
+
+  @override
+  String get weatherSnow => 'Karlı';
+
+  @override
+  String get weatherThunder => 'Gök gürültülü fırtına';
+
+  @override
+  String get weatherTitle => 'Hava Durumu';
+
+  @override
+  String get weatherToday => 'Bugün';
+
+  @override
+  String get weatherUnavailable => 'Hava durumu şu an alınamadı.';
+
+  @override
+  String weatherUpdated(String time) {
+    return 'Open-Meteo · $time';
+  }
+
+  @override
+  String weatherUv(String value) {
+    return 'UV $value';
+  }
+
+  @override
+  String get weatherUvTip =>
+      'UV çok yüksek: güneş kremi ve şemsiye kullanın, şapka takın.';
+
+  @override
+  String weatherWind(String value) {
+    return 'Rüzgâr $value km/sa';
+  }
 }

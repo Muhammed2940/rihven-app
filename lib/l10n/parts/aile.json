@@ -49,8 +49,8 @@
   },
   "aileShare": { "tr": "Paylaş", "en": "Share", "ar": "مشاركة" },
   "aileShareMessage": {
-    "tr": "Umre Rehberim: Konumumu bu bağlantıdan takip edebilirsin: {url}",
-    "en": "Umre Rehberim: You can follow my location with this link: {url}",
+    "tr": "KASVİA: Konumumu bu bağlantıdan takip edebilirsin: {url}",
+    "en": "KASVİA: You can follow my location with this link: {url}",
     "ar": "رفيق العمرة: يمكنك متابعة موقعي عبر هذا الرابط: {url}",
     "placeholders": { "url": { "type": "String" } }
   },

@@ -338,7 +338,7 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
             height: 180,
             child: point == null
                 ? Container(
-                    color: const Color(0xFFDAF1DE),
+                    color: AppColors.mint,
                     alignment: Alignment.center,
                     child: Text(context.l10n.homeWaitingGuideLocation, style: AppTextStyles.muted),
                   )

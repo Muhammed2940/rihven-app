@@ -12,9 +12,21 @@ import '../models/user_location_model.dart';
 ///
 /// [listenAll] true: yönetici/süper admin, acentedeki herkesi dinler.
 /// false: yalnızca [startListeningSingleUser] ile tek kişi dinlenir (misafir → rehber).
+/// [userIds] verilirse (rehber) acente düğümü okunmaz; her kişi `locations/{agencyId}/{uid}`
+/// üzerinden TEK TEK dinlenir (RTDB kuralı: `guide_assignments/{rehberUid}/{uid}`).
 class LocationTrackingProvider extends ChangeNotifier {
-  LocationTrackingProvider({required this.agencyId, bool listenAll = true}) {
-    if (listenAll && agencyId != null) startListeningAllLocations();
+  LocationTrackingProvider({
+    required this.agencyId,
+    bool listenAll = true,
+    Iterable<String>? userIds,
+    Map<String, String> userNames = const {},
+  }) {
+    _nameCache.addAll(userNames);
+    if (userIds != null) {
+      startListeningUsers(userIds);
+    } else if (listenAll && agencyId != null) {
+      startListeningAllLocations();
+    }
   }
 
   final String? agencyId;
@@ -27,6 +39,7 @@ class LocationTrackingProvider extends ChangeNotifier {
 
   StreamSubscription<DatabaseEvent>? _allSub;
   StreamSubscription<DatabaseEvent>? _singleSub;
+  final Map<String, StreamSubscription<DatabaseEvent>> _userSubs = {};
   final Map<String, String> _nameCache = {};
   bool _disposed = false;
 
@@ -64,11 +77,56 @@ class LocationTrackingProvider extends ChangeNotifier {
     });
   }
 
+  /// Verilen kişileri tek tek dinler (rehber). Konum paylaşmayan/okunamayan kişi listede görünmez.
+  void startListeningUsers(Iterable<String> uids) {
+    final id = agencyId;
+    if (id == null) return;
+    final ids = uids.where((u) => u.isNotEmpty).toSet();
+    isLoading = ids.isNotEmpty;
+    error = null;
+    _notify();
+    var pending = ids.length;
+    void done() {
+      if (pending > 0) pending--;
+      if (pending == 0 && isLoading) {
+        isLoading = false;
+        _notify();
+      }
+    }
+
+    for (final uid in ids) {
+      if (_userSubs.containsKey(uid)) {
+        done();
+        continue;
+      }
+      var first = true;
+      _userSubs[uid] = LocationFirebaseService.userRef(id, uid).onValue.listen((event) async {
+        final entry = await _createLocationEntry(uid, event.snapshot.value);
+        if (entry == null) {
+          locations.remove(uid);
+        } else {
+          locations[uid] = entry.value;
+        }
+        if (first) {
+          first = false;
+          done();
+        }
+        _notify();
+      }, onError: (Object e) {
+        debugPrint('LocationTrackingProvider ($uid): $e');
+        if (first) {
+          first = false;
+          done();
+        }
+      });
+    }
+  }
+
   /// Tek kişiyi seçer. Hepsi zaten dinleniyorsa sadece seçimi değiştirir.
   void startListeningSingleUser(String uid, {String? userName}) {
     selectedUserId = uid;
     if (userName != null && userName.isNotEmpty) _nameCache[uid] = userName;
-    if (_allSub != null || agencyId == null) {
+    if (_allSub != null || _userSubs.containsKey(uid) || agencyId == null) {
       _notify();
       return;
     }
@@ -145,6 +203,10 @@ class LocationTrackingProvider extends ChangeNotifier {
     _disposed = true;
     _allSub?.cancel();
     _singleSub?.cancel();
+    for (final s in _userSubs.values) {
+      s.cancel();
+    }
+    _userSubs.clear();
     super.dispose();
   }
 }

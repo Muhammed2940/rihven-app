@@ -107,14 +107,15 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
   Widget build(BuildContext context) {
     final colors = widget.isMekke
         ? const [AppColors.emerald800, AppColors.emerald600]
-        : const [AppColors.emerald900, Color(0xFF2F6655)];
+        : const [AppColors.emerald900, AppColors.emerald600];
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: colors, begin: Alignment.topLeft, end: Alignment.bottomRight),
         borderRadius: BorderRadius.circular(24),
-        boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 8))],
+        // Yumuşak gölge: kaydırıcı sınırında kesilip kenarlarda koyu leke bırakmasın.
+        boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.16), blurRadius: 10, offset: const Offset(0, 4))],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
@@ -359,7 +360,7 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
               child: Text(
                 value.toString().padLeft(2, '0'),
                 style: TextStyle(
-                  color: widget.isMekke ? AppColors.primaryDark : const Color(0xFF163832),
+                  color: widget.isMekke ? AppColors.primaryDark : AppColors.emerald700,
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   fontFeatures: const [FontFeature.tabularFigures()],

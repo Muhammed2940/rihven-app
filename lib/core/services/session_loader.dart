@@ -12,6 +12,7 @@ import '../../features/admin/models/room_model.dart';
 import '../../features/admin/models/trip_model.dart';
 import '../../features/auth/models/user_model.dart';
 import '../../features/home/models/prayer_time_model.dart';
+import '../../features/rehber/data/rehber_scope.dart';
 import '../providers/app_state_provider.dart';
 
 /// Bir oturum için yüklenen veriler (Firestore'dan veya önbellekten).
@@ -51,9 +52,10 @@ class SessionLoader {
   static final _fs = FirestoreService.instance;
 
   /// Kullanıcıya ait tüm oturum verisini Firestore'dan yükler.
-  /// Adminler (süper admin, yönetici, acente admini) ve esnaf için yalnızca kullanıcı döner.
+  /// Adminler (süper admin, yönetici, acente admini), rehber ve esnaf için yalnızca kullanıcı döner
+  /// (rehberin verisini RehberProvider yükler; acente geneli sorgular rehbere kapalıdır).
   static Future<SessionData> load(UserModel user) async {
-    if (user.isAdmin || user.isMerchant) {
+    if (user.isAdmin || user.isRehber || user.isMerchant) {
       return SessionData(user: user, lastUpdate: DateTime.now());
     }
 
@@ -118,7 +120,15 @@ class SessionLoader {
     } catch (e) {
       debugPrint('FCM token kaydedilemedi: $e');
     }
-    for (final topic in topicsFor(user)) {
+    var guideTrips = const <String>[];
+    if (user.isRehber) {
+      try {
+        guideTrips = await RehberScope.tripIds(user.id, user.agencyId ?? '').timeout(const Duration(seconds: 10));
+      } catch (e) {
+        debugPrint('Rehber seferleri okunamadı (topic): $e');
+      }
+    }
+    for (final topic in topicsFor(user, guideTripIds: guideTrips)) {
       try {
         await api.subscribe(topic).timeout(const Duration(seconds: 10));
       } catch (e) {
@@ -130,7 +140,7 @@ class SessionLoader {
   /// Çıkışta topic aboneliklerini kaldırır.
   static Future<void> unregisterMessaging(UserModel user) async {
     final api = FirebaseApi();
-    for (final topic in topicsFor(user)) {
+    for (final topic in topicsFor(user, guideTripIds: user.isRehber ? RehberScope.lastTripIds : const [])) {
       try {
         await api.unsubscribe(topic).timeout(const Duration(seconds: 5));
       } catch (e) {
@@ -140,8 +150,9 @@ class SessionLoader {
   }
 
   /// Topic adlarının tek kaynağı NotificationTopicService'tir:
-  /// herkes `agency_<id>`, misafir ayrıca `trip_<seferId>`.
-  static List<String> topicsFor(UserModel user) => NotificationTopicService.topicsFor(user);
+  /// herkes `agency_<id>`, misafir ayrıca `trip_<seferId>`, rehber atandığı seferlerin `trip_<id>`'si.
+  static List<String> topicsFor(UserModel user, {Iterable<String> guideTripIds = const []}) =>
+      NotificationTopicService.topicsFor(user, guideTripIds: guideTripIds);
 
   static bool _isSet(String? s) => s != null && s.isNotEmpty;
 

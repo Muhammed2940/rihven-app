@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/yakinda_data.dart';
 
-const _altin = Color(0xFFC9A54C);
+const _altin = AppColors.gold;
 
 /// "ÇOK YAKINDA" altın rozeti.
 class YakindaRozeti extends StatelessWidget {
@@ -24,7 +24,7 @@ class YakindaRozeti extends StatelessWidget {
             fontSize: 10,
             letterSpacing: 0.6,
             fontWeight: FontWeight.w800,
-            color: koyuZemin ? AppColors.emerald900 : const Color(0xFF8A6D1F),
+            color: koyuZemin ? AppColors.emerald900 : AppColors.goldDark,
           ),
         ),
       );

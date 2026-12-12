@@ -347,7 +347,6 @@ class _CouponFormScreenState extends State<CouponFormScreen> {
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     value: _active,
-                    activeThumbColor: CcColors.mid,
                     onChanged: (v) => setState(() => _active = v),
                     title: Text(l.ccCpnActive, style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(l.ccCpnActiveHelp, style: const TextStyle(fontSize: 12)),

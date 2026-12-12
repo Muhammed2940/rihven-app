@@ -11,6 +11,7 @@ import '../../../auth/models/user_model.dart';
 import '../../providers/admin_provider.dart';
 import '../../utils/admin_helpers.dart';
 import '../../widgets/confirm_dialog.dart';
+import '../../widgets/kisiler/guide_assignment_card.dart';
 import '../../widgets/kisiler/user_assignment_card.dart';
 
 /// Kişi Detayı: bilgiler + Mekke/Medine atamaları + düzenle/sil.
@@ -140,6 +141,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
           ),
           const SizedBox(height: 12),
           UserAssignmentCard(key: ValueKey('${user.id}-$_city'), user: user, city: _city),
+          // Kişi bazlı rehber ataması (yalnız hacılar; acentede rehber varsa ya da atanmışsa).
+          if (user.userType == UserType.misafir &&
+              p.canManageUser(user) &&
+              (p.rehberUsers.isNotEmpty || (user.rehberUid ?? '').isNotEmpty)) ...[
+            const SizedBox(height: 12),
+            GuideAssignmentCard(key: ValueKey('guide-${user.id}'), user: user),
+          ],
         ],
       ),
     );

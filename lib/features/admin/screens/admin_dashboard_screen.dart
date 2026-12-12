@@ -141,7 +141,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   childAspectRatio: 1.25,
-                  children: [for (final m in adminMenuItems(context)) _MenuCard(item: m)],
+                  children: [for (final m in adminMenuItems(context)) AdminMenuCard(item: m)],
                 ),
               ],
             ),
@@ -159,9 +159,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 }
 
-class _MenuCard extends StatelessWidget {
+/// Ana paneldeki menü kartı (rehber paneli de kullanır).
+class AdminMenuCard extends StatelessWidget {
   final AdminMenuItem item;
-  const _MenuCard({required this.item});
+  const AdminMenuCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {

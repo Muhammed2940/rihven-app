@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../features/admin/models/agency_model.dart';
@@ -8,6 +9,7 @@ import '../../features/admin/models/notification_model.dart';
 import '../../features/admin/models/room_model.dart';
 import '../../features/admin/models/trip_model.dart';
 import '../../features/auth/models/user_model.dart';
+import '../../core/utils/ezan_hesap.dart';
 import '../../features/home/models/prayer_time_model.dart';
 
 /// Tüm Firestore erişimi buradan geçer.
@@ -190,16 +192,19 @@ class FirestoreService {
     return out;
   }
 
+  /// Sefere yönetici/rehber atar. Belge kimliği SABİT: `${tripId}_${userId}`
+  /// (tool/REHBER_SEMA.md; rehber yetkisi kurallarda `exists()` ile bu belgeden doğar).
+  /// Eski rastgele kimlikli belge varsa dokunulmaz, yanına sabit kimlikli belge yazılır.
   Future<void> assignTripManager(String tripId, String userId, {required String agencyId}) async {
+    final id = '${tripId}_$userId';
     final existing = await tripManagersCollection
         .where('agency_id', isEqualTo: agencyId)
         .where('trip_id', isEqualTo: tripId)
         .where('user_id', isEqualTo: userId)
         .get();
-    if (existing.docs.isNotEmpty) return;
-    final ref = tripManagersCollection.doc();
-    await ref.set({
-      'id': ref.id,
+    if (existing.docs.any((d) => d.id == id)) return;
+    await tripManagersCollection.doc(id).set({
+      'id': id,
       'trip_id': tripId,
       'user_id': userId,
       'agency_id': agencyId,
@@ -226,6 +231,13 @@ class FirestoreService {
 
   Future<List<HotelModel>> getHotelsByAgency(String agencyId) async {
     final snap = await hotelsCollection.where('agency_id', isEqualTo: agencyId).orderBy('name').get();
+    return snap.docs.map(HotelModel.fromFirestore).toList();
+  }
+
+  /// Seferin otelleri (rehber: yalnız eşitlik filtresi, bileşik indeks gerekmez).
+  Future<List<HotelModel>> getHotelsByTrip(String agencyId, String tripId) async {
+    final snap =
+        await hotelsCollection.where('agency_id', isEqualTo: agencyId).where('trip_id', isEqualTo: tripId).get();
     return snap.docs.map(HotelModel.fromFirestore).toList();
   }
 
@@ -274,6 +286,13 @@ class FirestoreService {
     return snap.docs.map(RoomModel.fromFirestore).toList();
   }
 
+  /// Otelin odaları (rehber: yalnız eşitlik filtresi).
+  Future<List<RoomModel>> getRoomsByHotel(String agencyId, String hotelId) async {
+    final snap =
+        await roomsCollection.where('agency_id', isEqualTo: agencyId).where('hotel_id', isEqualTo: hotelId).get();
+    return snap.docs.map(RoomModel.fromFirestore).toList();
+  }
+
   Future<RoomModel?> getRoomById(String id) async {
     final doc = await roomsCollection.doc(id).get();
     return doc.exists ? RoomModel.fromFirestore(doc) : null;
@@ -310,6 +329,22 @@ class FirestoreService {
     if (to != null) q = q.where('date', isLessThan: Timestamp.fromDate(_dayStart(to).add(const Duration(days: 1))));
     final snap = await q.orderBy('date').get();
     final list = snap.docs.map(EventModel.fromFirestore).toList();
+    list.sort(_compareEvents);
+    return list;
+  }
+
+  /// Rehber: yalnız verilen seferlerin etkinlikleri (`agency_id` + `trip_id` eşitliği; tarih
+  /// süzmesi ve sıralama istemcide, bileşik indeks gerekmez). [day] null ise hepsi.
+  Future<List<EventModel>> getEventsByTrips(String agencyId, Iterable<String> tripIds, {DateTime? day}) async {
+    final out = <EventModel>[];
+    for (final t in tripIds.toSet()) {
+      final snap =
+          await eventsCollection.where('agency_id', isEqualTo: agencyId).where('trip_id', isEqualTo: t).get();
+      out.addAll(snap.docs.map(EventModel.fromFirestore));
+    }
+    final list = day == null
+        ? out
+        : out.where((e) => e.date != null && _dayStart(e.date!) == _dayStart(day)).toList();
     list.sort(_compareEvents);
     return list;
   }
@@ -395,14 +430,40 @@ class FirestoreService {
   }
 
   // ---------------------------------------------------------------- ezan vakitleri
-  /// Belgeler: mekke_prayer_times / medine_prayer_times, alan `date` = 'yyyy-MM-dd'.
-  Future<PrayerTimeModel> getPrayerTimeMekkeByToday() => _prayerByToday('mekke_prayer_times');
-  Future<PrayerTimeModel> getPrayerTimeMedineByToday() => _prayerByToday('medine_prayer_times');
+  /// Vakitler cihazda OTOMATİK hesaplanır (Ümmü'l-Kurâ, `EzanHesap`); elle girmek gerekmez.
+  /// Süper admin Kontrol Merkezi'nden bir günü düzelttiyse (`mekke_/medine_prayer_times/{yyyy-MM-dd}`,
+  /// `manual: true`) o gün için düzeltilmiş vakit kullanılır. Eski demo belgeleri (manual yok) yok sayılır.
+  /// Gün, cihazın değil Suudi Arabistan'ın tarihidir.
+  Future<PrayerTimeModel> getPrayerTimeMekkeByToday() => _prayerByToday(EzanSehri.mekke);
+  Future<PrayerTimeModel> getPrayerTimeMedineByToday() => _prayerByToday(EzanSehri.medine);
 
-  Future<PrayerTimeModel> _prayerByToday(String col) async {
-    final snap = await _db.collection(col).where('date', isEqualTo: formatDateToYMD(DateTime.now())).limit(1).get();
-    if (snap.docs.isEmpty) throw Exception('Bugünün vakitleri bulunamadı.');
-    return PrayerTimeModel.fromFirestore(snap.docs.first.data());
+  Future<PrayerTimeModel> _prayerByToday(EzanSehri sehir) async {
+    final bugun = EzanHesap.suudiBugun();
+    final hesap = PrayerTimeModel.hesapla(sehir, bugun);
+    try {
+      final col = sehir == EzanSehri.mekke ? 'mekke_prayer_times' : 'medine_prayer_times';
+      final doc = await _db.collection(col).doc(formatDateToYMD(bugun)).get().timeout(const Duration(seconds: 6));
+      final d = doc.data();
+      if (d != null && d['manual'] == true) {
+        final m = PrayerTimeModel.fromFirestore(d);
+        // Boş bırakılan alanlar hesaplanan değerle dolsun.
+        String s(String a, String b) => a.trim().isEmpty ? b : a;
+        return PrayerTimeModel(
+          date: hesap.date,
+          day: s(m.day, hesap.day),
+          hicri: s(m.hicri, hesap.hicri),
+          imsak: s(m.imsak, hesap.imsak),
+          gunes: s(m.gunes, hesap.gunes),
+          ogle: s(m.ogle, hesap.ogle),
+          ikindi: s(m.ikindi, hesap.ikindi),
+          aksam: s(m.aksam, hesap.aksam),
+          yatsi: s(m.yatsi, hesap.yatsi),
+        );
+      }
+    } catch (e) {
+      debugPrint('Ezan düzeltmesi okunamadı (hesaplanan kullanılıyor): $e');
+    }
+    return hesap;
   }
 
   static String formatDateToYMD(DateTime d) =>
@@ -416,6 +477,20 @@ class FirestoreService {
         .limit(limit)
         .get();
     return snap.docs.map(NotificationModel.fromFirestore).toList();
+  }
+
+  /// Rehber: yalnız verilen seferlere giden duyurular (`agency_id` + `trip_id` eşitliği;
+  /// sıralama istemcide, bileşik indeks gerekmez).
+  Future<List<NotificationModel>> getNotificationsByTrips(String agencyId, Iterable<String> tripIds,
+      {int limit = 50}) async {
+    final out = <NotificationModel>[];
+    for (final t in tripIds.toSet()) {
+      final snap =
+          await notificationsCollection.where('agency_id', isEqualTo: agencyId).where('trip_id', isEqualTo: t).get();
+      out.addAll(snap.docs.map(NotificationModel.fromFirestore));
+    }
+    out.sort((a, b) => (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100)));
+    return out.length > limit ? out.sublist(0, limit) : out;
   }
 
   /// Yalnızca süper admin (acente filtresi yok).

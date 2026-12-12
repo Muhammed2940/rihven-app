@@ -18,6 +18,11 @@ class UserType {
 
   /// Platform muhasebe personeli (süper admin açar; acentesi yok).
   static const muhasebe = 'muhasebe';
+
+  /// Sahadaki rehber (tool/REHBER_SEMA.md). Acentesi zorunlu; yalnız kendisine atanmış
+  /// seferleri (`trip_managers/{tripId}_{uid}`) ve hacıları (`rehber_uid`) görür.
+  /// Admin DEĞİLDİR: [UserModel.isAdmin] false döner.
+  static const rehber = 'rehber';
 }
 
 /// Hesap türü (`account_kind`). Eski/acente hesaplarında alan yoktur (null).
@@ -35,6 +40,7 @@ const String currentKvkkVersion = '2026-11-v1';
 //   yonetici     : genel yardımcı admin; TÜM acentelerin verisini yönetir (acente seçerek),
 //                  dükkan/esnaf/esnaf raporu ve acente ekle/sil YOK
 //   acente_admin : yalnız kendi acentesi
+//   rehber       : yalnız atandığı seferler ve hacılar (admin değil, tool/REHBER_SEMA.md)
 //   esnaf        : yalnız kendi dükkanı
 //   misafir      : kendisi + acentesi
 
@@ -56,6 +62,9 @@ class UserModel {
   final String? medineOtelId;
   final String? mekkeOdaId;
   final String? medineOdaId;
+
+  /// Kişi bazlı rehber ataması (`rehber_uid`, yalnız hacılarda; isteğe bağlı).
+  final String? rehberUid;
 
   /// Esnaf hesabının bağlı olduğu dükkan (`shops/{id}`); diğer tiplerde null.
   final String? shopId;
@@ -98,6 +107,7 @@ class UserModel {
     this.medineOtelId,
     this.mekkeOdaId,
     this.medineOdaId,
+    this.rehberUid,
     this.shopId,
     this.loginId,
     this.accountKind,
@@ -136,6 +146,12 @@ class UserModel {
   bool get isAgencyAdmin => userType == UserType.acenteAdmin;
   bool get isMerchant => userType == UserType.esnaf;
 
+  /// Rehber: kendi paneli (lib/features/rehber). Yönetim yetkisi YOK ([isAdmin] false).
+  bool get isRehber => userType == UserType.rehber;
+
+  /// Girişte "Yönetici" sekmesini kullanan personel (adminler + rehber).
+  bool get usesStaffLogin => isAdmin || isRehber;
+
   /// Google ile kendi kaydolan, acentesi olmayan hacı. Acente özelliklerini görmez
   /// (sefer, otel/oda, duyuru, takvim, rehber, telsiz, canlı konum, esnaf).
   bool get isBireysel =>
@@ -164,6 +180,7 @@ class UserModel {
         medineOtelId: d['medine_otel_id'] as String?,
         mekkeOdaId: d['mekke_oda_id'] as String?,
         medineOdaId: d['medine_oda_id'] as String?,
+        rehberUid: _loginIdOf(d['rehber_uid']),
         shopId: d['shop_id'] as String?,
         loginId: _loginIdOf(d['login_id']),
         accountKind: d['account_kind'] as String?,
@@ -199,6 +216,8 @@ class UserModel {
         'mekke_oda_id': mekkeOdaId,
         'medine_oda_id': medineOdaId,
         if (shopId != null) 'shop_id': shopId,
+        // Yalnız doluysa: kişi kendi profilini kaydederken alanı silmesin/yazmasın.
+        if (rehberUid != null) 'rehber_uid': rehberUid,
         // Yalnız doluysa yazılır: merge ile kaydedilen belgelerde mevcut değeri silmez.
         if (loginId != null) 'login_id': loginId,
         // Bireysel alanlar: yalnız doluysa (acente hesaplarına null yazılmaz).
@@ -285,6 +304,7 @@ class UserModel {
         medineOtelId: medineOtelId ?? this.medineOtelId,
         mekkeOdaId: mekkeOdaId ?? this.mekkeOdaId,
         medineOdaId: medineOdaId ?? this.medineOdaId,
+        rehberUid: rehberUid,
         shopId: shopId,
         loginId: loginId ?? this.loginId,
         accountKind: accountKind,

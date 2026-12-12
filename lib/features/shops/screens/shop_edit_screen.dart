@@ -705,7 +705,6 @@ class _ShopEditScreenState extends State<ShopEditScreen> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _active,
-          activeThumbColor: AppColors.primary,
           title: Text(t.shopsActive),
           subtitle: Text(t.shopsActiveSub),
           onChanged: (v) => setState(() => _active = v),
@@ -714,7 +713,6 @@ class _ShopEditScreenState extends State<ShopEditScreen> {
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _forAll,
-            activeThumbColor: AppColors.primary,
             title: Text(t.shopsForAllAgencies),
             subtitle: Text(t.shopsForAllAgenciesSub),
             onChanged: (v) => setState(() => _forAll = v),

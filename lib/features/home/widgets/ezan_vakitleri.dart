@@ -137,7 +137,8 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.accent.withValues(alpha: 0.55), width: 1.5),
-        boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 8))],
+        // Yumuşak gölge: kaydırıcı sınırında kesilip kenarlarda koyu leke bırakmasın.
+        boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4))],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(22.5),

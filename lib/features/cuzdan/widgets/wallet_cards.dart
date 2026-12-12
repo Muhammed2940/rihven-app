@@ -10,7 +10,7 @@ import 'cuzdan_widgets.dart';
 /// Cüzdan ekranının ortak görünüm sabitleri (açık nane-gri zemin, beyaz kartlar).
 class WalletStyle {
   WalletStyle._();
-  static const background = Color(0xFFF2F6F4);
+  static const background = AppColors.background;
   static const radius = 18.0;
   static const cardGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
@@ -216,7 +216,7 @@ class _WalletCardCarouselState extends State<WalletCardCarousel> {
   }
 }
 
-/// Kredi kartı görünümlü "Umre Rehberim Sadakat Kartı".
+/// Kredi kartı görünümlü "KASVİA Sadakat Kartı".
 class LoyaltyCard extends StatelessWidget {
   final String holderName;
 

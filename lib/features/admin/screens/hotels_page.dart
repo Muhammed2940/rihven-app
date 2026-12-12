@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/locale_provider.dart';
+import '../../otelim/utils/konum_ayristir.dart';
 import '../models/hotel_model.dart';
 import '../providers/admin_provider.dart';
 import '../utils/admin_helpers.dart';
@@ -120,6 +121,9 @@ class _HotelFormState extends State<_HotelForm> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name = TextEditingController(text: widget.hotel?.name ?? '');
   late final TextEditingController _address = TextEditingController(text: widget.hotel?.address ?? '');
+  late final TextEditingController _phone = TextEditingController(text: widget.hotel?.phone ?? '');
+  late final TextEditingController _konum = TextEditingController(
+      text: widget.hotel?.latitude == null ? '' : '${widget.hotel!.latitude}, ${widget.hotel!.longitude}');
   late final TextEditingController _capacity =
       TextEditingController(text: widget.hotel == null ? '' : '${widget.hotel!.capacity}');
   late String _city = cities.contains(widget.hotel?.city) ? widget.hotel!.city : 'Mekke';
@@ -129,6 +133,8 @@ class _HotelFormState extends State<_HotelForm> {
   void dispose() {
     _name.dispose();
     _address.dispose();
+    _phone.dispose();
+    _konum.dispose();
     _capacity.dispose();
     super.dispose();
   }
@@ -138,6 +144,8 @@ class _HotelFormState extends State<_HotelForm> {
     final p = context.read<AdminProvider>();
     final cap = int.tryParse(_capacity.text.trim()) ?? 0;
     final base = widget.hotel;
+    final konum = konumAyristir(_konum.text);
+    final phone = _phone.text.trim();
     bool ok;
     if (base == null) {
       ok = await p.createHotel(HotelModel(
@@ -145,6 +153,9 @@ class _HotelFormState extends State<_HotelForm> {
         name: _name.text.trim(),
         city: _city,
         address: _address.text.trim(),
+        phone: phone.isEmpty ? null : phone,
+        latitude: konum?.latitude,
+        longitude: konum?.longitude,
         tripId: _tripId,
         capacity: cap,
       ));
@@ -154,6 +165,9 @@ class _HotelFormState extends State<_HotelForm> {
         name: _name.text.trim(),
         city: _city,
         address: _address.text.trim(),
+        phone: phone.isEmpty ? null : phone,
+        latitude: konum?.latitude,
+        longitude: konum?.longitude,
         tripId: _tripId,
         agencyId: base.agencyId,
         capacity: cap,
@@ -219,6 +233,24 @@ class _HotelFormState extends State<_HotelForm> {
               controller: _address,
               maxLines: 2,
               decoration: InputDecoration(labelText: l.adminAddress),
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _phone,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(labelText: l.otelPhoneLabel, prefixIcon: const Icon(Icons.call_rounded)),
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _konum,
+              decoration: InputDecoration(
+                labelText: l.otelLocationLabel,
+                helperText: l.otelLocationHelp,
+                helperMaxLines: 3,
+                prefixIcon: const Icon(Icons.place_rounded),
+              ),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty || konumAyristir(v) != null) ? null : l.otelLocationInvalid,
             ),
             const SizedBox(height: 20),
             ElevatedButton(

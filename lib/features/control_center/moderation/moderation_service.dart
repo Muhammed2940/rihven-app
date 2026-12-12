@@ -1,13 +1,16 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/utils/ezan_hesap.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../hatim/data/hatim_service.dart';
 import '../../hatim/models/hatim_group.dart';
+import '../../home/models/prayer_time_model.dart';
 import '../shared/audit_log.dart';
 
-/// Ezan vakti belgesi (mekke_/medine_prayer_times/{yyyy-MM-dd}); yapı tool/seed.js ile aynı.
+/// Ezan vakti düzeltmesi (mekke_/medine_prayer_times/{yyyy-MM-dd}, `manual: true`).
+/// [exists] false ise o gün vakitler otomatik hesaplanıyordur (alanlar hesaplanan değerlerdir).
 class CcPrayerDoc {
   final bool exists;
   final String day;
@@ -193,7 +196,6 @@ class CcModerationService {
 
   // ------------------------------------------------------------------ ezan vakitleri
   static const prayerKeys = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
-  static const _gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 
   static String collectionOf(bool mekke) => mekke ? 'mekke_prayer_times' : 'medine_prayer_times';
 
@@ -206,11 +208,14 @@ class CcModerationService {
   Future<CcPrayerDoc> loadPrayer({required bool mekke, required DateTime date}) async {
     final doc = await _db.collection(collectionOf(mekke)).doc(ymd(date)).get();
     final d = doc.data() ?? const <String, dynamic>{};
+    final elle = doc.exists && d['manual'] == true;
+    final h = PrayerTimeModel.hesapla(mekke ? EzanSehri.mekke : EzanSehri.medine, date).toJson();
+    String v(String k) => elle && toStr(d[k]).trim().isNotEmpty ? toStr(d[k]) : toStr(h[k]);
     return CcPrayerDoc(
-      exists: doc.exists,
-      day: doc.exists ? toStr(d['day']) : _gunler[date.weekday - 1],
-      hicri: toStr(d['hicri']),
-      times: {for (final k in prayerKeys) k: toStr(d[k])},
+      exists: elle,
+      day: v('day'),
+      hicri: v('hicri'),
+      times: {for (final k in prayerKeys) k: v(k)},
     );
   }
 
@@ -229,6 +234,7 @@ class CcModerationService {
       'day': day.trim(),
       'hicri': hicri.trim(),
       for (final k in prayerKeys) k: (times[k] ?? '').trim(),
+      'manual': true,
     });
     await AuditLog.write(
       action: AuditAction.contentUpdate,
@@ -237,6 +243,21 @@ class CcModerationService {
       targetId: '$col/$id',
       targetName: id,
       details: {'city': mekke ? 'mekke' : 'medine', ...times},
+    );
+  }
+
+  /// Elle düzeltmeyi kaldırır; o gün yeniden otomatik hesaplanır.
+  Future<void> resetPrayer({required UserModel actor, required bool mekke, required DateTime date}) async {
+    final id = ymd(date);
+    final col = collectionOf(mekke);
+    await _db.collection(col).doc(id).delete();
+    await AuditLog.write(
+      action: AuditAction.contentUpdate,
+      actor: actor,
+      targetType: 'prayer_times',
+      targetId: '$col/$id',
+      targetName: id,
+      details: {'city': mekke ? 'mekke' : 'medine', 'reset': 'otomatik'},
     );
   }
 

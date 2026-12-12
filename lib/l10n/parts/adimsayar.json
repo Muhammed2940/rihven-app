@@ -1,0 +1,17 @@
+{
+  "adimStepsWord": {"tr": "adım", "en": "steps", "ar": "خطوة"},
+  "adimSteps": {"tr": "{count} adım", "en": "{count} steps", "ar": "{count} خطوة", "placeholders": {"count": {"type": "String"}}},
+  "adimGoalOf": {"tr": "Hedef: {goal}", "en": "Goal: {goal}", "ar": "الهدف: {goal}", "placeholders": {"goal": {"type": "String"}}},
+  "adimGoalTitle": {"tr": "Günlük hedef", "en": "Daily goal", "ar": "الهدف اليومي"},
+  "adimDistance": {"tr": "Mesafe", "en": "Distance", "ar": "المسافة"},
+  "adimCalories": {"tr": "Kalori", "en": "Calories", "ar": "السعرات"},
+  "adimDuration": {"tr": "Süre", "en": "Time", "ar": "المدة"},
+  "adimLast7": {"tr": "Son 7 Gün", "en": "Last 7 Days", "ar": "آخر 7 أيام"},
+  "adimDailyAvg": {"tr": "Günlük Ortalama", "en": "Daily Average", "ar": "المتوسط اليومي"},
+  "adimMin": {"tr": "{m} dk", "en": "{m} min", "ar": "{m} د", "placeholders": {"m": {"type": "int"}}},
+  "adimHourMin": {"tr": "{h} sa {m} dk", "en": "{h} h {m} min", "ar": "{h} س {m} د", "placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "adimNoPermission": {"tr": "Adımlarınızı saymak için \"Fiziksel aktivite\" izni gerekiyor.", "en": "The \"Physical activity\" permission is needed to count your steps.", "ar": "يلزم إذن \"النشاط البدني\" لحساب خطواتك."},
+  "adimOpenSettings": {"tr": "İzin ver", "en": "Allow", "ar": "السماح"},
+  "adimNoSensor": {"tr": "Bu telefonda adım sensörü bulunamadı.", "en": "No step sensor was found on this phone.", "ar": "لم يُعثر على مستشعر خطوات في هذا الهاتف."},
+  "adimNote": {"tr": "Adımlar telefonun adım sensöründen sayılır; mesafe ve kalori ortalama adım uzunluğuyla tahmin edilir. Veriler yalnız telefonunuzda tutulur.", "en": "Steps are counted by the phone's step sensor; distance and calories are estimated from an average stride. Data stays on your phone.", "ar": "تُحسب الخطوات بمستشعر الهاتف، وتُقدَّر المسافة والسعرات بمتوسط طول الخطوة. تبقى البيانات على هاتفك فقط."}
+}

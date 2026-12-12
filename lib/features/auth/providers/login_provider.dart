@@ -27,6 +27,7 @@ import '../../splash/providers/splash_provider.dart';
 import '../models/user_model.dart';
 import '../../aile_takibi/providers/aile_takibi_provider.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
+import '../../rehber/providers/rehber_provider.dart';
 
 /// Giriş / çıkış akışı.
 class LoginProvider extends ChangeNotifier {
@@ -220,10 +221,11 @@ class LoginProvider extends ChangeNotifier {
       // Seçilen giriş tipi hesapla uyuşmalı (super_admin, yonetici ve acente_admin "Yönetici" girişidir).
       // Google girişinde tip seçilmez; rolü belge belirler, AppWrapper doğru ekrana geçer.
       if (userType != null) {
+        // Rehber de "Yönetici" sekmesinden girer (usesStaffLogin) ama admin yetkisi almaz.
         final wantsAdmin = userType != UserType.misafir;
-        if (wantsAdmin != user.isAdmin) {
+        if (wantsAdmin != user.usesStaffLogin) {
           await _safeSignOut();
-          _fail(user.isAdmin ? l10n.authAccountIsAdmin : l10n.authAccountIsGuest);
+          _fail(user.usesStaffLogin ? l10n.authAccountIsAdmin : l10n.authAccountIsGuest);
           return false;
         }
       }
@@ -392,6 +394,7 @@ class LoginProvider extends ChangeNotifier {
     if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
     appState.clear();
     personalPlan.clear();
+    RehberProvider.instance.clear();
   }
 
   /// Oturuma bağlı yerel veriler: LocalCacheService anahtarları + kullanıcı token'ı +
@@ -586,6 +589,7 @@ class LoginProvider extends ChangeNotifier {
     if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
     appState.clear();
     personalPlan.clear();
+    RehberProvider.instance.clear();
     if (error != null) {
       GlobalSnackbar.showError(error);
       return false;

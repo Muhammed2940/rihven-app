@@ -27,9 +27,7 @@ class TelsizCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 16, offset: const Offset(0, 6)),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 16, offset: const Offset(0, 6))],
       ),
       child: child,
     );
@@ -60,8 +58,10 @@ class TelsizBigButton extends StatefulWidget {
 }
 
 class _TelsizBigButtonState extends State<TelsizBigButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
 
   @override
   void initState() {
@@ -93,7 +93,7 @@ class _TelsizBigButtonState extends State<TelsizBigButton> with SingleTickerProv
   static const _redGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFEF5350), Color(0xFFC62828)],
+    colors: [AppColors.error, AppColors.bordo],
   );
 
   @override
@@ -113,59 +113,66 @@ class _TelsizBigButtonState extends State<TelsizBigButton> with SingleTickerProv
             children: [
               if (widget.active && !widget.busy)
                 for (final offset in const [0.0, 0.5])
-                  Builder(builder: (_) {
-                    final p = (t + offset) % 1.0;
-                    return Container(
-                      width: size + (outer - size) * p,
-                      height: size + (outer - size) * p,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: color.withValues(alpha: 0.28 * (1 - p)),
-                      ),
-                    );
-                  }),
+                  Builder(
+                    builder: (_) {
+                      final p = (t + offset) % 1.0;
+                      return Container(
+                        width: size + (outer - size) * p,
+                        height: size + (outer - size) * p,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: color.withValues(alpha: 0.28 * (1 - p)),
+                        ),
+                      );
+                    },
+                  ),
               child!,
             ],
           );
         },
-        child: Material(
-          color: Colors.transparent,
-          shape: const CircleBorder(),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: widget.onTap,
-            child: Ink(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: widget.active ? _redGradient : AppColors.primaryGradient,
-                boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 24, offset: const Offset(0, 10))],
-              ),
-              child: Opacity(
-                opacity: widget.onTap == null && !widget.busy ? 0.6 : 1,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (widget.busy)
-                      SizedBox(
-                        width: size * 0.25,
-                        height: size * 0.25,
-                        child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
-                      )
-                    else
-                      Icon(widget.icon, color: Colors.white, size: size * 0.32),
-                    SizedBox(height: size * 0.05),
-                    Text(
-                      widget.label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: math.max(14, size * 0.085),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.zero,
+            boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 24, offset: const Offset(0, 10))],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: widget.onTap,
+              child: Ink(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: widget.active ? _redGradient : AppColors.primaryGradient,
+                ),
+                child: Opacity(
+                  opacity: widget.onTap == null && !widget.busy ? 0.6 : 1,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (widget.busy)
+                        SizedBox(
+                          width: size * 0.25,
+                          height: size * 0.25,
+                          child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
+                        )
+                      else
+                        Icon(widget.icon, color: Colors.white, size: size * 0.32),
+                      SizedBox(height: size * 0.05),
+                      Text(
+                        widget.label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: math.max(14, size * 0.085),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -196,8 +203,11 @@ class TelsizStatusChip extends StatefulWidget {
 }
 
 class _TelsizStatusChipState extends State<TelsizStatusChip> with SingleTickerProviderStateMixin {
-  late final AnimationController _blink =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 900), lowerBound: 0.25);
+  late final AnimationController _blink = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+    lowerBound: 0.25,
+  );
 
   @override
   void initState() {
@@ -230,10 +240,7 @@ class _TelsizStatusChipState extends State<TelsizStatusChip> with SingleTickerPr
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: widget.dense ? 10 : 14, vertical: widget.dense ? 5 : 8),
-      decoration: BoxDecoration(
-        color: widget.color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(24),
-      ),
+      decoration: BoxDecoration(color: widget.color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(24)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -249,11 +256,7 @@ class _TelsizStatusChipState extends State<TelsizStatusChip> with SingleTickerPr
           Flexible(
             child: Text(
               widget.text,
-              style: TextStyle(
-                color: widget.color,
-                fontWeight: FontWeight.w600,
-                fontSize: widget.dense ? 11 : 13,
-              ),
+              style: TextStyle(color: widget.color, fontWeight: FontWeight.w600, fontSize: widget.dense ? 11 : 13),
             ),
           ),
         ],
@@ -327,7 +330,9 @@ class TelsizLevelMeter extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(3),
                       color: i < lit
-                          ? (i > _bars * 0.8 ? AppColors.error : (i > _bars * 0.6 ? AppColors.accent : AppColors.primary))
+                          ? (i > _bars * 0.8
+                                ? AppColors.error
+                                : (i > _bars * 0.6 ? AppColors.accent : AppColors.primary))
                           : AppColors.divider,
                     ),
                   ),
@@ -349,10 +354,7 @@ class TelsizHint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(16)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

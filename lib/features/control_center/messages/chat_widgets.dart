@@ -50,7 +50,7 @@ class CcMsgAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: hq ? const [CcColors.gold, Color(0xFFE3C77A)] : const [CcColors.mid, CcColors.sage],
+          colors: hq ? const [CcColors.gold, AppColors.goldLight] : const [CcColors.mid, CcColors.sage],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -196,7 +196,7 @@ class CcMessageBubble extends StatelessWidget {
                           ? Icons.schedule_rounded
                           : (message.readByOtherSide ? Icons.done_all_rounded : Icons.done_rounded),
                       size: 15,
-                      color: message.readByOtherSide ? const Color(0xFF7FE0FF) : muted,
+                      color: message.readByOtherSide ? AppColors.goldLight : muted,
                     ),
                   ],
                 ],

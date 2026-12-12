@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/theme/app_theme.dart';
 import '../providers/login_provider.dart';
 
 /// Giriş butonu: koyu yeşil zemin, altın kenar ve ok (giriş ekranı tasarımı).
@@ -12,9 +13,9 @@ class LoginButton extends StatelessWidget {
 
   const LoginButton({super.key, required this.onPressed, this.label});
 
-  static const _yesil = Color(0xFF0B5A3C);
-  static const _yesilKoyu = Color(0xFF063D28);
-  static const _altin = Color(0xFFC9A44C);
+  static const _yesil = AppColors.emerald600;
+  static const _yesilKoyu = AppColors.emerald800;
+  static const _altin = AppColors.gold;
 
   @override
   Widget build(BuildContext context) {

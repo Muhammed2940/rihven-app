@@ -96,7 +96,7 @@ class _BootstrapState extends State<_Bootstrap> {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           home: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             body: SafeArea(
               child: Center(
                 child: Padding(
@@ -104,7 +104,7 @@ class _BootstrapState extends State<_Bootstrap> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset('assets/images/play_store_512.png', width: 140, height: 140),
+                      Image.asset('assets/icons/logo.png', width: 140, height: 140),
                       const SizedBox(height: 24),
                       if (!snap.hasError) ...[
                         const CircularProgressIndicator(),

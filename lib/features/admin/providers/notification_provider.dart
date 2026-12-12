@@ -10,7 +10,10 @@ enum NotificationTargetType { all, trip }
 
 /// Duyuru gönderme ve geçmiş.
 class NotificationProvider extends ChangeNotifier {
-  NotificationProvider();
+  /// [tripScope] doluysa (rehber) geçmiş yalnız bu seferlerin duyurularından okunur.
+  NotificationProvider({this.tripScope});
+
+  Set<String>? tripScope;
 
   final FirestoreService _service = FirestoreService.instance;
 
@@ -27,7 +30,10 @@ class NotificationProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     try {
-      history = await _service.getNotificationsByAgency(agencyId, limit: 50);
+      final scope = tripScope;
+      history = scope != null
+          ? await _service.getNotificationsByTrips(agencyId, scope, limit: 50)
+          : await _service.getNotificationsByAgency(agencyId, limit: 50);
     } catch (e) {
       debugPrint('NotificationProvider.loadHistory: $e');
       GlobalSnackbar.showError(l10n.adminNotifyHistoryLoadFailed);

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Uygulama renkleri: zümrüt paleti.
-/// #051F20 · #0B2B26 · #163832 · #235347 · #8EB69B · #DAF1DE
+/// Uygulama renkleri: zümrüt paleti + KASVİA logo renkleri.
+/// Zümrüt: #051F20 · #0B2B26 · #163832 · #235347 · #8EB69B · #DAF1DE
+/// Logo:   altın #C6993B · bordo #6E1823 · antrasit #181A18 · krem #F6F5F0
 class AppColors {
   // Paletin kendisi (koyudan açığa)
   static const emerald900 = Color(0xFF051F20);
@@ -10,6 +11,21 @@ class AppColors {
   static const emerald600 = Color(0xFF235347);
   static const sage = Color(0xFF8EB69B);
   static const mint = Color(0xFFDAF1DE);
+
+  // KASVİA logo renkleri (zümrüt ana renk olarak kalır; bunlar eşlik eder)
+  static const gold = Color(0xFFC6993B); // altın / hardal: vurgu, rozet, çizgi
+  static const bordo = Color(0xFF6E1823); // koyu kızıl: seyrek ikinci vurgu
+  static const antrasit = Color(0xFF181A18); // koyu kütle, çok koyu yazı
+  static const krem = Color(0xFFF6F5F0); // kırık beyaz: zemin
+
+  // Altın ve bordonun türevleri
+  static const goldDark = Color(0xFF8A6A24); // açık zeminde altın yazı/ikon
+  static const goldLight = Color(0xFFE2C27F); // geçiş ve koyu zeminde altın
+  static const goldSoft = Color(0xFFF6EEDB); // uyarı/bilgi kutusu zemini
+  static const bordoSoft = Color(0xFFF5E6E8); // dolu/hata rozet zemini
+
+  /// Grafik serileri (sırayla): zümrüt, altın, bordo, adaçayı, antrasit, koyu altın.
+  static const chart = [emerald600, gold, bordo, sage, antrasit, goldDark];
 
   // Anlamsal adlar (uygulama bunları kullanır)
   static const primary = emerald600;
@@ -24,10 +40,10 @@ class AppColors {
   );
 
   /// Vurgu (çizgi, nokta, ilerleme, rozet). Üzerine yazı gerekiyorsa [onAccent].
-  static const accent = sage;
+  static const accent = gold;
   static const onAccent = emerald900;
 
-  static const background = Color(0xFFF3F8F4); // mint'in çok açık hali
+  static const background = krem;
   static const surface = Colors.white;
   static const text = emerald900;
   static const textMuted = Color(0xFF5E7A6E);
@@ -104,8 +120,41 @@ class AppTheme {
         focusedBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.primary, width: 2)),
         errorBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.error)),
       ),
+      // Açık: zümrüt yol + beyaz topuz. Kapalı: açık yol, gri topuz ve ince kenar.
+      // (Eskiden topuz da zümrüttü; açıkken yolla aynı renge girip görünmüyordu.)
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : null),
+        thumbColor: WidgetStateProperty.resolveWith((s) {
+          final on = s.contains(WidgetState.selected);
+          if (s.contains(WidgetState.disabled)) {
+            return on ? Colors.white.withValues(alpha: 0.85) : AppColors.textMuted.withValues(alpha: 0.35);
+          }
+          return on ? Colors.white : AppColors.textMuted;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((s) {
+          final on = s.contains(WidgetState.selected);
+          if (s.contains(WidgetState.disabled)) {
+            return on ? AppColors.primary.withValues(alpha: 0.35) : AppColors.divider.withValues(alpha: 0.6);
+          }
+          return on ? AppColors.primary : AppColors.divider;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected)
+            ? Colors.transparent
+            : AppColors.textMuted.withValues(alpha: s.contains(WidgetState.disabled) ? 0.2 : 0.45)),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected)
+            ? (s.contains(WidgetState.disabled) ? AppColors.primary.withValues(alpha: 0.4) : AppColors.primary)
+            : Colors.transparent),
+        checkColor: const WidgetStatePropertyAll(Colors.white),
+        side: const BorderSide(color: AppColors.textMuted, width: 1.6),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      ),
+      sliderTheme: const SliderThemeData(
+        activeTrackColor: AppColors.primary,
+        inactiveTrackColor: AppColors.primaryLight,
+        thumbColor: AppColors.primary,
+        overlayColor: Color(0x1F235347),
+        valueIndicatorColor: AppColors.emerald800,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

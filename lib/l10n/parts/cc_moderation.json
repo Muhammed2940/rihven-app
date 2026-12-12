@@ -32,11 +32,11 @@
   "ccModerOrphanNoPerm": {"tr": "Tarama için sunucu kuralı gerekiyor (parts koleksiyon grubu okuma izni).", "en": "A server rule is required for the scan (parts collection group read permission).", "ar": "يلزم تعديل قواعد الخادم للفحص (إذن قراءة مجموعة parts)."},
   "ccModerOrphanError": {"tr": "Temizlik tamamlanamadı", "en": "Cleanup could not be completed", "ar": "تعذر إكمال التنظيف"},
   "ccPrayerTitle": {"tr": "Ezan Vakitleri", "en": "Prayer Times", "ar": "مواقيت الصلاة"},
-  "ccPrayerSubtitle": {"tr": "Mekke ve Medine günlük vakitleri", "en": "Daily times for Makkah and Madinah", "ar": "المواقيت اليومية لمكة والمدينة"},
+  "ccPrayerSubtitle": {"tr": "Vakitler otomatik hesaplanır (Ümmü'l-Kurâ); gerekirse bir günü düzeltin", "en": "Times are calculated automatically (Umm al-Qura); correct a day if needed", "ar": "تُحسب المواقيت تلقائيًا (أم القرى)؛ صحّح يومًا عند الحاجة"},
   "ccPrayerMekke": {"tr": "Mekke", "en": "Makkah", "ar": "مكة"},
   "ccPrayerMedine": {"tr": "Medine", "en": "Madinah", "ar": "المدينة"},
   "ccPrayerDate": {"tr": "Tarih", "en": "Date", "ar": "التاريخ"},
-  "ccPrayerNewDoc": {"tr": "Bu tarih için kayıt yok; kaydedince yeni oluşturulur.", "en": "No record for this date; saving will create a new one.", "ar": "لا يوجد سجل لهذا التاريخ؛ سيتم إنشاؤه عند الحفظ."},
+  "ccPrayerNewDoc": {"tr": "Bu gün otomatik hesaplanıyor. Değiştirip kaydederseniz yalnız bu gün için düzeltme olarak kullanılır.", "en": "This day is calculated automatically. If you change and save, it is used as a correction for this day only.", "ar": "يُحسب هذا اليوم تلقائيًا. إذا عدّلت وحفظت فسيُستخدم تصحيحًا لهذا اليوم فقط."},
   "ccPrayerDay": {"tr": "Gün", "en": "Day", "ar": "اليوم"},
   "ccPrayerHicri": {"tr": "Hicri tarih", "en": "Hijri date", "ar": "التاريخ الهجري"},
   "ccPrayerImsak": {"tr": "İmsak", "en": "Fajr (Imsak)", "ar": "الإمساك"},
@@ -74,5 +74,8 @@
   "ccModerDelReqClose": {"tr": "Silindi, kapat", "en": "Deleted, close", "ar": "تم الحذف، إغلاق"},
   "ccModerDelReqCloseTitle": {"tr": "Talep kapatılsın mı?", "en": "Close the request?", "ar": "هل تريد إغلاق الطلب؟"},
   "ccModerDelReqCloseBody": {"tr": "Kullanıcının hesabını ve verilerini Kullanıcılar ekranından sildiyseniz talebi kapatın.", "en": "Close the request once you have deleted the user's account and data from the Users screen.", "ar": "أغلق الطلب بعد حذف حساب المستخدم وبياناته من شاشة المستخدمين."},
-  "ccModerDelReqClosed": {"tr": "Talep kapatıldı.", "en": "Request closed.", "ar": "تم إغلاق الطلب."}
+  "ccModerDelReqClosed": {"tr": "Talep kapatıldı.", "en": "Request closed.", "ar": "تم إغلاق الطلب."},
+  "ccPrayerManual": {"tr": "Bu gün elle düzeltilmiş. Otomatik hesaba dönmek için aşağıdaki düğmeyi kullanın.", "en": "This day has a manual correction. Use the button below to return to automatic calculation.", "ar": "هذا اليوم مصحَّح يدويًا. استخدم الزر أدناه للعودة إلى الحساب التلقائي."},
+  "ccPrayerReset": {"tr": "Otomatiğe dön", "en": "Back to automatic", "ar": "العودة إلى التلقائي"},
+  "ccPrayerResetDone": {"tr": "Bu gün yeniden otomatik hesaplanıyor", "en": "This day is calculated automatically again", "ar": "يُحسب هذا اليوم تلقائيًا من جديد"}
 }

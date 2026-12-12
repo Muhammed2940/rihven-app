@@ -25,7 +25,7 @@ class AcenteKatilScreen extends StatefulWidget {
 class _AcenteKatilScreenState extends State<AcenteKatilScreen> {
   final _svc = AcenteKatilimService.instance;
   final _kod = TextEditingController();
-  ({String agencyId, String agencyName})? _bulunan;
+  ({String agencyId, String agencyName, String not})? _bulunan;
   bool _busy = false;
   StreamSubscription<String>? _acenteSub;
   String _bilinenAcente = '';
@@ -90,7 +90,12 @@ class _AcenteKatilScreenState extends State<AcenteKatilScreen> {
     if (u == null || b == null) return;
     setState(() => _busy = true);
     try {
-      await _svc.talepEt(u, kod: _kod.text.trim().toUpperCase(), agencyId: b.agencyId, agencyName: b.agencyName);
+      await _svc.talepEt(u,
+          kod: _kod.text.trim().toUpperCase(),
+          agencyId: b.agencyId,
+          agencyName: b.agencyName,
+          kodNotu: b.not,
+          dil: Localizations.localeOf(context).languageCode);
       if (mounted) GlobalSnackbar.showSuccess(context.l10n.katilimSent);
     } catch (e) {
       debugPrint('Katılım talebi: $e');

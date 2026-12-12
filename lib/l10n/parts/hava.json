@@ -1,0 +1,22 @@
+{
+  "weatherTitle": {"tr": "Hava Durumu", "en": "Weather", "ar": "الطقس"},
+  "weatherFeels": {"tr": "Hissedilen {temp}°", "en": "Feels like {temp}°", "ar": "المحسوسة {temp}°", "placeholders": {"temp": {"type": "String"}}},
+  "weatherHumidity": {"tr": "Nem %{value}", "en": "Humidity {value}%", "ar": "الرطوبة {value}%", "placeholders": {"value": {"type": "String"}}},
+  "weatherWind": {"tr": "Rüzgâr {value} km/sa", "en": "Wind {value} km/h", "ar": "الرياح {value} كم/س", "placeholders": {"value": {"type": "String"}}},
+  "weatherUv": {"tr": "UV {value}", "en": "UV {value}", "ar": "UV {value}", "placeholders": {"value": {"type": "String"}}},
+  "weatherForecast": {"tr": "5 günlük tahmin", "en": "5-day forecast", "ar": "توقعات 5 أيام"},
+  "weatherToday": {"tr": "Bugün", "en": "Today", "ar": "اليوم"},
+  "weatherUnavailable": {"tr": "Hava durumu şu an alınamadı.", "en": "Weather is unavailable right now.", "ar": "تعذّر جلب حالة الطقس الآن."},
+  "weatherUpdated": {"tr": "Open-Meteo · {time}", "en": "Open-Meteo · {time}", "ar": "Open-Meteo · {time}", "placeholders": {"time": {"type": "String"}}},
+  "weatherHeatTip": {"tr": "Çok sıcak: bol su için, şemsiye ve açık renkli kıyafet kullanın, öğle saatlerinde gölgede kalın.", "en": "Very hot: drink plenty of water, use an umbrella and light-coloured clothes, and stay in the shade at midday.", "ar": "حرّ شديد: أكثر من شرب الماء، واستخدم المظلة والملابس الفاتحة، وابقَ في الظل وقت الظهيرة."},
+  "weatherUvTip": {"tr": "UV çok yüksek: güneş kremi ve şemsiye kullanın, şapka takın.", "en": "UV is very high: use sunscreen and an umbrella, and wear a hat.", "ar": "الأشعة فوق البنفسجية مرتفعة جدًا: استخدم واقي الشمس والمظلة وارتدِ قبعة."},
+  "weatherColdTip": {"tr": "Geceler serin geçiyor: yanınıza ince bir hırka ya da şal alın.", "en": "Nights are cool: take a light cardigan or shawl with you.", "ar": "الليالي باردة: خذ معك سترة خفيفة أو شالًا."},
+  "weatherClear": {"tr": "Açık", "en": "Clear", "ar": "صافٍ"},
+  "weatherPartlyCloudy": {"tr": "Parçalı bulutlu", "en": "Partly cloudy", "ar": "غائم جزئيًا"},
+  "weatherCloudy": {"tr": "Bulutlu", "en": "Cloudy", "ar": "غائم"},
+  "weatherFog": {"tr": "Sisli", "en": "Foggy", "ar": "ضبابي"},
+  "weatherDrizzle": {"tr": "Çisenti", "en": "Drizzle", "ar": "رذاذ"},
+  "weatherRain": {"tr": "Yağmurlu", "en": "Rain", "ar": "ممطر"},
+  "weatherSnow": {"tr": "Karlı", "en": "Snow", "ar": "ثلجي"},
+  "weatherThunder": {"tr": "Gök gürültülü fırtına", "en": "Thunderstorm", "ar": "عاصفة رعدية"}
+}

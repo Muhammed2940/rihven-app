@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../auth/models/user_model.dart';
+import '../../rehber/rehber_strings.dart';
 import '../providers/admin_provider.dart';
 
 /// Yönetici ekranlarında işlem yapılan acente.
@@ -90,6 +91,8 @@ String userTypeLabel(BuildContext context, String value) {
       return t.rolesSupport;
     case UserType.muhasebe:
       return t.rolesFinance;
+    case UserType.rehber:
+      return RehberStrings.roleLabel;
   }
   return value;
 }

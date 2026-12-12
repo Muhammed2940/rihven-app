@@ -129,10 +129,10 @@ class PlatformSettingsService {
     return changed.length;
   }
 
-  /// Pasif acente denetimi: yalnız misafir ve acente adminini etkiler. `is_active == false`
+  /// Pasif acente denetimi: yalnız misafir, rehber ve acente adminini etkiler. `is_active == false`
   /// ise true. Belge okunamazsa/yoksa false (çevrimdışı açılış bozulmasın).
   static Future<bool> isAgencyInactive(UserModel user) async {
-    if (!(user.userType == UserType.misafir || user.isAgencyAdmin)) return false;
+    if (!(user.userType == UserType.misafir || user.isAgencyAdmin || user.isRehber)) return false;
     final id = user.agencyId;
     if (id == null || id.isEmpty) return false;
     try {

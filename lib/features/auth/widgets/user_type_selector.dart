@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/theme/app_theme.dart';
 import '../models/user_model.dart';
 
 /// Misafir / Yönetici / Esnaf giriş tipi seçici. Kartlar: seçili olan koyu yeşil zemin,
@@ -55,9 +56,9 @@ class _RolKarti extends StatelessWidget {
 
   const _RolKarti({required this.label, required this.icon, required this.selected, required this.onTap});
 
-  static const _yesil = Color(0xFF0B5A3C);
-  static const _yesilKoyu = Color(0xFF063D28);
-  static const _altin = Color(0xFFC9A44C);
+  static const _yesil = AppColors.emerald600;
+  static const _yesilKoyu = AppColors.emerald800;
+  static const _altin = AppColors.gold;
 
   @override
   Widget build(BuildContext context) {

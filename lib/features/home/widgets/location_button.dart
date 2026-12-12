@@ -248,9 +248,9 @@ class _LocationSharingCardState extends State<LocationSharingCard> with WidgetsB
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF4E0),
+                color: AppColors.goldSoft,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE8B04B)),
+                border: Border.all(color: AppColors.gold),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,11 +258,11 @@ class _LocationSharingCardState extends State<LocationSharingCard> with WidgetsB
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.warning_amber_rounded, color: Color(0xFFB26A00), size: 20),
+                      const Icon(Icons.warning_amber_rounded, color: AppColors.goldDark, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(_warning!,
-                            style: const TextStyle(fontSize: 12.5, color: Color(0xFF7A4A00), height: 1.35)),
+                            style: const TextStyle(fontSize: 12.5, color: AppColors.goldDark, height: 1.35)),
                       ),
                     ],
                   ),

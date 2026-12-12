@@ -91,9 +91,9 @@ class _TripsPageState extends State<TripsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CircleAvatar(
-              backgroundColor: isMekke ? AppColors.primaryLight : const Color(0xFFDAF1DE),
+              backgroundColor: isMekke ? AppColors.primaryLight : AppColors.goldSoft,
               child: Icon(isMekke ? Icons.mosque : Icons.location_city,
-                  color: isMekke ? AppColors.primary : const Color(0xFF3B6E5C)),
+                  color: isMekke ? AppColors.primary : AppColors.goldDark),
             ),
             const SizedBox(width: 12),
             Expanded(

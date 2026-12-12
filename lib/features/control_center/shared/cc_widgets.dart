@@ -21,14 +21,14 @@ class CcColors {
   static const sage = AppColors.sage;
   static const mint = AppColors.mint;
   static const bg = AppColors.background;
-  static const gold = Color(0xFFC9A54C); // vurgu (ciro, puan)
-  static const info = Color(0xFF2F6F8F);
+  static const gold = AppColors.gold; // vurgu (ciro, puan)
+  static const info = AppColors.emerald800;
   static const danger = AppColors.error;
   static const warn = AppColors.warning;
   static const ok = AppColors.success;
 
   /// Grafik serileri için sıralı palet.
-  static const series = [mid, gold, info, sage, Color(0xFF8E5A9B), Color(0xFFD9822B)];
+  static const series = [mid, gold, info, sage, AppColors.bordo, AppColors.goldDark];
 }
 
 /// Para ve sayı biçimleri (SAR ana para birimi).

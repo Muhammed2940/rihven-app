@@ -108,6 +108,23 @@ class _CcPrayerTimesScreenState extends State<CcPrayerTimesScreen> {
     }
   }
 
+  Future<void> _reset() async {
+    final me = context.read<AppStateProvider>().currentUser;
+    final l = context.l10n;
+    if (me == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await CcModerationService.instance.resetPrayer(actor: me, mekke: _mekke, date: _date);
+      GlobalSnackbar.showSuccess(l.ccPrayerResetDone);
+      if (mounted) _load();
+    } catch (e) {
+      debugPrint('CcPrayerTimesScreen.reset: $e');
+      GlobalSnackbar.showError(l.ccPrayerSaveError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -165,16 +182,18 @@ class _CcPrayerTimesScreenState extends State<CcPrayerTimesScreen> {
         else if (_loaded == null)
           const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))
         else ...[
-          if (!_loaded!.exists)
-            CcPanel(
-              child: Row(
-                children: [
-                  const Icon(Icons.info_outline_rounded, color: CcColors.info),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(l.ccPrayerNewDoc, style: const TextStyle(fontSize: 13, color: CcColors.ink))),
-                ],
-              ),
+          CcPanel(
+            child: Row(
+              children: [
+                Icon(_loaded!.exists ? Icons.edit_note_rounded : Icons.auto_mode_rounded, color: CcColors.info),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(_loaded!.exists ? l.ccPrayerManual : l.ccPrayerNewDoc,
+                      style: const TextStyle(fontSize: 13, color: CcColors.ink)),
+                ),
+              ],
             ),
+          ),
           CcPanel(
             child: Column(
               children: [
@@ -190,6 +209,14 @@ class _CcPrayerTimesScreenState extends State<CcPrayerTimesScreen> {
             icon: const Icon(Icons.save_rounded),
             label: Text(l.ccPrayerSave),
           ),
+          if (_loaded!.exists) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _reset,
+              icon: const Icon(Icons.auto_mode_rounded),
+              label: Text(l.ccPrayerReset),
+            ),
+          ],
         ],
       ],
     );

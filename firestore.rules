@@ -78,6 +78,39 @@ service cloud.firestore {
 
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
+    // REHBER (tool/REHBER_SEMA.md) ------------------------------------------------
+    // Acentenin saha rehberi: acentenin tamamını DEĞİL, yalnız atandığı seferleri ve hacıları görür.
+    // Atama: trip_managers/{tripId}_{rehberUid} (SABİT kimlik; agency_id rehberin acentesi olmalı)
+    // ya da hacı belgesinde rehber_uid. Rehber, myAgency() ile açılan acente okumalarının
+    // genel koleksiyon kuralında DIŞINDADIR (aşağıdaki /{col}/{id}).
+    function isRehber() { return signedIn() && role() == 'rehber'; }
+    function tmPath(t) { return /databases/$(database)/documents/trip_managers/$(t + '_' + request.auth.uid); }
+    // Rehber bu sefere atanmış mı? Belge, rehberin KENDİ acentesinin yazdığı belge olmalı
+    // (başka acentenin admini sabit kimlikli belge açsa bile yetki doğmaz).
+    // Liste sorgularında t, sorgunun eşitlik filtresinden (ör. where trip_id == X) gelir.
+    // Not: kural başına 1000 ifade sınırı var; rol/acente bir kez hesaplanıp ag olarak geçirilir.
+    function tripOf(t, ag) {
+      return t is string && t != ''
+          && exists(tmPath(t))
+          && get(tmPath(t)).data.get('agency_id', '') == ag;
+    }
+    // Rehberin göreceği hacı: sefer bazlı (mekke/medine_seferi_id) ya da kişi bazlı (rehber_uid,
+    // aynı acente; liste sorgusu where agency_id == <acente> ve where rehber_uid == <uid> içermeli).
+    function rehberSeesUser(d) {
+      let ag = agency();
+      return isRehber() && ag != ''
+          && (tripOf(d.get('mekke_seferi_id', ''), ag)
+              || tripOf(d.get('medine_seferi_id', ''), ag)
+              || (d.get('rehber_uid', '') == request.auth.uid && d.get('agency_id', '') == ag));
+    }
+    // Rehberin yazabileceği sefere bağlı belge (events, notifications): kendi acentesi + atandığı sefer.
+    function rehberTripDoc(d) {
+      let ag = agency();
+      return isRehber() && ag != '' && d.get('agency_id', '') == ag && tripOf(d.get('trip_id', ''), ag);
+    }
+    // Acente admininin açıp düzenleyebileceği roller (kendi acentesinde).
+    function agencyManagedType(t) { return t in ['misafir', 'rehber']; }
+
     // Esnaf (anlaşmalı dükkan hesabı): users/{uid}.user_type == 'esnaf', shop_id = dükkanı.
     function isMerchant() { return signedIn() && role() == 'esnaf'; }
     function myShop()     { return me().shop_id; }
@@ -89,10 +122,12 @@ service cloud.firestore {
     //   alanları toplu dökülmesin). Alan bazlı gizleme kurallarla yapılamaz; ayrıntı tool/AUTH_SEMA.md.
     // Oluşturma/düzenleme/silme:
     // - süper admin: her tür
-    // - yönetici (genel): misafir ve acente_admin, her acentede
-    // - acente admini: yalnız kendi acentesine misafir
+    // - yönetici (genel): misafir, acente_admin ve rehber, her acentede
+    // - acente admini: yalnız kendi acentesine misafir ve rehber
+    // - rehber: kimseyi açamaz; atandığı hacıları okur (rehberSeesUser)
     // - esnaf hesabı yalnız süper admin
-    function guestOrAgencyAdmin(t) { return t in ['misafir', 'acente_admin']; }
+    // Genel yöneticinin yönettiği roller (rehber dahil; tool/REHBER_SEMA.md).
+    function guestOrAgencyAdmin(t) { return t in ['misafir', 'acente_admin', 'rehber']; }
     // Yeni users belgesinde kimlik alanları: auth_migrated ve disabled istemciden yazılamaz;
     // login_id ya yoktur ya da kimlik servisinin login_ids/{id} kaydında BU uid'ye aittir
     // (servis /v1/admin/accounts yanıtından önce yazar). Kural get()'i deny-all belgeyi okuyabilir.
@@ -108,10 +143,14 @@ service cloud.firestore {
       allow get: if signedIn() && (request.auth.uid == uid
                     || isGlobal() || isSupport() || isFinance()
                     || (isAgencyAdmin() && hasAgency() && resource.data.agency_id == agency())
-                    || (myAgency(resource.data) && resource.data.user_type in ['acente_admin', 'yonetici']));
+                    || (myAgency(resource.data) && resource.data.user_type in ['acente_admin', 'yonetici', 'rehber'])
+                    || rehberSeesUser(resource.data));
+      // Rehber listeleri: where mekke_seferi_id == X / where medine_seferi_id == X (X atandığı sefer)
+      // ya da where agency_id == <acente> + where rehber_uid == <kendi uid>.
       allow list: if signedIn() && (request.auth.uid == uid
                      || isGlobal() || isSupport() || isFinance()
-                     || (isAgencyAdmin() && hasAgency() && resource.data.agency_id == agency()));
+                     || (isAgencyAdmin() && hasAgency() && resource.data.agency_id == agency())
+                     || rehberSeesUser(resource.data));
 
       // Bireysel (Google ile giriş) kendi belgesini oluşturur; tool/BIREYSEL_SEMA.md.
       // Yalnız sözleşmedeki alanlar; rol/acente sabit; sunucu zamanı ve doğrulanmış e-posta şart.
@@ -198,7 +237,7 @@ service cloud.firestore {
                             || (isAgencyAdmin()
                                 && hasAgency()
                                 && request.resource.data.agency_id == agency()
-                                && request.resource.data.user_type == 'misafir')));
+                                && agencyManagedType(request.resource.data.user_type))));
 
       // 1) Herkes kendi belgesinde yalnızca fcm_token, user_location, updated_at.
       // 2) Kimse (kök hariç) kendi user_type / agency_id / shop_id alanını değiştiremez.
@@ -224,9 +263,9 @@ service cloud.firestore {
                             || (isAgencyAdmin()
                                 && hasAgency()
                                 && resource.data.agency_id == agency()
-                                && resource.data.user_type == 'misafir'
+                                && agencyManagedType(resource.data.user_type)
                                 && request.resource.data.agency_id == agency()
-                                && request.resource.data.user_type == 'misafir')));
+                                && agencyManagedType(request.resource.data.user_type))));
 
       // Bireysel kendi hesabını siler (mağaza şartı); acente hacısı kendini silemez.
       allow delete: if (signedIn() && request.auth.uid == uid
@@ -234,7 +273,7 @@ service cloud.firestore {
                     || isSuper()
                     || (isManager() && guestOrAgencyAdmin(resource.data.user_type))
                     || (isAgencyAdmin() && hasAgency() && resource.data.agency_id == agency()
-                        && resource.data.user_type == 'misafir'
+                        && agencyManagedType(resource.data.user_type)
                         // Acenteye katılmış bireysel kullanıcının KENDİ hesabını acente silemez
                         // (yalnız acenteden çıkarır: unlinkOk).
                         && resource.data.get('account_kind', '') != 'bireysel');
@@ -349,17 +388,62 @@ service cloud.firestore {
       allow write: if isSuper();
     }
 
+    // Acentenin kendi giriş adresi (web): acente_girisleri/{slug}. Herkese açık okunur (yalnız acente adı
+    // ve logosu); yalnız genel adminler (süper admin, yönetici) yazar. agencies.giris_slug aynı slug'ı tutar.
+    function acenteGirisiOk(slug) {
+      let d = request.resource.data;
+      return slug.matches('^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$')
+          && d.keys().hasOnly(['agency_id', 'ad', 'logo_base64', 'aktif', 'updated_at', 'updated_by_uid'])
+          && d.agency_id is string && d.agency_id.size() >= 1 && d.agency_id.size() <= 128
+          && exists(/databases/$(database)/documents/agencies/$(d.agency_id))
+          && d.ad is string && d.ad.size() >= 2 && d.ad.size() <= 120
+          && d.logo_base64 is string && d.logo_base64.size() <= 350000
+          && d.aktif is bool
+          && d.updated_at == request.time
+          && d.updated_by_uid == request.auth.uid;
+    }
+    match /acente_girisleri/{slug} {
+      allow read: if true;
+      allow create, update: if isGlobal() && acenteGirisiOk(slug);
+      allow delete: if isGlobal();
+    }
+
     // Acenteye bağlı koleksiyonlar: aynı acentedeki herkes okur; genel adminler hepsini.
     // Acente admini ve misafirin liste sorguları where('agency_id', isEqualTo: <acente>) içermelidir.
+    // Rehber (tool/REHBER_SEMA.md) acentenin tamamını okumaz; yalnız:
+    //   trips          : get trips/{id}, id atandığı sefer (liste yok)
+    //   hotels         : where trip_id == X (X atandığı sefer) ya da tek belge
+    //   rooms          : otelin trip_id'si atandığı sefer (where hotel_id == H ya da tek belge)
+    //   events         : where trip_id == X; acente geneli etkinlik (trip_id == null) da okunur
+    //   notifications  : acentenin tüm duyuruları (misafirle aynı, where agency_id == <acente>)
+    //   currencies     : acentenin döviz tablosu (okuma)
+    //   trip_managers  : kendi atamaları (where user_id == <kendi uid>)
+    // Yazma: events (atandığı sefer, kendi acentesi) oluşturma/düzenleme/silme; notifications
+    // yalnız oluşturma (atandığı sefer). Diğerleri yok.
+    function rehberReads(col, id, d) {
+      let ag = agency();
+      return isRehber() && ag != '' && (
+          (col == 'trips' && tripOf(id, ag) && d.get('agency_id', '') == ag)
+          || (col == 'hotels' && tripOf(d.get('trip_id', ''), ag))
+          || (col == 'rooms'
+              && tripOf(get(/databases/$(database)/documents/hotels/$(d.hotel_id)).data.get('trip_id', ''), ag))
+          || (col == 'events' && (tripOf(d.get('trip_id', ''), ag)
+                                  || (d.agency_id == ag && d.trip_id == null)))
+          || (col in ['notifications', 'currencies'] && d.agency_id == ag)
+          || (col == 'trip_managers' && d.get('user_id', '') == request.auth.uid));
+    }
     match /{col}/{id} {
       allow read: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
-                     && (isGlobal() || myAgency(resource.data));
+                     && (isGlobal() || (myAgency(resource.data) && !isRehber()) || rehberReads(col, id, resource.data));
       allow create: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
-                     && sameAgency(request.resource.data);
+                     && (sameAgency(request.resource.data)
+                         || (col in ['events', 'notifications'] && rehberTripDoc(request.resource.data)));
       allow update: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
-                     && sameAgency(resource.data) && sameAgency(request.resource.data);
+                     && ((sameAgency(resource.data) && sameAgency(request.resource.data))
+                         || (col == 'events' && rehberTripDoc(resource.data) && rehberTripDoc(request.resource.data)));
       allow delete: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
-                     && sameAgency(resource.data);
+                     && (sameAgency(resource.data)
+                         || (col == 'events' && rehberTripDoc(resource.data)));
     }
 
     // Telsiz "yayında" durumu: telsiz/{agencyId}_{tripId|all}.
@@ -367,9 +451,11 @@ service cloud.firestore {
     // yalnız yönetici/süper admin kendi acentesine yazar. Belge id'si alanlarla tutarlı olmalı.
     match /telsiz/{id} {
       allow read: if isGlobal() || myAgency(resource.data);
-      allow create: if sameAgency(request.resource.data)
+      // Rehber (tool/REHBER_SEMA.md) yalnız atandığı seferin yayınını açar/yönetir (trip_id 'all' değil).
+      allow create: if (sameAgency(request.resource.data) || rehberTripDoc(request.resource.data))
                     && id == request.resource.data.agency_id + '_' + request.resource.data.trip_id;
-      allow update: if (sameAgency(resource.data) && sameAgency(request.resource.data)
+      allow update: if (((sameAgency(resource.data) && sameAgency(request.resource.data))
+                         || (rehberTripDoc(resource.data) && rehberTripDoc(request.resource.data)))
                         && id == request.resource.data.agency_id + '_' + request.resource.data.trip_id)
                     // Söz verilen misafir yalnız kendi sözünü bırakabilir (speaker_uid → '').
                     || (myAgency(resource.data)
@@ -377,14 +463,14 @@ service cloud.firestore {
                         && changed().hasOnly(['speaker_uid', 'speaker_name'])
                         && request.resource.data.speaker_uid == ''
                         && request.resource.data.get('speaker_name', '') == '');
-      allow delete: if sameAgency(resource.data);
+      allow delete: if sameAgency(resource.data) || rehberTripDoc(resource.data);
 
       // Söz istekleri: telsiz/{id}/talk_requests/{uid}. Misafir yalnız kendi adına,
       // yayın canlıyken ve aynı acentedeyse ister/geri çeker; rehber (yönetici) okur ve siler.
       // Söz vermek üst belgedeki speaker_uid ile olur (yalnız yönetici yazar).
       match /talk_requests/{uid} {
         function bcast() { return get(/databases/$(database)/documents/telsiz/$(id)).data; }
-        allow read: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast());
+        allow read: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast()) || rehberTripDoc(bcast());
         allow create: if signedIn() && request.auth.uid == uid
                       && myAgency(bcast()) && bcast().live == true
                       && request.resource.data.keys().hasOnly(['uid', 'name', 'requested_at'])
@@ -392,7 +478,7 @@ service cloud.firestore {
                       && request.resource.data.name is string
                       && request.resource.data.name.size() <= 80
                       && request.resource.data.requested_at == request.time;
-        allow delete: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast());
+        allow delete: if (signedIn() && request.auth.uid == uid) || sameAgency(bcast()) || rehberTripDoc(bcast());
       }
     }
 
@@ -811,10 +897,20 @@ service cloud.firestore {
                    && d.resolution in ['found', 'cancelled']
                    && sosStr(d, 'resolved_by_name', 100)));
       }
+      // Rol 'rehber' (tool/REHBER_SEMA.md): yalnız atandığı seferin (trip_id) ya da kendisine
+      // rehber_uid ile bağlı hacının uyarıları. Liste: where trip_id == X (X atandığı sefer);
+      // Kişi bazlı: where agency_id == A + where uid == <hacıUid> (sahibin users belgesindeki rehber_uid okunur).
+      function sosRehberOk(d) {
+        let ag = agency();
+        return isRehber() && ag != ''
+            && (tripOf(d.get('trip_id', ''), ag)
+                || (d.agency_id == ag
+                    && get(/databases/$(database)/documents/users/$(d.uid)).data.get('rehber_uid', '') == request.auth.uid));
+      }
       // Rehber / acente admini / genel admin: "gördüm" (status active) ya da "çözüldü".
       function sosStaffUpdateOk() {
         let d = request.resource.data;
-        return sameAgency(resource.data)
+        return (sameAgency(resource.data) || sosRehberOk(resource.data))
             && resource.data.status == 'active'
             && changed().hasOnly(['status', 'updated_at', 'acked_by', 'acked_by_name', 'acked_at',
                                   'resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
@@ -830,7 +926,8 @@ service cloud.firestore {
                    && d.resolution == 'resolved'
                    && sosStr(d, 'resolved_by_name', 100)));
       }
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || sameAgency(resource.data));
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || sameAgency(resource.data)
+                                    || sosRehberOk(resource.data));
       allow create: if sosCreateOk();
       allow update: if sosSelfUpdateOk() || sosStaffUpdateOk();
       allow delete: if isSuper();

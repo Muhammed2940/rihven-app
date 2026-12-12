@@ -36,6 +36,12 @@ import '../features/info_screen/screens/gezilecek_yerler_screen.dart';
 import '../features/kible/screens/kible_screen.dart';
 import '../features/info_screen/screens/technical_support_screen.dart';
 import '../features/main/screens/main_screen.dart';
+import '../features/rehber/screens/rehber_dashboard_screen.dart';
+import '../features/rehber/screens/rehber_events_screen.dart';
+import '../features/rehber/screens/rehber_guests_screen.dart';
+import '../features/rehber/screens/rehber_map_screen.dart';
+import '../features/rehber/screens/rehber_notifications_screen.dart';
+import '../features/rehber/screens/rehber_trips_screen.dart';
 import '../features/splash/screens/splash_screen.dart';
 import '../features/super_admin/screens/agency_detail_page.dart';
 import '../features/telsiz/screens/telsiz_screen.dart';
@@ -122,6 +128,13 @@ class AppRoutes {
         '/admin/map': (_) => const AllLocationsMapView(),
         '/admin/map/users': (_) => const UserSelectionView(),
         '/admin/map/user': (_) => const SingleUserMapView(),
+        // Rehber paneli (lib/features/rehber; ana ekranı AppWrapper açar).
+        '/rehber': (_) => const RehberDashboardScreen(),
+        '/rehber/trips': (_) => const RehberTripsScreen(),
+        '/rehber/guests': (_) => const RehberGuestsScreen(),
+        '/rehber/map': (_) => const RehberMapScreen(),
+        '/rehber/events': (_) => const RehberEventsScreen(),
+        '/rehber/notifications': (_) => const RehberNotificationsScreen(),
         '/general/places': (_) => const GezilecekYerlerScreen(),
         '/technical-support': (_) => const TechnicalSupportScreen(),
         '/dualar': (_) => const Dualar(),

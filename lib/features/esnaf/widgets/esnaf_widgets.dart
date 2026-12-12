@@ -214,7 +214,7 @@ class RatingStars extends StatelessWidget {
       children: [
         for (var i = 1; i <= 5; i++)
           Icon(i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
-              size: size, color: i <= rating ? const Color(0xFFE0A526) : AppColors.divider),
+              size: size, color: i <= rating ? AppColors.gold : AppColors.divider),
         if (complaint) ...[
           const SizedBox(width: 4),
           Icon(Icons.report_rounded, size: size + 2, color: AppColors.error),

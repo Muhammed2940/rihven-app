@@ -30,43 +30,47 @@ class NoAgencySelected extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(title ?? context.l10n.adminMenuLiveLocation)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.business_outlined, size: 64, color: AppColors.textMuted),
-                const SizedBox(height: 16),
-                Text(
-                  context.l10n.adminMapSelectAgencyHint,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
+    appBar: AppBar(title: Text(title ?? context.l10n.adminMenuLiveLocation)),
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.business_outlined, size: 64, color: AppColors.textMuted),
+            const SizedBox(height: 16),
+            Text(context.l10n.adminMapSelectAgencyHint, textAlign: TextAlign.center),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Acentedeki herkesin canlı konumu (OpenStreetMap).
+///
+/// Rehber paneli [agencyId] + [userIds] verir: acente düğümü okunmaz, yalnız atanmış hacılar
+/// tek tek dinlenir ve "kişi listesi" (admin ekranı) düğmesi gizlenir.
 class AllLocationsMapView extends StatelessWidget {
-  const AllLocationsMapView({super.key});
+  final String? agencyId;
+  final Iterable<String>? userIds;
+  final Map<String, String> userNames;
+  const AllLocationsMapView({super.key, this.agencyId, this.userIds, this.userNames = const {}});
 
   @override
   Widget build(BuildContext context) {
-    final agencyId = resolveAdminAgencyId(context);
+    final agencyId = this.agencyId ?? resolveAdminAgencyId(context);
     if (agencyId == null) return const NoAgencySelected();
     return ChangeNotifierProvider(
-      create: (_) => LocationTrackingProvider(agencyId: agencyId),
-      child: const _AllLocationsMapContent(),
+      create: (_) => LocationTrackingProvider(agencyId: agencyId, userIds: userIds, userNames: userNames),
+      child: _AllLocationsMapContent(showPeopleList: userIds == null),
     );
   }
 }
 
 class _AllLocationsMapContent extends StatefulWidget {
-  const _AllLocationsMapContent();
+  final bool showPeopleList;
+  const _AllLocationsMapContent({required this.showPeopleList});
 
   @override
   State<_AllLocationsMapContent> createState() => _AllLocationsMapContentState();
@@ -79,11 +83,13 @@ class _AllLocationsMapContentState extends State<_AllLocationsMapContent> {
 
   void _fitAll(List<UserLocationModel> list) {
     if (!_mapReady || list.isEmpty) return;
-    _map.fitCamera(CameraFit.coordinates(
-      coordinates: list.map((l) => LatLng(l.latitude, l.longitude)).toList(),
-      padding: const EdgeInsets.fromLTRB(60, 80, 60, 220),
-      maxZoom: 16,
-    ));
+    _map.fitCamera(
+      CameraFit.coordinates(
+        coordinates: list.map((l) => LatLng(l.latitude, l.longitude)).toList(),
+        padding: const EdgeInsets.fromLTRB(60, 80, 60, 220),
+        maxZoom: 16,
+      ),
+    );
   }
 
   void _focus(UserLocationModel l) {
@@ -103,11 +109,12 @@ class _AllLocationsMapContentState extends State<_AllLocationsMapContent> {
             icon: const Icon(Icons.zoom_out_map),
             onPressed: () => _fitAll(context.read<LocationTrackingProvider>().locations.values.toList()),
           ),
-          IconButton(
-            tooltip: context.l10n.adminMapPeopleList,
-            icon: const Icon(Icons.people_alt_outlined),
-            onPressed: () => Navigator.pushNamed(context, '/admin/map/users'),
-          ),
+          if (widget.showPeopleList)
+            IconButton(
+              tooltip: context.l10n.adminMapPeopleList,
+              icon: const Icon(Icons.people_alt_outlined),
+              onPressed: () => Navigator.pushNamed(context, '/admin/map/users'),
+            ),
         ],
       ),
       body: Consumer<LocationTrackingProvider>(
@@ -212,7 +219,9 @@ class _PeopleSheet extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: Text(
-                      items.isEmpty ? context.l10n.adminMapNoOneSharing : context.l10n.adminMapVisiblePeople(items.length),
+                      items.isEmpty
+                          ? context.l10n.adminMapNoOneSharing
+                          : context.l10n.adminMapVisiblePeople(items.length),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -238,11 +247,8 @@ class _PeopleSheet extends StatelessWidget {
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => SingleUserMapView(
-                      userId: l.userId,
-                      agencyId: provider.agencyId,
-                      userName: l.userName,
-                    ),
+                    builder: (_) =>
+                        SingleUserMapView(userId: l.userId, agencyId: provider.agencyId, userName: l.userName),
                   ),
                 ),
               ),

@@ -39,8 +39,8 @@ class HotelCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const CircleAvatar(
-                backgroundColor: Color(0xFFDAF1DE),
-                child: Icon(Icons.hotel, color: Color(0xFF163832)),
+                backgroundColor: AppColors.mint,
+                child: Icon(Icons.hotel, color: AppColors.emerald700),
               ),
               const SizedBox(width: 12),
               Expanded(

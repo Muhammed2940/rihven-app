@@ -33,8 +33,7 @@ class TakvimScreenState extends State<TakvimScreen> {
     }
   }
 
-  Future<void> _reload() =>
-      context.read<HomeProvider>().loadEvents(_requestedAgencyId, force: true);
+  Future<void> _reload() => context.read<HomeProvider>().loadEvents(_requestedAgencyId, force: true);
 
   Future<void> _showDatePicker() async {
     final home = context.read<HomeProvider>();
@@ -47,10 +46,7 @@ class TakvimScreenState extends State<TakvimScreen> {
       helpText: context.l10n.homePickDay,
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: Theme.of(context).colorScheme.copyWith(
-                primary: AppColors.primary,
-                onPrimary: Colors.white,
-              ),
+          colorScheme: Theme.of(context).colorScheme.copyWith(primary: AppColors.primary, onPrimary: Colors.white),
         ),
         child: child!,
       ),
@@ -147,10 +143,7 @@ class TakvimScreenState extends State<TakvimScreen> {
               if (today)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+                  decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(20)),
                   child: Text(
                     context.l10n.homeToday,
                     style: const TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.bold),
@@ -164,13 +157,15 @@ class TakvimScreenState extends State<TakvimScreen> {
               // chevron_left/right yönlü ikonlardır; Arapçada kendiliğinden aynalanır.
               Expanded(child: _buildNavButton(Icons.chevron_left_rounded, context.l10n.homePrevious, home.previousDay)),
               const SizedBox(width: 8),
-              Expanded(
-                child: _buildNavButton(Icons.calendar_today_rounded, context.l10n.homePickDay, _showDatePicker),
-              ),
+              Expanded(child: _buildNavButton(Icons.calendar_today_rounded, context.l10n.homePickDay, _showDatePicker)),
               const SizedBox(width: 8),
               Expanded(
-                child: _buildNavButton(Icons.chevron_right_rounded, context.l10n.homeNext, home.nextDay,
-                    iconAfter: true),
+                child: _buildNavButton(
+                  Icons.chevron_right_rounded,
+                  context.l10n.homeNext,
+                  home.nextDay,
+                  iconAfter: true,
+                ),
               ),
             ],
           ),
@@ -201,9 +196,7 @@ class TakvimScreenState extends State<TakvimScreen> {
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: iconAfter
-                ? [textW, const SizedBox(width: 2), iconW]
-                : [iconW, const SizedBox(width: 4), textW],
+            children: iconAfter ? [textW, const SizedBox(width: 2), iconW] : [iconW, const SizedBox(width: 4), textW],
           ),
         ),
       ),
@@ -233,20 +226,14 @@ class TakvimScreenState extends State<TakvimScreen> {
                 decoration: BoxDecoration(
                   color: selected ? AppColors.primary : Colors.white,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isToday && !selected ? AppColors.accent : Colors.transparent,
-                    width: 1.5,
-                  ),
+                  border: Border.all(color: isToday && !selected ? AppColors.accent : Colors.transparent, width: 1.5),
                   boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 6, offset: Offset(0, 2))],
                 ),
                 child: Column(
                   children: [
                     Text(
                       DateFormat('EEE').format(day),
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: selected ? Colors.white70 : AppColors.textMuted,
-                      ),
+                      style: TextStyle(fontSize: 11, color: selected ? Colors.white70 : AppColors.textMuted),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -285,23 +272,27 @@ class TakvimScreenState extends State<TakvimScreen> {
       return const Center(child: CircularProgressIndicator(color: AppColors.primary));
     }
     if (!hasAgency) {
-      return _scrollableState(_buildEmptyState(
-        icon: Icons.event_busy_rounded,
-        title: l.homeCalendarNotFound,
-        subtitle: l.homeCalendarNoAgency,
-      ));
+      return _scrollableState(
+        _buildEmptyState(
+          icon: Icons.event_busy_rounded,
+          title: l.homeCalendarNotFound,
+          subtitle: l.homeCalendarNoAgency,
+        ),
+      );
     }
     if (home.eventsError != null && home.allEvents.isEmpty) {
-      return _scrollableState(_buildEmptyState(
-        icon: Icons.cloud_off_rounded,
-        title: l.homeSomethingWrong,
-        subtitle: home.eventsError!,
-        action: TextButton.icon(
-          onPressed: _reload,
-          icon: const Icon(Icons.refresh_rounded),
-          label: Text(l.commonRetry),
+      return _scrollableState(
+        _buildEmptyState(
+          icon: Icons.cloud_off_rounded,
+          title: l.homeSomethingWrong,
+          subtitle: home.eventsError!,
+          action: TextButton.icon(
+            onPressed: _reload,
+            icon: const Icon(Icons.refresh_rounded),
+            label: Text(l.commonRetry),
+          ),
         ),
-      ));
+      );
     }
     final events = home.selectedEvents;
     if (events.isEmpty) return _scrollableState(_buildEmptyState());
@@ -321,11 +312,14 @@ class TakvimScreenState extends State<TakvimScreen> {
   }
 
   Widget _scrollableState(Widget child) => LayoutBuilder(
-        builder: (context, c) => SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(constraints: BoxConstraints(minHeight: c.maxHeight), child: child),
-        ),
-      );
+    builder: (context, c) => SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: c.maxHeight),
+        child: child,
+      ),
+    ),
+  );
 
   Widget _buildEmptyState({
     IconData icon = Icons.event_available_rounded,
@@ -343,10 +337,7 @@ class TakvimScreenState extends State<TakvimScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.08), shape: BoxShape.circle),
               child: Icon(icon, size: 48, color: AppColors.primary),
             ),
             const SizedBox(height: 16),
@@ -388,104 +379,106 @@ class TakvimScreenState extends State<TakvimScreen> {
     final statusColor = upcoming ? AppColors.primary : AppColors.textMuted;
     final desc = e.description?.trim() ?? '';
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        onTap: desc.isEmpty ? null : () => _showDetails(e, endTime),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: const [BoxShadow(color: Color(0x0F000000), blurRadius: 10, offset: Offset(0, 3))],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Saat sütunu
-                Container(
-                  width: 62,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
+        boxShadow: const [BoxShadow(color: Color(0x0F000000), blurRadius: 10, offset: Offset(0, 3))],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: desc.isEmpty ? null : () => _showDetails(e, endTime),
+          child: Ink(
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Saat sütunu
+                  Container(
+                    width: 62,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: statusColor.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          e.time,
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: statusColor),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.symmetric(vertical: 3),
+                          width: 14,
+                          height: 1.5,
+                          color: statusColor.withValues(alpha: 0.5),
+                        ),
+                        Text(endTime, style: TextStyle(fontSize: 12.5, color: statusColor)),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    children: [
-                      Text(
-                        e.time,
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: statusColor),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.symmetric(vertical: 3),
-                        width: 14,
-                        height: 1.5,
-                        color: statusColor.withValues(alpha: 0.5),
-                      ),
-                      Text(endTime, style: TextStyle(fontSize: 12.5, color: statusColor)),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              e.title,
-                              style: const TextStyle(
-                                fontSize: 15.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.text,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                e.title,
+                                style: const TextStyle(
+                                  fontSize: 15.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.text,
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: upcoming ? AppColors.primaryLight : const Color(0xFFF0F0F0),
-                              borderRadius: BorderRadius.circular(20),
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: upcoming ? AppColors.primaryLight : AppColors.background,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                upcoming ? context.l10n.homeEventUpcoming : context.l10n.homeEventDone,
+                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: statusColor),
+                              ),
                             ),
-                            child: Text(
-                              upcoming ? context.l10n.homeEventUpcoming : context.l10n.homeEventDone,
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: statusColor),
-                            ),
+                          ],
+                        ),
+                        if (desc.isNotEmpty) ...[
+                          const SizedBox(height: 5),
+                          Text(
+                            desc,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 13.5, color: AppColors.textMuted, height: 1.35),
                           ),
                         ],
-                      ),
-                      if (desc.isNotEmpty) ...[
-                        const SizedBox(height: 5),
-                        Text(
-                          desc,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13.5, color: AppColors.textMuted, height: 1.35),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            const Icon(Icons.schedule_rounded, size: 14, color: AppColors.textMuted),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                '${e.time} - $endTime • ${_durationText(e.duration)}',
+                                style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const Icon(Icons.schedule_rounded, size: 14, color: AppColors.textMuted),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              '${e.time} - $endTime • ${_durationText(e.duration)}',
-                              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

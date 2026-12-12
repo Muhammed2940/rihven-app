@@ -27,16 +27,16 @@ List<AdminMenuItem> adminMenuItems(BuildContext context) {
     // Merkez ↔ acente yazışması: yalnız acente admini (merkez /cc/messages kullanır).
     if (isAgencyAdmin)
       AdminMenuItem(t.ccMsgMenu, t.ccMsgMenuSub, Icons.forum_rounded, '/cc/agency-inbox', AppColors.emerald600),
-    AdminMenuItem(t.adminMenuLiveLocation, t.adminMenuLiveLocationSub, Icons.map, '/admin/map', const Color(0xFFD32F2F)),
-    AdminMenuItem(t.adminMenuCalendar, t.adminMenuCalendarSub, Icons.event_note, '/admin/events', const Color(0xFF2F6655)),
-    AdminMenuItem(t.adminMenuPeople, t.adminMenuPeopleSub, Icons.people_alt, '/admin/users', const Color(0xFF229069)),
-    AdminMenuItem(t.adminMenuTrips, t.adminMenuTripsSub, Icons.flight_takeoff, '/admin/trips', const Color(0xFF3B6E5C)),
-    AdminMenuItem(t.adminMenuHotels, t.adminMenuHotelsSub, Icons.hotel, '/admin/hotels', const Color(0xFF163832)),
-    AdminMenuItem(t.adminMenuCurrency, t.adminMenuCurrencySub, Icons.currency_exchange, '/admin/currency', const Color(0xFF8EB69B)),
-    AdminMenuItem(t.adminMenuNotify, t.adminMenuNotifySub, Icons.campaign, '/admin/notifications', const Color(0xFFE65100)),
-    AdminMenuItem(t.adminMenuAnalytics, t.adminMenuAnalyticsSub, Icons.bar_chart, '/admin/analytics', const Color(0xFF235347)),
-    AdminMenuItem(t.adminMenuTracking, t.adminMenuTrackingSub, Icons.location_on, '/admin/settings', const Color(0xFF6D4C41)),
-    AdminMenuItem(t.adminMenuRadio, t.adminMenuRadioSub, Icons.settings_input_antenna_rounded, '/telsiz', const Color(0xFF139A64)),
+    AdminMenuItem(t.adminMenuLiveLocation, t.adminMenuLiveLocationSub, Icons.map, '/admin/map', AppColors.bordo),
+    AdminMenuItem(t.adminMenuCalendar, t.adminMenuCalendarSub, Icons.event_note, '/admin/events', AppColors.emerald600),
+    AdminMenuItem(t.adminMenuPeople, t.adminMenuPeopleSub, Icons.people_alt, '/admin/users', AppColors.emerald700),
+    AdminMenuItem(t.adminMenuTrips, t.adminMenuTripsSub, Icons.flight_takeoff, '/admin/trips', AppColors.gold),
+    AdminMenuItem(t.adminMenuHotels, t.adminMenuHotelsSub, Icons.hotel, '/admin/hotels', AppColors.emerald800),
+    AdminMenuItem(t.adminMenuCurrency, t.adminMenuCurrencySub, Icons.currency_exchange, '/admin/currency', AppColors.goldDark),
+    AdminMenuItem(t.adminMenuNotify, t.adminMenuNotifySub, Icons.campaign, '/admin/notifications', AppColors.antrasit),
+    AdminMenuItem(t.adminMenuAnalytics, t.adminMenuAnalyticsSub, Icons.bar_chart, '/admin/analytics', AppColors.emerald900),
+    AdminMenuItem(t.adminMenuTracking, t.adminMenuTrackingSub, Icons.location_on, '/admin/settings', AppColors.bordo),
+    AdminMenuItem(t.adminMenuRadio, t.adminMenuRadioSub, Icons.settings_input_antenna_rounded, '/telsiz', AppColors.success),
     if (isSuper) ...[
       AdminMenuItem(
           t.adminMenuShops, t.adminMenuShopsSub, Icons.storefront_rounded, '/admin/dukkanlar', AppColors.emerald600),
@@ -46,8 +46,8 @@ List<AdminMenuItem> adminMenuItems(BuildContext context) {
   ];
 }
 
-/// Yönetici paneli drawer'ı.
-Widget buildAdminDrawer(BuildContext context) {
+/// Yönetici paneli drawer'ı. [items] verilirse (rehber paneli) menü onlardan kurulur.
+Widget buildAdminDrawer(BuildContext context, {List<AdminMenuItem>? items}) {
   final user = context.watch<AppStateProvider>().currentUser;
   final t = context.l10n;
   return Drawer(
@@ -93,7 +93,7 @@ Widget buildAdminDrawer(BuildContext context) {
                   Navigator.of(context).popUntil((r) => r.settings.name == '/admin' || r.isFirst);
                 },
               ),
-              for (final m in adminMenuItems(context))
+              for (final m in items ?? adminMenuItems(context))
                 DrawerMenuCard(
                   title: m.title,
                   subtitle: m.subtitle,

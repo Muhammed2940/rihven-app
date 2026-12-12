@@ -1,4 +1,8 @@
+import 'package:hijri/hijri_calendar.dart';
+
+import '../../../core/utils/ezan_hesap.dart';
 import '../../../core/utils/firestore_utils.dart';
+import '../../ibadet/data/hicri_data.dart';
 
 /// Günlük ezan vakitleri (Mekke / Medine).
 class PrayerTimeModel {
@@ -37,6 +41,30 @@ class PrayerTimeModel {
       );
 
   factory PrayerTimeModel.fromFirestore(Map<String, dynamic> d) => PrayerTimeModel.fromJson(d);
+
+  static const _gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+  /// Cihazda hesaplanan vakitler (Ümmü'l-Kurâ, internetsiz). Gün ve hicri metni Türkçe
+  /// (ekran seçili dile çevirir; Firestore belgeleriyle aynı biçim).
+  factory PrayerTimeModel.hesapla(EzanSehri sehir, DateTime tarih) {
+    final v = EzanHesap.hesapla(sehir, tarih);
+    var hicri = '';
+    try {
+      final h = HijriCalendar.fromDate(DateTime(tarih.year, tarih.month, tarih.day, 12));
+      hicri = '${h.hDay} ${kHicriAylar[h.hMonth - 1].tr} ${h.hYear}';
+    } catch (_) {}
+    return PrayerTimeModel(
+      date: '${tarih.year}-${tarih.month.toString().padLeft(2, '0')}-${tarih.day.toString().padLeft(2, '0')}',
+      day: _gunler[tarih.weekday - 1],
+      hicri: hicri,
+      imsak: v.imsak,
+      gunes: v.gunes,
+      ogle: v.ogle,
+      ikindi: v.ikindi,
+      aksam: v.aksam,
+      yatsi: v.yatsi,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'date': date,

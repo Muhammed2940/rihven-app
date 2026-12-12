@@ -263,7 +263,6 @@ class _ShopsAdminPageState extends State<ShopsAdminPage> {
                 else ...[
                   Switch(
                     value: s.isActive,
-                    activeThumbColor: AppColors.primary,
                     onChanged: (v) => _toggle(s, v),
                   ),
                   PopupMenuButton<String>(

@@ -22,6 +22,7 @@ import '../telsiz_config.dart';
 import '../widgets/hotspot_guest_card.dart';
 import '../widgets/hotspot_guide_panel.dart';
 import '../widgets/telsiz_widgets.dart';
+import '../../rehber/providers/rehber_provider.dart';
 
 /// Telsiz: rehberden misafirlere canlı ses (LiveKit). Rehber izin verirse
 /// misafir de bas-konuş ile konuşabilir.
@@ -58,7 +59,8 @@ class TelsizScreen extends StatelessWidget {
             );
     } else if (user.agencyId == null || user.agencyId!.isEmpty) {
       body = EmptyStateWidget(icon: Icons.business_outlined, message: l.telsizNoAgency, subtitle: l.telsizNoAgencyHint);
-    } else if (user.isAdmin) {
+    } else if (user.isAdmin || user.isRehber) {
+      // Rehber de yayın yapar (acente admini gibi); sefer listesi yalnız kendi seferleri.
       body = _GuideView(user: user);
     } else {
       body = _ListenerView(user: user);
@@ -134,7 +136,10 @@ class _GuideViewState extends State<_GuideView> {
 
   Future<void> _loadTrips() async {
     try {
-      final trips = await FirestoreService.instance.getTripsByAgency(widget.user.agencyId!);
+      // Rehber acentenin tüm seferlerini okuyamaz: yalnız atandığı seferler (RehberProvider).
+      final trips = widget.user.isRehber
+          ? await _guideTrips()
+          : await FirestoreService.instance.getTripsByAgency(widget.user.agencyId!);
       if (!mounted) return;
       setState(() {
         _trips = trips;
@@ -145,6 +150,12 @@ class _GuideViewState extends State<_GuideView> {
       if (!mounted) return;
       setState(() => _loadingTrips = false);
     }
+  }
+
+  Future<List<TripModel>> _guideTrips() async {
+    final p = RehberProvider.instance;
+    await p.ensureLoaded(widget.user);
+    return p.trips;
   }
 
   /// Bugün süren sefer; yoksa başlangıcı/bitişi bugüne en yakın olan.

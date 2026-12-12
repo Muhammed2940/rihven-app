@@ -75,7 +75,7 @@ class EventCard extends StatelessWidget {
                     runSpacing: 4,
                     children: [
                       _badge(upcoming ? l.adminEventUpcoming : l.adminEventPast,
-                          upcoming ? const Color(0xFF235347) : AppColors.textMuted),
+                          upcoming ? AppColors.emerald600 : AppColors.textMuted),
                       if (event.duration > 0) _badge(l.adminMinutes(event.duration), AppColors.accent),
                       if (tripName != null) _badge(tripName!, AppColors.primary),
                     ],

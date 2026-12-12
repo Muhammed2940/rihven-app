@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
 import '../../../app/routes.dart';
@@ -7,6 +8,7 @@ import '../../../core/providers/locale_provider.dart';
 import '../../auth/models/user_model.dart';
 import '../shared/audit_log.dart';
 import '../shared/cc_widgets.dart';
+import '../../rehber/rehber_strings.dart';
 
 /// Context olmayan servislerde (ShopService, AgencyProvider…) denetim kaydına
 /// yazılacak kişi: oturumdaki kullanıcı. Bulunamazsa null (AuditLog uid ile yazar).
@@ -119,13 +121,13 @@ Color auditCategoryColor(AuditCategory? c) {
     case AuditCategory.points:
       return CcColors.gold;
     case AuditCategory.coupon:
-      return const Color(0xFF8E5A9B);
+      return AppColors.bordo;
     case AuditCategory.finance:
       return CcColors.info;
     case AuditCategory.user:
       return CcColors.deep;
     case AuditCategory.agency:
-      return const Color(0xFFD9822B);
+      return AppColors.goldDark;
     case AuditCategory.message:
       return CcColors.sage;
     case AuditCategory.risk:
@@ -227,6 +229,8 @@ String ccRoleLabel(BuildContext context, String role) {
       return t.rolesFinance;
     case UserType.misafir:
       return t.rolesGuest;
+    case UserType.rehber:
+      return RehberStrings.roleLabel;
   }
   return role;
 }
@@ -238,7 +242,7 @@ Color ccRoleColor(String role) {
     case UserType.destek:
       return CcColors.info;
     case UserType.muhasebe:
-      return const Color(0xFF8E5A9B);
+      return AppColors.bordo;
     case UserType.yonetici:
       return CcColors.mid;
   }

@@ -19,6 +19,14 @@ class SosLaunch {
     return _open(Uri.parse('sms:$to?body=${Uri.encodeComponent(body)}'));
   }
 
+  /// WhatsApp sohbeti (Türkiye numarası varsayılır: 0xxx → 90xxx, 10 hane → 90 + numara).
+  static Future<void> whatsapp(String phone) {
+    var digits = phone.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.startsWith('0')) digits = '90${digits.substring(1)}';
+    if (digits.length == 10) digits = '90$digits';
+    return _open(Uri.parse('https://wa.me/$digits'));
+  }
+
   static Future<void> directions(double lat, double lng) =>
       _open(Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$lat,$lng'));
 

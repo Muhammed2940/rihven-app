@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
@@ -8,7 +10,7 @@ import 'personal_plan_provider.dart';
 /// Paket fiyatlarının tek hesap yeri.
 ///
 /// Kural (sahip onaylı, 2026-11-25):
-/// - **TL fiyat sabittir.** Kaynak: paketler.json'un TR metni ("454,99 TL"; mağaza komisyonu dahil).
+/// - Liste fiyatı Firestore paketler koleksiyonundan, yedek fiyat uygulama metinlerinden gelir.
 /// - **Döviz fiyatı sabit değildir.** EN/AR'da gösterilen tutar = TL fiyat ÷ anlık kur (1 EUR = x TL),
 ///   kur [ExchangeRateService]'ten (ana sayfadaki kurlarla aynı kaynak, son kur cihazda saklı).
 /// - **Ödeme App Store / Google Play'de alınır**; mağaza fiyatı yüklendiyse ekranda o gösterilir
@@ -29,12 +31,54 @@ class PaketFiyatProvider extends ChangeNotifier {
   double? _kur;
   bool _yukleniyor = false;
   DateTime? _sonDeneme;
+  bool _fiyatlarDinleniyor = false;
+  Map<PaketId, ({double tutar, String para})> _fiyatlar = {};
+
+  void _fiyatlariDinle() {
+    if (_fiyatlarDinleniyor) return;
+    _fiyatlarDinleniyor = true;
+    FirebaseFirestore.instance
+        .collection('paketler')
+        .snapshots()
+        .listen(
+          (snapshot) {
+            final guncel = <PaketId, ({double tutar, String para})>{};
+            for (final belge in snapshot.docs) {
+              final veri = belge.data();
+              final tutar = veri['fiyat'];
+              final para = veri['para'];
+              final id = PaketId.values
+                  .where((p) => p.name == belge.id)
+                  .firstOrNull;
+              if (id != null &&
+                  veri['demo_seed'] != true &&
+                  tutar is num &&
+                  tutar.isFinite &&
+                  tutar >= 0 &&
+                  para is String &&
+                  (para == 'TRY' || para == 'USD')) {
+                guncel[id] = (tutar: tutar.toDouble(), para: para);
+              }
+            }
+            if (!mapEquals(_fiyatlar, guncel)) {
+              _fiyatlar = guncel;
+              notifyListeners();
+            }
+          },
+          onError: (Object e) {
+            _fiyatlarDinleniyor = false;
+            debugPrint('PaketFiyat: Firestore fiyatları alınamadı: $e');
+          },
+          cancelOnError: true,
+        );
+  }
 
   double? get kur => _kur;
 
   /// Önce cihazdaki son kur (anında), sonra canlı kur. Ekran açılışında çağrılır;
   /// 2 dakikadan sık ağa çıkmaz. Hata fırlatmaz: kur yoksa TL gösterilir.
   Future<void> yukle() async {
+    _fiyatlariDinle();
     if (_yukleniyor) return;
     final simdi = DateTime.now();
     if (_kur != null && _sonDeneme != null && simdi.difference(_sonDeneme!) < const Duration(minutes: 2)) return;
@@ -106,10 +150,19 @@ class PaketFiyatProvider extends ChangeNotifier {
     return dil == 'ar' ? '$s $_dovizSembol' : '$_dovizSembol$s';
   }
 
-  /// Ekranda gösterilecek fiyat: TR'de [yerel] metin aynen; EN/AR'da anlık kurla döviz,
-  /// kur yoksa [yerel] (paketler.json, TL).
+  /// Katalog fiyatını gösterir. Firestore kaydı yoksa uygulama metnini kullanır.
   String goster(PaketId id, String dil, String yerel) {
-    if (dil == 'tr') return yerel;
-    return dovizMetni(id, dil) ?? yerel;
+    final fiyat = _fiyatlar[id];
+    if (fiyat == null) {
+      return dil == 'tr' ? yerel : (dovizMetni(id, dil) ?? yerel);
+    }
+    final kur = _kur;
+    if (dil != 'tr' && fiyat.para == 'TRY' && kur != null) {
+      return bicimle(fiyat.tutar / kur, dil);
+    }
+    final desen = fiyat.tutar == fiyat.tutar.roundToDouble() ? '#,##0' : '#,##0.00';
+    final tutar = NumberFormat(desen, dil == 'tr' ? 'tr' : 'en').format(fiyat.tutar);
+    if (fiyat.para == 'TRY') return '$tutar TL';
+    return dil == 'en' ? '\$$tutar' : '$tutar \$';
   }
 }

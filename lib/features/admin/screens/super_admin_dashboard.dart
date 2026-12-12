@@ -73,6 +73,11 @@ class _SuperAdminDashboardState extends State<SuperAdminDashboard> {
               icon: const Icon(Icons.storefront_rounded),
               onPressed: () => Navigator.pushNamed(context, '/admin/dukkanlar'),
             ),
+            IconButton(
+              tooltip: t.cumaEditTitle,
+              icon: const Icon(Icons.mosque_rounded),
+              onPressed: () => Navigator.pushNamed(context, '/super-admin/cuma'),
+            ),
           ],
           // Yönetici: merkez ↔ acente yazışmaları.
           if (!pushed && (user?.userType == UserType.yonetici))

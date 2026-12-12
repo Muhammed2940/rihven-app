@@ -11,55 +11,63 @@ import '../sos_strings.dart';
 
 /// Yönetici paneli: acentenin aktif SOS uyarıları. Uyarı yoksa hiç yer kaplamaz.
 /// [agencyId] null/boş ise (yalnız genel admin) tüm acentelerin aktif uyarıları.
+/// [alerts] verilirse (rehber paneli: SosRepository.activeForGuide) sorgu yerine o akış kullanılır.
 class SosAlertsCard extends StatelessWidget {
   final String? agencyId;
-  const SosAlertsCard({super.key, required this.agencyId});
+  final Stream<List<SosAlert>>? alerts;
+  const SosAlertsCard({super.key, required this.agencyId, this.alerts});
 
   @override
   Widget build(BuildContext context) {
+    final source = alerts;
+    if (source != null) {
+      return StreamBuilder<List<SosAlert>>(
+        stream: source,
+        builder: (context, snap) => _card(snap.data ?? const []),
+      );
+    }
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: SosRepository.activeFor(agencyId).snapshots(),
-      builder: (context, snap) {
-        if (!snap.hasData) return const SizedBox.shrink();
-        final alerts = SosRepository.sorted(snap.data!);
-        if (alerts.isEmpty) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.bordoSoft,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.bordo, width: 1.5),
-            ),
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      builder: (context, snap) => _card(snap.hasData ? SosRepository.sorted(snap.data!) : const []),
+    );
+  }
+
+  Widget _card(List<SosAlert> alerts) {
+    if (alerts.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.bordoSoft,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.bordo, width: 1.5),
+        ),
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    const Icon(Icons.sos_rounded, color: AppColors.bordo, size: 28),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(SosStrings.cardTitle(alerts.length),
-                              style: const TextStyle(
-                                  color: AppColors.bordo, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: .3)),
-                          const Text(SosStrings.cardSubtitle,
-                              style: TextStyle(color: AppColors.text, fontSize: 12)),
-                        ],
-                      ),
-                    ),
-                  ],
+                const Icon(Icons.sos_rounded, color: AppColors.bordo, size: 28),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(SosStrings.cardTitle(alerts.length),
+                          style: const TextStyle(
+                              color: AppColors.bordo, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: .3)),
+                      const Text(SosStrings.cardSubtitle, style: TextStyle(color: AppColors.text, fontSize: 12)),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 10),
-                for (final a in alerts) _AlertTile(alert: a),
               ],
             ),
-          ),
-        );
-      },
+            const SizedBox(height: 10),
+            for (final a in alerts) _AlertTile(alert: a),
+          ],
+        ),
+      ),
     );
   }
 }

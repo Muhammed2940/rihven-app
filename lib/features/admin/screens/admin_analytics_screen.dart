@@ -16,7 +16,7 @@ class AdminAnalyticsScreen extends StatefulWidget {
 }
 
 class _AdminAnalyticsScreenState extends State<AdminAnalyticsScreen> {
-  static const _colors = [AppColors.primary, Color(0xFF3B6E5C), Color(0xFF163832), Color(0xFFE65100)];
+  static const _colors = [AppColors.primary, AppColors.gold, AppColors.emerald800, AppColors.bordo];
 
   @override
   void initState() {
@@ -108,8 +108,8 @@ class _AdminAnalyticsScreenState extends State<AdminAnalyticsScreen> {
                                   sectionsSpace: 2,
                                   centerSpaceRadius: 30,
                                   sections: [
-                                    if (male > 0) _pie(male, const Color(0xFF235347)),
-                                    if (female > 0) _pie(female, const Color(0xFF0B2B26)),
+                                    if (male > 0) _pie(male, AppColors.emerald600),
+                                    if (female > 0) _pie(female, AppColors.gold),
                                     if (unknown > 0) _pie(unknown, AppColors.textMuted),
                                   ],
                                 ),
@@ -120,8 +120,8 @@ class _AdminAnalyticsScreenState extends State<AdminAnalyticsScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _legend(const Color(0xFF235347), l.adminGenderMale, male),
-                                  _legend(const Color(0xFF0B2B26), l.adminGenderFemale, female),
+                                  _legend(AppColors.emerald600, l.adminGenderMale, male),
+                                  _legend(AppColors.gold, l.adminGenderFemale, female),
                                   _legend(AppColors.textMuted, l.adminGenderUnspecified, unknown),
                                 ],
                               ),

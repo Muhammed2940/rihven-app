@@ -9,6 +9,7 @@ import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../info_screen/widgets/info_widgets.dart';
+import '../providers/paket_fiyat_provider.dart';
 import '../providers/personal_plan_provider.dart';
 import '../services/magaza_odeme_service.dart';
 
@@ -65,6 +66,7 @@ class _SepetScreenState extends State<SepetScreen> {
   @override
   void initState() {
     super.initState();
+    paketFiyat.yukle();
     magazaOdeme.durumuSifirla();
     if (!_full && !magazaOdeme.urunHazir(widget.args.id)) magazaOdeme.urunleriYukle();
     magazaOdeme.addListener(_izle);
@@ -117,7 +119,7 @@ class _SepetScreenState extends State<SepetScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return ListenableBuilder(
-      listenable: magazaOdeme,
+      listenable: Listenable.merge([magazaOdeme, paketFiyat]),
       builder: (context, _) {
         final mine = magazaOdeme.islemdeki == widget.args.id;
         final d = mine ? magazaOdeme.durum : OdemeDurum.bos;
@@ -164,7 +166,9 @@ class _SepetScreenState extends State<SepetScreen> {
     final user = context.watch<AppStateProvider>().currentUser;
     final bireysel = user?.isKisiselHesap ?? false;
     final storePrice = magazaOdeme.fiyat(a.id);
-    final fiyat = _full ? a.fallbackPrice : (storePrice ?? a.fallbackPrice);
+    final dil = Localizations.localeOf(context).languageCode;
+    final listeFiyati = paketFiyat.goster(a.id, dil, a.fallbackPrice);
+    final fiyat = _full ? listeFiyati : (storePrice ?? listeFiyati);
     final hazir = _full || magazaOdeme.urunHazir(a.id);
     final uzatma = !_full && personalPlan.hasPaidPackage && !personalPlan.awaitingApproval;
     final ios = !kIsWeb && Platform.isIOS;

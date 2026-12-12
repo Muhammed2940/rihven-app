@@ -109,7 +109,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                       onPressed: _saving ? null : () => setState(() => _rating = i),
                       icon: Icon(
                         i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                        color: i <= _rating ? const Color(0xFFE0A526) : AppColors.divider,
+                        color: i <= _rating ? AppColors.gold : AppColors.divider,
                       ),
                     ),
                 ],
@@ -135,7 +135,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _complaint,
-                activeThumbColor: AppColors.error,
+                activeTrackColor: AppColors.bordo,
                 onChanged: _saving ? null : (v) => setState(() => _complaint = v),
                 title: Text(t.cuzdanReviewComplaint, style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(t.cuzdanReviewComplaintHint, style: const TextStyle(fontSize: 12.5)),

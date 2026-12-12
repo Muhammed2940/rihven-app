@@ -1,14 +1,17 @@
+import 'package:cloud_firestore/cloud_firestore.dart' show FieldValue;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../common/services/auth_account_service.dart';
 import '../../../common/services/auth_api_service.dart';
 import '../../../common/services/firestore_service.dart';
+import '../../../common/services/guide_assignment_service.dart';
 import '../../../core/config/auth_api_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../auth/models/user_model.dart';
 import '../../control_center/shared/audit_log.dart';
+import '../../rehber/rehber_strings.dart';
 import '../models/agency_model.dart';
 import '../models/hotel_model.dart';
 import '../models/room_model.dart';
@@ -61,10 +64,17 @@ class AdminProvider extends ChangeNotifier {
     final u = _currentUser;
     if (u == null) return const [];
     if (u.isSuperAdmin) {
-      return const [UserType.misafir, UserType.acenteAdmin, UserType.yonetici, UserType.destek, UserType.muhasebe];
+      return const [
+        UserType.misafir,
+        UserType.rehber,
+        UserType.acenteAdmin,
+        UserType.yonetici,
+        UserType.destek,
+        UserType.muhasebe,
+      ];
     }
-    if (u.isGlobalAdmin) return const [UserType.misafir, UserType.acenteAdmin];
-    if (u.isAgencyAdmin) return const [UserType.misafir];
+    if (u.isGlobalAdmin) return const [UserType.misafir, UserType.rehber, UserType.acenteAdmin];
+    if (u.isAgencyAdmin) return const [UserType.misafir, UserType.rehber];
     return const [];
   }
 
@@ -74,10 +84,13 @@ class AdminProvider extends ChangeNotifier {
     if (u == null) return false;
     if (u.isSuperAdmin) return true;
     if (u.isGlobalAdmin) {
-      return target.userType == UserType.misafir || target.userType == UserType.acenteAdmin;
+      return target.userType == UserType.misafir ||
+          target.userType == UserType.acenteAdmin ||
+          target.userType == UserType.rehber;
     }
     if (u.isAgencyAdmin) {
-      return target.userType == UserType.misafir && target.agencyId == u.agencyId;
+      return (target.userType == UserType.misafir || target.userType == UserType.rehber) &&
+          target.agencyId == u.agencyId;
     }
     return false;
   }
@@ -159,9 +172,13 @@ class AdminProvider extends ChangeNotifier {
   Future<void> refresh() => loadInitial(_currentUser);
 
   // ------------------------------------------------------------ yardımcılar
-  /// Rehberler: yönetici ve acente adminleri.
-  List<UserModel> get managerUsers =>
-      users.where((u) => u.userType == UserType.yonetici || u.userType == UserType.acenteAdmin).toList();
+  /// Sefer yöneticisi seçilebilenler: yönetici, acente adminleri ve rehberler.
+  List<UserModel> get managerUsers => users
+      .where((u) => u.userType == UserType.yonetici || u.userType == UserType.acenteAdmin || u.isRehber)
+      .toList();
+
+  /// Yalnız `rehber` tipindeki kişiler (kişi bazlı rehber ataması için).
+  List<UserModel> get rehberUsers => users.where((u) => u.isRehber).toList();
   List<UserModel> get guestUsers => users.where((u) => u.userType == UserType.misafir).toList();
 
   List<UserModel> getTripManagerUsers(String tripId) {
@@ -204,6 +221,69 @@ class AdminProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ------------------------------------------------------------ rehber ataması (RTDB aynası)
+  /// Hacıyı gören rehberler: `rehber_uid` + bulunduğu seferlerin `rehber` tipindeki yöneticileri.
+  Set<String> _guidesOf(UserModel u) {
+    if (u.userType != UserType.misafir) return const {};
+    final ids = <String>{};
+    final direct = u.rehberUid ?? '';
+    if (direct.isNotEmpty) ids.add(direct);
+    for (final t in [u.mekkeSeferiId, u.medineSeferiId]) {
+      if (t == null || t.isEmpty) continue;
+      for (final m in tripManagers[t] ?? const <String>[]) {
+        if (userById(m)?.isRehber ?? false) ids.add(m);
+      }
+    }
+    return ids;
+  }
+
+  Map<String, Set<String>> _guideMap(Iterable<UserModel> guests) => {for (final g in guests) g.id: _guidesOf(g)};
+
+  /// Seferdeki hacılar (Mekke ya da Medine ataması).
+  List<UserModel> _guestsOfTrip(String tripId) =>
+      guestUsers.where((u) => u.mekkeSeferiId == tripId || u.medineSeferiId == tripId).toList();
+
+  /// [mutate] öncesi ve sonrası [guestIds] hacılarının rehberlerini karşılaştırıp
+  /// RTDB `guide_assignments`'ı günceller.
+  Future<void> _withGuideSync(Iterable<String> guestIds, Future<void> Function() mutate) async {
+    final ids = guestIds.toSet();
+    final before = _guideMap(users.where((u) => ids.contains(u.id)));
+    await mutate();
+    final after = _guideMap(users.where((u) => ids.contains(u.id)));
+    await GuideAssignmentService.applyDiff(before, after);
+  }
+
+  /// Hacıya kişi bazlı rehber atar ([rehberUid] null → kaldırır): `users.rehber_uid` +
+  /// RTDB `guide_assignments/{rehberUid}/{hacıUid}`.
+  Future<bool> setUserGuide(UserModel user, String? rehberUid) async {
+    if (!canManageUser(user) || user.userType != UserType.misafir) {
+      GlobalSnackbar.showError(l10n.rolesNoAccess);
+      return false;
+    }
+    final value = (rehberUid ?? '').isEmpty ? null : rehberUid;
+    if (value != null && userById(value)?.agencyId != user.agencyId) {
+      GlobalSnackbar.showError(l10n.rolesNoAccess);
+      return false;
+    }
+    _savingUsers.add(user.id);
+    notifyListeners();
+    try {
+      await _withGuideSync([user.id], () async {
+        await _service.updateUserFields(user.id, {'rehber_uid': value ?? FieldValue.delete()});
+        users = users.map((u) => u.id == user.id ? _patchUser(u, {'rehber_uid': value}) : u).toList();
+      });
+      GlobalSnackbar.showSuccess(RehberStrings.assignSaved);
+      return true;
+    } catch (e) {
+      debugPrint('setUserGuide: $e');
+      GlobalSnackbar.showError(RehberStrings.assignFailed);
+      return false;
+    } finally {
+      _savingUsers.remove(user.id);
+      notifyListeners();
+    }
+  }
+
   // ------------------------------------------------------------ seferler
   Future<bool> createTrip(TripModel trip, {List<String> managerIds = const []}) async {
     _setSaving(true);
@@ -218,6 +298,7 @@ class AdminProvider extends ChangeNotifier {
       }
       tripManagers[id] = List.of(managerIds);
       trips = [...trips, TripModel.fromMap(id, t.toJson())]..sort(_compareTrips);
+      // Yeni seferde henüz hacı yok; rehber ataması hacı sefere eklenince yazılır.
       GlobalSnackbar.showSuccess(l10n.adminTripCreated);
       return true;
     } catch (e) {
@@ -234,16 +315,18 @@ class AdminProvider extends ChangeNotifier {
     try {
       await _service.updateTrip(trip);
       final a = trip.agencyId ?? agencyId;
-      if (a != null) {
-        final old = tripManagers[trip.id] ?? const <String>[];
-        for (final m in old.where((m) => !managerIds.contains(m))) {
-          await _service.removeTripManager(trip.id, m, agencyId: a);
+      await _withGuideSync(_guestsOfTrip(trip.id).map((u) => u.id), () async {
+        if (a != null) {
+          final old = tripManagers[trip.id] ?? const <String>[];
+          for (final m in old.where((m) => !managerIds.contains(m))) {
+            await _service.removeTripManager(trip.id, m, agencyId: a);
+          }
+          for (final m in managerIds.where((m) => !old.contains(m))) {
+            await _service.assignTripManager(trip.id, m, agencyId: a);
+          }
         }
-        for (final m in managerIds.where((m) => !old.contains(m))) {
-          await _service.assignTripManager(trip.id, m, agencyId: a);
-        }
-      }
-      tripManagers[trip.id] = List.of(managerIds);
+        tripManagers[trip.id] = List.of(managerIds);
+      });
       trips = trips.map((t) => t.id == trip.id ? trip : t).toList()..sort(_compareTrips);
       GlobalSnackbar.showSuccess(l10n.adminTripUpdated);
       return true;
@@ -261,15 +344,17 @@ class AdminProvider extends ChangeNotifier {
     try {
       await _service.deleteTrip(tripId, agencyId: agencyId);
       trips = trips.where((t) => t.id != tripId).toList();
-      tripManagers.remove(tripId);
-      users = users.map((u) {
-        final m = u.mekkeSeferiId == tripId, d = u.medineSeferiId == tripId;
-        if (!m && !d) return u;
-        return _patchUser(u, {
-          if (m) ...{'mekke_seferi_id': null, 'mekke_otel_id': null, 'mekke_oda_id': null},
-          if (d) ...{'medine_seferi_id': null, 'medine_otel_id': null, 'medine_oda_id': null},
-        });
-      }).toList();
+      await _withGuideSync(_guestsOfTrip(tripId).map((u) => u.id), () async {
+        tripManagers.remove(tripId);
+        users = users.map((u) {
+          final m = u.mekkeSeferiId == tripId, d = u.medineSeferiId == tripId;
+          if (!m && !d) return u;
+          return _patchUser(u, {
+            if (m) ...{'mekke_seferi_id': null, 'mekke_otel_id': null, 'mekke_oda_id': null},
+            if (d) ...{'medine_seferi_id': null, 'medine_otel_id': null, 'medine_oda_id': null},
+          });
+        }).toList();
+      });
       GlobalSnackbar.showSuccess(l10n.adminTripDeleted);
       return true;
     } catch (e) {
@@ -585,6 +670,7 @@ class AdminProvider extends ChangeNotifier {
       await _service.updateUserFields(user.id, fields);
       if (userType != user.userType) {
         await AuthAccountService.setRole(user.id, role: userType, agencyId: user.agencyId);
+        if (user.isRehber) await GuideAssignmentService.removeGuide(user.id);
       }
       users = users.map((u) => u.id == user.id ? _patchUser(u, fields) : u).toList()..sort(_compareUsers);
       final roleChanged = userType != user.userType;
@@ -625,15 +711,17 @@ class AdminProvider extends ChangeNotifier {
     _savingUsers.add(user.id);
     notifyListeners();
     try {
-      await _service.updateUserAssignments(user.id, city: city, tripId: tripId, hotelId: hotelId, roomId: roomId);
-      final p = city == 'Mekke' ? 'mekke' : 'medine';
-      users = users
-          .map(
-            (u) => u.id == user.id
-                ? _patchUser(u, {'${p}_seferi_id': tripId, '${p}_otel_id': hotelId, '${p}_oda_id': roomId})
-                : u,
-          )
-          .toList();
+      await _withGuideSync([user.id], () async {
+        await _service.updateUserAssignments(user.id, city: city, tripId: tripId, hotelId: hotelId, roomId: roomId);
+        final p = city == 'Mekke' ? 'mekke' : 'medine';
+        users = users
+            .map(
+              (u) => u.id == user.id
+                  ? _patchUser(u, {'${p}_seferi_id': tripId, '${p}_otel_id': hotelId, '${p}_oda_id': roomId})
+                  : u,
+            )
+            .toList();
+      });
       if (!silent) GlobalSnackbar.showSuccess(l10n.adminAssignUpdated);
       return true;
     } catch (e) {
@@ -659,8 +747,12 @@ class AdminProvider extends ChangeNotifier {
     }
     _setSaving(true);
     try {
+      if (target != null && target.userType == UserType.misafir) {
+        await GuideAssignmentService.applyDiff({userId: _guidesOf(target)}, const {});
+      }
       await _service.deleteUser(userId);
       await AuthAccountService.removeRole(userId);
+      if (target != null && target.isRehber) await GuideAssignmentService.removeGuide(userId);
       users = users.where((u) => u.id != userId).toList();
       for (final ids in tripManagers.values) {
         ids.remove(userId);

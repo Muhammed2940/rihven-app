@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../models/sos_alert.dart';
@@ -91,6 +94,74 @@ class SosRepository {
     Query<Map<String, dynamic>> q = _col.where('status', isEqualTo: SosAlert.statusActive);
     if (agencyId != null && agencyId.isNotEmpty) q = q.where('agency_id', isEqualTo: agencyId);
     return q;
+  }
+
+  /// Rehber: atandığı seferin aktif uyarıları (kural: `trip_id` atandığı sefer).
+  /// Yalnız eşitlik filtreleri; bileşik indeks gerekmez.
+  static Query<Map<String, dynamic>> activeForTrip(String agencyId, String tripId) => _col
+      .where('status', isEqualTo: SosAlert.statusActive)
+      .where('agency_id', isEqualTo: agencyId)
+      .where('trip_id', isEqualTo: tripId);
+
+  /// Rehber: kişi bazlı bağlı hacının aktif uyarıları (kural: sahibinin `rehber_uid`'si rehber).
+  static Query<Map<String, dynamic>> activeForUser(String agencyId, String uid) => _col
+      .where('status', isEqualTo: SosAlert.statusActive)
+      .where('agency_id', isEqualTo: agencyId)
+      .where('uid', isEqualTo: uid);
+
+  /// Rehber: seferlerinin ve kişi bazlı hacılarının aktif uyarıları, tek listede (yeniden eskiye).
+  /// Acente geneli liste okuma rehbere kapalı olduğundan her sefer/hacı ayrı sorgulanır.
+  /// Sorgulardan biri hata verirse diğerleri çalışmaya devam eder.
+  static Stream<List<SosAlert>> activeForGuide({
+    required String agencyId,
+    required Iterable<String> tripIds,
+    Iterable<String> guestUids = const [],
+  }) {
+    final queries = <String, Query<Map<String, dynamic>>>{
+      for (final t in tripIds.toSet())
+        if (t.isNotEmpty) 'trip:$t': activeForTrip(agencyId, t),
+      for (final u in guestUids.toSet())
+        if (u.isNotEmpty) 'uid:$u': activeForUser(agencyId, u),
+    };
+    if (agencyId.isEmpty || queries.isEmpty) return Stream.value(const []);
+    final parts = <String, List<SosAlert>>{};
+    final subs = <StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>[];
+    late final StreamController<List<SosAlert>> ctrl;
+    void emit() {
+      final byId = <String, SosAlert>{};
+      for (final list in parts.values) {
+        for (final a in list) {
+          byId[a.id] = a;
+        }
+      }
+      final all = byId.values.toList()
+        ..sort((a, b) => (b.createdAt ?? DateTime.now()).compareTo(a.createdAt ?? DateTime.now()));
+      if (!ctrl.isClosed) ctrl.add(all);
+    }
+
+    ctrl = StreamController<List<SosAlert>>.broadcast(
+      onListen: () {
+        if (subs.isNotEmpty) return;
+        for (final e in queries.entries) {
+          subs.add(e.value.snapshots().listen((snap) {
+            parts[e.key] = sorted(snap);
+            emit();
+          }, onError: (Object err) {
+            debugPrint('SosRepository.activeForGuide (${e.key}): $err');
+            parts[e.key] = const [];
+            emit();
+          }));
+        }
+      },
+      onCancel: () async {
+        for (final s in subs) {
+          await s.cancel();
+        }
+        subs.clear();
+        parts.clear();
+      },
+    );
+    return ctrl.stream;
   }
 
   static List<SosAlert> sorted(QuerySnapshot<Map<String, dynamic>> snap) {

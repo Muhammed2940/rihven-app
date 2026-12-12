@@ -7,7 +7,7 @@ import '../../features/auth/models/user_model.dart';
 ///
 /// Topic adları (Firebase konsolundaki Messaging kampanyalarında hedef olarak kullanılır):
 /// - `agency_<agencyId>`: acentenin tüm kullanıcıları
-/// - `trip_<tripId>`: o seferdeki misafirler (Mekke ve Medine seferleri ayrı ayrı)
+/// - `trip_<tripId>`: o seferdeki misafirler (Mekke ve Medine seferleri ayrı ayrı) ve seferin rehberleri
 class NotificationTopicService {
   NotificationTopicService({FirebaseMessaging? messaging}) : _messagingOverride = messaging;
 
@@ -22,15 +22,40 @@ class NotificationTopicService {
   /// Kullanıcının abone olması gereken topic'ler.
   /// Acentesi olan herkes (acente admini dahil) kendi acentesinin topic'ine, misafirler ayrıca
   /// Mekke/Medine sefer topic'lerine abone olur. Acentesi olmayan genel admin hiçbir topic'e abone olmaz.
-  static List<String> topicsFor(UserModel user) {
+  /// Rehber: `agency_<id>` + atandığı seferlerin `trip_<id>` topic'leri ([guideTripIds];
+  /// `trip_managers`'tan okunur, bkz. RehberScope.tripIds).
+  static List<String> topicsFor(UserModel user, {Iterable<String> guideTripIds = const []}) {
     // Bireysel kullanıcı acente/sefer topic'ine abone olmaz (Faz 1'de genel duyuru yok).
     if (user.isBireysel) return const [];
     final topics = <String>{
       if (_isSet(user.agencyId)) agencyTopic(user.agencyId!),
-      if (!user.isAdmin && _isSet(user.mekkeSeferiId)) tripTopic(user.mekkeSeferiId!),
-      if (!user.isAdmin && _isSet(user.medineSeferiId)) tripTopic(user.medineSeferiId!),
+      if (!user.isAdmin && !user.isRehber && _isSet(user.mekkeSeferiId)) tripTopic(user.mekkeSeferiId!),
+      if (!user.isAdmin && !user.isRehber && _isSet(user.medineSeferiId)) tripTopic(user.medineSeferiId!),
+      if (user.isRehber && _isSet(user.agencyId))
+        for (final t in guideTripIds)
+          if (_isSet(t)) tripTopic(t),
     };
     return topics.where(_isValidTopic).toList();
+  }
+
+  /// Rehberin sefer listesi değiştiyse sefer topic'lerini günceller.
+  Future<void> updateGuideTrips(UserModel user, Iterable<String> oldTripIds, Iterable<String> newTripIds) async {
+    final oldTopics = topicsFor(user, guideTripIds: oldTripIds).toSet();
+    final newTopics = topicsFor(user, guideTripIds: newTripIds).toSet();
+    for (final topic in oldTopics.difference(newTopics)) {
+      try {
+        await _messaging.unsubscribeFromTopic(topic).timeout(_timeout);
+      } catch (e) {
+        debugPrint('Topic aboneliği kaldırılamadı ($topic): $e');
+      }
+    }
+    for (final topic in newTopics.difference(oldTopics)) {
+      try {
+        await _messaging.subscribeToTopic(topic).timeout(_timeout);
+      } catch (e) {
+        debugPrint('Topic aboneliği başarısız ($topic): $e');
+      }
+    }
   }
 
   /// Girişten sonra çağrılır. Hata olursa uygulamayı durdurmaz, başarılı topic'leri döner.

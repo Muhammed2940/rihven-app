@@ -1,0 +1,46 @@
+import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/foundation.dart';
+
+/// RTDB `guide_assignments/{rehberUid}/{hacıUid} = true` aynası (tool/REHBER_SEMA.md).
+///
+/// RTDB kuralları Firestore'u okuyamaz; rehberin `locations/{agencyId}/{hacıUid}` okuma yetkisi
+/// buradan doğar. Acente tarafı (acente_admin / genel admin) hem kişi bazlı (`rehber_uid`) hem
+/// sefer bazlı (`trip_managers`) atanan hacıların hepsi için yazar.
+class GuideAssignmentService {
+  GuideAssignmentService._();
+
+  static DatabaseReference get _root => FirebaseDatabase.instance.ref();
+
+  static String _path(String rehberUid, String guestUid) => 'guide_assignments/$rehberUid/$guestUid';
+
+  /// [before] ve [after]: hacı uid → o hacıyı gören rehber uid'leri. Farkı tek çok yollu
+  /// güncellemeyle yazar (eklenen → true, çıkan → null). RTDB erişilemezse işlemi bozmaz.
+  static Future<void> applyDiff(Map<String, Set<String>> before, Map<String, Set<String>> after) async {
+    final updates = <String, Object?>{};
+    for (final guest in {...before.keys, ...after.keys}) {
+      final b = before[guest] ?? const <String>{};
+      final a = after[guest] ?? const <String>{};
+      for (final r in a.difference(b)) {
+        updates[_path(r, guest)] = true;
+      }
+      for (final r in b.difference(a)) {
+        updates[_path(r, guest)] = null;
+      }
+    }
+    if (updates.isEmpty) return;
+    try {
+      await _root.update(updates);
+    } catch (e) {
+      debugPrint('guide_assignments yazılamadı: $e');
+    }
+  }
+
+  /// Rehber silindi ya da rolü değişti: tüm atamalarını kaldırır.
+  static Future<void> removeGuide(String rehberUid) async {
+    try {
+      await _root.child('guide_assignments/$rehberUid').remove();
+    } catch (e) {
+      debugPrint('guide_assignments/$rehberUid silinemedi: $e');
+    }
+  }
+}

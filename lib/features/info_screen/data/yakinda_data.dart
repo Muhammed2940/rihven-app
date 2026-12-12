@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 
 import 'l10n_text.dart';
 
@@ -30,7 +31,7 @@ class YakindaOzellik {
 const kYakindaOzellikler = <YakindaOzellik>[
   YakindaOzellik(
     icon: Icons.sim_card_rounded,
-    renk: Color(0xFF2E7D9A),
+    renk: AppColors.emerald700,
     baslik: L10nText(tr: 'Umre Cell E-SIM', en: 'Umre Cell eSIM', ar: 'شريحة Umre Cell الإلكترونية'),
     kisa: L10nText(
       tr: 'İner inmez internet, hat kuyruğu yok',
@@ -53,7 +54,7 @@ const kYakindaOzellikler = <YakindaOzellik>[
   ),
   YakindaOzellik(
     icon: Icons.credit_card_rounded,
-    renk: Color(0xFFC9A54C),
+    renk: AppColors.gold,
     baslik: L10nText(tr: 'Sadakat Kartı', en: 'Loyalty Card', ar: 'بطاقة الولاء'),
     kisa: L10nText(
       tr: 'Her alışverişte puan, her umrede ayrıcalık',
@@ -61,11 +62,11 @@ const kYakindaOzellikler = <YakindaOzellik>[
       ar: 'نقاط مع كل شراء ومزايا في كل عمرة',
     ),
     aciklama: L10nText(
-      tr: 'Anlaşmalı dükkanlarda kazandığınız puanlar dijital Umre Rehberim kartında toplanacak. '
+      tr: 'Anlaşmalı dükkanlarda kazandığınız puanlar dijital KASVİA kartında toplanacak. '
           'Puanlarınızı sonraki umrenizde, ailenizin alışverişlerinde ve partner hizmetlerde kullanabileceksiniz.',
-      en: 'The points you earn at partner shops will be collected on a digital Umre Rehberim card. '
+      en: 'The points you earn at partner shops will be collected on a digital KASVİA card. '
           'You will be able to use them on your next Umrah, for family purchases and with partner services.',
-      ar: 'ستُجمع النقاط التي تكسبها في المتاجر المتعاقدة على بطاقة رقمية من Umre Rehberim، '
+      ar: 'ستُجمع النقاط التي تكسبها في المتاجر المتعاقدة على بطاقة رقمية من KASVİA، '
           'ويمكنك استخدامها في عمرتك القادمة ومشتريات عائلتك ولدى الخدمات الشريكة.',
     ),
     maddeler: [
@@ -76,8 +77,8 @@ const kYakindaOzellikler = <YakindaOzellik>[
   ),
   YakindaOzellik(
     icon: Icons.flight_takeoff_rounded,
-    renk: Color(0xFF235347),
-    baslik: L10nText(tr: 'Umre Rehberim Seyahat Acentesi', en: 'Umre Rehberim Travel Agency', ar: 'وكالة Umre Rehberim للسفر'),
+    renk: AppColors.emerald600,
+    baslik: L10nText(tr: 'KASVİA Seyahat Acentesi', en: 'KASVİA Travel Agency', ar: 'وكالة KASVİA للسفر'),
     kisa: L10nText(
       tr: 'Umrenizi uygulamadan planlayın',
       en: 'Plan your Umrah right from the app',
@@ -99,7 +100,7 @@ const kYakindaOzellikler = <YakindaOzellik>[
   ),
   YakindaOzellik(
     icon: Icons.video_camera_front_rounded,
-    renk: Color(0xFFD9822B),
+    renk: AppColors.goldDark,
     baslik: L10nText(tr: 'Canlı Rehberler', en: 'Live Guides', ar: 'مرشدون مباشرون'),
     kisa: L10nText(
       tr: 'Uzman rehberle görüntülü ve sesli görüşme',
@@ -121,7 +122,7 @@ const kYakindaOzellikler = <YakindaOzellik>[
   ),
   YakindaOzellik(
     icon: Icons.airport_shuttle_rounded,
-    renk: Color(0xFF3B6E5C),
+    renk: AppColors.emerald800,
     baslik: L10nText(tr: 'Transfer ve Ulaşım', en: 'Transfers and Transport', ar: 'النقل والتنقلات'),
     kisa: L10nText(
       tr: 'Havalimanı, otel ve ziyaret transferleri',
@@ -143,7 +144,7 @@ const kYakindaOzellikler = <YakindaOzellik>[
   ),
   YakindaOzellik(
     icon: Icons.health_and_safety_rounded,
-    renk: Color(0xFFC0392B),
+    renk: AppColors.bordo,
     baslik: L10nText(tr: 'Seyahat Sağlık Sigortası', en: 'Travel Health Insurance', ar: 'تأمين السفر الصحي'),
     kisa: L10nText(
       tr: 'Yolculuğunuz boyunca güvencede olun',
@@ -177,9 +178,9 @@ class YakindaMetin {
   static const rozet = L10nText(tr: 'ÇOK YAKINDA', en: 'COMING SOON', ar: 'قريبًا');
   static const detay = L10nText(tr: 'Detaylar', en: 'Details', ar: 'التفاصيل');
   static const bilgi = L10nText(
-    tr: 'Bu hizmet çok yakında Umre Rehberim\'de. Yayına girdiğinde size bildirim göndereceğiz.',
-    en: 'This service is coming soon to Umre Rehberim. We will send you a notification when it goes live.',
-    ar: 'هذه الخدمة قادمة قريبًا إلى Umre Rehberim، وسنرسل لك إشعارًا عند إطلاقها.',
+    tr: 'Bu hizmet çok yakında KASVİA\'da. Yayına girdiğinde size bildirim göndereceğiz.',
+    en: 'This service is coming soon to KASVİA. We will send you a notification when it goes live.',
+    ar: 'هذه الخدمة قادمة قريبًا إلى KASVİA، وسنرسل لك إشعارًا عند إطلاقها.',
   );
   static const tamam = L10nText(tr: 'Tamam', en: 'OK', ar: 'حسنًا');
 }

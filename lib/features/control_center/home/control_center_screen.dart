@@ -175,7 +175,7 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
       t.ccModAgencies,
       u.isSuperAdmin ? t.ccModAgenciesDesc : t.ccModAgenciesReadDesc,
       Icons.business_rounded,
-      const Color(0xFFD9822B),
+      AppColors.goldDark,
       _openAgencies,
       readOnly: !u.isSuperAdmin,
     );
@@ -190,7 +190,7 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
     final loyalty = _Module(t.ccModLoyalty, t.ccModLoyaltyDesc, Icons.stars_rounded, CcColors.gold,
         () => _go('/cc/loyalty'),
         readOnly: !u.isSuperAdmin);
-    final coupons = _Module(t.ccModCoupons, t.ccModCouponsDesc, Icons.local_offer_rounded, const Color(0xFF8E5A9B),
+    final coupons = _Module(t.ccModCoupons, t.ccModCouponsDesc, Icons.local_offer_rounded, AppColors.bordo,
         () => _go('/cc/coupons'),
         readOnly: !u.isSuperAdmin);
     final finance = _Module(t.ccModFinance, t.ccModFinanceDesc, Icons.account_balance_wallet_rounded, CcColors.info,
@@ -389,7 +389,7 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
                 icon: Icons.business_rounded,
                 value: CcFmt.num0(k.agencies!),
                 label: t.ccKpiAgencies,
-                color: const Color(0xFFD9822B),
+                color: AppColors.goldDark,
                 onTap: _openAgencies,
               ),
             if (k.users != null)

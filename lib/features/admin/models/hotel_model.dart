@@ -6,6 +6,13 @@ class HotelModel {
   final String name;
   final String city;
   final String? address;
+
+  /// Resepsiyon telefonu (isteğe bağlı).
+  final String? phone;
+
+  /// Otelin konumu (isteğe bağlı). Yoksa "Otelime götür" ad + adresle haritada arar.
+  final double? latitude;
+  final double? longitude;
   final String? tripId;
   final String? agencyId;
   final int capacity;
@@ -17,6 +24,9 @@ class HotelModel {
     required this.name,
     required this.city,
     this.address,
+    this.phone,
+    this.latitude,
+    this.longitude,
     this.tripId,
     this.agencyId,
     required this.capacity,
@@ -29,6 +39,9 @@ class HotelModel {
         name: toStr(d['name'], ''),
         city: toStr(d['city'], ''),
         address: d['address']?.toString(),
+        phone: d['phone']?.toString(),
+        latitude: (d['lat'] as num?)?.toDouble(),
+        longitude: (d['lng'] as num?)?.toDouble(),
         tripId: d['trip_id']?.toString(),
         agencyId: d['agency_id']?.toString(),
         capacity: toInt(d['capacity']),
@@ -45,6 +58,9 @@ class HotelModel {
         'name': name,
         'city': city,
         'address': address,
+        'phone': phone,
+        'lat': latitude,
+        'lng': longitude,
         'trip_id': tripId,
         'agency_id': agencyId,
         'capacity': capacity,
@@ -57,6 +73,9 @@ class HotelModel {
         'name': name,
         'city': city,
         'address': address,
+        'phone': phone,
+        'lat': latitude,
+        'lng': longitude,
         'trip_id': tripId,
         'agency_id': agencyId,
         'capacity': capacity,
@@ -77,6 +96,9 @@ class HotelModel {
         name: name ?? this.name,
         city: city ?? this.city,
         address: address ?? this.address,
+        phone: phone,
+        latitude: latitude,
+        longitude: longitude,
         tripId: tripId ?? this.tripId,
         agencyId: agencyId ?? this.agencyId,
         capacity: capacity ?? this.capacity,

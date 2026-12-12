@@ -50,7 +50,7 @@ class ExchangeRateService {
   static final instance = ExchangeRateService._();
 
   static const _cacheKey = 'cached_live_rates';
-  static const _ua = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) UmreRehberim'};
+  static const _ua = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) KASVIA'};
   static const _timeout = Duration(seconds: 10);
 
   static const _flags = {

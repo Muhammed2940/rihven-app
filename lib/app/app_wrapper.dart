@@ -10,6 +10,7 @@ import '../features/control_center/home/activity_ping.dart';
 import '../features/control_center/home/control_center_screen.dart';
 import '../features/esnaf/screens/merchant_home_screen.dart';
 import '../features/main/screens/main_screen.dart';
+import '../features/rehber/screens/rehber_dashboard_screen.dart';
 import '../features/splash/providers/splash_provider.dart';
 import '../features/splash/screens/app_gate_screens.dart';
 import '../features/splash/screens/splash_screen.dart';
@@ -18,7 +19,7 @@ import '../features/splash/screens/splash_screen.dart';
 /// splash yükleniyor → SplashScreen; kullanıcı yok → LoginScreen;
 /// zorunlu güncelleme/bakım → AppGate ekranları; esnaf → MerchantHomeScreen; süper admin, destek, muhasebe → ControlCenterScreen;
 /// yönetici → SuperAdminDashboard (acente listesi, "Yönet" ile acente seçer);
-/// acente admini → AdminDashboardScreen (kendi acentesi); misafir → MainScreen.
+/// acente admini → AdminDashboardScreen (kendi acentesi); rehber → RehberDashboardScreen; misafir → MainScreen.
 ///
 /// Giriş/çıkış sonrası navigasyon gerekmez: AppStateProvider.setUser / clear()
 /// çağrıldığında bu widget kendini yeniden kurar. Çıkışta üstte açık sayfalar
@@ -59,6 +60,8 @@ class AppWrapper extends StatelessWidget {
         if (user.usesControlCenter) return const ControlCenterScreen();
         if (user.isGlobalAdmin) return const SuperAdminDashboard();
         if (user.isAgencyAdmin) return const AdminDashboardScreen();
+        // Rehber: yalnız atandığı seferler ve hacılar (admin yetkisi yok).
+        if (user.isRehber) return const RehberDashboardScreen();
         return const MainScreen();
       },
     );

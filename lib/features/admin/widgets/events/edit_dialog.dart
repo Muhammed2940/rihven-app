@@ -5,25 +5,35 @@ import 'package:provider/provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../models/event_model.dart';
 import '../../models/trip_model.dart';
+import '../../../rehber/rehber_strings.dart';
 import '../../providers/event_provider.dart';
 
 /// Etkinlik ekle / düzenle diyaloğu. [event] null ise yeni etkinlik ([date] gününe).
+/// [requireTrip] (rehber): "Tüm seferler" seçeneği yoktur, sefer seçimi zorunludur.
+/// Diyalog, çağıranın bağlamındaki [EventProvider]'ı kullanır.
 Future<void> showEventEditDialog(
   BuildContext context, {
   EventModel? event,
   required DateTime date,
   List<TripModel> trips = const [],
-}) =>
-    showDialog(
-      context: context,
-      builder: (_) => _EventEditDialog(event: event, date: date, trips: trips),
-    );
+  bool requireTrip = false,
+}) {
+  final provider = context.read<EventProvider>();
+  return showDialog(
+    context: context,
+    builder: (_) => ChangeNotifierProvider<EventProvider>.value(
+      value: provider,
+      child: _EventEditDialog(event: event, date: date, trips: trips, requireTrip: requireTrip),
+    ),
+  );
+}
 
 class _EventEditDialog extends StatefulWidget {
   final EventModel? event;
   final DateTime date;
   final List<TripModel> trips;
-  const _EventEditDialog({this.event, required this.date, required this.trips});
+  final bool requireTrip;
+  const _EventEditDialog({this.event, required this.date, required this.trips, this.requireTrip = false});
 
   @override
   State<_EventEditDialog> createState() => _EventEditDialogState();
@@ -36,7 +46,8 @@ class _EventEditDialogState extends State<_EventEditDialog> {
   late final TextEditingController _duration =
       TextEditingController(text: widget.event == null ? '60' : '${widget.event!.duration}');
   late TimeOfDay _time = _parse(widget.event?.time ?? '09:00');
-  late String? _tripId = widget.event?.tripId;
+  late String? _tripId =
+      widget.event?.tripId ?? (widget.requireTrip && widget.trips.isNotEmpty ? widget.trips.first.id : null);
 
   static TimeOfDay _parse(String s) {
     final p = s.split(':');
@@ -131,16 +142,17 @@ class _EventEditDialogState extends State<_EventEditDialog> {
                     ),
                   ],
                 ),
-                if (widget.trips.isNotEmpty) ...[
+                if (widget.trips.isNotEmpty || widget.requireTrip) ...[
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String?>(
                     initialValue: tripValue,
                     isExpanded: true,
                     decoration: InputDecoration(labelText: l.adminTrip),
                     items: [
-                      DropdownMenuItem<String?>(value: null, child: Text(l.adminAllTrips)),
+                      if (!widget.requireTrip) DropdownMenuItem<String?>(value: null, child: Text(l.adminAllTrips)),
                       for (final t in widget.trips) DropdownMenuItem<String?>(value: t.id, child: Text(t.name)),
                     ],
+                    validator: (v) => widget.requireTrip && v == null ? RehberStrings.tripRequired : null,
                     onChanged: (v) => setState(() => _tripId = v),
                   ),
                 ],

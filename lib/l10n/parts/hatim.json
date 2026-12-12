@@ -47,7 +47,7 @@
   "hatimDelete": {"tr": "Grubu sil", "en": "Delete group", "ar": "حذف المجموعة"},
   "hatimDeleteConfirm": {"tr": "Grup ve tüm ilerlemesi silinecek. Emin misiniz?", "en": "The group and all its progress will be deleted. Are you sure?", "ar": "ستُحذف المجموعة وكل تقدّمها. هل أنت متأكد؟"},
   "hatimShare": {"tr": "Davet et", "en": "Invite", "ar": "دعوة"},
-  "hatimInviteText": {"tr": "\"{name}\" hatim grubuna sen de katıl! Umre Rehberim uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.", "en": "Join the \"{name}\" khatm group! Find it in the Umre Rehberim app under Duas > Group Khatm.", "ar": "انضم إلى مجموعة الختمة \"{name}\"! تجدها في تطبيق Umre Rehberim ضمن الأدعية > الختمة الجماعية.", "placeholders": {"name": {"type": "String"}}},
+  "hatimInviteText": {"tr": "\"{name}\" hatim grubuna sen de katıl! KASVİA uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.", "en": "Join the \"{name}\" khatm group! Find it in the KASVİA app under Duas > Group Khatm.", "ar": "انضم إلى مجموعة الختمة \"{name}\"! تجدها في تطبيق KASVİA ضمن الأدعية > الختمة الجماعية.", "placeholders": {"name": {"type": "String"}}},
   "hatimInviteCopied": {"tr": "Davet metni panoya kopyalandı", "en": "Invitation text copied to clipboard", "ar": "تم نسخ نص الدعوة"},
   "hatimTakeConfirmCuz": {"tr": "{n}. cüzü almak istiyor musunuz?", "en": "Do you want to take juz {n}?", "ar": "هل تريد أخذ الجزء {n}؟", "placeholders": {"n": {"type": "int"}}},
   "hatimTakeConfirmSayfa": {"tr": "{n}. sayfayı almak istiyor musunuz?", "en": "Do you want to take page {n}?", "ar": "هل تريد أخذ الصفحة {n}؟", "placeholders": {"n": {"type": "int"}}},

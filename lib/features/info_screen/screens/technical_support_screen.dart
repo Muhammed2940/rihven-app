@@ -14,8 +14,8 @@ class TechnicalSupportScreen extends StatelessWidget {
 
   static const _telefon1 = '+90 555 021 69 74';
   static const _telefon2 = '+90 530 378 09 68';
-  static const _eposta1 = 'support@umrerehberim.com';
-  static const _eposta2 = 'info@umrerehberim.com';
+  static const _eposta1 = 'support@kasvia.com';
+  static const _eposta2 = 'info@kasvia.com';
 
   @override
   Widget build(BuildContext context) {

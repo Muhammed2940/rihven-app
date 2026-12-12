@@ -103,7 +103,7 @@
   },
   "ccFinUnknownAgency": { "tr": "Acentesiz", "en": "No agency", "ar": "بدون وكالة" },
   "ccFinStmtTitle": { "tr": "Hak Ediş Dekontu", "en": "Settlement Statement", "ar": "كشف المستحقات" },
-  "ccFinStmtPlatform": { "tr": "Umre Rehberim · Anlaşmalı Esnaf Programı", "en": "Umre Rehberim · Partner Merchant Program", "ar": "Umre Rehberim · برنامج التجار المتعاقدين" },
+  "ccFinStmtPlatform": { "tr": "KASVİA · Anlaşmalı Esnaf Programı", "en": "KASVİA · Partner Merchant Program", "ar": "KASVİA · برنامج التجار المتعاقدين" },
   "ccFinStmtNo": { "tr": "Dekont no", "en": "Statement no", "ar": "رقم الكشف" },
   "ccFinStmtShop": { "tr": "Dükkan", "en": "Shop", "ar": "المتجر" },
   "ccFinStmtMerchantCode": { "tr": "Esnaf kodu", "en": "Merchant code", "ar": "رمز التاجر" },

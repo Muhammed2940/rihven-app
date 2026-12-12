@@ -1,5 +1,62 @@
 {
   "@@locale": "tr",
+  "acilKartAllergy": "Alerjiler",
+  "acilKartBlood": "Kan grubu",
+  "acilKartCardSubtitle": "Kan grubu, alerji, acil kişi — Arapça başlıklarla",
+  "acilKartContact": "Acil durumda aranacak kişi",
+  "acilKartContactPhone": "Acil kişinin telefonu",
+  "acilKartEdit": "Düzenle",
+  "acilKartGuidePhone": "Rehber telefonu",
+  "acilKartHealth": "Hastalıklar ve kullanılan ilaçlar",
+  "acilKartName": "Ad soyad",
+  "acilKartPrivacy": "Bu bilgiler yalnız telefonunuzda saklanır ve hiçbir yere gönderilmez. Acil durumda kartı sağlık görevlisine ya da polise gösterin.",
+  "acilKartTitle": "Acil Durum Kartı",
+  "adimCalories": "Kalori",
+  "adimDailyAvg": "Günlük Ortalama",
+  "adimDistance": "Mesafe",
+  "adimDuration": "Süre",
+  "adimGoalOf": "Hedef: {goal}",
+  "@adimGoalOf": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "adimGoalTitle": "Günlük hedef",
+  "adimHourMin": "{h} sa {m} dk",
+  "@adimHourMin": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adimLast7": "Son 7 Gün",
+  "adimMin": "{m} dk",
+  "@adimMin": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adimNoPermission": "Adımlarınızı saymak için \"Fiziksel aktivite\" izni gerekiyor.",
+  "adimNoSensor": "Bu telefonda adım sensörü bulunamadı.",
+  "adimNote": "Adımlar telefonun adım sensöründen sayılır; mesafe ve kalori ortalama adım uzunluğuyla tahmin edilir. Veriler yalnız telefonunuzda tutulur.",
+  "adimOpenSettings": "İzin ver",
+  "adimSteps": "{count} adım",
+  "@adimSteps": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adimStepsWord": "adım",
   "adminActive": "Aktif",
   "adminAdd": "Ekle",
   "adminAddress": "Adres",
@@ -316,7 +373,7 @@
   "adminEsnafShareByShop": "Dükkan bazında:",
   "adminEsnafShareCopied": "Komisyon dökümü panoya kopyalandı",
   "adminEsnafShareHeader": "Esnaf Komisyon Dökümü",
-  "adminEsnafShareMessage": "السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق Umre Rehberim.\n1) ثبّت تطبيق Umre Rehberim على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için Umre Rehberim esnaf hesabınız açıldı.\n1) Umre Rehberim uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN'inizi kimseyle paylaşmayın.",
+  "adminEsnafShareMessage": "السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق KASVİA.\n1) ثبّت تطبيق KASVİA على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için KASVİA esnaf hesabınız açıldı.\n1) KASVİA uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN'inizi kimseyle paylaşmayın.",
   "@adminEsnafShareMessage": {
     "description": "Esnafa WhatsApp ile gönderilen giriş mesajı; her dilde Arapça + Türkçe birlikte.",
     "placeholders": {
@@ -845,7 +902,7 @@
   "aileRevokeBody": "Bu bağlantıyı bilen kimse artık konumunuzu göremez. Bu işlem geri alınamaz.",
   "aileRevokeTitle": "Bağlantı iptal edilsin mi?",
   "aileShare": "Paylaş",
-  "aileShareMessage": "Umre Rehberim: Konumumu bu bağlantıdan takip edebilirsin: {url}",
+  "aileShareMessage": "KASVİA: Konumumu bu bağlantıdan takip edebilirsin: {url}",
   "@aileShareMessage": {
     "placeholders": {
       "url": {
@@ -870,7 +927,7 @@
   },
   "aileViewsEmpty": "Henüz kimse bakmadı",
   "aileViewsTitle": "Kim baktı",
-  "appTitle": "Umre Rehberim",
+  "appTitle": "KASVİA",
   "authAccountIsAdmin": "Bu hesap yönetici hesabıdır.",
   "authAccountIsGuest": "Bu hesap misafir hesabıdır.",
   "authAdmin": "Yönetici",
@@ -1015,7 +1072,7 @@
   },
   "authApiSameAsOld": "Yeni değer mevcut olanla aynı olamaz.",
   "authApiSave": "Kaydet",
-  "authApiShareIntro": "Umre Rehberim giriş bilgileriniz",
+  "authApiShareIntro": "KASVİA giriş bilgileriniz",
   "authApiShareWhatsapp": "WhatsApp ile paylaş",
   "authApiShowSecret": "Göster",
   "authApiSoon": "Yakında",
@@ -1046,7 +1103,7 @@
   "authKvkkPurposeTitle": "İşlenme Amaçları:",
   "authKvkkReject": "Reddet",
   "authKvkkRequired": "Lütfen KVKK Aydınlatma Metnini onaylayın.",
-  "authKvkkRightsBody": "Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@umrerehberim.com adresine iletebilirsiniz.",
+  "authKvkkRightsBody": "Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@kasvia.com adresine iletebilirsiniz.",
   "authKvkkRightsTitle": "KVKK Kapsamındaki Haklarınız:",
   "authKvkkTitle": "KVKK Aydınlatma Metni",
   "authKvkkTransferBody": "Üçüncü kişilerle paylaşılmaz. Hacktapot Software'in güvenli veri merkezlerinde saklanır. Yalnızca savcılık/adli makam kararı bulunması halinde veya ilgili tur firması ile sınırlı olarak paylaşılabilir.",
@@ -1073,6 +1130,31 @@
   "authTooManyRequests": "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.",
   "authUserDisabled": "Bu hesap devre dışı bırakılmış.",
   "authUserNotFound": "Kullanıcı bulunamadı. Lütfen kayıt olun.",
+  "ayetAraCardSubtitle": "Arapça metinle Kur'an'da ara",
+  "ayetAraCount": "{count} ayet",
+  "@ayetAraCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ayetAraCountLimited": "{total} ayet bulundu, ilk {shown} gösteriliyor",
+  "@ayetAraCountLimited": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "int"
+      }
+    }
+  },
+  "ayetAraEmpty": "Eşleşen ayet bulunamadı. Daha kısa ya da farklı bir kelime deneyin.",
+  "ayetAraHint": "Arapça kelime yazın (ör. الرحمن)",
+  "ayetAraIntro": "Ayetin içinden birkaç kelimeyi Arapça yazın; hareke koymanız gerekmez. Arama internetsiz çalışır, sonuca dokununca mushafta o ayet açılır.",
+  "ayetAraSource": "Metin: Tanzil Quran Text (Uthmani), CC BY 3.0 — tanzil.net. Metin değiştirilmeden gösterilir.",
+  "ayetAraTitle": "Ayet Ara",
   "bireyselAccountBadge": "Bireysel hesap",
   "bireyselAgencyOnlyBody": "Bu özellik anlaşmalı acentelerle seyahat eden hacılara sunulur.",
   "bireyselAgencyOnlyTitle": "Acente hacılarına özel",
@@ -1126,6 +1208,18 @@
       }
     }
   },
+  "canliBadge": "CANLI",
+  "canliCardSubtitle": "Mekke ve Medine'den 24 saat canlı yayın",
+  "canliChannelMecca": "KSA Qur'an TV — resmî kanal",
+  "canliChannelMedina": "Sunnah TV — resmî kanal (Suudi Radyo ve TV Kurumu)",
+  "canliDataNote": "Yayın YouTube'da, resmî kanalda açılır ve internet gerektirir. Mobil veride yüksek kalitede saatte yüzlerce MB harcayabilir.",
+  "canliError": "Yayın şu an açılamadı.",
+  "canliFullscreen": "Tam ekran",
+  "canliOfficialNote": "KASVİA yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.",
+  "canliPaused": "KAPALI",
+  "canliPausedLong": "Yayın geçici olarak kapalı",
+  "canliTitle": "Haremeyn Canlı",
+  "canliWatch": "Resmî kanalda canlı izle",
   "ccActAgencyCreate": "Acente eklendi",
   "ccActAgencyDelete": "Acente silindi",
   "ccActAgencyUpdate": "Acente güncellendi",
@@ -1624,7 +1718,7 @@
   "ccFinStmtNote": "Not",
   "ccFinStmtPayable": "Esnafın ödeyeceği komisyon",
   "ccFinStmtPeriod": "Dönem",
-  "ccFinStmtPlatform": "Umre Rehberim · Anlaşmalı Esnaf Programı",
+  "ccFinStmtPlatform": "KASVİA · Anlaşmalı Esnaf Programı",
   "ccFinStmtRate": "Komisyon oranı",
   "ccFinStmtShop": "Dükkan",
   "ccFinStmtStampPaid": "ÖDENDİ",
@@ -1979,7 +2073,7 @@
   "ccMsgFilterAll": "Tümü",
   "ccMsgFilterUnread": "Okunmamış",
   "ccMsgHq": "Merkez",
-  "ccMsgHqSub": "Umre Rehberim Merkez Ofis",
+  "ccMsgHqSub": "KASVİA Merkez Ofis",
   "ccMsgInboxBannerBody": "{count} okunmamış mesajınız var",
   "@ccMsgInboxBannerBody": {
     "placeholders": {
@@ -2032,8 +2126,8 @@
   "ccMsgTplPaymentBody": "Değerli iş ortağımız, dönem hizmet bedelinizin son ödeme tarihi yaklaşmaktadır. Ödemenizi zamanında yapmanızı rica eder, ödeme yaptıysanız bu mesajı dikkate almamanızı rica ederiz.",
   "ccMsgTplPaymentTitle": "Ödeme hatırlatması",
   "ccMsgTplWelcome": "Hoş geldiniz",
-  "ccMsgTplWelcomeBody": "Değerli iş ortağımız, Umre Rehberim ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
-  "ccMsgTplWelcomeTitle": "Umre Rehberim'e hoş geldiniz",
+  "ccMsgTplWelcomeBody": "Değerli iş ortağımız, KASVİA ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
+  "ccMsgTplWelcomeTitle": "KASVİA'ya hoş geldiniz",
   "ccMsgUnreadTotal": "{count} okunmamış",
   "@ccMsgUnreadTotal": {
     "placeholders": {
@@ -2143,14 +2237,17 @@
   "ccPrayerImsak": "İmsak",
   "ccPrayerInvalid": "Vakitleri SS:DD biçiminde girin (ör. 05:12)",
   "ccPrayerLoadError": "Vakitler yüklenemedi",
+  "ccPrayerManual": "Bu gün elle düzeltilmiş. Otomatik hesaba dönmek için aşağıdaki düğmeyi kullanın.",
   "ccPrayerMedine": "Medine",
   "ccPrayerMekke": "Mekke",
-  "ccPrayerNewDoc": "Bu tarih için kayıt yok; kaydedince yeni oluşturulur.",
+  "ccPrayerNewDoc": "Bu gün otomatik hesaplanıyor. Değiştirip kaydederseniz yalnız bu gün için düzeltme olarak kullanılır.",
   "ccPrayerOgle": "Öğle",
+  "ccPrayerReset": "Otomatiğe dön",
+  "ccPrayerResetDone": "Bu gün yeniden otomatik hesaplanıyor",
   "ccPrayerSave": "Kaydet",
   "ccPrayerSaveError": "Vakitler kaydedilemedi",
   "ccPrayerSaved": "Vakitler kaydedildi",
-  "ccPrayerSubtitle": "Mekke ve Medine günlük vakitleri",
+  "ccPrayerSubtitle": "Vakitler otomatik hesaplanır (Ümmü'l-Kurâ); gerekirse bir günü düzeltin",
   "ccPrayerTitle": "Ezan Vakitleri",
   "ccPrayerYatsi": "Yatsı",
   "ccReadOnly": "Salt okuma",
@@ -2630,6 +2727,114 @@
   "coreStartFailed": "Uygulama başlatılamadı",
   "coreStarting": "Başlatılıyor...",
   "coreUnknownPage": "Bilinmeyen sayfa",
+  "cumaArchive": "Önceki hutbeler",
+  "cumaBackup": "Yedek: {name}",
+  "@cumaBackup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaCardImam": "Bu Cuma: {name}",
+  "@cumaCardImam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaCardSubtitle": "Cumayı kıldıracak imam, haftanın hutbesi ve yakındaki camiler",
+  "cumaCrowdNote": "Cuma günü Harem çok kalabalık olur. Ezandan en az 1-2 saat önce gidin ve buluşma için bir kapı numarası belirleyin.",
+  "cumaEditDate": "Cuma tarihi",
+  "cumaEditFailed": "Kaydedilemedi: {error}",
+  "@cumaEditFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaEditHint": "Bilgiler tüm kullanıcılara görünür. Her hafta Cuma'dan önce güncelleyin.",
+  "cumaEditImam": "İmam adı",
+  "cumaEditImamAr": "İmam adı (Arapça)",
+  "cumaEditSave": "Kaydet",
+  "cumaEditSaved": "Cuma bilgisi kaydedildi",
+  "cumaEditSermonSummary": "Hutbe özeti",
+  "cumaEditSermonTitle": "Hutbe başlığı",
+  "cumaEditSermonUrl": "Hutbe bağlantısı (isteğe bağlı)",
+  "cumaEditTitle": "Cuma bilgisini düzenle",
+  "cumaImamLabel": "Cumayı kıldıracak imam",
+  "cumaImamNotYet": "Cuma hatibi genellikle Perşembe günü açıklanır. Hutbe okunduktan sonra burada kendiliğinden görünür.",
+  "cumaImamUnknown": "Bu haftanın imamı henüz açıklanmadı.",
+  "cumaKhatib": "Hatip: {name}",
+  "@cumaKhatib": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaKhatibLabel": "Bu Cuma hutbeyi okuyan",
+  "cumaLastSermon": "Son Cuma hutbesi · {date}",
+  "@cumaLastSermon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaMosqueMecca": "Mescid-i Haram",
+  "cumaMosqueMedina": "Mescid-i Nebevi",
+  "cumaNearbyNoLocation": "Mesafeleri görmek için konum iznini açın.",
+  "cumaNearbyTitle": "Yakındaki önemli camiler",
+  "cumaPrayerAksam": "Akşam",
+  "cumaPrayerIkindi": "İkindi",
+  "cumaPrayerOgle": "Öğle",
+  "cumaPrayerSabah": "Sabah",
+  "cumaPrayerYatsi": "Yatsı",
+  "cumaScheduleEmpty": "İmam programı şu an alınamadı. İnternet bağlantınızı kontrol edip sayfayı aşağı çekerek yenileyin.",
+  "cumaScheduleRange": "{start} – {end}",
+  "@cumaScheduleRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaScheduleTitle": "Haftalık imam programı",
+  "cumaSermonEmpty": "Haftanın hutbesi henüz eklenmedi.",
+  "cumaSermonEnglish": "Özet, İngilizce kaynaktan olduğu gibi alınmıştır.",
+  "cumaSermonLabel": "Haftanın hutbesi",
+  "cumaSermonOpen": "Hutbeyi oku",
+  "cumaSource": "Kaynak: The Gate to Haramain (Haremeyn İşleri Başkanlığı duyurusu) · Güncelleme: {date}",
+  "@cumaSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaStaleNote": "Bu haftanın bilgisi henüz girilmedi. Gösterilen bilgi {date} Cuması'na ait.",
+  "@cumaStaleNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaThisFriday": "Bu Cuma · {date}",
+  "@cumaThisFriday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cumaTitle": "Cuma Namazı",
   "cuzdanAdjustmentReason": "Açıklama",
   "cuzdanAnalysisEmpty": "Bu dönemde harcama yok.",
   "cuzdanAnalysisTitle": "Harcama analizi",
@@ -2637,7 +2842,7 @@
   "cuzdanCancelReason": "İptal sebebi",
   "cuzdanCancelled": "İptal edildi",
   "cuzdanCancelledShort": "İptal",
-  "cuzdanCardBrand": "Umre Rehberim",
+  "cuzdanCardBrand": "KASVİA",
   "cuzdanCardHolder": "KART SAHİBİ",
   "cuzdanCardPoints": "PUAN",
   "cuzdanCardSubtitle": "Sadakat Kartı",
@@ -2893,6 +3098,20 @@
     }
   },
   "cuzdanYesterday": "Dün",
+  "dinleAgain": "Tekrar dinle",
+  "dinleCandidates": "Olası ayetler",
+  "dinleCardSub": "Telefonu okuyuşa doğru tutun; okunan ayet ekranda belirsin.",
+  "dinleCardTitle": "İmamı dinlet, ayeti bul",
+  "dinleKeepListening": "Dinlemeye devam ediyor; aday ayetler güncelleniyor.",
+  "dinleListening": "Dinleniyor… Telefonu okuyuşa doğru tutun.",
+  "dinleNoArabic": "Arapça tanıma için internet bağlantısı gerekiyor. İnternetsiz kullanmak için telefon ayarlarında Google konuşma tanıma bölümünden Arapça çevrimdışı paketi indirebilirsiniz.",
+  "dinleNoPermission": "Mikrofon ya da konuşma tanıma izni verilmedi. Telefon ayarlarından izin verip tekrar deneyin.",
+  "dinleNothing": "Ayet bulunamadı. Okuyuşa daha yakın durup tekrar deneyin.",
+  "dinlePossible": "Olası",
+  "dinlePreparing": "Mikrofon hazırlanıyor…",
+  "dinleStop": "Durdur",
+  "dinleStopped": "Bulunan olası ayetler aşağıda.",
+  "dinleStrong": "Güçlü eşleşme",
   "dualarAllFilesDownloaded": "Tüm dosyalar başarıyla indirildi!",
   "dualarArabicText": "Arapça Metin",
   "dualarBookPageView": "Kitap sayfası görünümü",
@@ -3139,6 +3358,40 @@
     }
   },
   "dualarZikirmatik": "Zikirmatik",
+  "esmaCardSubtitle": "Allah'ın 99 güzel ismi",
+  "esmaCount": "{count} isim",
+  "@esmaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "esmaDraftNote": "Bu içerik din hizmetleri editörünün onayını bekliyor. Okunuş ve anlamlar kısa açıklamadır.",
+  "esmaEmpty": "Eşleşen isim yok.",
+  "esmaFavorite": "Favori",
+  "esmaFavorites": "Favoriler ({count})",
+  "@esmaFavorites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "esmaListen": "Dinle",
+  "esmaNoVoice": "Bu cihazda bu dil için ses paketi yok. Telefon ayarlarında \"Metin okuma\" bölümünden eklenebilir.",
+  "esmaSearchHint": "İsim, okunuş ya da anlam ara",
+  "esmaTitle": "Esmaül Hüsna",
+  "esmaVoiceHint": "Telefonunuzdaki seslerden birini dinleyip seçin. Seçiminiz hatırlanır.",
+  "esmaVoiceN": "Ses {n}",
+  "@esmaVoiceN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "esmaVoiceTitle": "Ses seç",
   "esnafAllTransactions": "Tüm işlemler",
   "esnafAmountInvalid": "Geçerli bir tutar girin.",
   "esnafAmountLabel": "Tutar (SAR)",
@@ -3298,7 +3551,7 @@
   "esnafErrInvalidCode": "Bu kod geçersiz, süresi dolmuş ya da daha önce kullanılmış.",
   "esnafErrNetwork": "Bağlantı sorunu. İnternetinizi kontrol edip tekrar deneyin.",
   "esnafErrNotFound": "Kod bulunamadı",
-  "esnafErrNotOurs": "Bu bir Umre Rehberim kodu değil",
+  "esnafErrNotOurs": "Bu bir KASVİA kodu değil",
   "esnafErrNotOursBody": "Misafirden uygulamadaki esnaf kodunu açmasını isteyin.",
   "esnafErrOtherAgency": "Anlaşmalı acente değil",
   "esnafErrOtherAgencyBody": "Bu misafirin acentesiyle dükkanınızın indirim anlaşması yok.",
@@ -3363,7 +3616,7 @@
   "esnafRangeToday": "Bugün",
   "esnafRecentTransactions": "Son işlemler",
   "esnafReportCancelled": "İptal edilen işlem",
-  "esnafReportFooter": "Umre Rehberim – Esnaf Paneli",
+  "esnafReportFooter": "KASVİA – Esnaf Paneli",
   "esnafReportHeader": "{shop} – Gün sonu raporu",
   "@esnafReportHeader": {
     "placeholders": {
@@ -3587,7 +3840,7 @@
   "hatimFieldNiyetHint": "Hatim kimin için, hangi niyetle okunuyor?",
   "hatimGroupNotFound": "Grup bulunamadı ya da silinmiş.",
   "hatimInviteCopied": "Davet metni panoya kopyalandı",
-  "hatimInviteText": "\"{name}\" hatim grubuna sen de katıl! Umre Rehberim uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.",
+  "hatimInviteText": "\"{name}\" hatim grubuna sen de katıl! KASVİA uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.",
   "@hatimInviteText": {
     "placeholders": {
       "name": {
@@ -3749,6 +4002,21 @@
   "hatimUnitSayfa": "Sayfa",
   "hatimUnitSayfaDesc": "604 sayfa. Kalabalık gruplarla kısa sürede biter.",
   "hatimVisibilityLabel": "Kimler görebilir?",
+  "hicriCardSubtitle": "Bugünün hicri tarihi ve dini günler",
+  "hicriDaysLeft": "{days} gün",
+  "@hicriDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "hicriEveBefore": "önceki akşam",
+  "hicriMethodNote": "Tarihler Ümmü'l-Kurâ takvimine göre hesaplanmıştır. Resmî hilal ilanıyla ±1 gün fark olabilir; Ramazan ve bayram tarihleri için resmî duyuruyu esas alın.",
+  "hicriTitle": "Hicri Takvim",
+  "hicriToday": "Bugün",
+  "hicriTodayShort": "Bugün",
+  "hicriUpcoming": "Yaklaşan dini günler",
   "homeAnnouncement": "Duyuru",
   "homeBirthDate": "Doğum Tarihi",
   "homeCalendarNoAgency": "Acente bilginiz tanımlandığında program burada görünecek.",
@@ -4025,6 +4293,28 @@
   "homeWaitingGuideLocation": "Rehber konumu bekleniyor...",
   "homeWhatsAppOpenFailed": "WhatsApp açılamadı",
   "homeYourGuide": "Rehberiniz",
+  "hutbeAutoTranslated": "Otomatik çeviri; anlamı kontrol ederek okuyun.",
+  "hutbeDownloading": "İnternet yok: çeviri paketi hazırlanıyor…",
+  "hutbeLarger": "Yazıyı büyüt",
+  "hutbeShowOriginal": "Orijinal",
+  "hutbeShowTranslation": "Çeviri",
+  "hutbeShowingOriginal": "Orijinal metin gösteriliyor",
+  "hutbeShowingTranslation": "Türkçe gösteriliyor",
+  "hutbeSmaller": "Yazıyı küçült",
+  "hutbeSource": "Kaynak: The Gate to Haramain (hutbe özeti).",
+  "hutbeTranslateFailed": "Çeviri için internet bağlantısı gerekiyor.",
+  "hutbeTranslating": "Çevriliyor… {done}/{total}",
+  "@hutbeTranslating": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ibadetSection": "İbadet",
   "infoAudioGuideLocked": "Sesli rehber abonelere özel",
   "infoAudioGuideLockedBody": "Bu yerin anlatımını dinlemek için Umre ya da Aile paketi alın.",
   "infoBadgeSoon": "Yakında",
@@ -4187,7 +4477,8 @@
       }
     }
   },
-  "katilimAdminBody": "Kendi hesabını açmış umrecilere bu kodu verin. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.",
+  "katilimActiveCodes": "Açık kodlar",
+  "katilimAdminBody": "Kendi hesabını açmış umrecilere tek kullanımlık kod verin. Her kod yalnız bir kişi içindir ve seçtiğiniz süre dolunca geçersiz olur. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.",
   "katilimAdminTitle": "Uygulamadan katılanlar",
   "katilimApprove": "Onayla",
   "katilimApproved": "Acenteniz katılımınızı onayladı.",
@@ -4199,26 +4490,79 @@
       }
     }
   },
+  "katilimCancelCode": "Kodu iptal et",
+  "katilimCodeCanceled": "Kod iptal edildi",
   "katilimCodeInvalid": "Kod 6 karakter olmalı (harf ve rakam).",
   "katilimCodeLabel": "Katılım kodu",
-  "katilimCodeNotFound": "Bu koda ait acente bulunamadı. Kodu acentenize sorun.",
+  "katilimCodeNotFound": "Kod geçersiz, daha önce kullanılmış ya da süresi dolmuş. Acentenizden yeni bir kod isteyin.",
   "katilimCopied": "Kod kopyalandı",
   "katilimCopy": "Kopyala",
+  "katilimCopyCodeText": "KASVİA acente katılım kodunuz: {code}\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.",
+  "@katilimCopyCodeText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "katilimCreateCode": "Kod oluştur",
+  "katilimDetailAccount": "Hesap açılışı",
+  "katilimDetailBirth": "Doğum tarihi",
+  "katilimDetailCheck": "Onaylamadan önce kişinin sizin umreciniz olduğundan emin olun; gerekirse arayın. Onaydan sonra sefer ve odayı Kullanıcılar ekranından atayın.",
+  "katilimDetailCode": "Kullandığı kod",
+  "katilimDetailEmail": "E-posta",
+  "katilimDetailGender": "Cinsiyet",
+  "katilimDetailLang": "Uygulama dili",
+  "katilimDetailNote": "Kod kimin içindi",
+  "katilimDetailPhone": "Telefon",
+  "katilimDetailProvider": "Giriş yöntemi",
+  "katilimDetailRequested": "Başvuru zamanı",
+  "katilimDetailTitle": "Başvuru ayrıntıları",
+  "katilimDur1h": "1 saat",
+  "katilimDur24h": "24 saat",
+  "katilimDur3d": "3 gün",
+  "katilimDur7d": "7 gün",
+  "katilimDuration": "Geçerlilik süresi",
   "katilimFailed": "İşlem tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
   "katilimFind": "Acenteyi bul",
   "katilimIntro": "Acentenizin size verdiği 6 haneli katılım kodunu girin. Acente adını görüp talep gönderirsiniz; acenteniz onaylayınca seferiniz, oteliniz, duyurular ve telsiz hesabınıza açılır.",
   "katilimLeave": "Acenteden ayrıl",
   "katilimLeaveBody": "Sefer, otel ve oda bilgileriniz hesabınızdan kaldırılır. Paketiniz kişisel hesabınızda kalır.",
   "katilimLeaveTitle": "Acenteden ayrılmak istiyor musunuz?",
+  "katilimLeftDays": "{n} gün kaldı",
+  "@katilimLeftDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katilimLeftHours": "{n} saat kaldı",
+  "@katilimLeftHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katilimLeftMinutes": "{n} dakika kaldı",
+  "@katilimLeftMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "katilimLinkedBody": "Sefer, otel, duyuru ve telsiz acentenizden gelir.",
   "katilimLinkedTitle": "Acentenize bağlısınız",
   "katilimNewCode": "Yeni kod",
-  "katilimNewCodeBody": "Eski kod çalışmaz hale gelir. Bekleyen talepler etkilenmez.",
-  "katilimNewCodeTitle": "Yeni kod oluşturulsun mu?",
-  "katilimNoCode": "Henüz kod yok",
+  "katilimNewCodeBody": "Kod tek kullanımlıktır: bir kişi kullanınca biter. Seçtiğiniz süre dolunca da geçersiz olur.",
+  "katilimNewCodeTitle": "Yeni katılım kodu",
+  "katilimNoCode": "Açık kod yok",
   "katilimNoRequests": "Bekleyen talep yok.",
   "katilimNote": "Paketiniz ve ödemeleriniz kişisel hesabınızda kalır. Acenteden istediğiniz zaman ayrılabilirsiniz.",
+  "katilimNoteHint": "Örn. Ahmet Yılmaz",
+  "katilimNoteLabel": "Kimin için? (isteğe bağlı)",
   "katilimPendingBody": "Acenteniz talebinizi onaylayınca hesabınız otomatik bağlanır.",
   "katilimPendingTitle": "{agency} onayı bekleniyor",
   "@katilimPendingTitle": {
@@ -4229,8 +4573,10 @@
     }
   },
   "katilimReject": "Reddet",
+  "katilimRequestsTitle": "Bekleyen talepler",
   "katilimSend": "Katılım talebi gönder",
   "katilimSent": "Talebiniz acentenize iletildi.",
+  "katilimTapHint": "Ayrıntılar için kişiye dokunun.",
   "katilimWithdraw": "Talebi geri çek",
   "kibleArMode": "AR Modu",
   "kibleArSoon": "AR modu yakında eklenecek",
@@ -4322,12 +4668,53 @@
       }
     }
   },
+  "konusmaListening": "Dinleniyor…",
+  "konusmaTapToSpeak": "Bas ve konuş",
+  "konusmaTitle": "Sesli konuşma",
   "odemeRowPackage": "Paket",
   "odemeRowPeriod": "Süre",
   "odemeRowTotal": "Toplam",
   "odemeSuccess": "Ödeme başarılı",
   "odemeSuccessBody": "Paketiniz etkinleştirildi. Şimdi yolculuk bilgilerinizi girebilirsiniz.",
   "odemeSuccessFull": "Talebiniz alındı. Yöneticimiz onay ve tarih belirleme için sizinle iletişime geçecek.",
+  "offlineBuiltIn": "Uygulamayla gelenler",
+  "offlineDelete": "Sil",
+  "offlineReady": "Hazır",
+  "offlineTitle": "Offline Merkezi",
+  "offlineTranslation": "Çeviri paketleri",
+  "olusturucuTitle": "Cümle kur",
+  "onemliAmbulance": "Ambulans",
+  "onemliCardSubtitle": "Hastane, sağlık ocağı, eczane, konsolosluk",
+  "onemliCivilDefence": "Sivil savunma",
+  "onemliClinic": "Sağlık ocağı",
+  "onemliEmergency911": "Birleşik acil",
+  "onemliEmergencyTitle": "Acil numaralar",
+  "onemliHospital": "Hastane",
+  "onemliHospitalsTitle": "Harem'e yakın büyük hastaneler",
+  "onemliLostNote": "Kaybolursanız sakin olun: Harem görevlilerine bulunduğunuz kapı numarasını söyleyin, rehberinizi arayın ya da \"Otelime Götür\"ü kullanın.",
+  "onemliMissionsTitle": "Türk temsilcilikleri",
+  "onemliNearestHint": "Google Haritalar bulunduğunuz yerin çevresinde arar.",
+  "onemliNearestTitle": "En yakını bul",
+  "onemliPharmacy": "Eczane",
+  "onemliPolice": "Polis",
+  "onemliPoliceStation": "Karakol",
+  "onemliTitle": "Acil ve Önemli Yerler",
+  "otelAddressCopied": "Otel adı ve adresi kopyalandı",
+  "otelCall": "Oteli ara",
+  "otelChooseTitle": "Hangi otelinize gitmek istiyorsunuz?",
+  "otelCopyAddress": "Adresi kopyala",
+  "otelCurrentBadge": "Şu an",
+  "otelDriverHint": "Bu ekranı taksi şoförüne gösterin.",
+  "otelGoSubtitle": "Yol tarifi Google Haritalar'da açılır",
+  "otelGoTitle": "Otelime Götür",
+  "otelInfoTitle": "Otel Bilgilerim",
+  "otelLocationHelp": "Google Haritalar'daki uzun bağlantıyı yapıştırın ya da \"21.4189, 39.8256\" biçiminde yazın. Boş kalırsa \"Otelime götür\" otel adı ve adresiyle arar.",
+  "otelLocationInvalid": "Konum okunamadı. \"enlem, boylam\" yazın ya da uzun Google Haritalar bağlantısını yapıştırın (kısa bağlantı koordinat içermez).",
+  "otelLocationLabel": "Otel konumu (isteğe bağlı)",
+  "otelNone": "Kayıtlı otel bilginiz yok. Otel atandığında burada görünecek.",
+  "otelPhoneLabel": "Otel telefonu (isteğe bağlı)",
+  "otelShowDriver": "Taksiciye göster",
+  "otelTakeMe": "Götür",
   "paketlerAgencyNote": "Anlaşmalı bir acenteyle seyahat ediyorsanız bu özellikler acenteniz tarafından ücretsiz sunulur.",
   "paketlerAileF1": "Umre Paketi'ndeki her şey, 6 kişi için",
   "paketlerAileF2": "Grubunuza özel canlı harita",
@@ -4664,6 +5051,37 @@
   "rolesStaff": "Yetkililer",
   "rolesSuperAdmin": "Süper Admin",
   "rolesSupport": "Destek",
+  "sayacCardSubtitle": "Şavtları dokunarak sayın",
+  "sayacDone": "7 şavt tamamlandı",
+  "sayacMerveSafa": "Merve → Safa",
+  "sayacNext": "{n}. şavt: {yon}",
+  "@sayacNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "yon": {
+        "type": "String"
+      }
+    }
+  },
+  "sayacNextTawaf": "{n}. şavt",
+  "@sayacNextTawaf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sayacReset": "Sıfırla",
+  "sayacResetBody": "Bu sayımdaki şavtlar silinecek.",
+  "sayacResetTitle": "Sayaç sıfırlansın mı?",
+  "sayacSafaMerve": "Safa → Merve",
+  "sayacSai": "Sa'y",
+  "sayacTap": "Şavtı tamamlayınca dokunun",
+  "sayacTawaf": "Tavaf",
+  "sayacTitle": "Tavaf ve Sa'y Sayacı",
+  "sayacUndo": "Geri al",
   "sepetBuy": "Satın Al · {price}",
   "@sepetBuy": {
     "placeholders": {
@@ -4732,7 +5150,7 @@
   "shopsCity": "Şehir",
   "shopsCityJeddah": "Cidde",
   "shopsCityOther": "Diğer",
-  "shopsCodeGuestTitle": "Umre Rehberim Misafiri",
+  "shopsCodeGuestTitle": "KASVİA Misafiri",
   "shopsCodeShowAtCheckout": "Lütfen bu ekranı kasada esnafa gösterin.",
   "shopsCodeVerifyLater": "Esnaf paneli hazır olduğunda doğrulanacak.",
   "shopsContactSection": "İletişim",
@@ -4806,7 +5224,7 @@
     }
   },
   "shopsInfo": "Bilgiler",
-  "shopsInfoBanner": "Bu dükkanlarda Umre Rehberim misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
+  "shopsInfoBanner": "Bu dükkanlarda KASVİA misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
   "shopsInvalid": "Geçersiz",
   "shopsLatLngBoth": "Enlem ve boylamın ikisini de girin ya da ikisini de boş bırakın.",
   "shopsLatitude": "Enlem",
@@ -5144,5 +5562,91 @@
   "telsizUnmute": "Sesi Aç",
   "telsizVolumeKeysHint": "Telefonunuzun ses tuşlarını da kullanabilirsiniz.",
   "telsizWaitingApproval": "Rehberin onayı bekleniyor…",
-  "telsizWaitingGuide": "Bağlandı, rehberin sesi bekleniyor…"
+  "telsizWaitingGuide": "Bağlandı, rehberin sesi bekleniyor…",
+  "tercumanAutoNote": "Otomatik çeviri, telefonunuzda yapılır (Google ML Kit); metniniz hiçbir yere gönderilmez. Sağlık, dini ve resmî konularda hazır cümleleri tercih edin.",
+  "tercumanCardSubtitle": "Türkçe ↔ Arapça, internet olmadan",
+  "tercumanCopied": "Çeviri kopyalandı",
+  "tercumanCopy": "Kopyala",
+  "tercumanDownload": "İndir",
+  "tercumanDownloadFailed": "Paket indirilemedi. İnternet bağlantınızı kontrol edin.",
+  "tercumanFailed": "Çeviri yapılamadı.",
+  "tercumanFullscreen": "Büyük göster",
+  "tercumanHint": "Çevrilecek metni yazın ya da mikrofona konuşun",
+  "tercumanLangAr": "Arapça",
+  "tercumanLangEn": "İngilizce",
+  "tercumanLangTr": "Türkçe",
+  "tercumanNoInternet": "Çeviri için internet ya da çeviri paketi gerekiyor.",
+  "tercumanNoSpeech": "Bu dilde konuşma tanıma için internet bağlantısı gerekiyor.",
+  "tercumanPackNeeded": "İnternet yok. İnternetsiz çeviri için {a} ve {b} paketlerini bir kez indirin (dil başına ~30 MB).",
+  "@tercumanPackNeeded": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tercumanPhraseSearch": "Hazır cümlelerde ara",
+  "tercumanPhrases": "Hazır cümleler",
+  "tercumanPhrasesDraft": "Hazır cümleler Arapça editör onayını bekliyor. Dokununca büyük yazıyla gösterilir.",
+  "tercumanResultHint": "Çeviri burada görünecek",
+  "tercumanSpeak": "Konuşarak yaz",
+  "tercumanTitle": "İnternetsiz Tercüman",
+  "weatherClear": "Açık",
+  "weatherCloudy": "Bulutlu",
+  "weatherColdTip": "Geceler serin geçiyor: yanınıza ince bir hırka ya da şal alın.",
+  "weatherDrizzle": "Çisenti",
+  "weatherFeels": "Hissedilen {temp}°",
+  "@weatherFeels": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherFog": "Sisli",
+  "weatherForecast": "5 günlük tahmin",
+  "weatherHeatTip": "Çok sıcak: bol su için, şemsiye ve açık renkli kıyafet kullanın, öğle saatlerinde gölgede kalın.",
+  "weatherHumidity": "Nem %{value}",
+  "@weatherHumidity": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherPartlyCloudy": "Parçalı bulutlu",
+  "weatherRain": "Yağmurlu",
+  "weatherSnow": "Karlı",
+  "weatherThunder": "Gök gürültülü fırtına",
+  "weatherTitle": "Hava Durumu",
+  "weatherToday": "Bugün",
+  "weatherUnavailable": "Hava durumu şu an alınamadı.",
+  "weatherUpdated": "Open-Meteo · {time}",
+  "@weatherUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherUv": "UV {value}",
+  "@weatherUv": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherUvTip": "UV çok yüksek: güneş kremi ve şemsiye kullanın, şapka takın.",
+  "weatherWind": "Rüzgâr {value} km/sa",
+  "@weatherWind": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

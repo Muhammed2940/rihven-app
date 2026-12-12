@@ -312,7 +312,7 @@ class _CcFinanceScreenState extends State<CcFinanceScreen> {
             CcKpiTile(icon: Icons.payments_rounded, value: CcFmt.sar(t.gross), label: l.ccFinKpiGross, color: CcColors.gold),
             CcKpiTile(icon: Icons.account_balance_wallet_rounded, value: CcFmt.sar(t.net), label: l.ccFinKpiNet),
             CcKpiTile(icon: Icons.local_offer_rounded, value: CcFmt.sar(t.discount), label: l.ccFinKpiDiscount, color: CcColors.info),
-            CcKpiTile(icon: Icons.confirmation_number_rounded, value: CcFmt.sar(t.coupon), label: l.ccFinKpiCoupon, color: const Color(0xFF8E5A9B)),
+            CcKpiTile(icon: Icons.confirmation_number_rounded, value: CcFmt.sar(t.coupon), label: l.ccFinKpiCoupon, color: AppColors.bordo),
             CcKpiTile(icon: Icons.percent_rounded, value: CcFmt.sar(t.commission), label: l.ccFinKpiCommission, color: CcColors.deep),
             CcKpiTile(icon: Icons.apartment_rounded, value: CcFmt.sar(t.platformShare(p)), label: l.ccFinKpiPlatform, color: CcColors.gold),
             CcKpiTile(icon: Icons.groups_rounded, value: CcFmt.sar(t.agencyShare(p)), label: l.ccFinKpiAgency, color: CcColors.sage),

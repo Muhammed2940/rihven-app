@@ -73,7 +73,7 @@ class _UsersPageState extends State<UsersPage> {
                             title: l.rolesStaff,
                             value: '${p.managerUsers.length}',
                             icon: Icons.badge,
-                            color: const Color(0xFF235347))),
+                            color: AppColors.goldDark)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -140,9 +140,9 @@ class _UserTile extends StatelessWidget {
       child: ListTile(
         onTap: () => Navigator.pushNamed(context, '/admin/users/detail', arguments: user),
         leading: CircleAvatar(
-          backgroundColor: isManager ? const Color(0xFFDAF1DE) : AppColors.primaryLight,
+          backgroundColor: isManager ? AppColors.goldSoft : AppColors.primaryLight,
           child: Icon(isManager ? Icons.badge : Icons.person,
-              color: isManager ? const Color(0xFF235347) : AppColors.primary),
+              color: isManager ? AppColors.goldDark : AppColors.primary),
         ),
         title: Text(user.userName.isEmpty ? l.adminUnnamed : user.userName,
             style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -156,13 +156,13 @@ class _UserTile extends StatelessWidget {
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-            color: isManager ? const Color(0xFFDAF1DE) : AppColors.primaryLight,
+            color: isManager ? AppColors.goldSoft : AppColors.primaryLight,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
             userTypeLabel(context, user.userType),
             style: TextStyle(
-                fontSize: 12, color: isManager ? const Color(0xFF235347) : AppColors.primary),
+                fontSize: 12, color: isManager ? AppColors.goldDark : AppColors.primary),
           ),
         ),
       ),

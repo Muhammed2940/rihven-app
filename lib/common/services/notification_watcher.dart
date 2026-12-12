@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firestore_utils.dart';
+import '../../features/rehber/data/rehber_scope.dart';
 import '../../features/sos/data/sos_watcher.dart';
 import 'local_notification_service.dart';
 
@@ -23,6 +24,7 @@ class NotificationWatcher {
     this.isGuest = true,
     this.tripIds = const {},
     this.watchSos = false,
+    this.isGuide = false,
   });
 
   static const lastSeenKey = 'last_seen_notification_ms';
@@ -34,10 +36,18 @@ class NotificationWatcher {
 
   /// Rehber / acente yöneticisi: acentenin SOS uyarılarını da dinle (lib/features/sos).
   final bool watchSos;
+
+  /// `rehber` rolü (tool/REHBER_SEMA.md): acente geneli duyuru listesi okunamaz; yalnız
+  /// atandığı seferlerin duyuruları (`agency_id` + `trip_id`) dinlenir, SOS de yalnız kendi
+  /// seferleri/hacıları için.
+  final bool isGuide;
   SosWatcher? _sos;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
-  bool get isRunning => _sub != null;
+  final List<StreamSubscription<QuerySnapshot<Map<String, dynamic>>>> _guideSubs = [];
+  final Map<String, List<QueryDocumentSnapshot<Map<String, dynamic>>>> _guideDocs = {};
+  bool _guideStarted = false;
+  bool get isRunning => _sub != null || _guideStarted;
 
   /// `cached_user` JSON'undan (veya Firestore users belgesinden) kurar.
   static NotificationWatcher? fromUserMap(String uid, Map<String, dynamic> u) {
@@ -48,7 +58,8 @@ class NotificationWatcher {
       uid: uid,
       agencyId: agency,
       isGuest: type == 'misafir',
-      watchSos: const {'acente_admin', 'yonetici', 'super_admin'}.contains(type),
+      watchSos: const {'acente_admin', 'yonetici', 'super_admin', 'rehber'}.contains(type),
+      isGuide: type == 'rehber',
       tripIds: {
         for (final k in ['mekke_seferi_id', 'medine_seferi_id'])
           if ((u[k]?.toString() ?? '').isNotEmpty) u[k].toString(),
@@ -57,8 +68,13 @@ class NotificationWatcher {
   }
 
   void start() {
-    if (_sub != null) return;
-    if (watchSos) _sos = SosWatcher(agencyId: agencyId)..start();
+    if (isRunning) return;
+    if (watchSos) _sos = SosWatcher(agencyId: agencyId, guideUid: isGuide ? uid : null)..start();
+    if (isGuide) {
+      _guideStarted = true;
+      unawaited(_startGuide());
+      return;
+    }
     _sub = FirebaseFirestore.instance
         .collection('notifications')
         .where('agency_id', isEqualTo: agencyId)
@@ -73,16 +89,47 @@ class NotificationWatcher {
     _sos = null;
     await _sub?.cancel();
     _sub = null;
+    _guideStarted = false;
+    for (final s in _guideSubs) {
+      await s.cancel();
+    }
+    _guideSubs.clear();
+    _guideDocs.clear();
   }
 
-  Future<void> _onSnapshot(QuerySnapshot<Map<String, dynamic>> snap) async {
+  /// Rehber: her sefer için ayrı sorgu (`agency_id` == acente, `trip_id` == sefer; yalnız eşitlik).
+  /// Tüm seferlerin ilk sonucu gelince birleşik liste işlenir (son görülen zaman ortak).
+  Future<void> _startGuide() async {
+    try {
+      final trips = await RehberScope.tripIds(uid, agencyId);
+      if (!_guideStarted) return;
+      for (final t in trips) {
+        _guideSubs.add(FirebaseFirestore.instance
+            .collection('notifications')
+            .where('agency_id', isEqualTo: agencyId)
+            .where('trip_id', isEqualTo: t)
+            .snapshots()
+            .listen((snap) {
+          _guideDocs[t] = snap.docs;
+          if (_guideDocs.length < trips.length) return;
+          _onDocs([for (final l in _guideDocs.values) ...l]);
+        }, onError: (Object e) => debugPrint('NotificationWatcher (rehber $t): $e')));
+      }
+    } catch (e) {
+      debugPrint('NotificationWatcher rehber seferleri okunamadı: $e');
+    }
+  }
+
+  Future<void> _onSnapshot(QuerySnapshot<Map<String, dynamic>> snap) => _onDocs(snap.docs);
+
+  Future<void> _onDocs(List<QueryDocumentSnapshot<Map<String, dynamic>>> all) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.reload(); // Diğer isolate'in yazdığı değeri gör.
       final lastSeen = prefs.getInt(lastSeenKey);
 
       // Sunucu zamanı henüz atanmamış (yerel bekleyen) belgeler sonraki snapshot'ta gelir.
-      final docs = snap.docs
+      final docs = all
           .map((d) => (doc: d, at: toDateTime(d.data()['created_at'])?.millisecondsSinceEpoch))
           .where((e) => e.at != null)
           .toList();

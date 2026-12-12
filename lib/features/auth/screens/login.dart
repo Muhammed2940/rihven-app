@@ -254,7 +254,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xF2F7F3EA), Color(0xCCF7F3EA), Color(0x00F7F3EA)],
+                  colors: [Color(0xF2F6F5F0), Color(0xCCF6F5F0), Color(0x00F6F5F0)],
                   stops: [0, 0.55, 1],
                 ),
               ),
@@ -300,13 +300,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         ),
                       ),
                       Center(
-                        child: Image.asset('assets/images/login/logo.png', width: w * 0.62, fit: BoxFit.contain),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        l.authTagline,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 18, height: 1.3, color: LoginRenk.yazi, fontWeight: FontWeight.w500),
+                        // Yalnız amblem (KASVİA yazısı ve alt başlık yok).
+                        child: Image.asset('assets/icons/logo.png', height: w * 0.38, fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 8),
                       const _AltinAyrac(),
@@ -489,12 +484,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 /// Giriş ekranı renkleri (logo ve süslerle uyumlu).
 class LoginRenk {
   LoginRenk._();
-  static const yesil = Color(0xFF0B5A3C);
-  static const yesilKoyu = Color(0xFF063D28);
-  static const altin = Color(0xFFC9A44C);
-  static const krem = Color(0xFFF7F3EA);
+  static const yesil = AppColors.emerald600;
+  static const yesilKoyu = AppColors.emerald800;
+  static const altin = AppColors.gold;
+  static const krem = AppColors.krem;
   static const kenar = Color(0xFFE6DCC6);
-  static const yazi = Color(0xFF14251E);
+  static const yazi = AppColors.text;
 }
 
 /// Karşılama yazısının altındaki altın çizgi + kubbe.

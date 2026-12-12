@@ -466,6 +466,7 @@ ${rows}
 - Medine seferi: ${ymd(MEDINE_START)} – ${ymd(MEDINE_END)} (\`${TRIP_MEDINE}\`)
 - Oteller: Swissotel Al Maqam (Mekke), Pullman Zamzam Madinah (Medine)
 - Misafirlerin hepsi her iki sefere, otele ve bir odaya atanmıştır.
+- Demo rehber (rol \`rehber\`): seed'den sonra \`node demo_rehber.js\` ile eklenir (Mekke seferine atanır, Mehmet Demir'e \`rehber_uid\`).
 - Ezan vakitleri: dünden itibaren ${PRAYER_DAYS} gün (\`mekke_prayer_times\`, \`medine_prayer_times\`). Süre dolunca betiği yeniden çalıştırın.
 - Bildirim topic'leri: \`agency_${AGENCY_ID}\`, \`trip_${TRIP_MEKKE}\`, \`trip_${TRIP_MEDINE}\`
 

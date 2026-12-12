@@ -14,10 +14,10 @@ import 'wallet_cards.dart';
 const _sliceColors = [
   AppColors.emerald600,
   AppColors.sage,
-  Color(0xFFB8963E),
+  AppColors.gold,
   AppColors.emerald900,
-  Color(0xFF6FA48A),
-  Color(0xFFD9C08A),
+  AppColors.emerald700,
+  AppColors.goldLight,
   AppColors.textMuted,
 ];
 

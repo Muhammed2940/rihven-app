@@ -6,13 +6,22 @@ import 'package:firebase_database/firebase_database.dart';
 
 import '../../auth/models/user_model.dart';
 
-/// Acenteye katılım talebi (`agency_link_requests/{uid}`).
+/// Acenteye katılım talebi (`agency_link_requests/{uid}`). Acente admininin onay ekranında
+/// gördüğü kısa profil bilgileri talep açılırken kullanıcının kendi belgesinden kopyalanır.
 class KatilimTalebi {
   final String uid;
   final String agencyId;
   final String agencyName;
   final String userName;
   final String email;
+  final String kod;
+  final String kodNotu;
+  final String telefon;
+  final String saglayici; // google | apple
+  final String cinsiyet;
+  final String dogumTarihi;
+  final String dil;
+  final DateTime? hesapAcilis;
   final DateTime? createdAt;
 
   const KatilimTalebi({
@@ -21,6 +30,14 @@ class KatilimTalebi {
     required this.agencyName,
     required this.userName,
     required this.email,
+    this.kod = '',
+    this.kodNotu = '',
+    this.telefon = '',
+    this.saglayici = '',
+    this.cinsiyet = '',
+    this.dogumTarihi = '',
+    this.dil = '',
+    this.hesapAcilis,
     this.createdAt,
   });
 
@@ -30,14 +47,43 @@ class KatilimTalebi {
         agencyName: m['agency_name'] as String? ?? '',
         userName: m['user_name'] as String? ?? '',
         email: m['email'] as String? ?? '',
+        kod: m['code'] as String? ?? '',
+        kodNotu: m['code_note'] as String? ?? '',
+        telefon: m['phone'] as String? ?? '',
+        saglayici: m['provider'] as String? ?? '',
+        cinsiyet: m['gender'] as String? ?? '',
+        dogumTarihi: m['birth_date'] as String? ?? '',
+        dil: m['lang'] as String? ?? '',
+        hesapAcilis: (m['account_created'] as Timestamp?)?.toDate(),
         createdAt: (m['created_at'] as Timestamp?)?.toDate(),
+      );
+}
+
+/// Acentenin katılım kodu (`agency_codes/{kod}`): tek kullanımlık, süreli.
+class KatilimKodu {
+  final String kod;
+  final String not;
+  final DateTime? createdAt;
+  final DateTime? expiresAt;
+
+  const KatilimKodu({required this.kod, this.not = '', this.createdAt, this.expiresAt});
+
+  bool get suresiDoldu => expiresAt == null || !expiresAt!.isAfter(DateTime.now());
+
+  factory KatilimKodu.fromMap(String id, Map<String, dynamic> m) => KatilimKodu(
+        kod: id,
+        not: m['note'] as String? ?? '',
+        createdAt: (m['created_at'] as Timestamp?)?.toDate(),
+        expiresAt: (m['expires_at'] as Timestamp?)?.toDate(),
       );
 }
 
 /// Bireysel kullanıcının (Google/Apple) acente ONAYIYLA acenteye katılması.
 ///
-/// 1. Acente admini katılım kodu açar (`agency_codes/{kod}`), umreciye verir.
-/// 2. Umreci kodu girer, acente adını görür, talep açar (`agency_link_requests/{uid}`).
+/// 1. Acente admini katılım kodu açar (`agency_codes/{kod}`), umreciye verir. Kod TEK
+///    KULLANIMLIKTIR ve süresi dolar (en çok 7 gün); aynı anda birden çok kod açık olabilir.
+/// 2. Umreci kodu girer, acente adını görür, talep açar (`agency_link_requests/{uid}`); kod
+///    aynı yazımda silinir, başkası kullanamaz.
 /// 3. Acente admini onaylar: `users/{uid}.agency_id` + talep silinir (tek yazım) ve RTDB
 ///    `roles/{uid}` (konum paylaşımı) yazılır. Sefer/otel/oda ataması her zamanki gibi yapılır.
 /// Kurallar: firestore.rules (agency_codes, agency_link_requests, linkApproveOk, unlinkOk).
@@ -55,20 +101,35 @@ class AcenteKatilimService {
 
   // ------------------------------------------------------------------ acente admini
 
-  /// Acentenin geçerli katılım kodu (yoksa null).
-  Future<String?> acenteKodu(String agencyId) async {
-    final s = await _codes.where('agency_id', isEqualTo: agencyId).limit(5).get();
-    if (s.docs.isEmpty) return null;
-    final docs = s.docs.toList()
-      ..sort((a, b) => ((b.data()['created_at'] as Timestamp?)?.millisecondsSinceEpoch ?? 0)
-          .compareTo((a.data()['created_at'] as Timestamp?)?.millisecondsSinceEpoch ?? 0));
-    return docs.first.id;
-  }
+  /// Kod süre seçenekleri (kural en çok 7 gün izin verir).
+  static const sureler = [Duration(hours: 1), Duration(hours: 24), Duration(days: 3), Duration(days: 7)];
 
-  /// Yeni kod üretir; eski kodlar silinir (eski kod artık işe yaramaz).
-  Future<String> kodOlustur(String agencyId, String agencyName) async {
-    final eski = await _codes.where('agency_id', isEqualTo: agencyId).get();
+  /// Acentenin henüz kullanılmamış ve süresi dolmamış kodları (yeniden eskiye).
+  /// Süresi dolanlar bu sırada temizlenir.
+  Stream<List<KatilimKodu>> aktifKodlar(String agencyId) =>
+      _codes.where('agency_id', isEqualTo: agencyId).snapshots().map((s) {
+        final out = <KatilimKodu>[];
+        for (final d in s.docs) {
+          final k = KatilimKodu.fromMap(d.id, d.data());
+          if (k.suresiDoldu) {
+            // Bekleyen sunucu zamanı (created_at yazılırken) olan yeni kodu silme.
+            if (!d.metadata.hasPendingWrites) d.reference.delete().catchError((Object _) {});
+          } else {
+            out.add(k);
+          }
+        }
+        out.sort((a, b) => (b.createdAt ?? DateTime.now()).compareTo(a.createdAt ?? DateTime.now()));
+        return out;
+      });
+
+  /// Yeni tek kullanımlık kod üretir. Diğer açık kodlar geçerli kalır.
+  Future<String> kodOlustur(String agencyId, String agencyName,
+      {Duration sure = const Duration(hours: 24), String not = ''}) async {
     final rnd = Random.secure();
+    final notu = not.trim().length > 60 ? not.trim().substring(0, 60) : not.trim();
+    // Cihaz saati ileride olabilir; kural "sunucu zamanı + 7 gün"ü aşmayı reddeder, payı bırak.
+    const enCok = Duration(days: 7, minutes: -10);
+    final bitis = DateTime.now().add(sure > enCok ? enCok : sure);
     for (var deneme = 0; deneme < 8; deneme++) {
       final kod = List.generate(6, (_) => _harfler[rnd.nextInt(_harfler.length)]).join();
       final ref = _codes.doc(kod);
@@ -80,6 +141,8 @@ class AcenteKatilimService {
             'agency_id': agencyId,
             'agency_name': agencyName.length > 80 ? agencyName.substring(0, 80) : agencyName,
             'created_at': FieldValue.serverTimestamp(),
+            'expires_at': Timestamp.fromDate(bitis),
+            if (notu.isNotEmpty) 'note': notu,
           });
         });
       } on StateError {
@@ -89,13 +152,13 @@ class AcenteKatilimService {
         if (e.code == 'permission-denied') continue;
         rethrow;
       }
-      for (final d in eski.docs) {
-        if (d.id != kod) await d.reference.delete();
-      }
       return kod;
     }
     throw StateError('kod üretilemedi');
   }
+
+  /// Kodu iptal eder (henüz kullanılmamışsa).
+  Future<void> kodSil(String kod) => _codes.doc(kod).delete();
 
   Stream<List<KatilimTalebi>> bekleyenler(String agencyId) => _reqs
       .where('agency_id', isEqualTo: agencyId)
@@ -122,25 +185,47 @@ class AcenteKatilimService {
 
   // ------------------------------------------------------------------ bireysel kullanıcı
 
-  /// Kodun acentesi (yoksa null).
-  Future<({String agencyId, String agencyName})?> kodBul(String kod) async {
+  /// Kodun acentesi. Kod yoksa, kullanılmışsa ya da süresi dolmuşsa null.
+  Future<({String agencyId, String agencyName, String not})?> kodBul(String kod) async {
     if (!kodBicimi.hasMatch(kod)) return null;
-    final d = await _codes.doc(kod).get();
+    final d = await _codes.doc(kod).get(const GetOptions(source: Source.server));
     final m = d.data();
     if (m == null) return null;
-    return (agencyId: m['agency_id'] as String? ?? '', agencyName: m['agency_name'] as String? ?? '');
+    if (KatilimKodu.fromMap(d.id, m).suresiDoldu) return null;
+    return (
+      agencyId: m['agency_id'] as String? ?? '',
+      agencyName: m['agency_name'] as String? ?? '',
+      not: m['note'] as String? ?? '',
+    );
   }
 
-  Future<void> talepEt(UserModel u, {required String kod, required String agencyId, required String agencyName}) {
-    return _reqs.doc(u.id).set({
-      'uid': u.id,
-      'agency_id': agencyId,
-      'agency_name': agencyName,
-      'code': kod,
-      'user_name': u.userName.length > 60 ? u.userName.substring(0, 60) : u.userName,
-      'email': (u.email ?? '').length > 120 ? u.email!.substring(0, 120) : (u.email ?? ''),
-      'created_at': FieldValue.serverTimestamp(),
-    });
+  static String _kisa(String? s, int n) {
+    final t = (s ?? '').trim();
+    return t.length > n ? t.substring(0, n) : t;
+  }
+
+  /// Talep açar ve kodu AYNI yazımda tüketir (tek kullanımlık; kural bunu şart koşar).
+  Future<void> talepEt(UserModel u,
+      {required String kod, required String agencyId, required String agencyName, String kodNotu = '', String dil = ''}) {
+    final batch = _db.batch()
+      ..set(_reqs.doc(u.id), {
+        'uid': u.id,
+        'agency_id': agencyId,
+        'agency_name': agencyName,
+        'code': kod,
+        if (kodNotu.isNotEmpty) 'code_note': kodNotu,
+        'user_name': _kisa(u.userName, 60),
+        'email': _kisa(u.email, 120),
+        if (u.userTel.trim().isNotEmpty) 'phone': _kisa(u.userTel, 30),
+        if ((u.authProvider ?? '').isNotEmpty) 'provider': _kisa(u.authProvider, 20),
+        if ((u.cinsiyet ?? '').trim().isNotEmpty) 'gender': _kisa(u.cinsiyet, 20),
+        if ((u.dogumTarihi ?? '').trim().isNotEmpty) 'birth_date': _kisa(u.dogumTarihi, 30),
+        if (dil.isNotEmpty) 'lang': _kisa(dil, 5),
+        if (u.createdAt != null) 'account_created': Timestamp.fromDate(u.createdAt!),
+        'created_at': FieldValue.serverTimestamp(),
+      })
+      ..delete(_codes.doc(kod));
+    return batch.commit();
   }
 
   Stream<KatilimTalebi?> talebim(String uid) =>

@@ -210,17 +210,20 @@ class AuthApiService {
 
   /// Hesap açma ve yeni gizli bilgi için ortak tablo. Sunucudaki Permissions.php ve
   /// firestore.rules (users create/update) ile AYNI:
-  /// süper admin herkes; yönetici misafir + acente admini (acentesi dolu);
-  /// acente admini yalnız kendi acentesindeki misafir; destek/muhasebe hiçbiri.
+  /// süper admin herkes; yönetici misafir + rehber + acente admini (acentesi dolu);
+  /// acente admini yalnız kendi acentesindeki misafir ve rehber; destek/muhasebe hiçbiri.
   static bool canManageType(UserModel caller, String targetType, String? targetAgencyId) {
     switch (caller.userType) {
       case UserType.superAdmin:
         return true;
       case UserType.yonetici:
-        return (targetType == UserType.misafir || targetType == UserType.acenteAdmin) &&
+        return (targetType == UserType.misafir ||
+                targetType == UserType.acenteAdmin ||
+                targetType == UserType.rehber) &&
             (targetAgencyId ?? '').isNotEmpty;
       case UserType.acenteAdmin:
-        return targetType == UserType.misafir &&
+        // Rehber hesabını da yalnız kendi acentesinde açar/düzenler (tool/REHBER_SEMA.md).
+        return (targetType == UserType.misafir || targetType == UserType.rehber) &&
             (caller.agencyId ?? '').isNotEmpty &&
             targetAgencyId == caller.agencyId;
       default:

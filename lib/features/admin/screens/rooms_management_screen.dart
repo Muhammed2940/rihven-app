@@ -71,12 +71,12 @@ class RoomsManagementScreen extends StatelessWidget {
                 child: ListTile(
                   onTap: () => _showOccupants(context, r),
                   leading: CircleAvatar(
-                    backgroundColor: full ? const Color(0xFFFFEBEE) : AppColors.primaryLight,
+                    backgroundColor: full ? AppColors.bordoSoft : AppColors.primaryLight,
                     child: Text(r.roomNumber,
                         style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: full ? AppColors.error : AppColors.primary)),
+                            color: full ? AppColors.bordo : AppColors.primary)),
                   ),
                   title: Text(l.adminRoomNumber(r.roomNumber), style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text([

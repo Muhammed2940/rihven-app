@@ -43,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final status = context.select<SplashProvider, String>((p) => p.statusMessage);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -52,10 +52,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               opacity: _fade,
               child: ScaleTransition(
                 scale: _scale,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(32),
-                  child: Image.asset('assets/images/play_store_512.png', width: 160, height: 160),
-                ),
+                child: Image.asset('assets/icons/logo.png', width: 160, height: 160),
               ),
             ),
             const SizedBox(height: 40),

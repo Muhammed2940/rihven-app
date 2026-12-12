@@ -25,7 +25,10 @@ import '../widgets/info_card.dart';
 import '../widgets/location_button.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/quote_widget.dart';
+import '../../otelim/services/otelim_service.dart';
+import '../../otelim/widgets/otelim_widgets.dart';
 import '../../../common/services/silme_talebi_service.dart';
+import '../../rehber/rehber_strings.dart';
 
 /// Kullanıcı profili: kişisel bilgiler, Mekke/Medine sefer-otel-oda bilgileri, çıkış.
 class ProfilScreen extends StatefulWidget {
@@ -131,6 +134,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
         return l.rolesSupport;
       case UserType.muhasebe:
         return l.rolesFinance;
+      case UserType.rehber:
+        return RehberStrings.roleLabel;
       default:
         return l.homeUserTypePilgrim;
     }
@@ -267,7 +272,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
 
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
+        // Ana ekran sekmesinde geri oku yok; rehber panelinden rota olarak açılınca var.
+        automaticallyImplyLeading: Navigator.of(context).canPop(),
         title: Text(l.homeProfileTitle),
         actions: [
           IconButton(
@@ -305,12 +311,15 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                           subtitle: l.homeContactGuideSubtitle,
                           onTap: () => Navigator.of(context).pushNamed('/rehber_iletisim'),
                         ),
+                        const SizedBox(height: 10),
+                        _otelimeGoturCard(),
                         if (user.userType == UserType.misafir) ...[
                           const SizedBox(height: 10),
                           _aileTakibiCard(),
                           const SizedBox(height: 10),
                           const WalletProfileCard(),
                         ],
+                        ..._otelBilgilerim(),
                         SectionHeader(title: l.homePersonalInfo, icon: Icons.badge_rounded),
                         InfoCard(icon: Icons.credit_card_rounded, title: l.homeTcNo, value: _maskTc(user.userTc)),
                         InfoCard(icon: Icons.phone_rounded, title: l.homePhone, value: _orDash(user.userTel)),
@@ -432,6 +441,33 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
     );
   }
 
+  /// Hızlı erişim: "Otelime Götür" (alt satırda şu anki otelin adı).
+  Widget _otelimeGoturCard() {
+    final l = context.l10n;
+    final oteller = otellerim(context);
+    final ad = oteller.isEmpty ? l.otelGoSubtitle : oteller.firstWhere((o) => o.suAn, orElse: () => oteller.first).ad;
+    return QuickActionCard(
+      icon: Icons.hotel_rounded,
+      title: l.otelGoTitle,
+      subtitle: ad,
+      color: AppColors.emerald700,
+      onTap: () => otelimeGotur(context),
+    );
+  }
+
+  /// "Otel Bilgilerim": her otel için ad, adres, oda, tarih, telefon ve Götür/Ara/Taksi kartı.
+  List<Widget> _otelBilgilerim() {
+    final oteller = otellerim(context);
+    if (oteller.isEmpty) return const [];
+    return [
+      SectionHeader(title: context.l10n.otelInfoTitle, icon: Icons.hotel_rounded),
+      for (final o in oteller) ...[
+        OtelBilgiKarti(otel: o),
+        const SizedBox(height: 10),
+      ],
+    ];
+  }
+
   /// Bireysel kullanıcının profil bölümleri: Acenteme katıl (Yakında), kişisel bilgiler
   /// (Google e-postası), Umre bilgileri yerine acente kartı, dil, konum rızası.
   List<Widget> _bireyselSections(UserModel user) {
@@ -445,6 +481,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
         onTap: () => Navigator.of(context).pushNamed('/paketler'),
       ),
       const SizedBox(height: 10),
+      _otelimeGoturCard(),
+      const SizedBox(height: 10),
       _aileTakibiCard(),
       const SizedBox(height: 10),
       // Harcamalarım ve Puanlarım: aktif ücretli pakette.
@@ -456,6 +494,10 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
       ),
       _acenteKatilCard(user),
       const SizedBox(height: 10),
+      ListenableBuilder(
+        listenable: personalPlan,
+        builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _otelBilgilerim()),
+      ),
       SectionHeader(title: l.homePersonalInfo, icon: Icons.badge_rounded),
       InfoCard(icon: Icons.mail_outline_rounded, title: l.bireyselEmail, value: _orDash(user.email)),
       InfoCard(

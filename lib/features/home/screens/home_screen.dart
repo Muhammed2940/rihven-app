@@ -15,6 +15,9 @@ import '../providers/home_provider.dart';
 import '../widgets/basliklar.dart';
 import '../widgets/doviz_kurlari.dart';
 import '../widgets/ezan_vakitleri.dart';
+import '../widgets/hava_durumu_card.dart';
+import '../../otelim/widgets/otelim_widgets.dart';
+import '../../haremeyn_canli/screens/haremeyn_canli_screen.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/quote_widget.dart';
 import '../widgets/yolculuk_vakti_card.dart';
@@ -155,8 +158,30 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           ],
                           SectionHeader(title: context.l10n.homeSectionPrayerTimes, icon: FlutterIslamicIcons.solidMosque),
                           _prayerSwiper(app, home),
+                          const SizedBox(height: 12),
+                          const HaremeynCanliKarti(),
+                          const SizedBox(height: 10),
+                          QuickActionCard(
+                            icon: Icons.translate_rounded,
+                            title: context.l10n.tercumanTitle,
+                            subtitle: context.l10n.tercumanCardSubtitle,
+                            color: AppColors.goldDark,
+                            onTap: () => Navigator.pushNamed(context, '/tercuman'),
+                          ),
+                          SectionHeader(title: context.l10n.weatherTitle, icon: Icons.wb_sunny_rounded),
+                          const HavaDurumuCard(),
+                          SectionHeader(title: context.l10n.cumaTitle, icon: FlutterIslamicIcons.solidMosque),
+                          QuickActionCard(
+                            icon: FlutterIslamicIcons.solidMosque,
+                            title: context.l10n.cumaTitle,
+                            subtitle: context.l10n.cumaCardSubtitle,
+                            color: AppColors.emerald700,
+                            onTap: () => Navigator.pushNamed(context, '/cuma'),
+                          ),
                           if (bireysel) ...[const SizedBox(height: 12), const PaketSecCard()],
                           SectionHeader(title: context.l10n.homeSectionQuickAccess, icon: Icons.grid_view_rounded),
+                          const OtelVeAcilSatiri(),
+                          const SizedBox(height: 10),
                           _quickActions(bireysel: bireysel),
                           SectionHeader(title: context.l10n.homeSectionCurrency, icon: Icons.currency_exchange_rounded),
                           LiveCurrencyCard(
@@ -227,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       height: 232,
       child: Swiper(
         itemCount: cards.length,
-        itemBuilder: (_, i) => Padding(padding: const EdgeInsets.only(bottom: 18), child: cards[i]),
+        itemBuilder: (_, i) => Padding(padding: const EdgeInsets.only(bottom: 18, left: 2, right: 2), child: cards[i]),
         loop: false,
         viewportFraction: 0.94,
         scale: 0.96,
@@ -261,7 +286,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       height: 218,
       child: Swiper(
         itemCount: cards.length,
-        itemBuilder: (_, i) => Padding(padding: const EdgeInsets.only(bottom: 18), child: cards[i]),
+        itemBuilder: (_, i) => Padding(padding: const EdgeInsets.only(bottom: 18, left: 2, right: 2), child: cards[i]),
         index: home.currentPrayerIndex.clamp(0, cards.length - 1),
         onIndexChanged: home.setCurrentPrayerIndex,
         loop: false,
@@ -291,21 +316,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             (FlutterIslamicIcons.solidQuran, l.homeQuickQuran, '/kuran', AppColors.emerald800),
             (FlutterIslamicIcons.solidPrayer, l.homeQuickDuas, '/dualar', AppColors.primary),
             (FlutterIslamicIcons.solidQibla, l.homeQuickQibla, '/kible', AppColors.emerald700),
-            (Icons.groups_rounded, l.hatimTitle, '/hatim', const Color(0xFF2F6655)),
+            (Icons.groups_rounded, l.hatimTitle, '/hatim', AppColors.emerald600),
             (Icons.place_rounded, l.homeQuickPlaces, '/gezilecek-yerler', AppColors.emerald600),
             (Icons.luggage_rounded, l.infoCardTravelGuide, '/seyahat-rehberi', AppColors.emerald800),
             (Icons.checklist_rounded, l.infoCardNeedList, '/ihtiyac-listesi', AppColors.emerald700),
-            (Icons.storefront_rounded, l.homeQuickShops, '/dukkanlar', const Color(0xFF2F6655)),
+            (Icons.storefront_rounded, l.homeQuickShops, '/dukkanlar', AppColors.emerald600),
           ]
         : <(IconData, String, String, Color)>[
       (FlutterIslamicIcons.solidQuran, l.homeQuickQuran, '/kuran', AppColors.emerald800),
       (FlutterIslamicIcons.solidPrayer, l.homeQuickDuas, '/dualar', AppColors.primary),
       (FlutterIslamicIcons.solidQibla, l.homeQuickQibla, '/kible', AppColors.emerald700),
-      (Icons.settings_input_antenna_rounded, l.telsizTitle, '/telsiz', const Color(0xFF2F6655)),
+      (Icons.settings_input_antenna_rounded, l.telsizTitle, '/telsiz', AppColors.emerald600),
       (Icons.storefront_rounded, l.homeQuickShops, '/dukkanlar', AppColors.emerald600),
       (Icons.support_agent_rounded, l.homeContactGuide, '/rehber_iletisim', AppColors.emerald800),
       (Icons.place_rounded, l.homeQuickPlaces, '/gezilecek-yerler', AppColors.emerald700),
-      (Icons.calendar_month_rounded, l.homeProgramCalendar, '/takvim', const Color(0xFF2F6655)),
+      (Icons.calendar_month_rounded, l.homeProgramCalendar, '/takvim', AppColors.emerald600),
     ];
     return GridView.count(
       crossAxisCount: 4,
@@ -384,16 +409,16 @@ class _OfflineBanner extends StatelessWidget {
         : ' • ${context.l10n.homeLastUpdate(DateFormat('d MMM HH:mm').format(lastUpdate!))}';
     return Container(
       width: double.infinity,
-      color: const Color(0xFFFFF4E0),
+      color: AppColors.goldSoft,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
-          const Icon(Icons.cloud_off_rounded, size: 16, color: Color(0xFFB26A00)),
+          const Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.goldDark),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               '${context.l10n.homeOfflineMode}$when',
-              style: const TextStyle(fontSize: 12, color: Color(0xFFB26A00), fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 12, color: AppColors.goldDark, fontWeight: FontWeight.w600),
             ),
           ),
         ],

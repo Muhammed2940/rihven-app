@@ -7,7 +7,11 @@ import '../models/event_model.dart';
 
 /// Etkinlik takvimi: seçili günün etkinlikleri.
 class EventProvider extends ChangeNotifier {
-  EventProvider();
+  /// [tripScope] doluysa (rehber) yalnız bu seferlerin etkinlikleri okunur
+  /// (acente geneli sorgu rehbere kapalı).
+  EventProvider({this.tripScope});
+
+  Set<String>? tripScope;
 
   final FirestoreService _service = FirestoreService.instance;
 
@@ -33,7 +37,10 @@ class EventProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     try {
-      events = await _service.getEventsByAgency(agencyId, from: selectedDate, to: selectedDate);
+      final scope = tripScope;
+      events = scope != null
+          ? await _service.getEventsByTrips(agencyId, scope, day: selectedDate)
+          : await _service.getEventsByAgency(agencyId, from: selectedDate, to: selectedDate);
     } catch (e) {
       debugPrint('EventProvider.load: $e');
       events = [];

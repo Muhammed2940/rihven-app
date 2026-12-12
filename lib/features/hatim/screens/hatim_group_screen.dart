@@ -495,7 +495,7 @@ class _PartTile extends StatelessWidget {
   final bool compact;
   final VoidCallback? onTap;
 
-  static const amber = Color(0xFFF4C152);
+  static const amber = AppColors.gold;
 
   @override
   Widget build(BuildContext context) {

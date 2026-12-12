@@ -4,7 +4,7 @@
   "ccMsgMenu": { "tr": "Merkez Mesajları", "en": "HQ Messages", "ar": "رسائل المركز" },
   "ccMsgMenuSub": { "tr": "Merkezle yazışın", "en": "Chat with headquarters", "ar": "تواصل مع المركز" },
   "ccMsgHq": { "tr": "Merkez", "en": "Headquarters", "ar": "المركز" },
-  "ccMsgHqSub": { "tr": "Umre Rehberim Merkez Ofis", "en": "Umre Rehberim Head Office", "ar": "المكتب الرئيسي لـ Umre Rehberim" },
+  "ccMsgHqSub": { "tr": "KASVİA Merkez Ofis", "en": "KASVİA Head Office", "ar": "المكتب الرئيسي لـ KASVİA" },
   "ccMsgSearch": { "tr": "Acente ara…", "en": "Search agencies…", "ar": "ابحث عن وكالة…" },
   "ccMsgAgencies": { "tr": "Acenteler", "en": "Agencies", "ar": "الوكالات" },
   "ccMsgNoAgencies": { "tr": "Acente bulunamadı.", "en": "No agencies found.", "ar": "لم يتم العثور على وكالات." },
@@ -60,11 +60,11 @@
   "ccMsgCancel": { "tr": "Vazgeç", "en": "Cancel", "ar": "إلغاء" },
   "ccMsgPreview": { "tr": "Önizleme", "en": "Preview", "ar": "معاينة" },
   "ccMsgTplWelcome": { "tr": "Hoş geldiniz", "en": "Welcome", "ar": "أهلاً بكم" },
-  "ccMsgTplWelcomeTitle": { "tr": "Umre Rehberim'e hoş geldiniz", "en": "Welcome to Umre Rehberim", "ar": "مرحبًا بكم في Umre Rehberim" },
+  "ccMsgTplWelcomeTitle": { "tr": "KASVİA'ya hoş geldiniz", "en": "Welcome to KASVİA", "ar": "مرحبًا بكم في KASVİA" },
   "ccMsgTplWelcomeBody": {
-    "tr": "Değerli iş ortağımız, Umre Rehberim ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
-    "en": "Dear partner, welcome to the Umre Rehberim family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.",
-    "ar": "شريكنا العزيز، أهلاً بكم في عائلة Umre Rehberim. يمكنكم إدارة الضيوف والرحلات والفنادق من لوحتكم. لا تترددوا في مراسلتنا هنا لأي استفسار."
+    "tr": "Değerli iş ortağımız, KASVİA ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
+    "en": "Dear partner, welcome to the KASVİA family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.",
+    "ar": "شريكنا العزيز، أهلاً بكم في عائلة KASVİA. يمكنكم إدارة الضيوف والرحلات والفنادق من لوحتكم. لا تترددوا في مراسلتنا هنا لأي استفسار."
   },
   "ccMsgTplPayment": { "tr": "Ödeme hatırlatma", "en": "Payment reminder", "ar": "تذكير بالدفع" },
   "ccMsgTplPaymentTitle": { "tr": "Ödeme hatırlatması", "en": "Payment reminder", "ar": "تذكير بالدفع" },

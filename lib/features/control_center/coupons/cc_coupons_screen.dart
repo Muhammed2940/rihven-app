@@ -413,7 +413,6 @@ class _CouponCard extends StatelessWidget {
                         if (canEdit) ...[
                           Switch(
                             value: c.active,
-                            activeThumbColor: CcColors.mid,
                             onChanged: (_) => onToggle(),
                           ),
                           PopupMenuButton<String>(
