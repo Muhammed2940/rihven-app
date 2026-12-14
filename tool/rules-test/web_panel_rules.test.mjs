@@ -159,6 +159,22 @@ await no('not: anonim okuyamaz', () => getDoc(RN(anon(), 'hira')));
 await no('not: destek okuyamaz', () => getDoc(RN(as('ds'), 'hira')));
 await no('not: acente yetkilisi okuyamaz', () => getDoc(RN(as('agA'), 'hira')));
 
+// ---- yapay zekâ ile yer ekle istekleri (rehber_ai_istekleri)
+const AI = (db, id) => doc(db, 'rehber_ai_istekleri', id);
+const aiIstek = (uid, o = {}) => ({ ad: 'Cebel-i Nur', ipucu: 'Hira mağarasının dağı', durum: 'bekliyor', hata: '', isteyen_uid: uid, isteyen_ad: 'Yönetici', created_at: st(), ...o });
+await ok('ai istek: süper admin açar', () => setDoc(AI(as('sa'), 'I1'), aiIstek('sa')));
+await no('ai istek: destek personeli açamaz', () => setDoc(AI(as('ds'), 'I2'), aiIstek('ds')));
+await no('ai istek: anonim açamaz', () => setDoc(AI(anon(), 'I3'), aiIstek('x')));
+await no('ai istek: başkası adına', () => setDoc(AI(as('sa'), 'I4'), aiIstek('baska')));
+await no('ai istek: durum tamam yazılamaz', () => setDoc(AI(as('sa'), 'I5'), aiIstek('sa', { durum: 'tamam' })));
+await no('ai istek: mekan_id yazılamaz', () => setDoc(AI(as('sa'), 'I6'), aiIstek('sa', { mekan_id: 'x' })));
+await no('ai istek: ad 1 harf', () => setDoc(AI(as('sa'), 'I7'), aiIstek('sa', { ad: 'x' })));
+await no('ai istek: ipucu 501', () => setDoc(AI(as('sa'), 'I8'), aiIstek('sa', { ipucu: 'x'.repeat(501) })));
+await no('ai istek: panel güncelleyemez', () => setDoc(AI(as('sa'), 'I1'), aiIstek('sa', { ad: 'Başka' })));
+await ok('ai istek: süper admin okur', () => getDoc(AI(as('sa'), 'I1')));
+await no('ai istek: destek okuyamaz', () => getDoc(AI(as('ds'), 'I1')));
+await ok('ai istek: süper admin siler', () => deleteDoc(AI(as('sa'), 'I1')));
+
 // ---- destek formu (site doğrudan yazar; 10 sn hız sınırı)
 const talep = (o = {}, a = {}) => ({
   tur: 'destek', durum: 'yeni', ad: 'Ali Veli', eposta: 'ali@ornek.com', telefon: '0532 000 00 00', firma: '', sehir: '',

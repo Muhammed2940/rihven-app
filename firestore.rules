@@ -1477,6 +1477,21 @@ service cloud.firestore {
       allow delete: if isGlobal();
     }
     // Personelin yer notları: sitede görünmez, yalnız genel admin.
+    // "Yapay zekâ ile yer ekle" istekleri: panel 'bekliyor' ile açar; araştırıp taslağı yazan ve durumu güncelleyen
+    // GitHub Actions'taki sunucu programıdır (servis hesabı, kurallardan muaf). Panel yalnız okur ve siler.
+    match /rehber_ai_istekleri/{id} {
+      allow read, delete: if isGlobal();
+      allow create: if isGlobal()
+          && request.resource.data.keys().hasOnly(['ad', 'ipucu', 'durum', 'hata', 'isteyen_uid', 'isteyen_ad', 'created_at'])
+          && request.resource.data.keys().hasAll(['ad', 'ipucu', 'durum', 'hata', 'isteyen_uid', 'isteyen_ad', 'created_at'])
+          && ynStr(request.resource.data, 'ad', 120) && request.resource.data.ad.size() >= 2
+          && ynStr(request.resource.data, 'ipucu', 500)
+          && request.resource.data.durum == 'bekliyor' && request.resource.data.hata == ''
+          && request.resource.data.isteyen_uid == request.auth.uid
+          && ynStr(request.resource.data, 'isteyen_ad', 120)
+          && request.resource.data.created_at == request.time;
+      allow update: if false;
+    }
     match /rehber_notlari/{id} {
       allow read, delete: if isGlobal();
       allow create, update: if isGlobal()
