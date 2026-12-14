@@ -13,7 +13,7 @@
 		<string>ar</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Umre Rehberim</string>
+	<string>KASVİA</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,7 +21,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Umre Rehberim</string>
+	<string>KASVİA</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -61,6 +61,8 @@
 	</array>
 
 	<!-- İzin açıklamaları (App Store incelemesi bunları okur; neden gerektiği açık yazılmalı). -->
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Ayet Ara, dinlediğiniz Kur'an okuyuşunu yazıya çevirip ayeti bulmak için konuşma tanımayı kullanır.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Telsiz ile rehberin konuşabilmesi ve izin verildiğinde sizin rehbere konuşabilmeniz için mikrofon kullanılır.</string>
 	<key>NSCameraUsageDescription</key>

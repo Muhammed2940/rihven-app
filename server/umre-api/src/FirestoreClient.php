@@ -45,4 +45,17 @@ interface FirestoreClient
      * @return array<string,array<string,mixed>> id => alanlar
      */
     public function listAll(string $collection, array $fields = []): array;
+
+    /**
+     * Tek alanı eşit olan belgeler (tek alan eşitliği: bileşik indeks gerekmez). En çok $limit belge.
+     * @return array<string,array{fields:array<string,mixed>,updateTime:string}> belge yolu (koleksiyon/id) => alanlar + updateTime
+     */
+    public function queryEquals(string $collection, string $field, string $value, int $limit): array;
+
+    /**
+     * Belge, $updateTime'dan beri DEĞİŞMEMİŞSE verilen alanları yazar (updateMask + currentDocument.updateTime).
+     * Başkası değiştirmişse (ya da belge yoksa) yazmaz ve false döner.
+     * @param array<string,mixed> $data
+     */
+    public function patchIfUnchanged(string $path, array $data, string $updateTime): bool;
 }

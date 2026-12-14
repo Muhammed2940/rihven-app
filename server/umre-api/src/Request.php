@@ -17,7 +17,13 @@ final class Request
         public readonly array $headers,
         public readonly string $body,
         public readonly string $ip,
-        public readonly bool $secure = true
+        public readonly bool $secure = true,
+        /** @var array<string,mixed> multipart/urlencoded form alanları ($_POST) */
+        public readonly array $post = [],
+        /** @var array<string,mixed> yüklenen dosyalar ($_FILES; yalnız gerçekten yüklenmiş olanlar) */
+        public readonly array $files = [],
+        /** @var array<string,mixed> sorgu dizesi ($_GET) */
+        public readonly array $query = []
     ) {
     }
 
@@ -120,13 +126,30 @@ final class Request
             }
         }
         $body = (string)file_get_contents('php://input', false, null, 0, self::MAX_BODY + 1);
+        $ct = strtolower(trim(explode(';', $headers['content-type'] ?? '')[0]));
+        $post = [];
+        $files = [];
+        if ($ct === 'multipart/form-data' || $ct === 'application/x-www-form-urlencoded') {
+            $post = $_POST;
+            foreach ($_FILES as $name => $f) {
+                // Yalnız tekil dosya alanları; PHP'nin gerçekten yüklediği geçici dosyalar.
+                if (is_array($f) && is_string($f['tmp_name'] ?? null) && is_uploaded_file($f['tmp_name'])) {
+                    $files[(string)$name] = $f;
+                } elseif (is_array($f) && (int)($f['error'] ?? 0) !== UPLOAD_ERR_NO_FILE && is_scalar($f['error'] ?? null)) {
+                    $files[(string)$name] = ['error' => (int)$f['error']] + $f;
+                }
+            }
+        }
         return new self(
             (string)($_SERVER['REQUEST_METHOD'] ?? 'GET'),
             $path,
             $headers,
             $body,
             self::clientIp($_SERVER, $cfg),
-            self::isSecure($_SERVER, $cfg)
+            self::isSecure($_SERVER, $cfg),
+            $post,
+            $files,
+            $_GET
         );
     }
 }

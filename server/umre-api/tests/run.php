@@ -20,7 +20,11 @@ use UmreApi\GoogleAccessToken;
 use UmreApi\GoogleCerts;
 use UmreApi\IdTokenVerifier;
 use UmreApi\Jwt;
+use UmreApi\LeadService;
 use UmreApi\LegacyProbe;
+use UmreApi\Mailer;
+use UmreApi\MailQueue;
+use UmreApi\SmtpMailer;
 use UmreApi\Lockout;
 use UmreApi\Permissions;
 use UmreApi\RateLimiter;
@@ -1754,6 +1758,429 @@ test('Config: varsayılan kapsamlar RTDB için firebase.database + userinfo.emai
     same([], $c['web_origins']);
     same(30, $c['track_limit']);
     same(20, $c['track_cache_ttl']);
+});
+
+
+// ------------------------------------------------------------------ Web formları, yayın, belge indirme, e-posta kuyruğu
+
+const WEB = 'https://www.example.test';
+const PANEL = 'https://panel.example.test';
+
+final class WebEnv
+{
+    public Env $e;
+    public FakeTransport $http;
+    public string $uploads;
+}
+
+/** @param array<string,mixed> $cfg */
+function webEnv(array $cfg = [], ?callable $httpHandler = null): WebEnv
+{
+    global $SA_PRIV;
+    $w = new WebEnv();
+    $w->uploads = tmpdir('umre-up-');
+    $cfg += ['web_origins' => [WEB], 'panel_origins' => [PANEL], 'uploads_dir' => $w->uploads,
+        'github_dispatch' => ['token' => 'ghp_TESTTOKEN', 'repo' => 'sahip/depo']];
+    $w->e = env();
+    $w->http = new FakeTransport($httpHandler ?? static fn() => ['status' => 204, 'headers' => [], 'body' => '']);
+    $sa = new ServiceAccount('svc@' . PROJECT . '.iam.gserviceaccount.com', $SA_PRIV, PROJECT);
+    $w->e->api = new Api(
+        Config::withDefaults($cfg + ['bcrypt_cost' => 4, 'pepper' => PEPPER]),
+        $w->e->db, $w->e->idp, $w->e->verifier, new CustomTokenMinter($sa, $w->e->clock), $w->e->limiter, $w->e->clock,
+        null, null, null, $w->http
+    );
+    return $w;
+}
+
+/** @param array<string,mixed> $post @param array<string,mixed> $files @return array{0:int,1:array<string,mixed>,2:array<string,string>} */
+function form(WebEnv $w, string $path, array $post, array $files = [], string $ip = '7.7.7.7', array $headers = [], string $method = 'POST'): array
+{
+    $h = $headers + ['content-type' => 'multipart/form-data; boundary=x', 'origin' => WEB];
+    $r = $w->e->api->handle(new Request($method, $path, $h, '', $ip, true, $post, $files));
+    return [$r->status, $r->body, $r->headers];
+}
+
+/** @return array<string,string> geçerli bir acente başvurusu */
+function acente(array $over = []): array
+{
+    return $over + ['tur' => 'acente', 'dil' => 'tr', 'sure' => '9000', 'hp' => '', 'kvkk' => 'on',
+        'adSoyad' => 'Ayşe Yılmaz', 'kurum' => 'Yıldız Tur', 'telefon' => '05321234567', 'eposta' => 'ayse@example.com',
+        'yillikHaci' => '200', 'not' => 'Merhaba', 'bilinmeyen' => 'atilmali'];
+}
+
+function tmpFile(string $content): string
+{
+    $f = tempnam(sys_get_temp_dir(), 'umre-up');
+    file_put_contents($f, $content);
+    $GLOBALS['TMPDIRS'][] = $f;
+    return $f;
+}
+
+function rehberPost(array $over = []): array
+{
+    return $over + ['tur' => 'rehber', 'dil' => 'tr', 'sure' => '9000', 'hp' => '', 'kvkk' => 'on', 'adSoyad' => 'Ali Veli',
+        'telefon' => '05320000000', 'eposta' => 'ali@example.com', 'bolge' => 'İstanbul'];
+}
+
+function leadCount(WebEnv $w): int
+{
+    return count(array_filter(array_keys($w->e->db->docs), fn($k) => preg_match('#^leads/[^/]+$#', (string)$k) === 1));
+}
+
+test('web/lead: multipart alanları ayrıştırılır, bilinmeyen alan atılır, olay + CORS', function () {
+    $w = webEnv();
+    [$st, $b, $h] = form($w, '/v1/web/lead', acente());
+    same(200, $st);
+    same(['ok' => true], $b);
+    same(WEB, $h['Access-Control-Allow-Origin'] ?? null, 'CORS başlığı');
+    $lead = $w->e->db->docs['leads/auto1'] ?? [];
+    same('acente', $lead['tur'] ?? null);
+    same('yeni', $lead['durum'] ?? null);
+    same(false, $lead['okundu'] ?? null);
+    same('Ayşe Yılmaz', $lead['ad'] ?? null);
+    same('Yıldız Tur', $lead['firma'] ?? null);
+    same('Merhaba', $lead['mesaj'] ?? null);
+    ok(!isset($lead['alanlar']['bilinmeyen']) && ($lead['alanlar']['yillikHaci'] ?? '') === '200', 'alanlar');
+    ok(($lead['created_at'] ?? null) instanceof Ts && ($lead['updated_at'] ?? null) instanceof Ts, 'zaman');
+    same('sistem', $w->e->db->docs['leads/auto1/olaylar/auto2']['tip'] ?? null);
+    ok(!str_contains(json_encode($w->e->db->docs), '7.7.7.7'), 'IP saklanmaz');
+    same(0, countPrefix($w->e->db, 'email_outbox/'), 'bildirim_eposta boşken kuyruk yok');
+});
+
+test('web/lead: bildirim_eposta doluysa email_outbox kaydı', function () {
+    $w = webEnv(['bildirim_eposta' => 'yonetim@example.com']);
+    same(200, form($w, '/v1/web/lead', acente())[0]);
+    $outs = array_values(array_filter($w->e->db->docs, fn($d) => ($d['olusturan_uid'] ?? '') === 'sistem'));
+    same(1, count($outs));
+    same('bekliyor', $outs[0]['durum']);
+    same('yonetim@example.com', $outs[0]['kime']);
+});
+
+test('web/lead: bal tuzağı ve çok hızlı doldurma 200 ama kayıt yok', function () {
+    $w = webEnv();
+    same(200, form($w, '/v1/web/lead', acente(['hp' => 'http://spam']))[0]);
+    same(200, form($w, '/v1/web/lead', acente(['sure' => '2999']))[0]);
+    same(200, form($w, '/v1/web/lead', acente(['sure' => 'abc']))[0]);
+    same(0, leadCount($w), 'kayıt yok');
+    same(200, form($w, '/v1/web/lead', acente(['sure' => '3000']))[0]);
+    same(1, leadCount($w));
+});
+
+test('web/lead: zorunlu alan, kvkk, e-posta, uzunluk, bilinmeyen tür 400', function () {
+    $w = webEnv();
+    $n = 0;
+    $bad = function (array $p, string $why) use ($w, &$n) {
+        $r = form($w, '/v1/web/lead', $p, [], '8.8.8.' . (++$n));
+        same(400, $r[0], $why);
+        same('invalid_request', $r[1]['error'] ?? null, $why);
+    };
+    $p = acente();
+    unset($p['kurum']);
+    $bad($p, 'zorunlu alan eksik');
+    $bad(acente(['telefon' => '   ']), 'boş zorunlu alan');
+    $bad(acente(['kvkk' => '']), 'kvkk boş');
+    $p = acente();
+    unset($p['kvkk']);
+    $bad($p, 'kvkk yok');
+    $bad(acente(['eposta' => 'bozuk']), 'e-posta');
+    $bad(acente(['adSoyad' => str_repeat('a', 121)]), 'ad uzun');
+    $bad(acente(['not' => str_repeat('a', 4001)]), 'not uzun');
+    $bad(acente(['tur' => 'hacker']), 'tür');
+    $bad(acente(['eposta' => ['a@b.co']]), 'dizi değer');
+    same(0, leadCount($w));
+});
+
+test('web/lead: IP başına 10 dakikada 5 başvuru, 6. 429', function () {
+    $w = webEnv();
+    for ($i = 0; $i < 5; $i++) {
+        same(200, form($w, '/v1/web/lead', acente(), [], '4.4.4.4')[0]);
+    }
+    [$st, , $h] = form($w, '/v1/web/lead', acente(), [], '4.4.4.4');
+    same(429, $st);
+    ok(isset($h['Retry-After']), 'Retry-After');
+    same(WEB, $h['Access-Control-Allow-Origin'] ?? null, 'hata yanıtında da CORS');
+    same(200, form($w, '/v1/web/lead', acente(), [], '4.4.4.5')[0]);
+    $w->e->clock->advance(601);
+    same(200, form($w, '/v1/web/lead', acente(), [], '4.4.4.4')[0], 'pencere geçince serbest');
+});
+
+test('web/deletion-request: tur=silme ile aynı işleyici', function () {
+    $w = webEnv();
+    [$st] = form($w, '/v1/web/deletion-request', ['tur' => 'acente', 'sure' => '9000', 'hp' => '', 'kvkk' => 'on', 'eposta' => 'a@b.co', 'aciklama' => 'Hesabımı silin', 'dil' => 'en']);
+    same(200, $st);
+    $lead = $w->e->db->docs['leads/auto1'] ?? [];
+    same('silme', $lead['tur'] ?? null, 'gövdedeki tür yok sayılır');
+    same('Hesabımı silin', $lead['mesaj'] ?? null);
+    same('en', $lead['dil'] ?? null);
+    same(400, form($w, '/v1/web/deletion-request', ['sure' => '9000', 'hp' => '', 'kvkk' => 'on'], [], '3.3.3.3')[0], 'e-posta zorunlu');
+});
+
+test('CORS: izinli köken kabul, listede olmayan 403, OPTIONS 204, kökenler karışmaz', function () {
+    $w = webEnv();
+    [$st, , $h] = form($w, '/v1/web/lead', [], [], '7.7.7.7', ['origin' => WEB], 'OPTIONS');
+    same(204, $st);
+    same(WEB, $h['Access-Control-Allow-Origin'] ?? null);
+    [$st, $b, $h] = form($w, '/v1/web/lead', acente(), [], '7.7.7.7', ['origin' => 'https://kotu.example']);
+    same(403, $st);
+    same('forbidden_origin', $b['error'] ?? null);
+    ok(!isset($h['Access-Control-Allow-Origin']), 'kötü kökene CORS yok');
+    same(403, form($w, '/v1/web/lead', [], [], '7.7.7.7', ['origin' => 'https://kotu.example'], 'OPTIONS')[0], 'ön kontrol de reddedilir');
+    same(403, form($w, '/v1/web/lead', acente(), [], '7.7.7.7', ['origin' => PANEL])[0], 'panel kökeni site ucuna giremez');
+    same(403, form($w, '/v1/admin/site/publish', [], [], '7.7.7.7', ['origin' => WEB, 'content-type' => 'application/json'])[0], 'site kökeni panel ucuna giremez');
+    [$st, , $h] = form($w, '/v1/admin/site/publish', [], [], '7.7.7.7', ['origin' => PANEL], 'OPTIONS');
+    same(204, $st);
+    ok(str_contains($h['Access-Control-Allow-Headers'] ?? '', 'Authorization'), 'Authorization başlığına izin');
+});
+
+test('CORS: diğer uçlar değişmedi (Origin 403, JSON dışı 415); web ucu JSON kabul etmez', function () {
+    $w = webEnv();
+    same('forbidden_origin', call($w->e, 'POST', '/v1/auth/login', ['login_id' => '1234567', 'secret' => 'x'], null, '3.3.3.3', null, ['origin' => WEB])[1]['error']);
+    same('forbidden_origin', call($w->e, 'POST', '/v1/admin/accounts', [], null, '3.3.3.3', null, ['origin' => PANEL])[1]['error']);
+    same(415, call($w->e, 'POST', '/v1/auth/login', ['login_id' => '1234567', 'secret' => 'x'], null, '3.3.3.3', null, ['content-type' => 'multipart/form-data; boundary=x'])[0]);
+    same(415, call($w->e, 'POST', '/v1/web/lead', acente(), null, '3.3.3.3', null, ['origin' => WEB])[0], 'JSON form ucunda 415');
+    same(405, call($w->e, 'GET', '/v1/web/lead', null, null, '3.3.3.3', null, ['origin' => WEB])[0]);
+});
+
+test('web/lead: rehber belgesi (imza doğrulamalı) rastgele adla saklanır', function () {
+    $w = webEnv();
+    $f = tmpFile("%PDF-1.4\n...");
+    [$st] = form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => '../../CV ödev.pdf', 'tmp_name' => $f, 'error' => 0, 'size' => 13]]);
+    same(200, $st);
+    $b = $w->e->db->docs['leads/auto1']['belge'] ?? [];
+    same('application/pdf', $b['tur'] ?? null);
+    ok(preg_match('/^[a-f0-9]{32}\.pdf$/', $b['anahtar'] ?? '') === 1, 'rastgele anahtar');
+    ok(is_file($w->uploads . '/' . ($b['anahtar'] ?? 'yok')), 'dosya yerinde');
+    ok(!str_contains($b['ad'] ?? '/', '/') && !str_contains($b['ad'] ?? '..', '..') && str_contains($b['ad'] ?? '', 'ödev'), 'temiz ad: ' . ($b['ad'] ?? ''));
+    $png = tmpFile("\x89PNG\r\n\x1A\n" . str_repeat('x', 20));
+    same(200, form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'a.png', 'tmp_name' => $png, 'error' => 0, 'size' => 28]], '7.7.7.8')[0]);
+    $jpg = tmpFile("\xFF\xD8\xFF\xE0" . str_repeat('x', 20));
+    same(200, form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'a.jpg', 'tmp_name' => $jpg, 'error' => 0, 'size' => 24]], '7.7.7.9')[0]);
+    $tur = [];
+    foreach ($w->e->db->docs as $k => $d) {
+        if (isset($d['belge'])) {
+            $tur[] = $d['belge']['tur'];
+        }
+    }
+    sort($tur);
+    same(['application/pdf', 'image/jpeg', 'image/png'], $tur);
+});
+
+test('web/lead: dosya imzası yanlışsa reddedilir (uzantı pdf olsa da); büyük dosya 413; kayıt yok', function () {
+    $w = webEnv();
+    $exe = tmpFile("MZ\x90\x00 zararli");
+    [$st, $b] = form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'cv.pdf', 'tmp_name' => $exe, 'error' => 0, 'size' => 12]]);
+    same(400, $st);
+    same('invalid_file', $b['error'] ?? null);
+    $php = tmpFile('<?php system($_GET[1]);');
+    same(400, form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'x.png', 'tmp_name' => $php, 'error' => 0, 'size' => 20]], '7.7.7.8')[0]);
+    $big = tmpFile('%PDF-' . str_repeat('a', LeadService::MAX_FILE));
+    same(413, form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'b.pdf', 'tmp_name' => $big, 'error' => 0, 'size' => 1]], '7.7.7.9')[0]);
+    same(413, form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'b.pdf', 'tmp_name' => '', 'error' => UPLOAD_ERR_INI_SIZE, 'size' => 0]], '7.7.7.10')[0]);
+    same(0, leadCount($w), 'reddedilen başvuru kaydedilmez');
+    same([], glob($w->uploads . '/*') ?: [], 'klasörde dosya yok');
+    same(200, form($w, '/v1/web/lead', rehberPost(), [], '7.7.7.11')[0], 'belgesiz rehber başvurusu geçerli');
+});
+
+test('admin/site/publish: yetkili rol GitHub dispatch çağırır; audit; hız sınırı', function () {
+    $w = webEnv();
+    $tok = tokenFor($w->e, 'yonetici');
+    [$st, , $h] = call($w->e, 'POST', '/v1/admin/site/publish', ['not' => 'metin güncellendi'], $tok, '6.6.6.6', null, ['origin' => PANEL]);
+    same(200, $st);
+    same(PANEL, $h['Access-Control-Allow-Origin'] ?? null);
+    $r = $w->http->requests[0] ?? [];
+    same('https://api.github.com/repos/sahip/depo/dispatches', $r['url'] ?? null);
+    same('{"event_type":"icerik-guncellendi"}', $r['body'] ?? null);
+    ok(in_array('Authorization: Bearer ghp_TESTTOKEN', $r['headers'] ?? [], true), 'token başlıkta');
+    $log = $w->e->db->auditLogs();
+    same(1, count($log));
+    same('site_publish', $log[0]['action']);
+    same('ok', $log[0]['status']);
+    ok(!str_contains(json_encode($w->e->db->docs), 'ghp_TESTTOKEN'), 'token Firestore\'a yazılmaz');
+    [$st, $b2] = call($w->e, 'POST', '/v1/admin/site/publish', [], $tok, '6.6.6.6');
+    same(429, $st);
+    same('rate_limited', $b2['error']);
+    same(1, count($w->http->requests), 'ikinci istek GitHub\'a gitmez');
+    $w->e->clock->advance(61);
+    same(200, call($w->e, 'POST', '/v1/admin/site/publish', [], $tok)[0], 'dakika sonra serbest');
+    same(200, call($w->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w->e, 'super_admin'))[0]);
+    same(200, call($w->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w->e, 'root'))[0], 'kök süper sayılır');
+});
+
+test('admin/site/publish: yetkisiz roller 403; GitHub hatası 502; ayar yoksa 503', function () {
+    $w = webEnv();
+    foreach (['destek', 'muhasebe', 'misafir', 'acente_admin'] as $role) {
+        same(403, call($w->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w->e, $role))[0], $role);
+    }
+    same(401, call($w->e, 'POST', '/v1/admin/site/publish', [])[0], 'jetonsuz');
+    same(0, count($w->http->requests), 'yetkisiz istek GitHub\'a gitmez');
+    $w2 = webEnv([], static fn() => ['status' => 401, 'headers' => [], 'body' => '{"message":"Bad credentials"}']);
+    [$st, $b] = call($w2->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w2->e, 'yonetici'));
+    same(502, $st);
+    ok(!str_contains(json_encode($b), 'Bad credentials') && !str_contains(json_encode($b), 'ghp_'), 'ayrıntı sızmaz');
+    same('failed', $w2->e->db->auditLogs()[0]['status']);
+    $w3 = webEnv(['github_dispatch' => null]);
+    same(503, call($w3->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w3->e, 'yonetici'))[0]);
+    $w4 = webEnv(['github_dispatch' => ['token' => 'x', 'repo' => '../../etc']]);
+    same(503, call($w4->e, 'POST', '/v1/admin/site/publish', [], tokenFor($w4->e, 'yonetici'))[0], 'bozuk repo');
+});
+
+test('admin/lead-file: yetkili roller dosyayı attachment ile alır; yetkisiz/yol geçişi/yok reddedilir', function () {
+    $w = webEnv();
+    $f = tmpFile('%PDF-1.4 icerik');
+    form($w, '/v1/web/lead', rehberPost(), ['belge' => ['name' => 'CV.pdf', 'tmp_name' => $f, 'error' => 0, 'size' => 15]]);
+    $get = fn(string $role, string $id) => $w->e->api->handle(new Request('GET', '/v1/admin/lead-file',
+        ['origin' => PANEL, 'authorization' => 'Bearer ' . tokenFor($w->e, $role)], '', '5.5.5.5', true, [], [], ['id' => $id]));
+    foreach (['super_admin', 'yonetici', 'destek'] as $role) {
+        $r = $get($role, 'auto1');
+        same(200, $r->status, $role);
+        same('%PDF-1.4 icerik', $r->raw, 'gövde');
+        same('application/pdf', $r->headers['Content-Type'] ?? null);
+        ok(str_starts_with($r->headers['Content-Disposition'] ?? '', 'attachment;'), 'attachment');
+        same(PANEL, $r->headers['Access-Control-Allow-Origin'] ?? null);
+    }
+    foreach (['muhasebe', 'misafir'] as $role) {
+        same(403, $get($role, 'auto1')->status, $role);
+    }
+    same(404, $get('yonetici', 'yok')->status);
+    same(400, $get('yonetici', '../x')->status);
+    same(401, $w->e->api->handle(new Request('GET', '/v1/admin/lead-file', ['origin' => PANEL], '', '5.5.5.5', true, [], [], ['id' => 'auto1']))->status);
+    $w->e->db->docs['leads/evil'] = ['belge' => ['ad' => 'x', 'anahtar' => '../../private/config.php', 'tur' => 'application/pdf', 'boyut' => 1]];
+    same(404, $get('yonetici', 'evil')->status, 'yol geçişi');
+    $w->e->db->docs['leads/nodoc'] = ['tur' => 'destek'];
+    same(404, $get('yonetici', 'nodoc')->status, 'belgesiz başvuru');
+});
+
+/** Gönderilenleri kaydeden sahte posta istemcisi. */
+final class FakeMailer implements Mailer
+{
+    /** @var array<int,array{0:string,1:string,2:string,3:string}> */
+    public array $sent = [];
+    public ?string $fail = null;
+
+    public function send(string $to, string $toName, string $subject, string $body): void
+    {
+        if ($this->fail !== null) {
+            throw new \RuntimeException($this->fail);
+        }
+        $this->sent[] = [$to, $toName, $subject, $body];
+    }
+}
+
+function outbox(FakeFirestore $db, string $id, array $over = []): void
+{
+    $db->docs["email_outbox/$id"] = $over + ['kime' => 'a@example.com', 'kime_ad' => 'Ayşe', 'konu' => 'Merhaba', 'govde' => 'Gövde',
+        'lead_id' => '', 'durum' => 'bekliyor', 'hata' => '', 'olusturan_uid' => 'u1', 'olusturan_ad' => 'Ad', 'created_at' => new Ts(T0)];
+}
+
+test('mail kuyruğu: bekliyor -> gonderildi, olay + son_islem; diğer durumlara dokunulmaz', function () {
+    $db = new FakeFirestore();
+    $db->docs['leads/L1'] = ['tur' => 'destek', 'son_islem' => ''];
+    outbox($db, 'm1', ['lead_id' => 'L1', 'konu' => 'Yanıt: sorunuz']);
+    outbox($db, 'm2');
+    outbox($db, 'm3', ['durum' => 'gonderildi']);
+    outbox($db, 'm4', ['durum' => 'gonderiliyor']);
+    outbox($db, 'm5', ['durum' => 'hata']);
+    outbox($db, 'm6', ['lead_id' => 'YOK']);
+    $clock = new Clock();
+    $clock->set(T0 + 5);
+    $m = new FakeMailer();
+    same(['sent' => 3, 'failed' => 0, 'skipped' => 0], (new MailQueue($db, $m, $clock))->run());
+    same(3, count($m->sent));
+    same('gonderildi', $db->docs['email_outbox/m1']['durum']);
+    same(T0 + 5, $db->docs['email_outbox/m1']['gonderildi_at']->t);
+    same('gonderiliyor', $db->docs['email_outbox/m4']['durum'], 'takılı kayıt tekrar gönderilmez');
+    same('hata', $db->docs['email_outbox/m5']['durum']);
+    same('E-posta gönderildi: Yanıt: sorunuz', $db->docs['leads/L1']['son_islem']);
+    $olaylar = array_values(array_filter($db->docs, fn($d) => ($d['tip'] ?? '') === 'sistem'));
+    same(1, count($olaylar), 'yalnız var olan başvuruya olay');
+    same('E-posta gönderildi: Yanıt: sorunuz', $olaylar[0]['metin']);
+    ok(!isset($db->docs['leads/YOK']), 'olmayan başvuru oluşturulmaz');
+    same(0, (new MailQueue($db, $m, $clock))->run()['sent'], 'ikinci çalışma tekrar göndermez');
+});
+
+test('mail kuyruğu: hata -> hata + mesaj; ön koşul tutmazsa atlanır; en çok 20', function () {
+    $db = new FakeFirestore();
+    outbox($db, 'a');
+    $m = new FakeMailer();
+    $m->fail = 'SMTP hatası: 550 kutu yok';
+    same(1, (new MailQueue($db, $m, new Clock()))->run()['failed']);
+    same('hata', $db->docs['email_outbox/a']['durum']);
+    same('SMTP hatası: 550 kutu yok', $db->docs['email_outbox/a']['hata']);
+    ok(!isset($db->docs['email_outbox/a']['gonderildi_at']), 'gonderildi_at yok');
+    $db2 = new FakeFirestore();
+    outbox($db2, 'b');
+    $db2->conflict['email_outbox/b'] = true;
+    $m2 = new FakeMailer();
+    same(['sent' => 0, 'failed' => 0, 'skipped' => 1], (new MailQueue($db2, $m2, new Clock()))->run());
+    same([], $m2->sent, 'ön koşul tutmayınca gönderilmez');
+    same('bekliyor', $db2->docs['email_outbox/b']['durum']);
+    $db3 = new FakeFirestore();
+    for ($i = 0; $i < 25; $i++) {
+        outbox($db3, "x$i");
+    }
+    same(20, (new MailQueue($db3, new FakeMailer(), new Clock()))->run()['sent']);
+    same(5, count(array_filter($db3->docs, fn($d) => $d['durum'] === 'bekliyor')));
+});
+
+test('SMTP: başlık enjeksiyonu engellenir, konu RFC 2047, gövde QP, nokta kaçışı, adres doğrulama', function () {
+    $msg = SmtpMailer::buildMessage('gonderen@example.com', "Umre\r\nBcc: x@evil.test", 'alici@example.com', 'Ali', "Konu\r\nBcc: kotu@evil.test\r\nX: y", "Merhaba\r\n.nokta ile baslayan\r\nüçüncü satır");
+    [$head, $body] = explode("\r\n\r\n", $msg, 2);
+    foreach (explode("\r\n", $head) as $line) {
+        ok(preg_match('/^(Date|From|To|Subject|Message-ID|MIME-Version|Content-Type|Content-Transfer-Encoding|Auto-Submitted): /', $line) === 1 || str_starts_with($line, ' '), 'beklenmeyen başlık satırı: ' . $line);
+    }
+    ok(!str_contains($head, "\nBcc:"), 'Bcc başlığı oluşmaz');
+    ok(str_contains($head, 'Subject: Konu Bcc: kotu@evil.test X: y'), 'CR/LF boşluğa çevrildi');
+    $m2 = SmtpMailer::buildMessage('g@example.com', 'Umre Rehberim', 'a@example.com', 'Ayşe', 'Başvurunuz alındı — teşekkürler', 'x');
+    ok(preg_match('/Subject: =\?UTF-8\?B\?[A-Za-z0-9+\/=]+\?=/', $m2) === 1, 'RFC 2047');
+    ok(!str_contains(explode("\r\n\r\n", $m2)[0], 'Ayşe'), 'ASCII olmayan ad kodlanır');
+    ok(str_contains(SmtpMailer::dotStuff($body), "\r\n..nokta ile baslayan"), 'satır başı nokta çiftlendi');
+    ok(str_contains($body, '=C3=BC'), 'UTF-8 gövde QP kodlu');
+    foreach (["a@example.com\r\nRCPT TO:<x@evil.test>", 'a@example.com>,<b@evil.test', 'boşluklu @x.com', 'x'] as $bad) {
+        $threw = false;
+        try {
+            SmtpMailer::buildMessage('g@example.com', '', $bad, '', 's', 'b');
+        } catch (\RuntimeException $e) {
+            $threw = true;
+        }
+        ok($threw, 'adres reddedilmeli: ' . json_encode($bad));
+    }
+    $threw = false;
+    try {
+        (new SmtpMailer(['host' => 'x', 'from' => "g@example.com\r\nX: y"]))->send('a@example.com', '', 's', 'b');
+    } catch (\RuntimeException $e) {
+        $threw = true;
+    }
+    ok($threw, 'gönderen adresinde CRLF ağa çıkmadan reddedilir');
+});
+
+test('config: yeni anahtarların varsayılanları', function () {
+    $c = Config::withDefaults([]);
+    same([], $c['panel_origins']);
+    same(5, $c['lead_limit']);
+    same(600, $c['lead_window']);
+    same(null, $c['smtp']);
+    same(null, $c['github_dispatch']);
+    same('', $c['bildirim_eposta']);
+});
+
+
+test('sunucu CR/LF/U+2028 temizliği: lead alanları ve kuyruk (kime/kime_ad/konu)', function () {
+    $w = webEnv();
+    same(200, form($w, '/v1/web/lead', acente(['adSoyad' => "Ali\r\nBcc: x@evil.test\u{2028}Veli", 'kurum' => "Firma\nSatır", 'telefon' => "0532\r\n123", 'not' => "satir1\nsatir2"]))[0]);
+    $l = $w->e->db->docs['leads/auto1'];
+    foreach (['ad', 'firma', 'telefon'] as $k) {
+        ok(preg_match("/[\r\n\u{2028}\u{2029}]/u", $l[$k]) !== 1, "$k satır sonu içermez");
+    }
+    same("satir1\nsatir2", $l['mesaj'], 'mesajda satır sonu kalır');
+    same(400, form($w, '/v1/web/lead', acente(['eposta' => "a@b.co\r\nBcc: x@evil.test"]), [], '7.7.7.8')[0], 'e-postada CRLF reddedilir');
+    // kuyruk: geçersiz kime -> hata (ağa çıkmadan), kime_ad/konu temizlenir
+    $db = new FakeFirestore();
+    outbox($db, 'k1', ['kime' => "a@example.com\r\nBcc: x@evil.test"]);
+    $mailer = new SmtpMailer(['host' => 'x', 'from' => 'g@example.com']);
+    same(1, (new MailQueue($db, $mailer, new Clock()))->run()['failed']);
+    same('hata', $db->docs['email_outbox/k1']['durum']);
+    $msg = SmtpMailer::buildMessage('g@example.com', '', 'a@example.com', "Ad\r\nBcc: x\u{2028}y", "Konu\u{2029}Bcc: z", 'b');
+    ok(!preg_match("/[\u{2028}\u{2029}]/u", $msg) && !str_contains($msg, "\nBcc:"), 'başlıkta satır ayırıcı yok');
 });
 
 // ------------------------------------------------------------------ sonuç

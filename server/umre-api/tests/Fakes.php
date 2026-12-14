@@ -74,6 +74,32 @@ class FakeFirestore implements FirestoreClient
         return $out;
     }
 
+    /** @var array<string,int> belge yolu => sürüm (koşullu yazma için) */
+    public array $versions = [];
+    /** @var array<string,bool> bu yollarda koşullu yazma "başkası değiştirdi" diye reddedilir */
+    public array $conflict = [];
+
+    public function queryEquals(string $collection, string $field, string $value, int $limit): array
+    {
+        $out = [];
+        foreach ($this->listAll($collection) as $id => $d) {
+            if (($d[$field] ?? null) === $value && count($out) < $limit) {
+                $out["$collection/$id"] = ['fields' => $d, 'updateTime' => 'v' . ($this->versions["$collection/$id"] ?? 0)];
+            }
+        }
+        return $out;
+    }
+
+    public function patchIfUnchanged(string $path, array $data, string $updateTime): bool
+    {
+        if (!isset($this->docs[$path]) || isset($this->conflict[$path]) || $updateTime !== 'v' . ($this->versions[$path] ?? 0)) {
+            return false;
+        }
+        $this->patch($path, $data);
+        $this->versions[$path] = ($this->versions[$path] ?? 0) + 1;
+        return true;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function auditLogs(): array
     {

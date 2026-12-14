@@ -1,6 +1,6 @@
-# Umre Rehberim – yeni sürüm
+# KASVİA – yeni sürüm
 name: umrerehberim
-description: Umre Rehberim
+description: KASVİA
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -66,6 +66,11 @@ dependencies:
   record: ^7.2.0
   flutter_pcm_sound: ^3.3.3
   in_app_purchase: ^3.3.1
+  hijri: ^3.0.1
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  speech_to_text: ^7.5.0
+  google_mlkit_translation: ^1.0.3
 
 dev_dependencies:
   flutter_test:

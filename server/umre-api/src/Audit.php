@@ -16,6 +16,7 @@ final class Audit
     public const ACTION_USER_CREATE = 'user_create';
     public const ACTION_SECRET_RESET = 'secret_reset';
     public const ACTION_AUTH_MIGRATE = 'auth_migrate';
+    public const ACTION_SITE_PUBLISH = 'site_publish';
 
     public function __construct(private FirestoreClient $db, private Clock $clock)
     {

@@ -44,7 +44,14 @@
 | POST | `/v1/admin/accounts` | Bearer (yetkili), oturum ≤ 12 sa | `{user_type, agency_id}` | `{uid, login_id, secret}` |
 | POST | `/v1/admin/reset-secret` | Bearer (yetkili), oturum ≤ 12 sa | `{uid}` | `{uid, login_id, secret}` |
 | POST | `/v1/admin/migrate` | Bearer (super_admin), oturum ≤ 15 dk | `{dry_run?: bool, limit?: 1-100 (20), after?: uid}` | aşağıda |
+| POST | `/v1/track` | yok (`web_origins` CORS) | `{token}` | Aile Takibi son konum |
+| POST | `/v1/web/lead` | yok (`web_origins` CORS) | `multipart/form-data` (site formu; `belge` dosyası yalnız `rehber`) | `{ok:true}`; `leads` kaydı |
+| POST | `/v1/web/deletion-request` | yok (`web_origins` CORS) | `multipart/form-data` (`tur=silme` ile aynı işleyici) | `{ok:true}` |
+| POST | `/v1/admin/site/publish` | Bearer (super_admin, yonetici; `panel_origins` CORS), kullanıcı başına dk'da 1 | `{not?: string ≤ 200}` | `{ok:true}`; GitHub `repository_dispatch` (`icerik-guncellendi`) |
+| GET | `/v1/admin/lead-file?id=` | Bearer (super_admin, yonetici, destek; `panel_origins` CORS) | – | dosya (`Content-Disposition: attachment`) |
 
+- Web uçları (`/v1/web/*`): `hp` dolu ya da `sure` < 3000 ms ise `200 {ok:true}` ama kayıt yok; `kvkk` zorunlu (400);
+  IP başına 10 dk'da 5 başvuru (429); dosya içerik imzasıyla doğrulanır (pdf/jpg/png, ≤ 10 MB). Ayrıntı: umrerehberim-web `docs/YONETIM_SOZLESME.md`.
 - **Bearer**: Firebase ID token; servis Google'ın securetoken sertifikalarıyla doğrular (aud = proje id,
   iss = `https://securetoken.google.com/<proje>`, exp, iat, `sub` biçimi `[A-Za-z0-9_-]{1,128}`). Google'a
   ulaşılamazsa önbellekteki sertifikalar en fazla 24 saat kullanılır. Çağıranın rolü `users/{uid}.user_type`.

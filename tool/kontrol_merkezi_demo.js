@@ -86,8 +86,8 @@ const randId = () => Math.random().toString(36).slice(2, 12) + Date.now().toStri
   const thread = `agency_messages/demo_msg_1`;
   if (!(await exists(sa.tok, thread))) {
     await commit(sa.tok, [write(thread, {
-      agency_id: AGENCY_ID, from_side: "hq", from_uid: sa.uid, from_name: "Umre Rehberim Merkez", title: "Hoş geldiniz",
-      body: "Hekzapot Turizm, Umre Rehberim platformuna hoş geldiniz. Panel ve esnaf ağıyla ilgili sorularınızı buradan iletebilirsiniz.",
+      agency_id: AGENCY_ID, from_side: "hq", from_uid: sa.uid, from_name: "KASVİA Merkez", title: "Hoş geldiniz",
+      body: "Hekzapot Turizm, KASVİA platformuna hoş geldiniz. Panel ve esnaf ağıyla ilgili sorularınızı buradan iletebilirsiniz.",
       created_at: SERVER_TS, read_by_hq: true, read_by_agency: true, broadcast_id: "",
     })]);
     await commit(ahmet.tok, [write(`agency_messages/demo_msg_2`, {

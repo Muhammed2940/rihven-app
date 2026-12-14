@@ -64,6 +64,22 @@ final class Config
             // Aile Takibi (POST /v1/track). Tarayıcıdan çağrıya izin verilen web kökenleri
             // (ör. ['https://umrerehberim.app']); boşsa tarayıcı isteği reddedilir.
             'web_origins' => [],
+            // Yönetim paneli kökenleri (CORS: /v1/admin/site/publish, /v1/admin/lead-file). Tam eşleşme.
+            'panel_origins' => [],
+            // Site formları (/v1/web/lead): IP (/64) başına pencere içinde en fazla bu kadar başvuru.
+            'lead_limit' => 5,
+            'lead_window' => 600,
+            // Yeni başvuru bildirimi alacak e-posta (metin ya da liste); boş: bildirim yok.
+            'bildirim_eposta' => '',
+            // Rehber başvurusu belgelerinin klasörü (belge kökü DIŞINDA); null: <gizli klasör>/uploads.
+            'uploads_dir' => null,
+            // SMTP (bin/mail_gonder.php): host, port, secure (tls|ssl), user, pass, from, from_name.
+            'smtp' => null,
+            // Siteyi yeniden derletme (POST /v1/admin/site/publish): ['token' => ..., 'repo' => 'sahip/depo'].
+            'github_dispatch' => null,
+            // Kullanıcı başına yayın isteği (varsayılan dakikada 1).
+            'publish_limit' => 1,
+            'publish_window' => 60,
             // Realtime DB adresi; null: https://<project_id>-default-rtdb.firebaseio.com
             'rtdb_base' => null,
             // IP (/64) başına dakikada en fazla bu kadar sorgu.

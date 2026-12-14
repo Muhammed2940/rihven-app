@@ -32,7 +32,8 @@ final class Api
         private Clock $clock,
         ?callable $idGen = null,
         private ?FileCache $cache = null,
-        private ?RealtimeClient $rtdb = null
+        private ?RealtimeClient $rtdb = null,
+        private ?HttpTransport $http = null
     ) {
         if (!Secrets::validPepper($cfg['pepper'] ?? null)) {
             throw new \RuntimeException('config.php: pepper eksik ya da 32 bayttan kısa.');
@@ -43,6 +44,9 @@ final class Api
         $this->lockout = new Lockout($db, $clock, $this->pepper, (int)$cfg['max_failed'], (int)$cfg['lock_seconds']);
         $this->audit = new Audit($db, $clock);
     }
+
+    public const ROLES_PUBLISH = ['super_admin', 'yonetici'];
+    public const ROLES_LEADS = ['super_admin', 'yonetici', 'destek'];
 
     public function handle(Request $req): Response
     {
@@ -59,7 +63,7 @@ final class Api
             $r = new Response(500, ['error' => 'server_error', 'message' => 'Beklenmeyen bir sunucu hatası oluştu.']);
         }
         if ($req->secure) {
-            $r = new Response($r->status, $r->body, $r->headers + ['Strict-Transport-Security' => 'max-age=31536000']);
+            $r = new Response($r->status, $r->body, $r->headers + ['Strict-Transport-Security' => 'max-age=31536000'], $r->raw);
         }
         return $r;
     }
@@ -68,15 +72,16 @@ final class Api
     {
         $path = '/' . trim($req->path, '/');
         // Tarayıcıdan gelen (Origin taşıyan) istekler kabul edilmez: istemci yalnız mobil uygulama.
-        // Tek istisna: Aile Takibi sayfası (/v1/track) için yapılandırmadaki web_origins.
-        if ($req->hasHeader('origin') && !($path === '/v1/track' && $this->originAllowed($req->header('origin')))) {
+        // İstisnalar (corsSpec): Aile Takibi ve site formları (web_origins), panel uçları (panel_origins).
+        $cors = self::corsSpec($path);
+        if ($req->hasHeader('origin') && !($cors !== null && $this->originAllowed($req->header('origin'), $cors['origins']))) {
             throw new ApiException(403, 'forbidden_origin', 'Bu servis tarayıcıdan kullanılamaz.');
         }
         if (!$req->secure && !($path === '/v1/health' && $req->method === 'GET')) {
             throw new ApiException(403, 'https_required', 'Yalnız HTTPS ile bağlanılabilir.');
         }
         // CORS ön isteği (başlıklar handle() içinde eklenir).
-        if ($path === '/v1/track' && $req->method === 'OPTIONS') {
+        if ($cors !== null && $req->method === 'OPTIONS') {
             return new Response(204, []);
         }
         $routes = [
@@ -87,6 +92,10 @@ final class Api
             '/v1/admin/reset-secret' => ['POST', 'resetSecret'],
             '/v1/admin/migrate' => ['POST', 'migrate'],
             '/v1/track' => ['POST', 'track'],
+            '/v1/web/lead' => ['POST', 'webLead'],
+            '/v1/web/deletion-request' => ['POST', 'webDeletion'],
+            '/v1/admin/site/publish' => ['POST', 'sitePublish'],
+            '/v1/admin/lead-file' => ['GET', 'leadFile'],
         ];
         if (!isset($routes[$path])) {
             throw new ApiException(404, 'not_found', 'Böyle bir adres yok.');
@@ -100,35 +109,58 @@ final class Api
         }
         if ($method === 'POST') {
             $ct = strtolower(trim(explode(';', $req->header('content-type'))[0]));
-            if ($ct !== 'application/json') {
-                throw new ApiException(415, 'unsupported_media_type', 'İstek gövdesi application/json olmalı.');
+            $form = in_array($path, ['/v1/web/lead', '/v1/web/deletion-request'], true);
+            if ($form ? !in_array($ct, ['multipart/form-data', 'application/x-www-form-urlencoded'], true) : $ct !== 'application/json') {
+                throw new ApiException(415, 'unsupported_media_type', $form ? 'İstek gövdesi form verisi (multipart/form-data) olmalı.' : 'İstek gövdesi application/json olmalı.');
             }
         }
         return $this->$fn($req);
     }
 
-    // ---------------------------------------------------------------- CORS (yalnız /v1/track)
+    // ---------------------------------------------------------------- CORS (yalnız seçili uçlar)
 
-    private function originAllowed(string $origin): bool
+    /**
+     * Tarayıcıdan çağrılabilen uçlar: izinli kökenlerin config anahtarı, yöntemler, istek başlıkları.
+     * Diğer tüm uçlar Origin taşıyan isteği reddeder.
+     * @return array{origins:string,methods:string,headers:string,expose:string}|null
+     */
+    private static function corsSpec(string $path): ?array
     {
-        $list = array_filter((array)($this->cfg['web_origins'] ?? []), 'is_string');
+        return match ($path) {
+            '/v1/track', '/v1/web/lead', '/v1/web/deletion-request'
+                => ['origins' => 'web_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type', 'expose' => ''],
+            '/v1/admin/site/publish'
+                => ['origins' => 'panel_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type, Authorization', 'expose' => ''],
+            '/v1/admin/lead-file'
+                => ['origins' => 'panel_origins', 'methods' => 'GET, OPTIONS', 'headers' => 'Authorization', 'expose' => 'Content-Disposition'],
+            default => null,
+        };
+    }
+
+    private function originAllowed(string $origin, string $key = 'web_origins'): bool
+    {
+        $list = array_filter((array)($this->cfg[$key] ?? []), 'is_string');
         return $origin !== '' && in_array($origin, $list, true);
     }
 
-    /** İzinli web kökeninden gelen /v1/track isteğinin yanıtına (hata dahil) CORS başlıkları ekler. */
+    /** İzinli kökenden gelen isteğin yanıtına (hata dahil) CORS başlıkları ekler. */
     private function withCors(Request $req, Response $r): Response
     {
-        if ('/' . trim($req->path, '/') !== '/v1/track' || !$this->originAllowed($req->header('origin'))) {
+        $spec = self::corsSpec('/' . trim($req->path, '/'));
+        if ($spec === null || !$this->originAllowed($req->header('origin'), $spec['origins'])) {
             return $r;
         }
         $h = [
             'Access-Control-Allow-Origin' => $req->header('origin'),
             'Vary' => 'Origin',
-            'Access-Control-Allow-Methods' => 'POST, OPTIONS',
-            'Access-Control-Allow-Headers' => 'Content-Type',
+            'Access-Control-Allow-Methods' => $spec['methods'],
+            'Access-Control-Allow-Headers' => $spec['headers'],
             'Access-Control-Max-Age' => '86400',
         ];
-        return new Response($r->status, $r->body, $r->headers + $h);
+        if ($spec['expose'] !== '') {
+            $h['Access-Control-Expose-Headers'] = $spec['expose'];
+        }
+        return new Response($r->status, $r->body, $r->headers + $h, $r->raw);
     }
 
     // ---------------------------------------------------------------- yardımcılar
@@ -287,6 +319,112 @@ final class Api
         $svc = new Tracking($this->db, $this->rtdb, $this->cache, $this->clock, $this->pepper,
             (int)$this->cfg['track_cache_ttl'], (int)$this->cfg['track_view_interval']);
         return $this->ok($svc->lookup($token, $req->ip, $req->header('user-agent')));
+    }
+
+    // ---------------------------------------------------------------- site formları ve panel uçları
+
+    private function webLead(Request $req): Response
+    {
+        return $this->lead($req, null);
+    }
+
+    private function webDeletion(Request $req): Response
+    {
+        return $this->lead($req, 'silme');
+    }
+
+    private function lead(Request $req, ?string $forceTur): Response
+    {
+        // Bal tuzağı / çok hızlı doldurma: bota ipucu vermeden "başarılı", kayıt yok, hız sınırı sayılmaz.
+        if (LeadService::isBot($req->post)) {
+            return $this->ok(['ok' => true]);
+        }
+        $this->throttle('lead:' . Request::ipKey($req->ip), (int)$this->cfg['lead_limit'], (int)$this->cfg['lead_window']);
+        $notify = $this->cfg['bildirim_eposta'] ?? '';
+        $notify = array_values(array_filter(array_map('trim', is_array($notify) ? array_filter($notify, 'is_string') : [(string)$notify]),
+            static fn(string $a) => $a !== '' && filter_var($a, FILTER_VALIDATE_EMAIL) !== false));
+        $uploads = $this->cfg['uploads_dir'] ?? null;
+        $svc = new LeadService($this->db, $this->clock, is_string($uploads) ? $uploads : null, $notify);
+        $svc->submit($forceTur, $req->post, $req->files);
+        return $this->ok(['ok' => true]);
+    }
+
+    /** @param array{uid:string,name:string,role:string,agency:string,root:bool} $c */
+    private function requireRole(array $c, array $roles): void
+    {
+        if (!in_array($c['role'], $roles, true)) {
+            throw $this->forbidden();
+        }
+    }
+
+    private function sitePublish(Request $req): Response
+    {
+        $c = $this->caller($req);
+        $this->requireRole($c, self::ROLES_PUBLISH);
+        $b = $this->json($req);
+        $note = $b['not'] ?? '';
+        if (!is_string($note) || mb_strlen($note) > 200) {
+            throw new ApiException(400, 'invalid_request', 'Not en çok 200 karakter olmalı.');
+        }
+        $gh = $this->cfg['github_dispatch'] ?? null;
+        $token = is_array($gh) ? (string)($gh['token'] ?? '') : '';
+        $repo = is_array($gh) ? (string)($gh['repo'] ?? '') : '';
+        if ($token === '' || preg_match('/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/D', $repo) !== 1 || $this->http === null) {
+            throw new ApiException(503, 'not_configured', 'Yayın bağlantısı yapılandırılmamış.');
+        }
+        $this->throttle('act:publish:' . $c['uid'], (int)$this->cfg['publish_limit'], (int)$this->cfg['publish_window']);
+        $auditId = $this->audit->start($c, Audit::ACTION_SITE_PUBLISH, 'site', $repo, '', ['via' => 'auth_api', 'not' => $note]);
+        try {
+            $r = $this->http->request('POST', 'https://api.github.com/repos/' . $repo . '/dispatches', [
+                'Authorization: Bearer ' . $token,
+                'Accept: application/vnd.github+json',
+                'X-GitHub-Api-Version: 2022-11-28',
+                'User-Agent: umre-api',
+                'Content-Type: application/json',
+            ], json_encode(['event_type' => 'icerik-guncellendi']));
+        } catch (\Throwable $e) {
+            $this->audit->finish($auditId, ['status' => 'failed']);
+            error_log('GitHub dispatch ağ hatası');
+            throw new ApiException(502, 'dispatch_failed', 'Yayın isteği iletilemedi. Lütfen biraz sonra tekrar deneyin.');
+        }
+        if ($r['status'] !== 204) {
+            $this->audit->finish($auditId, ['status' => 'failed', 'details' => ['http' => $r['status']]]);
+            error_log('GitHub dispatch reddedildi: HTTP ' . $r['status']);
+            throw new ApiException(502, 'dispatch_failed', 'Yayın isteği kabul edilmedi. Yapılandırmayı kontrol edin.');
+        }
+        $this->audit->finish($auditId, ['status' => 'ok']);
+        return $this->ok(['ok' => true]);
+    }
+
+    private function leadFile(Request $req): Response
+    {
+        $c = $this->caller($req);
+        $this->requireRole($c, self::ROLES_LEADS);
+        $id = $req->query['id'] ?? '';
+        if (!is_string($id) || !self::isId($id)) {
+            throw new ApiException(400, 'invalid_request', 'Geçerli bir başvuru kimliği gerekli.');
+        }
+        $lead = $this->db->get('leads/' . $id);
+        $belge = is_array($lead) && is_array($lead['belge'] ?? null) ? $lead['belge'] : null;
+        $key = is_array($belge) ? (string)($belge['anahtar'] ?? '') : '';
+        // Yol geçişine karşı: yalnız bu sınıfın ürettiği biçimdeki anahtar kabul edilir.
+        if ($belge === null || preg_match('/^[a-f0-9]{32}\.(pdf|jpg|png)$/D', $key, $m) !== 1) {
+            throw new ApiException(404, 'not_found', 'Belge bulunamadı.');
+        }
+        $dir = $this->cfg['uploads_dir'] ?? null;
+        $file = is_string($dir) && $dir !== '' ? rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $key : '';
+        $bytes = $file !== '' && is_file($file) ? file_get_contents($file) : false;
+        if ($bytes === false) {
+            throw new ApiException(404, 'not_found', 'Belge bulunamadı.');
+        }
+        $mime = ['pdf' => 'application/pdf', 'jpg' => 'image/jpeg', 'png' => 'image/png'][$m[1]];
+        $name = LeadService::safeName((string)($belge['ad'] ?? ''), $m[1]);
+        $ascii = preg_replace('/[^A-Za-z0-9._-]+/', '_', $name) ?? 'belge';
+        return new Response(200, [], [
+            'Content-Type' => $mime,
+            'Content-Disposition' => 'attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name),
+            'Content-Length' => (string)strlen($bytes),
+        ], $bytes);
     }
 
     private function health(Request $req): Response

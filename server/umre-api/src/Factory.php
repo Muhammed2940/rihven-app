@@ -97,7 +97,10 @@ final class Factory
     public static function build(array $cfg, string $privateDir, string $remoteAddr): Api
     {
         $p = self::parts($cfg, $privateDir, $remoteAddr);
-        return new Api($cfg, $p['db'], $p['idp'], $p['verifier'], $p['minter'], $p['limiter'], $p['clock'], null, $p['cache'], $p['rtdb']);
+        if (!is_string($cfg['uploads_dir'] ?? null) || $cfg['uploads_dir'] === '') {
+            $cfg['uploads_dir'] = $privateDir . '/uploads';
+        }
+        return new Api($cfg, $p['db'], $p['idp'], $p['verifier'], $p['minter'], $p['limiter'], $p['clock'], null, $p['cache'], $p['rtdb'], $p['http']);
     }
 
     /**

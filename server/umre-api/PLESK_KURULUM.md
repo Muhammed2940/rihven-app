@@ -238,6 +238,30 @@ Bu, yalnız `/v1/track` için tarayıcı (CORS) isteğine izin verir; diğer uç
 eski hız sınırı dosyalarını siler). Token hiçbir yerde saklanmaz, yalnız sha256 özeti belge adıdır.
 Servis hesabı Firestore'a `tracking_links/{hash}/views` yazar (kurallar atlanır).
 
+## Web formları ve yönetim paneli
+
+Uç noktalar: `POST /v1/web/lead`, `POST /v1/web/deletion-request` (site formları), `POST /v1/admin/site/publish`,
+`GET /v1/admin/lead-file` (panel). Sözleşme: umrerehberim-web `docs/YONETIM_SOZLESME.md`. `config.php` anahtarları
+`private/config.example.php` içinde:
+
+- **Kökenler:** site için `web_origins`, panel için `panel_origins` (tam eşleşme, sonda `/` yok).
+- **Yüklemeler (`uploads_dir`):** rehber başvurusu belgeleri rastgele adla buraya yazılır. Klasör belge kökünün
+  (`public`) ve siteyi sunan klasörlerin DIŞINDA olsun (ör. `/var/www/vhosts/<alanadi>/umre-uploads`), izin 700.
+  Belirtmezseniz `<gizli klasör>/uploads` kullanılır. Dosyayı yalnız `GET /v1/admin/lead-file` (yetkili personel) verir.
+  PHP ayarlarında `upload_max_filesize` ve `post_max_size` en az 11M olsun (Plesk > PHP Ayarları); aksi hâlde büyük
+  dosya `413 file_too_large` alır.
+- **SMTP ve e-posta kuyruğu:** `smtp` bölümünü doldurun (`secure`: `tls` = 587/STARTTLS, `ssl` = 465).
+  Plesk > Zamanlanmış Görevler > "PHP betiği çalıştır": `<uygulama>/bin/mail_gonder.php`, her dakika (`* * * * *`).
+  Betik `email_outbox`'ta `durum='bekliyor'` olan en çok 20 kaydı gönderir; üst üste binen çalışmalar kilitle atlanır.
+  Çıktı "Gönderilen/hata/atlanan" sayılarını yazar; SMTP hatası kaydın `hata` alanında görünür. `bildirim_eposta`
+  doluysa her yeni başvuru için kuyruğa bildirim eklenir.
+- **GitHub dispatch belirteci:** GitHub > Settings > Developer settings > Fine-grained personal access tokens;
+  Resource owner: depo sahibi, Repository access: **yalnız web deposu**. `repository_dispatch` için GitHub
+  "Contents: Read and write" ister (bu izin deponun içeriğine yazmayı da kapsar); başka hiçbir izin vermeyin,
+  kısa bir son kullanma tarihi koyun ve düzenli yenileyin. Belirteç yalnız sunucudaki `config.php`'ye
+  (`github_dispatch.token`) yazılır; depoya, siteye ve sohbete girmez. Web deposunda `repository_dispatch`
+  (`icerik-guncellendi`) ile tetiklenen bir iş akışı bulunmalıdır.
+
 ## Güvenlik özeti
 
 - PIN/şifre yalnız `bcrypt(HMAC(biber, gizli))` özeti olarak saklanır; biber yalnız `config.php`'de.

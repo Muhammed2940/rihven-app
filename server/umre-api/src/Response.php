@@ -12,7 +12,9 @@ final class Response
     public function __construct(
         public readonly int $status,
         public readonly array $body,
-        public readonly array $headers = []
+        public readonly array $headers = [],
+        /** Doluysa JSON yerine bu ham gövde (ör. dosya indirme) gönderilir; Content-Type başlıkla verilir. */
+        public readonly ?string $raw = null
     ) {
     }
 
@@ -30,6 +32,10 @@ final class Response
         header('X-Content-Type-Options: nosniff');
         foreach ($this->headers as $k => $v) {
             header($k . ': ' . $v);
+        }
+        if ($this->raw !== null) {
+            echo $this->raw;
+            return;
         }
         echo json_encode($this->body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }

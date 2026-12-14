@@ -1,0 +1,23 @@
+# Uygulama main'e yüklenince web deposundaki "Site yayini" akışını tetikler
+# (paketler, fiyatlar, gezilecek yerler sitede kendiliğinden güncellenir).
+# Gizli anahtar: SITE_TOKEN (Settings → Secrets), web deposunda Actions tetikleme yetkili.
+name: Siteyi guncelle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+  workflow_dispatch:
+
+jobs:
+  tetikle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Web deposuna sinyal gönder
+        env:
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          gh api repos/Muhammed2940/umrerehberim-web/dispatches \
+            -f event_type=uygulama-guncellendi \
+            -F "client_payload[sha]=${GITHUB_SHA}"

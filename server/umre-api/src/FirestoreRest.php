@@ -159,4 +159,57 @@ final class FirestoreRest implements FirestoreClient
         } while ($token !== '');
         return $out;
     }
+
+    public function queryEquals(string $collection, string $field, string $value, int $limit): array
+    {
+        $parent = '';
+        $id = $collection;
+        if (str_contains($collection, '/')) {
+            $parent = '/' . dirname($collection);
+            $id = basename($collection);
+        }
+        $url = rtrim($this->base, '/') . '/' . $this->root() . $parent . ':runQuery';
+        [$st, $j] = $this->call('POST', $url, ['structuredQuery' => [
+            'from' => [['collectionId' => $id]],
+            'where' => ['fieldFilter' => [
+                'field' => ['fieldPath' => $field],
+                'op' => 'EQUAL',
+                'value' => ['stringValue' => $value],
+            ]],
+            'limit' => $limit,
+        ]]);
+        if ($st !== 200) {
+            $this->fail($st, $j, 'sorgu');
+        }
+        $out = [];
+        foreach ($j as $row) {
+            $d = is_array($row) ? ($row['document'] ?? null) : null;
+            if (!is_array($d) || !isset($d['name'])) {
+                continue;
+            }
+            $path = (string)substr((string)$d['name'], strlen($this->root()) + 1);
+            $out[$path] = ['fields' => FirestoreValue::decodeFields($d['fields'] ?? []), 'updateTime' => (string)($d['updateTime'] ?? '')];
+        }
+        return $out;
+    }
+
+    public function patchIfUnchanged(string $path, array $data, string $updateTime): bool
+    {
+        if ($data === [] || $updateTime === '') {
+            return false;
+        }
+        [$st, $j] = $this->call('POST', $this->commitUrl(), ['writes' => [[
+            'update' => ['name' => $this->name($path), 'fields' => FirestoreValue::encodeFields($data)],
+            'updateMask' => ['fieldPaths' => array_map('strval', array_keys($data))],
+            'currentDocument' => ['updateTime' => $updateTime],
+        ]]]);
+        if ($st === 200) {
+            return true;
+        }
+        $status = (string)($j['error']['status'] ?? '');
+        if ($st === 409 || $st === 404 || $status === 'FAILED_PRECONDITION' || $status === 'ABORTED' || $status === 'NOT_FOUND') {
+            return false;
+        }
+        $this->fail($st, $j, 'koşullu yazma');
+    }
 }

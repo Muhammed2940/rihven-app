@@ -61,6 +61,27 @@ return [
     // IP (/64) başına dakikada en fazla bu kadar sorgu (varsayılan 30).
     // 'track_limit' => 30, 'track_window' => 60,
 
+    // ---- Web sitesi formları ve yönetim paneli (PLESK_KURULUM.md "Web formları ve yönetim paneli") ----
+    // Yönetim panelinin kökeni (CORS: /v1/admin/site/publish, /v1/admin/lead-file). Tam eşleşme.
+    // Site formları (/v1/web/lead, /v1/web/deletion-request) için yukarıdaki 'web_origins' kullanılır.
+    'panel_origins' => [
+        // 'https://www.ALAN',
+    ],
+    // Yeni başvuru bildirimi gidecek adres (metin ya da liste). Boş: bildirim yok.
+    'bildirim_eposta' => '',
+    // Rehber başvurusu belgelerinin klasörü. Belge kökünün DIŞINDA olmalı. null: <gizli klasör>/uploads.
+    // 'uploads_dir' => '/var/www/vhosts/<alanadi>/umre-uploads',
+    // Başvuru hız sınırı: IP (/64) başına pencere (sn) içinde en fazla bu kadar başvuru.
+    // 'lead_limit' => 5, 'lead_window' => 600,
+    // SMTP (bin/mail_gonder.php). secure: 'tls' (STARTTLS, 587) ya da 'ssl' (465). Gerçek değerleri yalnız sunucuya yazın.
+    'smtp' => null,
+    // 'smtp' => ['host' => 'smtp.ORNEK.com', 'port' => 587, 'secure' => 'tls', 'user' => '...', 'pass' => '...',
+    //            'from' => 'bilgi@ALAN', 'from_name' => 'Umre Rehberim'],
+    // Siteyi yeniden derletme (GitHub repository_dispatch). Yalnız web deposu için ince taneli PAT.
+    'github_dispatch' => null,
+    // 'github_dispatch' => ['token' => '<SUNUCUDA DOLDURUN>', 'repo' => 'sahip/web-deposu'],
+    // 'publish_limit' => 1, 'publish_window' => 60,   // kullanıcı başına dakikada 1
+
     // Taşıma uç noktası (bir kez kullanılır). Taşıma bitince kendiliğinden kapanır.
     'migrate_enabled' => true,
 
