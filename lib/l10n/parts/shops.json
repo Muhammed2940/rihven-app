@@ -20,7 +20,7 @@
     "ar": "خريطة"
   },
   "shopsInfoBanner": {
-    "tr": "Bu dükkanlarda Surre misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
+    "tr": "Bu dükkanlarda Rıhven misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
     "en": "Show the QR code at these shops to prove you are a My Umrah Guide guest and get a discount.",
     "ar": "أظهر رمز QR في هذه المتاجر لتثبت أنك ضيف في دليل العمرة واحصل على خصم."
   },
@@ -205,7 +205,7 @@
     "ar": "تعذّر فتح الرابط."
   },
   "shopsCodeGuestTitle": {
-    "tr": "Surre Misafiri",
+    "tr": "Rıhven Misafiri",
     "en": "My Umrah Guide Guest",
     "ar": "ضيف دليل العمرة"
   },

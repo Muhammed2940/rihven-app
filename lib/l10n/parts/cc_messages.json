@@ -4,7 +4,7 @@
   "ccMsgMenu": { "tr": "Merkez Mesajları", "en": "HQ Messages", "ar": "رسائل المركز" },
   "ccMsgMenuSub": { "tr": "Merkezle yazışın", "en": "Chat with headquarters", "ar": "تواصل مع المركز" },
   "ccMsgHq": { "tr": "Merkez", "en": "Headquarters", "ar": "المركز" },
-  "ccMsgHqSub": { "tr": "Surre Merkez Ofis", "en": "Surre Head Office", "ar": "المكتب الرئيسي لـ Surre" },
+  "ccMsgHqSub": { "tr": "Rıhven Merkez Ofis", "en": "Rıhven Head Office", "ar": "المكتب الرئيسي لـ Rıhven" },
   "ccMsgSearch": { "tr": "Acente ara…", "en": "Search agencies…", "ar": "ابحث عن وكالة…" },
   "ccMsgAgencies": { "tr": "Acenteler", "en": "Agencies", "ar": "الوكالات" },
   "ccMsgNoAgencies": { "tr": "Acente bulunamadı.", "en": "No agencies found.", "ar": "لم يتم العثور على وكالات." },
@@ -60,11 +60,11 @@
   "ccMsgCancel": { "tr": "Vazgeç", "en": "Cancel", "ar": "إلغاء" },
   "ccMsgPreview": { "tr": "Önizleme", "en": "Preview", "ar": "معاينة" },
   "ccMsgTplWelcome": { "tr": "Hoş geldiniz", "en": "Welcome", "ar": "أهلاً بكم" },
-  "ccMsgTplWelcomeTitle": { "tr": "Surre'ye hoş geldiniz", "en": "Welcome to Surre", "ar": "مرحبًا بكم في Surre" },
+  "ccMsgTplWelcomeTitle": { "tr": "Rıhven'e hoş geldiniz", "en": "Welcome to Rıhven", "ar": "مرحبًا بكم في Rıhven" },
   "ccMsgTplWelcomeBody": {
-    "tr": "Değerli iş ortağımız, Surre ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
-    "en": "Dear partner, welcome to the Surre family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.",
-    "ar": "شريكنا العزيز، أهلاً بكم في عائلة Surre. يمكنكم إدارة الضيوف والرحلات والفنادق من لوحتكم. لا تترددوا في مراسلتنا هنا لأي استفسار."
+    "tr": "Değerli iş ortağımız, Rıhven ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
+    "en": "Dear partner, welcome to the Rıhven family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.",
+    "ar": "شريكنا العزيز، أهلاً بكم في عائلة Rıhven. يمكنكم إدارة الضيوف والرحلات والفنادق من لوحتكم. لا تترددوا في مراسلتنا هنا لأي استفسار."
   },
   "ccMsgTplPayment": { "tr": "Ödeme hatırlatma", "en": "Payment reminder", "ar": "تذكير بالدفع" },
   "ccMsgTplPaymentTitle": { "tr": "Ödeme hatırlatması", "en": "Payment reminder", "ar": "تذكير بالدفع" },

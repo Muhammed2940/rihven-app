@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Uygulama renkleri: zümrüt paleti + Surre logo renkleri.
+/// Uygulama renkleri: zümrüt paleti + Rıhven logo renkleri.
 /// Zümrüt: #051F20 · #0B2B26 · #163832 · #235347 · #8EB69B · #DAF1DE
 /// Logo:   altın #C6993B · bordo #6E1823 · antrasit #181A18 · krem #F6F5F0
 class AppColors {
@@ -12,7 +12,7 @@ class AppColors {
   static const sage = Color(0xFF8EB69B);
   static const mint = Color(0xFFDAF1DE);
 
-  // Surre logo renkleri (zümrüt ana renk olarak kalır; bunlar eşlik eder)
+  // Rıhven logo renkleri (zümrüt ana renk olarak kalır; bunlar eşlik eder)
   static const gold = Color(0xFFC6993B); // altın / hardal: vurgu, rozet, çizgi
   static const bordo = Color(0xFF6E1823); // koyu kızıl: seyrek ikinci vurgu
   static const antrasit = Color(0xFF181A18); // koyu kütle, çok koyu yazı

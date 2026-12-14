@@ -4,7 +4,7 @@ Hiçbir dosyayı değiştirmedim. İnceleme koddan yapıldı; cihazda veya taray
 
 ## Yüksek öncelik
 
-1. **`site/public/img/logo.webp`, `logo-koyu.webp`, `public/logo.png`, `og.png`**: Site hâlâ eski logoyu (uçak ve Kâbe) kullanıyor, uygulama ise yeni Surre logosuna geçmiş. → Dört görseli yeni logodan üret. `site/src/components/Logo.astro:2` yorumunu ve `:12` en-boy oranını güncelle. Uygulamadaki logo değişikliği henüz commit edilmemiş.
+1. **`site/public/img/logo.webp`, `logo-koyu.webp`, `public/logo.png`, `og.png`**: Site hâlâ eski logoyu (uçak ve Kâbe) kullanıyor, uygulama ise yeni Rıhven logosuna geçmiş. → Dört görseli yeni logodan üret. `site/src/components/Logo.astro:2` yorumunu ve `:12` en-boy oranını güncelle. Uygulamadaki logo değişikliği henüz commit edilmemiş.
 2. **`lib/features/dualar/widgets/dua_sayfasi.dart:109,475,485`**: Şavt sayacı onaysız sıfırlanıyor. "+1" düğmesine uzun basmak da sıfırlıyor; yaşlı bir kullanıcı tavafın ortasında sayıyı kaybedebilir. → Uzun basmayı kaldır, sıfırlamaya onay ekle (`zikirmatik.dart:116`'daki gibi).
 3. **`lib/features/main/screens/main_screen.dart:67-79`**: Alt menüde yalnız seçili sekmenin adı görünüyor, diğer dördü sadece ikon. → Etiketleri hep gösteren `NavigationBar` kullan.
 4. **`lib/features/home/screens/home_screen.dart:252,286`**: Kaydırıcılar sabit yükseklikte (232 ve 218). Büyük sistem yazısında taşma riski yüksek (doğrulanmalı). → Yüksekliği `textScaler` ile büyüt.

@@ -353,7 +353,7 @@
     "ar": "تعذر الحفظ. يرجى المحاولة مرة أخرى."
   },
   "esnafErrNotOurs": {
-    "tr": "Bu bir Surre kodu değil",
+    "tr": "Bu bir Rıhven kodu değil",
     "en": "This is not a My Umrah Guide code",
     "ar": "هذا ليس رمزًا من دليل العمرة"
   },
@@ -551,7 +551,7 @@
     "ar": "العمليات الملغاة"
   },
   "esnafReportFooter": {
-    "tr": "Surre – Esnaf Paneli",
+    "tr": "Rıhven – Esnaf Paneli",
     "en": "My Umrah Guide – Merchant Panel",
     "ar": "دليل العمرة – لوحة التاجر"
   },

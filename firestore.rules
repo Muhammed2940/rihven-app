@@ -1545,7 +1545,7 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
-    // Surre web muhasebesi. Tutarlar TL kuruş, erişim yalnız etkin muhasebe ve süper admin.
+    // Rıhven web muhasebesi. Tutarlar TL kuruş, erişim yalnız etkin muhasebe ve süper admin.
     function webMuhasebe() {
       return (isSuper() || isFinance()) && (isRoot() || me().get('disabled', false) != true);
     }
@@ -1555,8 +1555,8 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/agencies/$(id));
     }
 
-    // Acentenin Surre'ye ücreti: paket (aylik | yillik | yok) + kişi başı. Acente yetkilisi yalnız kendi belgesini okur
-    // (acente paneli > Surre ödemeleri). Web: site/src/lib/acente-ucret.ts.
+    // Acentenin Rıhven'e ücreti: paket (aylik | yillik | yok) + kişi başı. Acente yetkilisi yalnız kendi belgesini okur
+    // (acente paneli > Rıhven ödemeleri). Web: site/src/lib/acente-ucret.ts.
     match /acente_ucretleri/{id} {
       function ucretBelgesi(d) {
         return d.keys().hasOnly(['donem', 'tutar', 'kisi_basi', 'baslangic', 'not', 'duzenleyen_uid', 'zaman'])

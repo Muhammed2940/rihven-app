@@ -24,7 +24,7 @@ class HaremeynService {
   static const _cacheKey = 'cached_haremeyn_program_v2'; // v2: hutbe tam metni (bloklar)
   static const _tazelik = Duration(hours: 3);
   static const _timeout = Duration(seconds: 15);
-  static const _headers = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (Android) SURRE'};
+  static const _headers = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (Android) RIHVEN'};
 
   /// Kaynak sayfa (kullanıcıya "kaynak" olarak gösterilir).
   static const kaynakUrl =

@@ -62,11 +62,11 @@ const kYakindaOzellikler = <YakindaOzellik>[
       ar: 'نقاط مع كل شراء ومزايا في كل عمرة',
     ),
     aciklama: L10nText(
-      tr: 'Anlaşmalı dükkanlarda kazandığınız puanlar dijital Surre kartında toplanacak. '
+      tr: 'Anlaşmalı dükkanlarda kazandığınız puanlar dijital Rıhven kartında toplanacak. '
           'Puanlarınızı sonraki umrenizde, ailenizin alışverişlerinde ve partner hizmetlerde kullanabileceksiniz.',
-      en: 'The points you earn at partner shops will be collected on a digital Surre card. '
+      en: 'The points you earn at partner shops will be collected on a digital Rıhven card. '
           'You will be able to use them on your next Umrah, for family purchases and with partner services.',
-      ar: 'ستُجمع النقاط التي تكسبها في المتاجر المتعاقدة على بطاقة رقمية من Surre، '
+      ar: 'ستُجمع النقاط التي تكسبها في المتاجر المتعاقدة على بطاقة رقمية من Rıhven، '
           'ويمكنك استخدامها في عمرتك القادمة ومشتريات عائلتك ولدى الخدمات الشريكة.',
     ),
     maddeler: [
@@ -78,7 +78,7 @@ const kYakindaOzellikler = <YakindaOzellik>[
   YakindaOzellik(
     icon: Icons.flight_takeoff_rounded,
     renk: AppColors.emerald600,
-    baslik: L10nText(tr: 'Surre Seyahat Acentesi', en: 'Surre Travel Agency', ar: 'وكالة Surre للسفر'),
+    baslik: L10nText(tr: 'Rıhven Seyahat Acentesi', en: 'Rıhven Travel Agency', ar: 'وكالة Rıhven للسفر'),
     kisa: L10nText(
       tr: 'Umrenizi uygulamadan planlayın',
       en: 'Plan your Umrah right from the app',
@@ -178,9 +178,9 @@ class YakindaMetin {
   static const rozet = L10nText(tr: 'ÇOK YAKINDA', en: 'COMING SOON', ar: 'قريبًا');
   static const detay = L10nText(tr: 'Detaylar', en: 'Details', ar: 'التفاصيل');
   static const bilgi = L10nText(
-    tr: 'Bu hizmet çok yakında Surre\'de. Yayına girdiğinde size bildirim göndereceğiz.',
-    en: 'This service is coming soon to Surre. We will send you a notification when it goes live.',
-    ar: 'هذه الخدمة قادمة قريبًا إلى Surre، وسنرسل لك إشعارًا عند إطلاقها.',
+    tr: 'Bu hizmet çok yakında Rıhven\'de. Yayına girdiğinde size bildirim göndereceğiz.',
+    en: 'This service is coming soon to Rıhven. We will send you a notification when it goes live.',
+    ar: 'هذه الخدمة قادمة قريبًا إلى Rıhven، وسنرسل لك إشعارًا عند إطلاقها.',
   );
   static const tamam = L10nText(tr: 'Tamam', en: 'OK', ar: 'حسنًا');
 }

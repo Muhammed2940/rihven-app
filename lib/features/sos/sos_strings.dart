@@ -49,8 +49,8 @@ class SosStrings {
       'Hesabınız bir tur şirketine bağlı değil. Yakınınıza konumunuzu SMS ile gönderin ya da acil hattı arayın.';
   static const noGuidePhone = 'Rehber telefonu bulunamadı.';
   static String smsBody(String name, String? mapsUrl) => mapsUrl == null
-      ? 'ACİL: $name kayboldu, yardım gerekiyor. (Surre SOS)'
-      : 'ACİL: $name kayboldu, yardım gerekiyor. Konumum: $mapsUrl (Surre SOS)';
+      ? 'ACİL: $name kayboldu, yardım gerekiyor. (Rıhven SOS)'
+      : 'ACİL: $name kayboldu, yardım gerekiyor. Konumum: $mapsUrl (Rıhven SOS)';
   static const launchFailed = 'Uygulama açılamadı.';
   static const notLoggedIn = 'SOS için giriş yapmalısınız.';
 

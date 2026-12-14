@@ -1,6 +1,6 @@
 # Güvenlik turu: yapılacaklar (rehber rolünden SONRA)
 
-Kaynak: web oturumu ("Surre logo ve SEO ayarları", C:\dev\umrerehberim-web), 12 Aralık 2026. Sahip sırası: önce rehber, sonra bu liste.
+Kaynak: web oturumu ("Rıhven logo ve SEO ayarları", C:\dev\umrerehberim-web), 12 Aralık 2026. Sahip sırası: önce rehber, sonra bu liste.
 Ayrıntılı bulgular web deposunda: docs/inceleme-2026-12-11/veritabani-hazine.md, backend-usta.md.
 
 1. Acente admini, acentesine katılmış bireysel (Google/Apple) kullanıcının users belgesini düzenleyebiliyor; PHP `/v1/admin/reset-secret` ile hesabı ele geçirebiliyor. Acente yalnız kendi açtığı hesaplarda kimlik/kişisel alan düzenlesin ve reset-secret yapsın; katılmış bireyselde yalnız sefer/otel/oda atama alanları.

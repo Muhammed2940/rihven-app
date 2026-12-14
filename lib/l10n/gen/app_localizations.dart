@@ -1086,7 +1086,7 @@ abstract class AppLocalizations {
   /// Esnafa WhatsApp ile gönderilen giriş mesajı; her dilde Arapça + Türkçe birlikte.
   ///
   /// In tr, this message translates to:
-  /// **'السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق Surre.\n1) ثبّت تطبيق Surre على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için Surre esnaf hesabınız açıldı.\n1) Surre uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN\'inizi kimseyle paylaşmayın.'**
+  /// **'السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق Rıhven.\n1) ثبّت تطبيق Rıhven على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için Rıhven esnaf hesabınız açıldı.\n1) Rıhven uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN\'inizi kimseyle paylaşmayın.'**
   String adminEsnafShareMessage(String shop, String code, String pin);
 
   /// No description provided for @adminEsnafSharePeriod.
@@ -2651,7 +2651,7 @@ abstract class AppLocalizations {
   /// No description provided for @aileShareMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Surre: Konumumu bu bağlantıdan takip edebilirsin: {url}'**
+  /// **'Rıhven: Konumumu bu bağlantıdan takip edebilirsin: {url}'**
   String aileShareMessage(String url);
 
   /// No description provided for @aileShareSwitchSub.
@@ -2717,7 +2717,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Surre'**
+  /// **'Rıhven'**
   String get appTitle;
 
   /// No description provided for @authAccountIsAdmin.
@@ -3233,7 +3233,7 @@ abstract class AppLocalizations {
   /// No description provided for @authApiShareIntro.
   ///
   /// In tr, this message translates to:
-  /// **'Surre giriş bilgileriniz'**
+  /// **'Rıhven giriş bilgileriniz'**
   String get authApiShareIntro;
 
   /// No description provided for @authApiShareWhatsapp.
@@ -3419,7 +3419,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkRightsBody.
   ///
   /// In tr, this message translates to:
-  /// **'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@surre.app adresine iletebilirsiniz.'**
+  /// **'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@rihven.app adresine iletebilirsiniz.'**
   String get authKvkkRightsBody;
 
   /// No description provided for @authKvkkRightsTitle.
@@ -3905,7 +3905,7 @@ abstract class AppLocalizations {
   /// No description provided for @canliOfficialNote.
   ///
   /// In tr, this message translates to:
-  /// **'Surre yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.'**
+  /// **'Rıhven yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.'**
   String get canliOfficialNote;
 
   /// No description provided for @canliPaused.
@@ -5675,7 +5675,7 @@ abstract class AppLocalizations {
   /// No description provided for @ccFinStmtPlatform.
   ///
   /// In tr, this message translates to:
-  /// **'Surre · Anlaşmalı Esnaf Programı'**
+  /// **'Rıhven · Anlaşmalı Esnaf Programı'**
   String get ccFinStmtPlatform;
 
   /// No description provided for @ccFinStmtRate.
@@ -6755,7 +6755,7 @@ abstract class AppLocalizations {
   /// No description provided for @ccMsgHqSub.
   ///
   /// In tr, this message translates to:
-  /// **'Surre Merkez Ofis'**
+  /// **'Rıhven Merkez Ofis'**
   String get ccMsgHqSub;
 
   /// No description provided for @ccMsgInboxBannerBody.
@@ -6989,13 +6989,13 @@ abstract class AppLocalizations {
   /// No description provided for @ccMsgTplWelcomeBody.
   ///
   /// In tr, this message translates to:
-  /// **'Değerli iş ortağımız, Surre ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.'**
+  /// **'Değerli iş ortağımız, Rıhven ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.'**
   String get ccMsgTplWelcomeBody;
 
   /// No description provided for @ccMsgTplWelcomeTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Surre\'ye hoş geldiniz'**
+  /// **'Rıhven\'e hoş geldiniz'**
   String get ccMsgTplWelcomeTitle;
 
   /// No description provided for @ccMsgUnreadTotal.
@@ -9323,7 +9323,7 @@ abstract class AppLocalizations {
   /// No description provided for @cuzdanCardBrand.
   ///
   /// In tr, this message translates to:
-  /// **'Surre'**
+  /// **'Rıhven'**
   String get cuzdanCardBrand;
 
   /// No description provided for @cuzdanCardHolder.
@@ -11021,7 +11021,7 @@ abstract class AppLocalizations {
   /// No description provided for @esnafErrNotOurs.
   ///
   /// In tr, this message translates to:
-  /// **'Bu bir Surre kodu değil'**
+  /// **'Bu bir Rıhven kodu değil'**
   String get esnafErrNotOurs;
 
   /// No description provided for @esnafErrNotOursBody.
@@ -11309,7 +11309,7 @@ abstract class AppLocalizations {
   /// No description provided for @esnafReportFooter.
   ///
   /// In tr, this message translates to:
-  /// **'Surre – Esnaf Paneli'**
+  /// **'Rıhven – Esnaf Paneli'**
   String get esnafReportFooter;
 
   /// No description provided for @esnafReportHeader.
@@ -11879,7 +11879,7 @@ abstract class AppLocalizations {
   /// No description provided for @hatimInviteText.
   ///
   /// In tr, this message translates to:
-  /// **'\"{name}\" hatim grubuna sen de katıl! Surre uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.'**
+  /// **'\"{name}\" hatim grubuna sen de katıl! Rıhven uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.'**
   String hatimInviteText(String name);
 
   /// No description provided for @hatimJoin.
@@ -14033,7 +14033,7 @@ abstract class AppLocalizations {
   /// No description provided for @katilimCopyCodeText.
   ///
   /// In tr, this message translates to:
-  /// **'Surre acente katılım kodunuz: {code}\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.'**
+  /// **'Rıhven acente katılım kodunuz: {code}\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.'**
   String katilimCopyCodeText(String code);
 
   /// No description provided for @katilimCreateCode.
@@ -16331,7 +16331,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopsCodeGuestTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Surre Misafiri'**
+  /// **'Rıhven Misafiri'**
   String get shopsCodeGuestTitle;
 
   /// No description provided for @shopsCodeShowAtCheckout.
@@ -16523,7 +16523,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopsInfoBanner.
   ///
   /// In tr, this message translates to:
-  /// **'Bu dükkanlarda Surre misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.'**
+  /// **'Bu dükkanlarda Rıhven misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.'**
   String get shopsInfoBanner;
 
   /// No description provided for @shopsInvalid.

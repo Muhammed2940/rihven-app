@@ -216,7 +216,7 @@ class _WalletCardCarouselState extends State<WalletCardCarousel> {
   }
 }
 
-/// Kredi kartı görünümlü "Surre Sadakat Kartı".
+/// Kredi kartı görünümlü "Rıhven Sadakat Kartı".
 class LoyaltyCard extends StatelessWidget {
   final String holderName;
 

@@ -565,7 +565,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminEsnafShareMessage(String shop, String code, String pin) {
-    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق Surre.\n1) ثبّت تطبيق Surre على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için Surre esnaf hesabınız açıldı.\n1) Surre uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
+    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق Rıhven.\n1) ثبّت تطبيق Rıhven على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için Rıhven esnaf hesabınız açıldı.\n1) Rıhven uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
   }
 
   @override
@@ -1457,7 +1457,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String aileShareMessage(String url) {
-    return 'Surre: You can follow my location with this link: $url';
+    return 'Rıhven: You can follow my location with this link: $url';
   }
 
   @override
@@ -1794,7 +1794,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authApiSave => 'Save';
 
   @override
-  String get authApiShareIntro => 'Your Surre login details';
+  String get authApiShareIntro => 'Your Rıhven login details';
 
   @override
   String get authApiShareWhatsapp => 'Share via WhatsApp';
@@ -1898,7 +1898,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'You may learn whether your data is processed, request information, ask for incorrect or incomplete data to be corrected, and request that your data be deleted or destroyed. You can send your requests to support@surre.app.';
+      'You may learn whether your data is processed, request information, ask for incorrect or incomplete data to be corrected, and request that your data be deleted or destroyed. You can send your requests to support@rihven.app.';
 
   @override
   String get authKvkkRightsTitle => 'Your Rights Under KVKK:';
@@ -2184,7 +2184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get canliOfficialNote =>
-      'Surre does not host the broadcast; it only links to the official channel.';
+      'Rıhven does not host the broadcast; it only links to the official channel.';
 
   @override
   String get canliPaused => 'OFF';
@@ -3135,7 +3135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ccFinStmtPeriod => 'Period';
 
   @override
-  String get ccFinStmtPlatform => 'Surre · Partner Merchant Program';
+  String get ccFinStmtPlatform => 'Rıhven · Partner Merchant Program';
 
   @override
   String get ccFinStmtRate => 'Commission rate';
@@ -3728,7 +3728,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ccMsgHq => 'Headquarters';
 
   @override
-  String get ccMsgHqSub => 'Surre Head Office';
+  String get ccMsgHqSub => 'Rıhven Head Office';
 
   @override
   String ccMsgInboxBannerBody(int count) {
@@ -3854,10 +3854,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccMsgTplWelcomeBody =>
-      'Dear partner, welcome to the Surre family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.';
+      'Dear partner, welcome to the Rıhven family. You can manage your guests, trips and hotels from your panel. Feel free to write to us here with any questions.';
 
   @override
-  String get ccMsgTplWelcomeTitle => 'Welcome to Surre';
+  String get ccMsgTplWelcomeTitle => 'Welcome to Rıhven';
 
   @override
   String ccMsgUnreadTotal(int count) {
@@ -5152,7 +5152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cuzdanCancelledShort => 'Cancelled';
 
   @override
-  String get cuzdanCardBrand => 'Surre';
+  String get cuzdanCardBrand => 'Rıhven';
 
   @override
   String get cuzdanCardHolder => 'CARD HOLDER';
@@ -6648,7 +6648,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hatimInviteText(String name) {
-    return 'Join the \"$name\" khatm group! Find it in the Surre app under Duas > Group Khatm.';
+    return 'Join the \"$name\" khatm group! Find it in the Rıhven app under Duas > Group Khatm.';
   }
 
   @override
@@ -7859,7 +7859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String katilimCopyCodeText(String code) {
-    return 'Your Surre agency join code: $code\nOpen Profile → Join my agency in the app. The code is single-use.';
+    return 'Your Rıhven agency join code: $code\nOpen Profile → Join my agency in the app. The code is single-use.';
   }
 
   @override
