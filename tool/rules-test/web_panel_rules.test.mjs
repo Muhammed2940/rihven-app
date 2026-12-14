@@ -119,6 +119,46 @@ await no('hareket: yönetici (muhasebe değil) silemez', () => deleteDoc(H(as('m
 await ok('hareket: muhasebe siler', () => deleteDoc(H(as('mh'), 'tahA')));
 await ok('hareket: süper admin siler', () => deleteDoc(H(as('sa'), 'gider1')));
 
+// ---- gezilecek yerler (rehber_mekanlar, rehber_gorseller, rehber_notlari)
+const anon = () => env.unauthenticatedContext().firestore();
+const imza = (uid) => ({ updated_at: st(), updated_by_uid: uid, updated_by_ad: 'Ad' });
+const RM = (db, id) => doc(db, 'rehber_mekanlar', id);
+const yer = (uid, o = {}) => ({ veri: { ad: { tr: 'Hira' }, konum: { lat: 21.4, lng: 39.8 } }, durum: 'aktif', yeni: false, sira: null,
+  gorsel_kaldir: false, gorsel_yazar: '', ...imza(uid), ...o });
+await ok('rehber: süper admin yer kaydeder', () => setDoc(RM(as('sa'), 'hira'), yer('sa')));
+await ok('rehber: yönetici yer kaydeder', () => setDoc(RM(as('mg'), 'hira'), yer('mg', { sira: 3, durum: 'gizli' })));
+await ok('rehber: yalnız görsel alanı (merge)', () => setDoc(RM(as('mg'), 'sevr'), { gorsel_id: 'sevr-abc123', gorsel_kaldir: false, ...imza('mg') }, { merge: true }));
+await ok('rehber: veri olmadan (yalnız gizleme)', () => setDoc(RM(as('mg'), 'uhud'), { durum: 'gizli', yeni: false, sira: null, gorsel_kaldir: false, gorsel_yazar: '', ...imza('mg') }));
+await no('rehber: destek yazamaz', () => setDoc(RM(as('ds'), 'hira'), yer('ds')));
+await no('rehber: acente yetkilisi yazamaz', () => setDoc(RM(as('agA'), 'hira'), yer('agA')));
+await no('rehber: hacı yazamaz', () => setDoc(RM(as('h1'), 'hira'), yer('h1')));
+await no('rehber: geçersiz kimlik', () => setDoc(RM(as('sa'), 'Hira-1'), yer('sa')));
+await no('rehber: geçersiz durum', () => setDoc(RM(as('sa'), 'hira'), yer('sa', { durum: 'silindi' })));
+await no('rehber: sıra 0', () => setDoc(RM(as('sa'), 'hira'), yer('sa', { sira: 0 })));
+await no('rehber: fazladan alan', () => setDoc(RM(as('sa'), 'hira'), yer('sa', { x: 1 })));
+await no('rehber: başkası adına', () => setDoc(RM(as('sa'), 'hira'), yer('mg')));
+await no('rehber: geçersiz görsel kimliği', () => setDoc(RM(as('sa'), 'hira'), yer('sa', { gorsel_id: '../x' })));
+await ok('rehber: herkes okur (anonim)', () => getDoc(RM(anon(), 'hira')));
+await ok('rehber: herkes listeler', () => getDocs(collection(anon(), 'rehber_mekanlar')));
+await no('rehber: destek silemez', () => deleteDoc(RM(as('ds'), 'uhud')));
+await ok('rehber: yönetici siler', () => deleteDoc(RM(as('mg'), 'uhud')));
+const RG = (db, id) => doc(db, 'rehber_gorseller', id);
+const gorsel = (uid, o = {}) => ({ mekan_id: 'hira', veri: 'A'.repeat(500), en: 1600, boy: 900, ...imza(uid), ...o });
+await ok('görsel: yönetici yükler', () => setDoc(RG(as('mg'), 'hira-abc123'), gorsel('mg')));
+await no('görsel: değiştirilemez', () => setDoc(RG(as('mg'), 'hira-abc123'), gorsel('mg', { en: 10 })));
+await no('görsel: 900 KB üstü', () => setDoc(RG(as('mg'), 'hira-buyuk1'), gorsel('mg', { veri: 'A'.repeat(900001) })));
+await no('görsel: destek yükleyemez', () => setDoc(RG(as('ds'), 'hira-ds1234'), gorsel('ds')));
+await no('görsel: geçersiz mekan_id', () => setDoc(RG(as('mg'), 'hira-abc999'), gorsel('mg', { mekan_id: 'X' })));
+await ok('görsel: herkes okur', () => getDoc(RG(anon(), 'hira-abc123')));
+await ok('görsel: yönetici siler', () => deleteDoc(RG(as('mg'), 'hira-abc123')));
+const RN = (db, id) => doc(db, 'rehber_notlari', id);
+await ok('not: yönetici yazar', () => setDoc(RN(as('mg'), 'hira'), { not: 'Fotoğraf izni alınacak', ...imza('mg') }));
+await no('not: 4001 karakter', () => setDoc(RN(as('mg'), 'hira'), { not: 'x'.repeat(4001), ...imza('mg') }));
+await ok('not: süper admin okur', () => getDoc(RN(as('sa'), 'hira')));
+await no('not: anonim okuyamaz', () => getDoc(RN(anon(), 'hira')));
+await no('not: destek okuyamaz', () => getDoc(RN(as('ds'), 'hira')));
+await no('not: acente yetkilisi okuyamaz', () => getDoc(RN(as('agA'), 'hira')));
+
 console.log(`\nweb panel kuralları: ${pass} geçti, ${fail} başarısız`);
 await env.cleanup();
 if (fail) process.exit(1);

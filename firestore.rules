@@ -1405,6 +1405,53 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
+    // Gezilecek yerler (web yönetim > Gezilecek yerler): uygulamadan gelen yer verisinin üzerine panel değişikliği,
+    // panelde eklenen yerler, gizleme ve sıra. Herkes okur (site derlemesi REST ile); genel admin yazar.
+    // Sözleşme: umrerehberim-web/docs/YONETIM_SOZLESME.md (rehber_mekanlar, rehber_gorseller, rehber_notlari).
+    function rehberImza(d) {
+      return d.updated_by_uid == request.auth.uid && d.updated_at == request.time && ynStr(d, 'updated_by_ad', 120);
+    }
+    match /rehber_mekanlar/{id} {
+      allow read: if true;
+      allow create, update: if isGlobal()
+          && id.matches('^[a-z][a-z0-9_]{1,58}[a-z0-9]$')
+          && request.resource.data.keys().hasOnly(['veri', 'durum', 'yeni', 'sira', 'gorsel_id', 'gorsel_kaldir',
+                                                    'gorsel_yazar', 'updated_at', 'updated_by_uid', 'updated_by_ad'])
+          && (!('veri' in request.resource.data) || request.resource.data.veri is map)
+          && (!('durum' in request.resource.data) || request.resource.data.durum in ['aktif', 'gizli'])
+          && (!('yeni' in request.resource.data) || request.resource.data.yeni is bool)
+          && (!('sira' in request.resource.data) || request.resource.data.sira == null
+                || (request.resource.data.sira is int && request.resource.data.sira >= 1 && request.resource.data.sira <= 9999))
+          && (!('gorsel_id' in request.resource.data) || (request.resource.data.gorsel_id is string
+                && (request.resource.data.gorsel_id == '' || request.resource.data.gorsel_id.matches('^[A-Za-z0-9_-]{6,64}$'))))
+          && (!('gorsel_kaldir' in request.resource.data) || request.resource.data.gorsel_kaldir is bool)
+          && (!('gorsel_yazar' in request.resource.data) || ynStr(request.resource.data, 'gorsel_yazar', 120))
+          && rehberImza(request.resource.data);
+      allow delete: if isGlobal();
+    }
+    // Yer görselleri: base64 WebP (Spark planında Storage yok). Değişmez; yenisi yüklenir, eskisi silinir.
+    match /rehber_gorseller/{id} {
+      allow read: if true;
+      allow create: if isGlobal()
+          && id.matches('^[A-Za-z0-9_-]{6,64}$')
+          && request.resource.data.keys().hasOnly(['mekan_id', 'veri', 'en', 'boy', 'updated_at', 'updated_by_uid', 'updated_by_ad'])
+          && request.resource.data.mekan_id is string && request.resource.data.mekan_id.matches('^[a-z][a-z0-9_]{1,58}[a-z0-9]$')
+          && request.resource.data.veri is string && request.resource.data.veri.size() >= 100
+          && request.resource.data.veri.size() <= 900000
+          && request.resource.data.en is int && request.resource.data.boy is int
+          && rehberImza(request.resource.data);
+      allow update: if false;
+      allow delete: if isGlobal();
+    }
+    // Personelin yer notları: sitede görünmez, yalnız genel admin.
+    match /rehber_notlari/{id} {
+      allow read, delete: if isGlobal();
+      allow create, update: if isGlobal()
+          && request.resource.data.keys().hasOnly(['not', 'updated_at', 'updated_by_uid', 'updated_by_ad'])
+          && ynStr(request.resource.data, 'not', 4000)
+          && rehberImza(request.resource.data);
+    }
+
     // Site metin üzerine yazmaları (+ _yayin: yayın isteği kaydı). Herkes okur (derleme REST ile).
     match /site_icerik/{sayfa} {
       allow read: if true;
