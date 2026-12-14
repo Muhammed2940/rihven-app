@@ -266,7 +266,7 @@ class LocalHub {
     if (req.uri.path != LocalProtocol.path || !WebSocketTransformer.isUpgradeRequest(req)) {
       req.response
         ..statusCode = HttpStatus.notFound
-        ..write('kasvia-telsiz');
+        ..write('surre-telsiz');
       await req.response.close();
       return;
     }

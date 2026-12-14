@@ -353,7 +353,7 @@
     "ar": "تعذر الحفظ. يرجى المحاولة مرة أخرى."
   },
   "esnafErrNotOurs": {
-    "tr": "Bu bir KASVİA kodu değil",
+    "tr": "Bu bir Surre kodu değil",
     "en": "This is not a My Umrah Guide code",
     "ar": "هذا ليس رمزًا من دليل العمرة"
   },
@@ -551,7 +551,7 @@
     "ar": "العمليات الملغاة"
   },
   "esnafReportFooter": {
-    "tr": "KASVİA – Esnaf Paneli",
+    "tr": "Surre – Esnaf Paneli",
     "en": "My Umrah Guide – Merchant Panel",
     "ar": "دليل العمرة – لوحة التاجر"
   },

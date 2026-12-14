@@ -564,7 +564,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String adminEsnafShareMessage(String shop, String code, String pin) {
-    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق KASVİA.\n1) ثبّت تطبيق KASVİA على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için KASVİA esnaf hesabınız açıldı.\n1) KASVİA uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
+    return 'السلام عليكم\nتم إنشاء حساب التاجر لمتجر $shop في تطبيق Surre.\n1) ثبّت تطبيق Surre على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: $code\n4) الرقم السري (PIN): $pin\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n$shop için Surre esnaf hesabınız açıldı.\n1) Surre uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: $code\n4) PIN: $pin\nPIN\'inizi kimseyle paylaşmayın.';
   }
 
   @override
@@ -1435,7 +1435,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String aileShareMessage(String url) {
-    return 'KASVİA: Konumumu bu bağlantıdan takip edebilirsin: $url';
+    return 'Surre: Konumumu bu bağlantıdan takip edebilirsin: $url';
   }
 
   @override
@@ -1474,7 +1474,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aileViewsTitle => 'Kim baktı';
 
   @override
-  String get appTitle => 'KASVİA';
+  String get appTitle => 'Surre';
 
   @override
   String get authAccountIsAdmin => 'Bu hesap yönetici hesabıdır.';
@@ -1771,7 +1771,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authApiSave => 'Kaydet';
 
   @override
-  String get authApiShareIntro => 'KASVİA giriş bilgileriniz';
+  String get authApiShareIntro => 'Surre giriş bilgileriniz';
 
   @override
   String get authApiShareWhatsapp => 'WhatsApp ile paylaş';
@@ -1875,7 +1875,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@kasvia.com adresine iletebilirsiniz.';
+      'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@surre.app adresine iletebilirsiniz.';
 
   @override
   String get authKvkkRightsTitle => 'KVKK Kapsamındaki Haklarınız:';
@@ -2160,7 +2160,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get canliOfficialNote =>
-      'KASVİA yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.';
+      'Surre yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.';
 
   @override
   String get canliPaused => 'KAPALI';
@@ -3111,7 +3111,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccFinStmtPeriod => 'Dönem';
 
   @override
-  String get ccFinStmtPlatform => 'KASVİA · Anlaşmalı Esnaf Programı';
+  String get ccFinStmtPlatform => 'Surre · Anlaşmalı Esnaf Programı';
 
   @override
   String get ccFinStmtRate => 'Komisyon oranı';
@@ -3703,7 +3703,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccMsgHq => 'Merkez';
 
   @override
-  String get ccMsgHqSub => 'KASVİA Merkez Ofis';
+  String get ccMsgHqSub => 'Surre Merkez Ofis';
 
   @override
   String ccMsgInboxBannerBody(int count) {
@@ -3829,10 +3829,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ccMsgTplWelcomeBody =>
-      'Değerli iş ortağımız, KASVİA ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.';
+      'Değerli iş ortağımız, Surre ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.';
 
   @override
-  String get ccMsgTplWelcomeTitle => 'KASVİA\'ya hoş geldiniz';
+  String get ccMsgTplWelcomeTitle => 'Surre\'ye hoş geldiniz';
 
   @override
   String ccMsgUnreadTotal(int count) {
@@ -5105,7 +5105,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cuzdanCancelledShort => 'İptal';
 
   @override
-  String get cuzdanCardBrand => 'KASVİA';
+  String get cuzdanCardBrand => 'Surre';
 
   @override
   String get cuzdanCardHolder => 'KART SAHİBİ';
@@ -6104,7 +6104,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafErrNotFound => 'Kod bulunamadı';
 
   @override
-  String get esnafErrNotOurs => 'Bu bir KASVİA kodu değil';
+  String get esnafErrNotOurs => 'Bu bir Surre kodu değil';
 
   @override
   String get esnafErrNotOursBody =>
@@ -6259,7 +6259,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafReportCancelled => 'İptal edilen işlem';
 
   @override
-  String get esnafReportFooter => 'KASVİA – Esnaf Paneli';
+  String get esnafReportFooter => 'Surre – Esnaf Paneli';
 
   @override
   String esnafReportHeader(String shop) {
@@ -6593,7 +6593,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String hatimInviteText(String name) {
-    return '\"$name\" hatim grubuna sen de katıl! KASVİA uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.';
+    return '\"$name\" hatim grubuna sen de katıl! Surre uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.';
   }
 
   @override
@@ -7802,7 +7802,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String katilimCopyCodeText(String code) {
-    return 'KASVİA acente katılım kodunuz: $code\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.';
+    return 'Surre acente katılım kodunuz: $code\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.';
   }
 
   @override
@@ -9091,7 +9091,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopsCityOther => 'Diğer';
 
   @override
-  String get shopsCodeGuestTitle => 'KASVİA Misafiri';
+  String get shopsCodeGuestTitle => 'Surre Misafiri';
 
   @override
   String get shopsCodeShowAtCheckout =>
@@ -9203,7 +9203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shopsInfoBanner =>
-      'Bu dükkanlarda KASVİA misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.';
+      'Bu dükkanlarda Surre misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.';
 
   @override
   String get shopsInvalid => 'Geçersiz';

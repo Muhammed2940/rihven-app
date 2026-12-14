@@ -238,7 +238,7 @@ class _Oynatici extends StatefulWidget {
 }
 
 class _OynaticiState extends State<_Oynatici> {
-  static const _koken = 'https://kasvia.app';
+  static const _koken = 'https://surre.app';
 
   late final WebViewController _c;
   bool _yukleniyor = true;
@@ -251,7 +251,7 @@ class _OynaticiState extends State<_Oynatici> {
     _c = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.black)
-      ..addJavaScriptChannel('Kasvia', onMessageReceived: (m) => _mesaj(m.message))
+      ..addJavaScriptChannel('Surre', onMessageReceived: (m) => _mesaj(m.message))
       ..setNavigationDelegate(
         NavigationDelegate(
           // Kilit: ana çerçevede yalnız kendi sayfamız; YouTube'a / başka siteye geçiş yok.
@@ -283,9 +283,9 @@ var pv = {autoplay:1, playsinline:1, rel:0, modestbranding:1, fs:0, iv_load_poli
 function onYouTubeIframeAPIReady(){
   new YT.Player('p', {width:'100%', height:'100%', $kaynak,
     events:{
-      onReady:function(e){ e.target.playVideo(); Kasvia.postMessage('ready'); },
-      onError:function(e){ Kasvia.postMessage('error:'+e.data); },
-      onStateChange:function(e){ Kasvia.postMessage('state:'+e.data); }
+      onReady:function(e){ e.target.playVideo(); Surre.postMessage('ready'); },
+      onError:function(e){ Surre.postMessage('error:'+e.data); },
+      onStateChange:function(e){ Surre.postMessage('state:'+e.data); }
     }});
 }
 </script>

@@ -378,6 +378,28 @@ service cloud.firestore {
                     || ((isManager() || isAgencyAdmin())
                         && !exists(/databases/$(database)/documents/users/$(resource.data.uid)));
     }
+    // Hesap açılırken üretilen ilk şifre (web panelleri: giriş bilgisini sonradan gönder / Excel). Belge kimliği = users uid.
+    // Genel admin her belge; acente yetkilisi yalnız kendi acentesinin hacı/rehber kayıtları (başka yetkilininkini görmez).
+    // Sözleşme: umrerehberim-web/docs/YONETIM_SOZLESME.md (ilk_sifreler).
+    match /ilk_sifreler/{uid} {
+      function ilkSifreAcente(d) {
+        return isAgencyAdmin() && hasAgency() && d.agency_id == agency() && d.user_type in ['misafir', 'rehber'];
+      }
+      function ilkSifreBelgesi(d) {
+        let u = /databases/$(database)/documents/users/$(uid);
+        return d.keys().hasOnly(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at'])
+          && d.keys().hasAll(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at'])
+          && d.agency_id is string && d.user_type is string
+          && d.login_id is string && d.login_id.matches('^([1-9][0-9]{6}|[A-Z]{2}[0-9]{6})$')
+          && d.sifre is string && d.sifre.size() >= 6 && d.sifre.size() <= 64
+          && d.created_at == request.time
+          && exists(u) && get(u).data.get('agency_id', '') == d.agency_id
+          && get(u).data.get('user_type', '') == d.user_type
+          && get(u).data.get('login_id', '') == d.login_id;
+      }
+      allow read, delete: if isGlobal() || ilkSifreAcente(resource.data);
+      allow create, update: if (isGlobal() || ilkSifreAcente(request.resource.data)) && ilkSifreBelgesi(request.resource.data);
+    }
     match /auth_secrets/{id}  { allow read, write: if false; }
     match /auth_attempts/{id} { allow read, write: if false; }
     match /system/{id}        { allow read, write: if false; }
@@ -1428,7 +1450,7 @@ service cloud.firestore {
       allow delete: if isSuper();
     }
 
-    // KASVİA web muhasebesi. Tutarlar TL kuruş, erişim yalnız etkin muhasebe ve süper admin.
+    // Surre web muhasebesi. Tutarlar TL kuruş, erişim yalnız etkin muhasebe ve süper admin.
     function webMuhasebe() {
       return (isSuper() || isFinance()) && (isRoot() || me().get('disabled', false) != true);
     }
@@ -1438,14 +1460,23 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/agencies/$(id));
     }
 
+    // Acentenin Surre'ye ücreti: paket (aylik | yillik | yok) + kişi başı. Acente yetkilisi yalnız kendi belgesini okur
+    // (acente paneli > Surre ödemeleri). Web: site/src/lib/acente-ucret.ts.
     match /acente_ucretleri/{id} {
-      allow read: if webMuhasebe();
-      allow create, update: if isSuper() && webMuhasebe() && muhasebeAcente(id)
-          && request.resource.data.keys().hasOnly(['donem', 'tutar', 'duzenleyen_uid', 'zaman'])
-          && request.resource.data.donem in ['aylik', 'yillik']
-          && muhasebeTutar(request.resource.data.tutar)
-          && request.resource.data.duzenleyen_uid == request.auth.uid
-          && request.resource.data.zaman == request.time;
+      function ucretBelgesi(d) {
+        return d.keys().hasOnly(['donem', 'tutar', 'kisi_basi', 'baslangic', 'not', 'duzenleyen_uid', 'zaman'])
+          && d.keys().hasAll(['donem', 'tutar', 'duzenleyen_uid', 'zaman'])
+          && d.donem in ['aylik', 'yillik', 'yok']
+          && (d.donem == 'yok' ? d.tutar == 0 : muhasebeTutar(d.tutar))
+          && (!('kisi_basi' in d) || (d.kisi_basi is int && d.kisi_basi >= 0 && d.kisi_basi <= 100000000000))
+          && (!('baslangic' in d) || (d.baslangic is string
+                && (d.baslangic == '' || d.baslangic.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))))
+          && (!('not' in d) || (d.not is string && d.not.size() <= 240))
+          && d.duzenleyen_uid == request.auth.uid
+          && d.zaman == request.time;
+      }
+      allow read: if webMuhasebe() || (isAgencyAdmin() && hasAgency() && agency() == id);
+      allow create, update: if isSuper() && webMuhasebe() && muhasebeAcente(id) && ucretBelgesi(request.resource.data);
     }
 
     match /muhasebe_hareketleri/{id} {
@@ -1465,12 +1496,16 @@ service cloud.firestore {
         let ucret = /databases/$(database)/documents/acente_ucretleri/$(d.acente_id);
         return muhasebeAcente(d.acente_id) && d.kategori == 'diger'
           && (d.tur == 'acente_tahsilati'
-              || (exists(ucret) && get(ucret).data.tutar == d.tutar
+              || (exists(ucret) && get(ucret).data.donem in ['aylik', 'yillik'] && get(ucret).data.tutar == d.tutar
                   && id == ('acente_' + d.acente_id + '_' +
                      (get(ucret).data.donem == 'yillik' ? d.tarih.split('-')[0]
                         : d.tarih.split('-')[0] + '-' + d.tarih.split('-')[1]))));
       }
-      allow read: if webMuhasebe();
+      // Acente yetkilisi yalnız kendi acentesinin borç/tahsilat kayıtlarını okur (sorgu acente_id + tur süzgeci içermeli).
+      allow read: if webMuhasebe()
+          || (isAgencyAdmin() && hasAgency() && resource.data.acente_id == agency()
+              && resource.data.tur in ['acente_borcu', 'acente_tahsilati']);
+      allow delete: if webMuhasebe();
       allow create: if webMuhasebe() && yeniHareket(request.resource.data)
           && (request.resource.data.tur in ['acente_borcu', 'acente_tahsilati']
                 ? acenteHareketi(request.resource.data) : request.resource.data.acente_id == '');

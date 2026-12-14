@@ -35,7 +35,7 @@
   "canliPausedLong": {"tr": "Yayın geçici olarak kapalı", "en": "Broadcast temporarily unavailable", "ar": "البث متوقف مؤقتًا"},
   "canliWatch": {"tr": "Resmî kanalda canlı izle", "en": "Watch live on the official channel", "ar": "شاهد البث على القناة الرسمية"},
   "canliDataNote": {"tr": "Yayın YouTube'da, resmî kanalda açılır ve internet gerektirir. Mobil veride yüksek kalitede saatte yüzlerce MB harcayabilir.", "en": "The broadcast opens on the official YouTube channel and needs internet. On mobile data, high quality can use hundreds of MB per hour.", "ar": "يُفتح البث على قناة YouTube الرسمية ويتطلب الإنترنت. قد يستهلك مئات الميغابايت في الساعة بالجودة العالية."},
-  "canliOfficialNote": {"tr": "KASVİA yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.", "en": "KASVİA does not host the broadcast; it only links to the official channel.", "ar": "لا تستضيف KASVİA البث، بل توجّه إلى القناة الرسمية فقط."},
+  "canliOfficialNote": {"tr": "Surre yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.", "en": "Surre does not host the broadcast; it only links to the official channel.", "ar": "لا تستضيف Surre البث، بل توجّه إلى القناة الرسمية فقط."},
   "esmaVoiceTitle": {"tr": "Ses seç", "en": "Choose voice", "ar": "اختر الصوت"},
   "esmaVoiceHint": {"tr": "Telefonunuzdaki seslerden birini dinleyip seçin. Seçiminiz hatırlanır.", "en": "Listen to the voices on your phone and pick one. Your choice is remembered.", "ar": "استمع إلى الأصوات على هاتفك واختر أحدها، وسيُحفظ اختيارك."},
   "esmaVoiceN": {"tr": "Ses {n}", "en": "Voice {n}", "ar": "الصوت {n}", "placeholders": {"n": {"type": "int"}}},

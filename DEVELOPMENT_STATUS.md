@@ -1,4 +1,4 @@
-# Development Status — KASVİA
+# Development Status — Surre
 
 Kaynak şartname: `Desktop/Kasvıa genel/KASVIA_Teknik_Gelistirme_Plani.md` (v1.0, 11 Aralık 2026).
 Bu dosya şartnamenin 22. bölümündeki formata göre tutulur; her faz sonunda güncellenir.
@@ -7,7 +7,7 @@ Bu dosya şartnamenin 22. bölümündeki formata göre tutulur; her faz sonunda 
 - **Inspected repo:** `C:\dev\umrerehberim` (masaüstündeki `UMRE REHBERİM` eski kopya).
 - **Flutter/Dart:** Flutter stable, Material 3, `provider` (ChangeNotifier) + `get` (snackbar). Router: `MaterialApp.routes` (`lib/app/routes.dart`). Router/state değiştirilmeyecek.
 - **Dil:** ARB parçaları `lib/l10n/parts/*.json` → `node tool/l10n_merge.js` → `flutter gen-l10n`. TR/EN/AR tam; diğer diller seçicide "yakında". Uzun içerik `L10nText(tr,en,ar)`.
-- **Tema:** `lib/core/theme/app_theme.dart` → `AppColors` (zümrüt ana renk + KASVİA altın/bordo/antrasit/krem).
+- **Tema:** `lib/core/theme/app_theme.dart` → `AppColors` (zümrüt ana renk + Surre altın/bordo/antrasit/krem).
 - **Firebase:** proje `umrerehberim-cc99e`, **Spark planı** (Cloud Functions yok). Firestore + RTDB kuralları depoda. Auth: e-posta/şifre (TC/kimlik) + Google/Apple. `content/*` herkese okunur, süper admin yazar.
 - **Yerel depolama:** SharedPreferences (önbellekler). SQLite/Drift yok.
 - **Var olan ilgili parçalar:** Tanzil Kur'an metni (offline asset, CC BY 3.0), zikirmatik, tavaf/rota simülasyonu, `flutter_tts`, `record`, `just_audio`, `image_picker`, `flutter_local_notifications`, LiveKit + yerel telsiz (hotspot), ezan vakitleri, Cuma ekranı (imam programı + hutbe), hava durumu, Otelime Götür + taksi kartı, Acil ve Önemli Yerler.

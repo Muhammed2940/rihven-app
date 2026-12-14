@@ -8,7 +8,7 @@ class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (defaultTargetPlatform == TargetPlatform.android) return android;
     if (defaultTargetPlatform == TargetPlatform.iOS) return ios;
-    throw UnsupportedError('KASVİA yalnızca Android ve iOS için yapılandırıldı.');
+    throw UnsupportedError('Surre yalnızca Android ve iOS için yapılandırıldı.');
   }
 
   static const FirebaseOptions android = FirebaseOptions(

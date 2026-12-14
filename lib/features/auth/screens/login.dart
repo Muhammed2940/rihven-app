@@ -300,7 +300,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         ),
                       ),
                       Center(
-                        // Yalnız amblem (KASVİA yazısı ve alt başlık yok).
+                        // Yalnız amblem (Surre yazısı ve alt başlık yok).
                         child: Image.asset('assets/icons/logo.png', height: w * 0.38, fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 8),

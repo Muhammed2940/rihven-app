@@ -373,7 +373,7 @@
   "adminEsnafShareByShop": "Dükkan bazında:",
   "adminEsnafShareCopied": "Komisyon dökümü panoya kopyalandı",
   "adminEsnafShareHeader": "Esnaf Komisyon Dökümü",
-  "adminEsnafShareMessage": "السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق KASVİA.\n1) ثبّت تطبيق KASVİA على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için KASVİA esnaf hesabınız açıldı.\n1) KASVİA uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN'inizi kimseyle paylaşmayın.",
+  "adminEsnafShareMessage": "السلام عليكم\nتم إنشاء حساب التاجر لمتجر {shop} في تطبيق Surre.\n1) ثبّت تطبيق Surre على هاتفك.\n2) افتح التطبيق واختر «تاجر».\n3) الرمز: {code}\n4) الرقم السري (PIN): {pin}\nلا تشارك الرقم السري مع أحد.\n\nSelamün aleyküm\n{shop} için Surre esnaf hesabınız açıldı.\n1) Surre uygulamasını telefonunuza yükleyin.\n2) Uygulamayı açıp giriş tipi olarak \"Esnaf\"ı seçin.\n3) Kod: {code}\n4) PIN: {pin}\nPIN'inizi kimseyle paylaşmayın.",
   "@adminEsnafShareMessage": {
     "description": "Esnafa WhatsApp ile gönderilen giriş mesajı; her dilde Arapça + Türkçe birlikte.",
     "placeholders": {
@@ -902,7 +902,7 @@
   "aileRevokeBody": "Bu bağlantıyı bilen kimse artık konumunuzu göremez. Bu işlem geri alınamaz.",
   "aileRevokeTitle": "Bağlantı iptal edilsin mi?",
   "aileShare": "Paylaş",
-  "aileShareMessage": "KASVİA: Konumumu bu bağlantıdan takip edebilirsin: {url}",
+  "aileShareMessage": "Surre: Konumumu bu bağlantıdan takip edebilirsin: {url}",
   "@aileShareMessage": {
     "placeholders": {
       "url": {
@@ -927,7 +927,7 @@
   },
   "aileViewsEmpty": "Henüz kimse bakmadı",
   "aileViewsTitle": "Kim baktı",
-  "appTitle": "KASVİA",
+  "appTitle": "Surre",
   "authAccountIsAdmin": "Bu hesap yönetici hesabıdır.",
   "authAccountIsGuest": "Bu hesap misafir hesabıdır.",
   "authAdmin": "Yönetici",
@@ -1072,7 +1072,7 @@
   },
   "authApiSameAsOld": "Yeni değer mevcut olanla aynı olamaz.",
   "authApiSave": "Kaydet",
-  "authApiShareIntro": "KASVİA giriş bilgileriniz",
+  "authApiShareIntro": "Surre giriş bilgileriniz",
   "authApiShareWhatsapp": "WhatsApp ile paylaş",
   "authApiShowSecret": "Göster",
   "authApiSoon": "Yakında",
@@ -1103,7 +1103,7 @@
   "authKvkkPurposeTitle": "İşlenme Amaçları:",
   "authKvkkReject": "Reddet",
   "authKvkkRequired": "Lütfen KVKK Aydınlatma Metnini onaylayın.",
-  "authKvkkRightsBody": "Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@kasvia.com adresine iletebilirsiniz.",
+  "authKvkkRightsBody": "Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@surre.app adresine iletebilirsiniz.",
   "authKvkkRightsTitle": "KVKK Kapsamındaki Haklarınız:",
   "authKvkkTitle": "KVKK Aydınlatma Metni",
   "authKvkkTransferBody": "Üçüncü kişilerle paylaşılmaz. Hacktapot Software'in güvenli veri merkezlerinde saklanır. Yalnızca savcılık/adli makam kararı bulunması halinde veya ilgili tur firması ile sınırlı olarak paylaşılabilir.",
@@ -1215,7 +1215,7 @@
   "canliDataNote": "Yayın YouTube'da, resmî kanalda açılır ve internet gerektirir. Mobil veride yüksek kalitede saatte yüzlerce MB harcayabilir.",
   "canliError": "Yayın şu an açılamadı.",
   "canliFullscreen": "Tam ekran",
-  "canliOfficialNote": "KASVİA yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.",
+  "canliOfficialNote": "Surre yayını kendisi barındırmaz; yalnız resmî kanala yönlendirir.",
   "canliPaused": "KAPALI",
   "canliPausedLong": "Yayın geçici olarak kapalı",
   "canliTitle": "Haremeyn Canlı",
@@ -1718,7 +1718,7 @@
   "ccFinStmtNote": "Not",
   "ccFinStmtPayable": "Esnafın ödeyeceği komisyon",
   "ccFinStmtPeriod": "Dönem",
-  "ccFinStmtPlatform": "KASVİA · Anlaşmalı Esnaf Programı",
+  "ccFinStmtPlatform": "Surre · Anlaşmalı Esnaf Programı",
   "ccFinStmtRate": "Komisyon oranı",
   "ccFinStmtShop": "Dükkan",
   "ccFinStmtStampPaid": "ÖDENDİ",
@@ -2073,7 +2073,7 @@
   "ccMsgFilterAll": "Tümü",
   "ccMsgFilterUnread": "Okunmamış",
   "ccMsgHq": "Merkez",
-  "ccMsgHqSub": "KASVİA Merkez Ofis",
+  "ccMsgHqSub": "Surre Merkez Ofis",
   "ccMsgInboxBannerBody": "{count} okunmamış mesajınız var",
   "@ccMsgInboxBannerBody": {
     "placeholders": {
@@ -2126,8 +2126,8 @@
   "ccMsgTplPaymentBody": "Değerli iş ortağımız, dönem hizmet bedelinizin son ödeme tarihi yaklaşmaktadır. Ödemenizi zamanında yapmanızı rica eder, ödeme yaptıysanız bu mesajı dikkate almamanızı rica ederiz.",
   "ccMsgTplPaymentTitle": "Ödeme hatırlatması",
   "ccMsgTplWelcome": "Hoş geldiniz",
-  "ccMsgTplWelcomeBody": "Değerli iş ortağımız, KASVİA ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
-  "ccMsgTplWelcomeTitle": "KASVİA'ya hoş geldiniz",
+  "ccMsgTplWelcomeBody": "Değerli iş ortağımız, Surre ailesine hoş geldiniz. Panelinizden misafirlerinizi, seferlerinizi ve otellerinizi yönetebilirsiniz. Her türlü sorunuz için bu kanaldan bize yazabilirsiniz.",
+  "ccMsgTplWelcomeTitle": "Surre'ye hoş geldiniz",
   "ccMsgUnreadTotal": "{count} okunmamış",
   "@ccMsgUnreadTotal": {
     "placeholders": {
@@ -2842,7 +2842,7 @@
   "cuzdanCancelReason": "İptal sebebi",
   "cuzdanCancelled": "İptal edildi",
   "cuzdanCancelledShort": "İptal",
-  "cuzdanCardBrand": "KASVİA",
+  "cuzdanCardBrand": "Surre",
   "cuzdanCardHolder": "KART SAHİBİ",
   "cuzdanCardPoints": "PUAN",
   "cuzdanCardSubtitle": "Sadakat Kartı",
@@ -3551,7 +3551,7 @@
   "esnafErrInvalidCode": "Bu kod geçersiz, süresi dolmuş ya da daha önce kullanılmış.",
   "esnafErrNetwork": "Bağlantı sorunu. İnternetinizi kontrol edip tekrar deneyin.",
   "esnafErrNotFound": "Kod bulunamadı",
-  "esnafErrNotOurs": "Bu bir KASVİA kodu değil",
+  "esnafErrNotOurs": "Bu bir Surre kodu değil",
   "esnafErrNotOursBody": "Misafirden uygulamadaki esnaf kodunu açmasını isteyin.",
   "esnafErrOtherAgency": "Anlaşmalı acente değil",
   "esnafErrOtherAgencyBody": "Bu misafirin acentesiyle dükkanınızın indirim anlaşması yok.",
@@ -3616,7 +3616,7 @@
   "esnafRangeToday": "Bugün",
   "esnafRecentTransactions": "Son işlemler",
   "esnafReportCancelled": "İptal edilen işlem",
-  "esnafReportFooter": "KASVİA – Esnaf Paneli",
+  "esnafReportFooter": "Surre – Esnaf Paneli",
   "esnafReportHeader": "{shop} – Gün sonu raporu",
   "@esnafReportHeader": {
     "placeholders": {
@@ -3840,7 +3840,7 @@
   "hatimFieldNiyetHint": "Hatim kimin için, hangi niyetle okunuyor?",
   "hatimGroupNotFound": "Grup bulunamadı ya da silinmiş.",
   "hatimInviteCopied": "Davet metni panoya kopyalandı",
-  "hatimInviteText": "\"{name}\" hatim grubuna sen de katıl! KASVİA uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.",
+  "hatimInviteText": "\"{name}\" hatim grubuna sen de katıl! Surre uygulamasında Dualar > Toplu Hatim bölümünden gruba ulaşabilirsin.",
   "@hatimInviteText": {
     "placeholders": {
       "name": {
@@ -4497,7 +4497,7 @@
   "katilimCodeNotFound": "Kod geçersiz, daha önce kullanılmış ya da süresi dolmuş. Acentenizden yeni bir kod isteyin.",
   "katilimCopied": "Kod kopyalandı",
   "katilimCopy": "Kopyala",
-  "katilimCopyCodeText": "KASVİA acente katılım kodunuz: {code}\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.",
+  "katilimCopyCodeText": "Surre acente katılım kodunuz: {code}\nUygulamada Profil → Acenteme katıl ekranına girin. Kod tek kullanımlıktır.",
   "@katilimCopyCodeText": {
     "placeholders": {
       "code": {
@@ -5150,7 +5150,7 @@
   "shopsCity": "Şehir",
   "shopsCityJeddah": "Cidde",
   "shopsCityOther": "Diğer",
-  "shopsCodeGuestTitle": "KASVİA Misafiri",
+  "shopsCodeGuestTitle": "Surre Misafiri",
   "shopsCodeShowAtCheckout": "Lütfen bu ekranı kasada esnafa gösterin.",
   "shopsCodeVerifyLater": "Esnaf paneli hazır olduğunda doğrulanacak.",
   "shopsContactSection": "İletişim",
@@ -5224,7 +5224,7 @@
     }
   },
   "shopsInfo": "Bilgiler",
-  "shopsInfoBanner": "Bu dükkanlarda KASVİA misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
+  "shopsInfoBanner": "Bu dükkanlarda Surre misafiri olduğunuzu QR kodla gösterip indirim alabilirsiniz.",
   "shopsInvalid": "Geçersiz",
   "shopsLatLngBoth": "Enlem ve boylamın ikisini de girin ya da ikisini de boş bırakın.",
   "shopsLatitude": "Enlem",
