@@ -2,7 +2,7 @@
 // acente yetkilisinin kendi ücret/borç kayıtlarını okuması, muhasebe kaydı silme. Yerel öykünücü.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, serverTimestamp, writeBatch } from 'firebase/firestore';
 
 const env = await initializeTestEnvironment({
   projectId: 'demo-webpanel',
@@ -158,6 +158,36 @@ await ok('not: süper admin okur', () => getDoc(RN(as('sa'), 'hira')));
 await no('not: anonim okuyamaz', () => getDoc(RN(anon(), 'hira')));
 await no('not: destek okuyamaz', () => getDoc(RN(as('ds'), 'hira')));
 await no('not: acente yetkilisi okuyamaz', () => getDoc(RN(as('agA'), 'hira')));
+
+// ---- destek formu (site doğrudan yazar; 10 sn hız sınırı)
+const talep = (o = {}, a = {}) => ({
+  tur: 'destek', durum: 'yeni', ad: 'Ali Veli', eposta: 'ali@ornek.com', telefon: '0532 000 00 00', firma: '', sehir: '',
+  mesaj: 'Uygulamaya giremiyorum.', alanlar: { adSoyad: 'Ali Veli', eposta: 'ali@ornek.com', mesaj: 'Uygulamaya giremiyorum.', konu: 'Giriş', telefon: '0532 000 00 00', ...a },
+  dil: 'tr', okundu: false, atanan_uid: '', atanan_ad: '', son_islem: 'Başvuru web sitesinden alındı', created_at: st(), updated_at: st(), ...o,
+});
+const gonder = (db, id, veri, sayacla = true) => {
+  const b = writeBatch(db);
+  if (sayacla) b.set(doc(db, 'site_sayac', 'destek'), { son: st() });
+  b.set(doc(db, 'leads', id), veri);
+  return b.commit();
+};
+await admin(async (db) => deleteDoc(doc(db, 'site_sayac', 'destek')));
+await no('destek: sayaçsız yazılamaz', () => gonder(anon(), 'D0', talep(), false));
+await no('destek: başka tür (acente) yazılamaz', () => gonder(anon(), 'D1', talep({ tur: 'acente' })));
+await no('destek: durum yeni değil', () => gonder(anon(), 'D2', talep({ durum: 'olumlu' })));
+await no('destek: fazladan alan', () => gonder(anon(), 'D3', talep({ belge: 'x' })));
+await no('destek: alanlar içinde fazladan alan', () => gonder(anon(), 'D4', talep({}, { kurum: 'x' })));
+await no('destek: alanlar ile üst alan uyuşmuyor', () => gonder(anon(), 'D5', talep({}, { adSoyad: 'Başka' })));
+await no('destek: geçersiz e-posta', () => gonder(anon(), 'D6', talep({ eposta: 'yok' }, { eposta: 'yok' })));
+await no('destek: mesaj 4001', () => gonder(anon(), 'D7', talep({ mesaj: 'x'.repeat(4001) }, { mesaj: 'x'.repeat(4001) })));
+await no('destek: atanmış gibi', () => gonder(anon(), 'D8', talep({ atanan_uid: 'sa' })));
+await ok('destek: anonim ziyaretçi talep gönderir', () => gonder(anon(), 'D9', talep()));
+await no('destek: 10 sn içinde ikinci talep reddedilir', () => gonder(anon(), 'D10', talep()));
+await no('destek: sayaç okunamaz', () => getDoc(doc(anon(), 'site_sayac', 'destek')));
+await no('destek: sayaç sahte zamanla yazılamaz', () => setDoc(doc(anon(), 'site_sayac', 'destek'), { son: new Date(0) }));
+await no('destek: ziyaretçi talebi okuyamaz', () => getDoc(doc(anon(), 'leads', 'D9')));
+await ok('destek: destek personeli okur', () => getDoc(doc(as('ds'), 'leads', 'D9')));
+await no('destek: ziyaretçi güncelleyemez', () => setDoc(doc(anon(), 'leads', 'D9'), talep()));
 
 console.log(`\nweb panel kuralları: ${pass} geçti, ${fail} başarısız`);
 await env.cleanup();

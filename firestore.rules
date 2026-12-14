@@ -1354,9 +1354,42 @@ service cloud.firestore {
     }
 
     // Site başvuruları: oluşturmayı yalnız sunucu yapar; personel durum/atama/okundu günceller.
+    // Destek formu (sahip kararı 2026-12-14, PHP servisi kurulana dek): site destek talebini doğrudan yazar.
+    // Belge PHP LeadService'in yazdığıyla birebir aynı biçimde; aynı istekte site_sayac/destek de güncellenmeli
+    // (sitenin tamamı için 10 sn'de en çok bir talep). Diğer türler (acente, esnaf, rehber…) yalnız sunucudan.
+    function destekTalebi(d) {
+      let sayac = /databases/$(database)/documents/site_sayac/destek;
+      let a = d.alanlar;
+      return d.keys().hasOnly(['tur', 'durum', 'ad', 'eposta', 'telefon', 'firma', 'sehir', 'mesaj', 'alanlar', 'dil',
+                               'okundu', 'atanan_uid', 'atanan_ad', 'son_islem', 'created_at', 'updated_at'])
+        && d.keys().hasAll(['tur', 'durum', 'ad', 'eposta', 'telefon', 'firma', 'sehir', 'mesaj', 'alanlar', 'dil',
+                            'okundu', 'atanan_uid', 'atanan_ad', 'son_islem', 'created_at', 'updated_at'])
+        && d.tur == 'destek' && d.durum == 'yeni' && d.okundu == false
+        && d.atanan_uid == '' && d.atanan_ad == '' && d.firma == '' && d.sehir == ''
+        && d.son_islem == 'Başvuru web sitesinden alındı'
+        && d.ad is string && d.ad.size() >= 2 && d.ad.size() <= 120
+        && d.eposta is string && d.eposta.size() <= 254 && d.eposta.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$')
+        && d.telefon is string && d.telefon.size() <= 40
+        && d.mesaj is string && d.mesaj.size() >= 2 && d.mesaj.size() <= 4000
+        && d.dil in ['tr', 'en', 'ar']
+        && a is map && a.keys().hasOnly(['adSoyad', 'eposta', 'mesaj', 'konu', 'telefon'])
+        && a.adSoyad == d.ad && a.eposta == d.eposta && a.mesaj == d.mesaj
+        && (!('telefon' in a) || a.telefon == d.telefon)
+        && (!('konu' in a) || (a.konu is string && a.konu.size() <= 200))
+        && d.created_at == request.time && d.updated_at == request.time
+        && getAfter(sayac).data.son == request.time;
+    }
+    match /site_sayac/{sayacId} {
+      allow read: if false;
+      allow create: if sayacId == 'destek' && request.resource.data.keys().hasOnly(['son'])
+          && request.resource.data.son == request.time;
+      allow update: if sayacId == 'destek' && request.resource.data.keys().hasOnly(['son'])
+          && request.resource.data.son == request.time
+          && resource.data.son < request.time - duration.value(10, 's');
+    }
     match /leads/{id} {
       allow read: if isHq();
-      allow create: if false;
+      allow create: if destekTalebi(request.resource.data);
       allow update: if isHq()
           && changed().hasOnly(['durum', 'okundu', 'atanan_uid', 'atanan_ad', 'son_islem', 'updated_at'])
           && request.resource.data.durum in ['yeni', 'inceleniyor', 'iletisimde', 'olumlu', 'olumsuz', 'kapandi']
