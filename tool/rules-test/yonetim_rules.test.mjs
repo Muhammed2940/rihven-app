@@ -129,7 +129,34 @@ await no('outbox lead_id 129', () => setDoc(E(hepsi.ds, 'b6'), mail('ds', { lead
 await ok('outbox lead_id boş', () => setDoc(E(hepsi.ds, 'b7'), mail('ds', { lead_id: '' })));
 await no('outbox kime_ad 121', () => setDoc(E(hepsi.ds, 'b8'), mail('ds', { kime_ad: 'x'.repeat(121) })));
 await no('outbox konu sayı', () => setDoc(E(hepsi.ds, 'b9'), mail('ds', { konu: 5 })));
-await no('outbox güncellenemez', () => updateDoc(E(hepsi.sa, 'E1'), { durum: 'gonderildi' }));
+await no('outbox bekliyor→gonderildi atlanamaz', () => updateDoc(E(hepsi.sa, 'E1'), { durum: 'gonderildi', gonderildi_at: st(), gonderen_uid: 'sa' }));
+// Panelden doğrudan gönderim (EmailJS): bekliyor|hata -> gonderiliyor -> gonderildi|hata
+await admin(async (db) => {
+  for (const id of ['G1', 'G2', 'G3', 'G4']) await setDoc(doc(db, 'email_outbox', id), mail('sa', { created_at: ts }));
+});
+for (const k of ['mh', 'ag', 'gs', 'anon']) await no(`outbox ${k} gönderime alamaz`, () => updateDoc(E(hepsi[k], 'G1'), { durum: 'gonderiliyor', gonderen_uid: k }));
+await no('outbox gönderen başkası', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'sa' }));
+await no('outbox gönderimde içerik değişmez', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'ds', konu: 'Başka' }));
+await no('outbox gönderiliyor + gonderildi_at', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'ds', gonderildi_at: st() }));
+await ok('outbox destek gönderime alır', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'ds' }));
+await no('outbox gönderiliyor iki kez alınamaz', () => updateDoc(E(hepsi.mg, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'mg' }));
+await no('outbox gonderildi zamanı sahte', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderildi', gonderildi_at: Timestamp.fromMillis(Date.now() - 86400000) }));
+await ok('outbox gonderildi', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderildi', gonderildi_at: st() }));
+await no('outbox gönderilmiş yeniden alınamaz', () => updateDoc(E(hepsi.ds, 'G1'), { durum: 'gonderiliyor', gonderen_uid: 'ds' }));
+await ok('outbox yönetici gönderime alır', () => updateDoc(E(hepsi.mg, 'G2'), { durum: 'gonderiliyor', gonderen_uid: 'mg' }));
+await no('outbox hata metni boş', () => updateDoc(E(hepsi.mg, 'G2'), { durum: 'hata', hata: '' }));
+await no('outbox hata 501', () => updateDoc(E(hepsi.mg, 'G2'), { durum: 'hata', hata: 'x'.repeat(501) }));
+await ok('outbox hata', () => updateDoc(E(hepsi.mg, 'G2'), { durum: 'hata', hata: 'EmailJS 400' }));
+await ok('outbox hatalı yeniden denenir', () => updateDoc(E(hepsi.ds, 'G2'), { durum: 'gonderiliyor', gonderen_uid: 'ds', hata: '' }));
+await ok('outbox takılan başkası hataya çeker', () => updateDoc(E(hepsi.sa, 'G2'), { durum: 'hata', hata: 'Yarım kaldı', gonderen_uid: 'sa' }));
+await no('outbox bekliyor→hata atlanamaz', () => updateDoc(E(hepsi.sa, 'G3'), { durum: 'hata', hata: 'x', gonderen_uid: 'sa' }));
+
+// ---- platform_settings/eposta (e-posta servisi bağlantısı)
+await admin(async (db) => setDoc(doc(db, 'platform_settings', 'eposta'), { saglayici: 'emailjs', service_id: 's' }));
+for (const k of ['sa', 'mg', 'ds']) await ok(`eposta ayarı ${k} okur`, () => getDoc(doc(hepsi[k], 'platform_settings', 'eposta')));
+for (const k of ['ag', 'gs', 'es', 'soc', 'anon']) await no(`eposta ayarı ${k} okuyamaz`, () => getDoc(doc(hepsi[k], 'platform_settings', 'eposta')));
+await ok('eposta ayarı süper yazar', () => setDoc(doc(hepsi.sa, 'platform_settings', 'eposta'), { service_id: 'x' }, { merge: true }));
+for (const k of ['mg', 'ds']) await no(`eposta ayarı ${k} yazamaz`, () => setDoc(doc(hepsi[k], 'platform_settings', 'eposta'), { service_id: 'x' }, { merge: true }));
 await no('outbox destek silemez', () => deleteDoc(E(hepsi.ds, 'E1')));
 await ok('outbox süper siler', () => deleteDoc(E(hepsi.sa, 'm_sa')));
 

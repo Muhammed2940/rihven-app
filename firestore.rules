@@ -718,7 +718,8 @@ service cloud.firestore {
     match /platform_settings/{id} {
       // 'app': bakım modu, en düşük sürüm, destek iletişim bilgileri → herkes okur
       // (açılışta, girişten önce). Diğerleri (finance, payments) yalnız süper admin/muhasebe.
-      allow read: if id == 'app' || isSuper() || isFinance();
+      // 'eposta': panelin e-posta servisi (EmailJS) bağlantısı; panelden e-posta gönderen personel (HQ) okur.
+      allow read: if id == 'app' || isSuper() || isFinance() || (id == 'eposta' && isHq());
       allow write: if isSuper();
     }
 
@@ -1434,7 +1435,22 @@ service cloud.firestore {
           && request.resource.data.olusturan_uid == request.auth.uid
           && ynStr(request.resource.data, 'olusturan_ad', 120)
           && request.resource.data.created_at == request.time;
-      allow update: if false;
+      // Panelden doğrudan gönderim (EmailJS): bekliyor|hata -> gonderiliyor -> gonderildi|hata.
+      // Yalnız durum, hata, gonderildi_at, gonderen_uid değişir; içerik (alıcı, konu, metin) değişmez.
+      allow update: if isHq()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'hata', 'gonderildi_at', 'gonderen_uid'])
+          && request.resource.data.gonderen_uid == request.auth.uid
+          && ynStr(request.resource.data, 'hata', 500)
+          && (
+            (resource.data.durum in ['bekliyor', 'hata'] && request.resource.data.durum == 'gonderiliyor'
+              && request.resource.data.hata == ''
+              && !('gonderildi_at' in request.resource.data.diff(resource.data).affectedKeys()))
+            || (resource.data.durum == 'gonderiliyor' && request.resource.data.durum == 'gonderildi'
+              && request.resource.data.hata == '' && request.resource.data.gonderildi_at == request.time)
+            || (resource.data.durum == 'gonderiliyor' && request.resource.data.durum == 'hata'
+              && request.resource.data.hata.size() >= 1
+              && !('gonderildi_at' in request.resource.data.diff(resource.data).affectedKeys()))
+          );
       allow delete: if isSuper();
     }
 
