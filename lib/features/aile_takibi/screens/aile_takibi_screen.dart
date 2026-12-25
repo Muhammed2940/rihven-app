@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../common/services/background_location_service.dart';
 import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -40,7 +41,7 @@ class AileTakibiScreen extends StatelessWidget {
         icon: Icons.family_restroom_rounded,
         message: bireysel ? l.aileGateTitle : l.aileUnavailableTitle,
         subtitle: bireysel ? l.aileGateBody : l.aileUnavailableBody,
-        action: bireysel
+        action: bireysel && kPaketSatisi
             ? ElevatedButton.icon(
                 onPressed: () => Navigator.of(context).pushNamed('/paketler'),
                 icon: const Icon(Icons.workspace_premium_rounded),

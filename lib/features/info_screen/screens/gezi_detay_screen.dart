@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../common/widgets/osm_map.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -448,8 +449,10 @@ class _SesliRehberKilitli extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
-            TextButton(onPressed: () => Navigator.of(context).pushNamed('/paketler'), child: Text(l.paketlerBrowse)),
+            if (kPaketSatisi) ...[
+              const SizedBox(width: 8),
+              TextButton(onPressed: () => Navigator.of(context).pushNamed('/paketler'), child: Text(l.paketlerBrowse)),
+            ],
           ],
         ),
       ),

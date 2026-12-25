@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/config/magaza_config.dart';
 import '../../core/providers/app_state_provider.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
@@ -102,11 +103,13 @@ class AcenteOzelligiScreen extends StatelessWidget {
         icon: icon,
         message: l.bireyselAgencyOnlyTitle,
         subtitle: l.bireyselAgencyOnlyBody,
-        action: ElevatedButton.icon(
-          onPressed: () => Navigator.of(context).pushNamed('/paketler'),
-          icon: const Icon(Icons.workspace_premium_rounded),
-          label: Text(l.paketlerBrowse),
-        ),
+        action: kPaketSatisi
+            ? ElevatedButton.icon(
+                onPressed: () => Navigator.of(context).pushNamed('/paketler'),
+                icon: const Icon(Icons.workspace_premium_rounded),
+                label: Text(l.paketlerBrowse),
+              )
+            : null,
       ),
     );
   }

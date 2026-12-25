@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../common/widgets/osm_map.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -179,7 +180,7 @@ class ShopDetailScreen extends StatelessWidget {
                 final bireysel = user?.isBireysel ?? false;
                 if (user == null || (bireysel && !personalPlan.canUseDiscounts)) {
                   GlobalSnackbar.showInfo(t.paketlerDiscountLocked);
-                  Navigator.of(context).pushNamed('/paketler');
+                  if (kPaketSatisi) Navigator.of(context).pushNamed('/paketler');
                   return;
                 }
                 Navigator.of(context).push(MaterialPageRoute(

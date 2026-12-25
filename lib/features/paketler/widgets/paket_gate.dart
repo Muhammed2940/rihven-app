@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../common/widgets/empty_state_widget.dart';
 import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -32,11 +33,13 @@ class PaketGate extends StatelessWidget {
         icon: icon,
         message: l.paketlerOnlyTitle,
         subtitle: l.paketlerOnlyBody,
-        action: ElevatedButton.icon(
-          onPressed: () => Navigator.of(context).pushNamed('/paketler'),
-          icon: const Icon(Icons.workspace_premium_rounded),
-          label: Text(l.paketlerBrowse),
-        ),
+        action: kPaketSatisi
+            ? ElevatedButton.icon(
+                onPressed: () => Navigator.of(context).pushNamed('/paketler'),
+                icon: const Icon(Icons.workspace_premium_rounded),
+                label: Text(l.paketlerBrowse),
+              )
+            : null,
       ),
     );
   }

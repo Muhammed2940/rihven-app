@@ -5,6 +5,7 @@ import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
 import '../../paketler/widgets/onay_bekliyor_card.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
@@ -157,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                 ),
                                 SectionHeader(title: context.l10n.weatherTitle, icon: Icons.wb_sunny_rounded),
                                 const HavaDurumuCard(),
-                                if (bireysel) ...[const SizedBox(height: 20), const PaketSecCard()],
+                                if (bireysel && kPaketSatisi) ...[const SizedBox(height: 20), const PaketSecCard()],
                                 SectionHeader(
                                   title: context.l10n.homeSectionQuickAccess,
                                   icon: Icons.grid_view_rounded,

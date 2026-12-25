@@ -4,6 +4,7 @@ import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../acente_katilim/screens/acente_katil_screen.dart';
 import '../../../common/widgets/change_secret_tile.dart';
 import '../../../common/widgets/language_picker.dart';
@@ -599,13 +600,14 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
       _acenteKatilCard(user),
       SectionHeader(title: l.profilSectionShortcuts, icon: Icons.bolt_rounded),
       _kisayolIzgara([
-        _ProfilKisayol(
-          icon: Icons.workspace_premium_rounded,
-          title: l.paketlerTitle,
-          subtitle: l.paketlerQuickSub,
-          color: AppColors.goldDark,
-          onTap: () => Navigator.of(context).pushNamed('/paketler'),
-        ),
+        if (kPaketSatisi)
+          _ProfilKisayol(
+            icon: Icons.workspace_premium_rounded,
+            title: l.paketlerTitle,
+            subtitle: l.paketlerQuickSub,
+            color: AppColors.goldDark,
+            onTap: () => Navigator.of(context).pushNamed('/paketler'),
+          ),
         _otelimeGoturCard(),
         _aileTakibiCard(),
         _arkadasTakibiCard(),
