@@ -2468,58 +2468,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkAbroadBody =>
-      'Data may be stored on secure servers abroad through Google Firebase and Cloudflare services. This transfer is carried out with technical and administrative measures in line with KVKK.';
+      'To the extent needed for the service, data is transferred to providers abroad: Google (sign-in, notifications, crash logs, speech recognition), Apple (sign-in, notifications, speech recognition), LiveKit (radio audio, not recorded), OpenStreetMap (mosque search). Transfers are made under the safeguards of KVKK Art. 9.';
 
   @override
   String get authKvkkAbroadTitle => 'Transfer of Data Abroad:';
 
   @override
-  String get authKvkkAccept => 'I Accept';
+  String get authKvkkAccept => 'I have read it';
 
   @override
-  String get authKvkkCheckbox =>
-      'I have read and accept the KVKK Privacy Notice';
+  String get authKvkkCheckbox => 'I have read the Personal Data Notice';
+
+  @override
+  String get authKvkkControllerBody =>
+      'HEKZAPOT SOFTWARE, Bahçesaray Mah. Necmettin Erbakan Blv. No: 13/2, Merkez / Aksaray, Türkiye';
 
   @override
   String get authKvkkControllerTitle => 'Data Controller:';
 
   @override
   String get authKvkkDataBody =>
-      'Identity (name, surname, Turkish ID number), contact (phone number), demographic (gender, age), location (real-time and while the app is in use), app usage data.';
+      'Identity (name, surname; Turkish ID number, gender and date of birth when registered by an agency), contact (e-mail, phone), travel (trip, hotel, room), location (when you turn sharing on), messages and content you share, purchases and merchant transactions, device and crash logs.';
 
   @override
   String get authKvkkDataTitle => 'Personal Data Processed:';
 
   @override
+  String get authKvkkFullText => 'Read the full text';
+
+  @override
   String get authKvkkLocationBody =>
-      'Tracked while the app is active; no tracking takes place in the background or after you exit. It is required for your safety and for guidance services. If permission is not granted, some core features may be unavailable.';
+      'Your location is processed only when you turn sharing on, also while the app is closed (in the background), and is shared only with people you choose and, for agency travel, your agency. Your explicit consent is asked for separately; you can turn sharing off at any time. Momentary location used for qibla and prayer times is not stored.';
 
   @override
   String get authKvkkLocationTitle => 'Location Data:';
 
   @override
   String get authKvkkMethodBody =>
-      'Data is collected and processed electronically through the mobile app, based on the user\'s explicit consent, under Articles 5 and 6 of KVKK.';
+      'Collected electronically through the app. Account and services are based on performance of a contract (KVKK Art. 5/2-c), security on legitimate interest (Art. 5/2-f), financial records on legal obligation (Art. 5/2-ç), and location sharing and SOS on your explicit consent (Art. 5/1).';
 
   @override
   String get authKvkkMethodTitle => 'Collection Method and Legal Basis:';
 
   @override
   String get authKvkkPurposeBody =>
-      'Creating and managing user accounts, real-time communication with the Umrah guide, reaching users in emergencies, group tracking and guidance services, sending notifications, and keeping the app secure.';
+      'Creating and managing your account, Umrah guidance services, group organisation and announcements for agency travel, location sharing and SOS, messaging and radio, package sales, notifications, security and fixing errors.';
 
   @override
   String get authKvkkPurposeTitle => 'Purposes of Processing:';
 
   @override
-  String get authKvkkReject => 'Decline';
+  String get authKvkkReject => 'Close';
 
   @override
-  String get authKvkkRequired => 'Please accept the KVKK Privacy Notice.';
+  String get authKvkkRequired =>
+      'Please read the Personal Data Notice to continue.';
 
   @override
   String get authKvkkRightsBody =>
-      'You may learn whether your data is processed, request information, ask for incorrect or incomplete data to be corrected, and request that your data be deleted or destroyed. You can send your requests to support@rihven.app.';
+      'Under KVKK Art. 11 you have the right to learn whether your data is processed, request information, correction and deletion, know who it is transferred to, object and claim compensation. Requests: info@rihven.com or hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'Your Rights Under KVKK:';
@@ -2529,7 +2536,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkTransferBody =>
-      'It is not shared with third parties and is stored in Hacktapot Software\'s secure data centers. It may only be shared upon an order from a prosecutor or judicial authority, or to a limited extent with the relevant tour company.';
+      'Your data is stored on our servers in Türkiye. It is shared with your agency and guide, the people you share your location with, our service providers and, when requested, competent authorities. Your data is never sold or used for advertising.';
 
   @override
   String get authKvkkTransferTitle => 'Transfer of Personal Data:';
@@ -5847,7 +5854,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coreBackgroundLocationMessage =>
-      'So your guide can see you even when the app is closed, choose \"Allow all the time\" on the next screen.';
+      'When you turn on location sharing, Rıhven collects your location even when the app is closed or not in use, for Family Tracking, Friend Tracking, the group map and SOS. Your location is shared only with people you choose and your agency; you can turn sharing off at any time. To continue, choose \"Allow all the time\" on the next screen.';
 
   @override
   String get coreBackgroundLocationTitle => 'Background Location';
@@ -10729,6 +10736,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Packages are for individual users. Pilgrims travelling with an agency get every feature through their agency.';
 
   @override
+  String get sepetNoWithdrawal =>
+      'The package is activated as soon as you buy it. As it is a digital service performed immediately, by purchasing you accept that the right of withdrawal does not apply (Turkish Distance Contracts Regulation, Art. 15).';
+
+  @override
   String get sepetPending => 'Your payment is pending';
 
   @override
@@ -12022,4 +12033,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String weatherWind(String value) {
     return 'Wind $value km/h';
   }
+
+  @override
+  String get yasalAcikRiza => 'Explicit Consent Text';
+
+  @override
+  String get yasalGizlilik => 'Privacy Policy';
+
+  @override
+  String get yasalKosullar => 'Terms of Use';
+
+  @override
+  String get yasalKvkk => 'Personal Data Notice (KVKK)';
+
+  @override
+  String get yasalOpenError =>
+      'The page could not be opened. Check your internet connection.';
+
+  @override
+  String get yasalSubtitle => 'Data notice, privacy, consent, terms';
+
+  @override
+  String get yasalTitle => 'Privacy and legal';
 }

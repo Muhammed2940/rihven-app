@@ -2446,58 +2446,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkAbroadBody =>
-      'Google Firebase ve Cloudflare hizmetleri aracılığıyla yurt dışında bulunan güvenli sunucularda depolanabilir. Bu aktarım KVKK\'ya uygun teknik ve idari tedbirler alınarak yapılmaktadır.';
+      'Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması). Aktarım KVKK md. 9\'daki güvencelerle yapılır.';
 
   @override
   String get authKvkkAbroadTitle => 'Yurt Dışına Veri Aktarımı:';
 
   @override
-  String get authKvkkAccept => 'Onaylıyorum';
+  String get authKvkkAccept => 'Okudum';
 
   @override
-  String get authKvkkCheckbox =>
-      'KVKK Aydınlatma Metnini okudum ve onaylıyorum';
+  String get authKvkkCheckbox => 'KVKK Aydınlatma Metni\'ni okudum';
+
+  @override
+  String get authKvkkControllerBody =>
+      'HEKZAPOT SOFTWARE, Bahçesaray Mah. Necmettin Erbakan Blv. No: 13/2, Merkez / Aksaray';
 
   @override
   String get authKvkkControllerTitle => 'Veri Sorumlusu:';
 
   @override
   String get authKvkkDataBody =>
-      'Kimlik (Ad, Soyad, T.C. Kimlik No), İletişim (Telefon No), Demografik (Cinsiyet, Yaş), Konum bilgisi (anlık ve uygulama kullanım süresince), Uygulama kullanım verileri.';
+      'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.';
 
   @override
   String get authKvkkDataTitle => 'İşlenen Kişisel Veriler:';
 
   @override
+  String get authKvkkFullText => 'Tam metni oku';
+
+  @override
   String get authKvkkLocationBody =>
-      'Uygulama aktifken takip edilir, arka planda veya çıkıldığında izleme yapılmaz. Kullanıcının güvenliği ve rehberlik hizmeti için zorunludur. İzin verilmemesi durumunda bazı temel özellikler kullanılamayabilir.';
+      'Konumunuz yalnız siz paylaşımı açtığınızda, uygulama kapalıyken de (arka planda) işlenir ve yalnız seçtiğiniz kişilerle, acenteli yolculukta acentenizle paylaşılır. Bunun için ayrıca açık rızanız istenir; paylaşımı istediğiniz zaman kapatabilirsiniz. Kıble ve vakit için kullanılan anlık konum saklanmaz.';
 
   @override
   String get authKvkkLocationTitle => 'Konum Bilgisi:';
 
   @override
   String get authKvkkMethodBody =>
-      'Mobil uygulama üzerinden elektronik ortamda, kullanıcının açık rızasına dayanarak, KVKK\'nın 5. ve 6. maddeleri kapsamında toplanmakta ve işlenmektedir.';
+      'Uygulama üzerinden elektronik ortamda toplanır. Hesap ve hizmetler sözleşmenin ifasına (KVKK md. 5/2-c), güvenlik meşru menfaate (md. 5/2-f), mali kayıtlar hukuki yükümlülüğe (md. 5/2-ç), konum paylaşımı ve SOS açık rızanıza (md. 5/1) dayanır.';
 
   @override
   String get authKvkkMethodTitle => 'Toplanma Yöntemi ve Hukuki Sebebi:';
 
   @override
   String get authKvkkPurposeBody =>
-      'Kullanıcı hesabı oluşturma ve yönetme, Umre Rehberi ile anlık iletişim, acil durumlarda kullanıcıya ulaşma, grup takibi ve rehberlik hizmetleri, bildirim gönderme, uygulama güvenliğini sağlama.';
+      'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.';
 
   @override
   String get authKvkkPurposeTitle => 'İşlenme Amaçları:';
 
   @override
-  String get authKvkkReject => 'Reddet';
+  String get authKvkkReject => 'Kapat';
 
   @override
-  String get authKvkkRequired => 'Lütfen KVKK Aydınlatma Metnini onaylayın.';
+  String get authKvkkRequired =>
+      'Devam etmek için KVKK Aydınlatma Metni\'ni okuyun.';
 
   @override
   String get authKvkkRightsBody =>
-      'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@rihven.app adresine iletebilirsiniz.';
+      'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'KVKK Kapsamındaki Haklarınız:';
@@ -2507,7 +2514,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkTransferBody =>
-      'Üçüncü kişilerle paylaşılmaz. Hacktapot Software\'in güvenli veri merkezlerinde saklanır. Yalnızca savcılık/adli makam kararı bulunması halinde veya ilgili tur firması ile sınırlı olarak paylaşılabilir.';
+      'Verileriniz Türkiye\'deki sunucularımızda saklanır. Acenteniz ve rehberiniz, konum paylaştığınız kişiler, hizmet sağlayıcılarımız ve talep hâlinde yetkili makamlarla paylaşılır. Verileriniz satılmaz, reklam için kullanılmaz.';
 
   @override
   String get authKvkkTransferTitle => 'Kişisel Verilerin Aktarılması:';
@@ -5815,7 +5822,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coreBackgroundLocationMessage =>
-      'Uygulama kapalıyken de rehberinizin sizi görebilmesi için açılacak ekranda \"Her zaman izin ver\" seçeneğini seçin.';
+      'Rıhven, konum paylaşımını açtığınızda Aile Takibi, Arkadaş Takibi, kafile haritası ve SOS için konumunuzu uygulama kapalıyken veya kullanılmıyorken de toplar. Konumunuz yalnız seçtiğiniz kişilerle ve acentenizle paylaşılır; paylaşımı istediğiniz zaman kapatabilirsiniz. Devam etmek için açılacak ekranda \"Her zaman izin ver\"i seçin.';
 
   @override
   String get coreBackgroundLocationTitle => 'Arka Planda Konum';
@@ -10648,6 +10655,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Paketler bireysel kullanıcılar içindir. Acenteyle gelen hacılarımız tüm özellikleri acenteleri üzerinden kullanır.';
 
   @override
+  String get sepetNoWithdrawal =>
+      'Paket satın aldığınız anda etkinleşir. Anında ifa edilen dijital bir hizmet olduğundan, satın alarak cayma hakkının bulunmadığını kabul etmiş olursunuz (Mesafeli Sözleşmeler Yönetmeliği md. 15).';
+
+  @override
   String get sepetPending => 'Ödemeniz onay bekliyor';
 
   @override
@@ -11928,4 +11939,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String weatherWind(String value) {
     return 'Rüzgâr $value km/sa';
   }
+
+  @override
+  String get yasalAcikRiza => 'Açık Rıza Metni';
+
+  @override
+  String get yasalGizlilik => 'Gizlilik Politikası';
+
+  @override
+  String get yasalKosullar => 'Kullanım Koşulları';
+
+  @override
+  String get yasalKvkk => 'KVKK Aydınlatma Metni';
+
+  @override
+  String get yasalOpenError =>
+      'Sayfa açılamadı. İnternet bağlantınızı kontrol edin.';
+
+  @override
+  String get yasalSubtitle => 'KVKK, gizlilik, açık rıza, kullanım koşulları';
+
+  @override
+  String get yasalTitle => 'Gizlilik ve yasal metinler';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../common/widgets/yasal_metinler_tile.dart';
 import '../../../common/widgets/language_picker.dart';
 import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -92,6 +93,8 @@ class GuestProfileScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).pushNamed('/technical-support'),
             ),
           ),
+          const SizedBox(height: 12),
+          const YasalMetinlerTile(),
         ],
       ),
     );

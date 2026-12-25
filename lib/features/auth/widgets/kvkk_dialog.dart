@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../common/widgets/yasal_metinler_tile.dart';
+import '../../../core/config/site_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 
-/// KVKK aydınlatma metni. Onaylanırsa true, reddedilirse false döner.
+/// KVKK aydınlatma metninin özeti (tamamı sitede). Aydınlatma onay istemez: "Okudum" yalnız
+/// metnin gösterildiğini kaydeder (kvkk_version). Açık rıza gereken işler ayrı sorulur.
+/// "Okudum" → true, "Kapat" → false.
 class KvkkDialog extends StatelessWidget {
   const KvkkDialog({super.key});
 
@@ -28,7 +32,7 @@ class KvkkDialog extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _KvkkSection(title: t.authKvkkControllerTitle, body: 'Hacktapot Software'),
+            _KvkkSection(title: t.authKvkkControllerTitle, body: t.authKvkkControllerBody),
             _KvkkSection(title: t.authKvkkDataTitle, body: t.authKvkkDataBody),
             _KvkkSection(title: t.authKvkkPurposeTitle, body: t.authKvkkPurposeBody),
             _KvkkSection(title: t.authKvkkLocationTitle, body: t.authKvkkLocationBody),
@@ -36,13 +40,20 @@ class KvkkDialog extends StatelessWidget {
             _KvkkSection(title: t.authKvkkAbroadTitle, body: t.authKvkkAbroadBody),
             _KvkkSection(title: t.authKvkkMethodTitle, body: t.authKvkkMethodBody),
             _KvkkSection(title: t.authKvkkRightsTitle, body: t.authKvkkRightsBody),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => YasalMetinlerTile.ac(context, YasalBelge.kvkk),
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: Text(t.authKvkkFullText),
+              ),
+            ),
           ],
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
           child: Text(t.authKvkkReject),
         ),
         ElevatedButton(

@@ -1,0 +1,37 @@
+{
+  "yasalTitle": {
+    "tr": "Gizlilik ve yasal metinler",
+    "en": "Privacy and legal",
+    "ar": "الخصوصية والنصوص القانونية"
+  },
+  "yasalSubtitle": {
+    "tr": "KVKK, gizlilik, açık rıza, kullanım koşulları",
+    "en": "Data notice, privacy, consent, terms",
+    "ar": "حماية البيانات، الخصوصية، الموافقة، الشروط"
+  },
+  "yasalKvkk": {
+    "tr": "KVKK Aydınlatma Metni",
+    "en": "Personal Data Notice (KVKK)",
+    "ar": "إشعار حماية البيانات الشخصية"
+  },
+  "yasalGizlilik": {
+    "tr": "Gizlilik Politikası",
+    "en": "Privacy Policy",
+    "ar": "سياسة الخصوصية"
+  },
+  "yasalAcikRiza": {
+    "tr": "Açık Rıza Metni",
+    "en": "Explicit Consent Text",
+    "ar": "نص الموافقة الصريحة"
+  },
+  "yasalKosullar": {
+    "tr": "Kullanım Koşulları",
+    "en": "Terms of Use",
+    "ar": "شروط الاستخدام"
+  },
+  "yasalOpenError": {
+    "tr": "Sayfa açılamadı. İnternet bağlantınızı kontrol edin.",
+    "en": "The page could not be opened. Check your internet connection.",
+    "ar": "تعذر فتح الصفحة. تحقق من اتصالك بالإنترنت."
+  }
+}

@@ -33,7 +33,8 @@ class AccountKind {
 
 /// Bireysel kayıtta onaylanan KVKK aydınlatma metninin sürümü (`kvkk_version`, ≤ 20 karakter).
 /// Metin değişince artırılır.
-const String currentKvkkVersion = '2026-11-v1';
+// Aydınlatma metni sürümü (site: YASAL_TARIH). Metin değişince artırılır.
+const String currentKvkkVersion = '2026-12-v2';
 
 // ROLLER (firestore.rules ile aynı):
 //   super_admin  : her şey; anlaşmalı dükkan, esnaf, esnaf raporu, acente ekle/sil yalnız onda

@@ -4373,7 +4373,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkAbroadBody.
   ///
   /// In tr, this message translates to:
-  /// **'Google Firebase ve Cloudflare hizmetleri aracılığıyla yurt dışında bulunan güvenli sunucularda depolanabilir. Bu aktarım KVKK\'ya uygun teknik ve idari tedbirler alınarak yapılmaktadır.'**
+  /// **'Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması). Aktarım KVKK md. 9\'daki güvencelerle yapılır.'**
   String get authKvkkAbroadBody;
 
   /// No description provided for @authKvkkAbroadTitle.
@@ -4385,14 +4385,20 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkAccept.
   ///
   /// In tr, this message translates to:
-  /// **'Onaylıyorum'**
+  /// **'Okudum'**
   String get authKvkkAccept;
 
   /// No description provided for @authKvkkCheckbox.
   ///
   /// In tr, this message translates to:
-  /// **'KVKK Aydınlatma Metnini okudum ve onaylıyorum'**
+  /// **'KVKK Aydınlatma Metni\'ni okudum'**
   String get authKvkkCheckbox;
+
+  /// No description provided for @authKvkkControllerBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'HEKZAPOT SOFTWARE, Bahçesaray Mah. Necmettin Erbakan Blv. No: 13/2, Merkez / Aksaray'**
+  String get authKvkkControllerBody;
 
   /// No description provided for @authKvkkControllerTitle.
   ///
@@ -4403,7 +4409,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkDataBody.
   ///
   /// In tr, this message translates to:
-  /// **'Kimlik (Ad, Soyad, T.C. Kimlik No), İletişim (Telefon No), Demografik (Cinsiyet, Yaş), Konum bilgisi (anlık ve uygulama kullanım süresince), Uygulama kullanım verileri.'**
+  /// **'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.'**
   String get authKvkkDataBody;
 
   /// No description provided for @authKvkkDataTitle.
@@ -4412,10 +4418,16 @@ abstract class AppLocalizations {
   /// **'İşlenen Kişisel Veriler:'**
   String get authKvkkDataTitle;
 
+  /// No description provided for @authKvkkFullText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam metni oku'**
+  String get authKvkkFullText;
+
   /// No description provided for @authKvkkLocationBody.
   ///
   /// In tr, this message translates to:
-  /// **'Uygulama aktifken takip edilir, arka planda veya çıkıldığında izleme yapılmaz. Kullanıcının güvenliği ve rehberlik hizmeti için zorunludur. İzin verilmemesi durumunda bazı temel özellikler kullanılamayabilir.'**
+  /// **'Konumunuz yalnız siz paylaşımı açtığınızda, uygulama kapalıyken de (arka planda) işlenir ve yalnız seçtiğiniz kişilerle, acenteli yolculukta acentenizle paylaşılır. Bunun için ayrıca açık rızanız istenir; paylaşımı istediğiniz zaman kapatabilirsiniz. Kıble ve vakit için kullanılan anlık konum saklanmaz.'**
   String get authKvkkLocationBody;
 
   /// No description provided for @authKvkkLocationTitle.
@@ -4427,7 +4439,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkMethodBody.
   ///
   /// In tr, this message translates to:
-  /// **'Mobil uygulama üzerinden elektronik ortamda, kullanıcının açık rızasına dayanarak, KVKK\'nın 5. ve 6. maddeleri kapsamında toplanmakta ve işlenmektedir.'**
+  /// **'Uygulama üzerinden elektronik ortamda toplanır. Hesap ve hizmetler sözleşmenin ifasına (KVKK md. 5/2-c), güvenlik meşru menfaate (md. 5/2-f), mali kayıtlar hukuki yükümlülüğe (md. 5/2-ç), konum paylaşımı ve SOS açık rızanıza (md. 5/1) dayanır.'**
   String get authKvkkMethodBody;
 
   /// No description provided for @authKvkkMethodTitle.
@@ -4439,7 +4451,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkPurposeBody.
   ///
   /// In tr, this message translates to:
-  /// **'Kullanıcı hesabı oluşturma ve yönetme, Umre Rehberi ile anlık iletişim, acil durumlarda kullanıcıya ulaşma, grup takibi ve rehberlik hizmetleri, bildirim gönderme, uygulama güvenliğini sağlama.'**
+  /// **'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.'**
   String get authKvkkPurposeBody;
 
   /// No description provided for @authKvkkPurposeTitle.
@@ -4451,19 +4463,19 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkReject.
   ///
   /// In tr, this message translates to:
-  /// **'Reddet'**
+  /// **'Kapat'**
   String get authKvkkReject;
 
   /// No description provided for @authKvkkRequired.
   ///
   /// In tr, this message translates to:
-  /// **'Lütfen KVKK Aydınlatma Metnini onaylayın.'**
+  /// **'Devam etmek için KVKK Aydınlatma Metni\'ni okuyun.'**
   String get authKvkkRequired;
 
   /// No description provided for @authKvkkRightsBody.
   ///
   /// In tr, this message translates to:
-  /// **'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış veya eksik verilerin düzeltilmesini isteme, verilerin silinmesini veya yok edilmesini talep etme. Taleplerinizi support@rihven.app adresine iletebilirsiniz.'**
+  /// **'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com'**
   String get authKvkkRightsBody;
 
   /// No description provided for @authKvkkRightsTitle.
@@ -4481,7 +4493,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkTransferBody.
   ///
   /// In tr, this message translates to:
-  /// **'Üçüncü kişilerle paylaşılmaz. Hacktapot Software\'in güvenli veri merkezlerinde saklanır. Yalnızca savcılık/adli makam kararı bulunması halinde veya ilgili tur firması ile sınırlı olarak paylaşılabilir.'**
+  /// **'Verileriniz Türkiye\'deki sunucularımızda saklanır. Acenteniz ve rehberiniz, konum paylaştığınız kişiler, hizmet sağlayıcılarımız ve talep hâlinde yetkili makamlarla paylaşılır. Verileriniz satılmaz, reklam için kullanılmaz.'**
   String get authKvkkTransferBody;
 
   /// No description provided for @authKvkkTransferTitle.
@@ -10553,7 +10565,7 @@ abstract class AppLocalizations {
   /// No description provided for @coreBackgroundLocationMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Uygulama kapalıyken de rehberinizin sizi görebilmesi için açılacak ekranda \"Her zaman izin ver\" seçeneğini seçin.'**
+  /// **'Rıhven, konum paylaşımını açtığınızda Aile Takibi, Arkadaş Takibi, kafile haritası ve SOS için konumunuzu uygulama kapalıyken veya kullanılmıyorken de toplar. Konumunuz yalnız seçtiğiniz kişilerle ve acentenizle paylaşılır; paylaşımı istediğiniz zaman kapatabilirsiniz. Devam etmek için açılacak ekranda \"Her zaman izin ver\"i seçin.'**
   String get coreBackgroundLocationMessage;
 
   /// No description provided for @coreBackgroundLocationTitle.
@@ -19076,6 +19088,12 @@ abstract class AppLocalizations {
   /// **'Paketler bireysel kullanıcılar içindir. Acenteyle gelen hacılarımız tüm özellikleri acenteleri üzerinden kullanır.'**
   String get sepetIndividualOnly;
 
+  /// No description provided for @sepetNoWithdrawal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket satın aldığınız anda etkinleşir. Anında ifa edilen dijital bir hizmet olduğundan, satın alarak cayma hakkının bulunmadığını kabul etmiş olursunuz (Mesafeli Sözleşmeler Yönetmeliği md. 15).'**
+  String get sepetNoWithdrawal;
+
   /// No description provided for @sepetPending.
   ///
   /// In tr, this message translates to:
@@ -21367,6 +21385,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Rüzgâr {value} km/sa'**
   String weatherWind(String value);
+
+  /// No description provided for @yasalAcikRiza.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık Rıza Metni'**
+  String get yasalAcikRiza;
+
+  /// No description provided for @yasalGizlilik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik Politikası'**
+  String get yasalGizlilik;
+
+  /// No description provided for @yasalKosullar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Koşulları'**
+  String get yasalKosullar;
+
+  /// No description provided for @yasalKvkk.
+  ///
+  /// In tr, this message translates to:
+  /// **'KVKK Aydınlatma Metni'**
+  String get yasalKvkk;
+
+  /// No description provided for @yasalOpenError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa açılamadı. İnternet bağlantınızı kontrol edin.'**
+  String get yasalOpenError;
+
+  /// No description provided for @yasalSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'KVKK, gizlilik, açık rıza, kullanım koşulları'**
+  String get yasalSubtitle;
+
+  /// No description provided for @yasalTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik ve yasal metinler'**
+  String get yasalTitle;
 }
 
 class _AppLocalizationsDelegate

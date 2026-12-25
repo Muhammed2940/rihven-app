@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../acente_katilim/screens/acente_katil_screen.dart';
 import '../../../common/widgets/change_secret_tile.dart';
 import '../../../common/widgets/language_picker.dart';
+import '../../../common/widgets/yasal_metinler_tile.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -359,6 +360,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                             SectionHeader(title: l.homeLocationTracking, icon: Icons.location_on_rounded),
                             const LocationSharingCard(),
                           ],
+                          const SizedBox(height: 14),
+                          const YasalMetinlerTile(),
                           const SizedBox(height: 24),
                           SizedBox(
                             height: 54,

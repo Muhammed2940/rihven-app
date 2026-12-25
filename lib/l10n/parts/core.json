@@ -120,9 +120,9 @@
     "ar": "الموقع في الخلفية"
   },
   "coreBackgroundLocationMessage": {
-    "tr": "Uygulama kapalıyken de rehberinizin sizi görebilmesi için açılacak ekranda \"Her zaman izin ver\" seçeneğini seçin.",
-    "en": "So your guide can see you even when the app is closed, choose \"Allow all the time\" on the next screen.",
-    "ar": "لكي يتمكن مرشدك من رؤيتك حتى عند إغلاق التطبيق، اختر \"السماح طوال الوقت\" في الشاشة التالية."
+    "tr": "Rıhven, konum paylaşımını açtığınızda Aile Takibi, Arkadaş Takibi, kafile haritası ve SOS için konumunuzu uygulama kapalıyken veya kullanılmıyorken de toplar. Konumunuz yalnız seçtiğiniz kişilerle ve acentenizle paylaşılır; paylaşımı istediğiniz zaman kapatabilirsiniz. Devam etmek için açılacak ekranda \"Her zaman izin ver\"i seçin.",
+    "en": "When you turn on location sharing, Rıhven collects your location even when the app is closed or not in use, for Family Tracking, Friend Tracking, the group map and SOS. Your location is shared only with people you choose and your agency; you can turn sharing off at any time. To continue, choose \"Allow all the time\" on the next screen.",
+    "ar": "عندما تفعّل مشاركة الموقع، يجمع Rıhven موقعك حتى عندما يكون التطبيق مغلقًا أو غير مستخدم، وذلك لمتابعة العائلة ومتابعة الأصدقاء وخريطة المجموعة والاستغاثة. لا يُشارَك موقعك إلا مع من تختارهم ومع وكالتك، ويمكنك إيقاف المشاركة في أي وقت. للمتابعة اختر \"السماح طوال الوقت\" في الشاشة التالية."
   },
   "coreContinue": {
     "tr": "Devam",

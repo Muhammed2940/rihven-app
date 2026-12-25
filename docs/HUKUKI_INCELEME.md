@@ -147,7 +147,27 @@ yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi d
 
 ---
 
-## Yapılacaklar sırası
+## Durum (25 Aralık 2026, ikinci tur)
+
+**Yapıldı** (site `umrerehberim-web`, uygulama `umrerehberim`):
+- Şirket bilgisi: HEKZAPOT SOFTWARE, Bahçesaray Mah. Necmettin Erbakan Blv. No: 13/2, Merkez / Aksaray; Aksaray Vergi Dairesi. KVKK başvuru: `info@rihven.com`, `hekzapotsoftwaree@gmail.com`. MERSİS satırı boşsa gösterilmiyor.
+- Dört metin baştan yazıldı, **TR, EN ve AR** (`site/src/content/yasal/{tr,en,ar}/`). Arapça sayfa artık Arapça metni gösteriyor. Metinler son mimariye göre yazıldı: veritabanı **Türkiye'de** (Bulutova); yurt dışı yalnız Google, Apple, LiveKit, OpenStreetMap.
+- A1–A9: uygulama içi pencere yeni metinle; "Hacktapot" düzeldi; onay kutusu "okudum" oldu, düğmeler "Okudum / Kapat"; pencereden tam metne bağlantı. Metin sürümü `2026-12-v2`.
+- B1–B15: tüm işlemeler aydınlatma ve gizlilik metninde.
+- C1: aktarım dayanağı md. 9 güvenceleri; açık rıza maddesi kaldırıldı. C3: site formlarındaki rıza kutusu yerine aydınlatma cümlesi. C4: açık rıza konuları ayrı (konum, SOS, dini inanç, adımsayar). C5, C7: çocuk ve acente rolü yazıldı.
+- D1–D7, E1–E4: PayTR çıktı, saklama tablosu, Full Umre yetkili acente üzerinden, cayma hakkı maddesi; satın alma ekranına cayma bilgisi eklendi.
+- G: profil ve misafir profiline "Gizlilik ve yasal metinler" (dört belge, dile göre); arka plan konum açıklaması Play'in istediği içerikte.
+
+**Bekleyen:**
+1. **Avukat onayı:** metinler hâlâ "TASLAK" rozetli. Özellikle E1 (Full Umre: TÜRSAB/Diyanet), C2 (dini inanç verisi), C6 (VERBİS), C1 (Google ve LiveKit ile KVKK standart sözleşmesi ve Kurum'a 5 iş günü içinde bildirim), E2 (cayma için ayrı onay kutusu gerekir mi).
+2. **Dini inanç rızası ekranı:** metinde ayrı açık rıza olarak yazıldı; uygulamada ayrı rıza ekranı henüz yok. Avukat C2'yi onaylayınca eklenir (aksi hâlde metinden çıkarılır).
+3. **Unvan:** vergi numarası 11 haneli (şahıs işletmesi). TTK md. 41 gereği şahıs işletmesinin ticaret unvanında işletme sahibinin adı ve soyadı bulunur; mali müşavir ile tam unvan teyit edilmeli. Vergi numarası (T.C. kimlik numarası olabileceği için) sitede gösterilmedi.
+4. **Alan adı:** e-postalar ASCII `rihven.com` ile yazıldı. "rıhven" (noktasız ı) alan adı uluslararası alan adıdır (IDN); e-postada sorun çıkarabilir. `rihven.com` ve `rihven.app` alınmalı. Uygulamadaki site adresi `lib/core/config/site_config.dart` (şimdilik GitHub Pages).
+5. **Mesaj saklama:** metin "hesap ya da içerik silinene kadar" diyor; sohbet silme ve hesap silmede mesajların gerçekten silindiği sunucuda kontrol edilmeli. Crashlytics saklama süresi (90 gün) Firebase konsolunda doğrulanmalı. Başvuru formları için 1 yıllık silme işi yazılmalı.
+6. **Test dönemi:** şu an Firebase (ABD) yalnız test verisiyle kullanılıyor. Herkese açık yayın, sunucuya geçişten **sonra** olmalı; metinler o mimariyi anlatıyor.
+7. Mağaza formları (Play Veri güvenliği, App Store App Privacy) bu metinlerle aynı içerikte doldurulacak.
+
+## Yapılacaklar sırası (ilk tur, arşiv)
 
 1. **Sizden bilgi:** şirketin tam unvanı, adresi, vergi dairesi/no, MERSİS; tek KVKK başvuru adresi ve
    alan adı (rihven.app mı?); sunucunun hangi ülkede olacağı.

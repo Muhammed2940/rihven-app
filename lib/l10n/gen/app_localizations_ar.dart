@@ -2461,57 +2461,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkAbroadBody =>
-      'قد تُخزَّن البيانات على خوادم آمنة خارج البلاد عبر خدمتي Google Firebase وCloudflare، ويتم هذا النقل مع اتخاذ التدابير الفنية والإدارية المتوافقة مع قانون KVKK.';
+      'تُنقل البيانات بالقدر اللازم للخدمة إلى مزوّدين في الخارج: Google (الدخول، الإشعارات، سجلات الأعطال، التعرف على الكلام)، Apple (الدخول، الإشعارات، التعرف على الكلام)، LiveKit (صوت اللاسلكي، لا يُسجَّل)، OpenStreetMap (البحث عن المساجد). يتم النقل وفق ضمانات المادة 9 من القانون.';
 
   @override
   String get authKvkkAbroadTitle => 'نقل البيانات إلى خارج البلاد:';
 
   @override
-  String get authKvkkAccept => 'أوافق';
+  String get authKvkkAccept => 'قرأته';
 
   @override
-  String get authKvkkCheckbox => 'قرأت إشعار الخصوصية (KVKK) وأوافق عليه';
+  String get authKvkkCheckbox => 'قرأت إشعار حماية البيانات الشخصية';
+
+  @override
+  String get authKvkkControllerBody =>
+      'HEKZAPOT SOFTWARE، Bahçesaray Mah. Necmettin Erbakan Blv. No: 13/2, Merkez / Aksaray، تركيا';
 
   @override
   String get authKvkkControllerTitle => 'المسؤول عن البيانات:';
 
   @override
   String get authKvkkDataBody =>
-      'الهوية (الاسم، اللقب، رقم الهوية التركية)، الاتصال (رقم الهاتف)، البيانات الديموغرافية (الجنس، العمر)، الموقع (لحظيًا وطوال مدة استخدام التطبيق)، بيانات استخدام التطبيق.';
+      'الهوية (الاسم واللقب؛ رقم الهوية التركية والجنس وتاريخ الميلاد عند التسجيل عبر الوكالة)، الاتصال (البريد الإلكتروني، الهاتف)، الرحلة (الرحلة، الفندق، الغرفة)، الموقع (عند تفعيل المشاركة)، الرسائل والمحتوى الذي تشاركه، المشتريات ومعاملات التجار، سجلات الجهاز والأعطال.';
 
   @override
   String get authKvkkDataTitle => 'البيانات الشخصية التي تتم معالجتها:';
 
   @override
+  String get authKvkkFullText => 'اقرأ النص الكامل';
+
+  @override
   String get authKvkkLocationBody =>
-      'يتم تتبع الموقع أثناء تشغيل التطبيق فقط، ولا يتم التتبع في الخلفية أو بعد الخروج. وهو ضروري لسلامة المستخدم ولخدمة الإرشاد. في حال عدم منح الإذن قد لا تعمل بعض الميزات الأساسية.';
+      'لا يُعالَج موقعك إلا عندما تفعّل المشاركة، حتى والتطبيق مغلق (في الخلفية)، ولا يُشارَك إلا مع من تختارهم ومع وكالتك في رحلات الوكالات. تُطلب موافقتك الصريحة على ذلك بشكل منفصل، ويمكنك إيقاف المشاركة في أي وقت. لا يُحفظ الموقع اللحظي المستخدم للقبلة والمواقيت.';
 
   @override
   String get authKvkkLocationTitle => 'بيانات الموقع:';
 
   @override
   String get authKvkkMethodBody =>
-      'تُجمع البيانات وتُعالج إلكترونيًا عبر التطبيق، بناءً على الموافقة الصريحة للمستخدم، وفقًا للمادتين 5 و6 من قانون KVKK.';
+      'تُجمع إلكترونيًا عبر التطبيق. يستند الحساب والخدمات إلى تنفيذ العقد (المادة 5/2-c)، والأمان إلى المصلحة المشروعة (المادة 5/2-f)، والسجلات المالية إلى الالتزام القانوني (المادة 5/2-ç)، ومشاركة الموقع والاستغاثة إلى موافقتك الصريحة (المادة 5/1).';
 
   @override
   String get authKvkkMethodTitle => 'طريقة الجمع والأساس القانوني:';
 
   @override
   String get authKvkkPurposeBody =>
-      'إنشاء حسابات المستخدمين وإدارتها، والتواصل الفوري مع مرشد العمرة، والوصول إلى المستخدم في حالات الطوارئ، ومتابعة المجموعة وخدمات الإرشاد، وإرسال الإشعارات، وضمان أمان التطبيق.';
+      'إنشاء حسابك وإدارته، خدمات إرشاد العمرة، تنظيم المجموعة والإعلانات في رحلات الوكالات، مشاركة الموقع والاستغاثة، المراسلة واللاسلكي، بيع الباقات، الإشعارات، الأمان وإصلاح الأعطال.';
 
   @override
   String get authKvkkPurposeTitle => 'أغراض المعالجة:';
 
   @override
-  String get authKvkkReject => 'رفض';
+  String get authKvkkReject => 'إغلاق';
 
   @override
-  String get authKvkkRequired => 'يرجى الموافقة على إشعار الخصوصية (KVKK).';
+  String get authKvkkRequired =>
+      'يرجى قراءة إشعار حماية البيانات الشخصية للمتابعة.';
 
   @override
   String get authKvkkRightsBody =>
-      'يحق لك معرفة ما إذا كانت بياناتك تُعالج، وطلب المعلومات، وطلب تصحيح البيانات الخاطئة أو الناقصة، وطلب حذف البيانات أو إتلافها. يمكنك إرسال طلباتك إلى support@rihven.app.';
+      'بموجب المادة 11 يحق لك معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات والتصحيح والحذف، ومعرفة من نُقلت إليهم، والاعتراض والمطالبة بالتعويض. للطلبات: info@rihven.com أو hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'حقوقك بموجب قانون KVKK:';
@@ -2521,7 +2529,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkTransferBody =>
-      'لا تتم مشاركتها مع أطراف ثالثة، وتُحفظ في مراكز البيانات الآمنة لشركة Hacktapot Software. ولا يجوز مشاركتها إلا بقرار من النيابة العامة أو جهة قضائية، أو بشكل محدود مع شركة الرحلات المعنية.';
+      'تُحفظ بياناتك على خوادمنا في تركيا، وتُشارَك مع وكالتك ومرشدك، ومن تشاركهم موقعك، ومزوّدي خدماتنا، والجهات المختصة عند الطلب. لا تُباع بياناتك ولا تُستخدم للإعلانات.';
 
   @override
   String get authKvkkTransferTitle => 'نقل البيانات الشخصية:';
@@ -5823,7 +5831,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coreBackgroundLocationMessage =>
-      'لكي يتمكن مرشدك من رؤيتك حتى عند إغلاق التطبيق، اختر \"السماح طوال الوقت\" في الشاشة التالية.';
+      'عندما تفعّل مشاركة الموقع، يجمع Rıhven موقعك حتى عندما يكون التطبيق مغلقًا أو غير مستخدم، وذلك لمتابعة العائلة ومتابعة الأصدقاء وخريطة المجموعة والاستغاثة. لا يُشارَك موقعك إلا مع من تختارهم ومع وكالتك، ويمكنك إيقاف المشاركة في أي وقت. للمتابعة اختر \"السماح طوال الوقت\" في الشاشة التالية.';
 
   @override
   String get coreBackgroundLocationTitle => 'الموقع في الخلفية';
@@ -10766,6 +10774,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'الباقات للمستخدمين الأفراد. يحصل الحجاج المسافرون مع وكالة على جميع الميزات عبر وكالتهم.';
 
   @override
+  String get sepetNoWithdrawal =>
+      'تُفعَّل الباقة فور شرائها. ولأنها خدمة رقمية تُنفَّذ فورًا، فإنك بالشراء تقبل عدم سريان حق العدول (المادة 15 من لائحة العقود عن بُعد التركية).';
+
+  @override
   String get sepetPending => 'الدفع قيد الانتظار';
 
   @override
@@ -12038,4 +12050,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String weatherWind(String value) {
     return 'الرياح $value كم/س';
   }
+
+  @override
+  String get yasalAcikRiza => 'نص الموافقة الصريحة';
+
+  @override
+  String get yasalGizlilik => 'سياسة الخصوصية';
+
+  @override
+  String get yasalKosullar => 'شروط الاستخدام';
+
+  @override
+  String get yasalKvkk => 'إشعار حماية البيانات الشخصية';
+
+  @override
+  String get yasalOpenError => 'تعذر فتح الصفحة. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get yasalSubtitle => 'حماية البيانات، الخصوصية، الموافقة، الشروط';
+
+  @override
+  String get yasalTitle => 'الخصوصية والنصوص القانونية';
 }

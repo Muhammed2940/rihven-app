@@ -237,6 +237,7 @@ class _SepetScreenState extends State<SepetScreen> {
           InfoNote(l.sepetFullNote, icon: Icons.support_agent_rounded),
         ] else ...[
           if (uzatma) InfoNote(l.sepetExtendNote, icon: Icons.update_rounded),
+          InfoNote(l.sepetNoWithdrawal, icon: Icons.bolt_rounded),
           InfoNote(ios ? l.sepetStoreNoteIos : l.sepetStoreNoteAndroid, icon: Icons.lock_rounded),
           if (!hazir) InfoNote(l.sepetStoreUnavailable, warning: true),
         ],
