@@ -1,5 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../../core/backend/backend_config.dart';
+import '../../admin/data/agency_repository.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../shared/audit_log.dart';
@@ -70,11 +73,23 @@ class PlatformSettingsService {
   PlatformSettingsService._();
   static final instance = PlatformSettingsService._();
 
-  final _col = FirebaseFirestore.instance.collection('platform_settings');
+  CollectionReference<Map<String, dynamic>> get _col => FirebaseFirestore.instance.collection('platform_settings');
+
+  /// API kipi: `GET /v1/public/settings/app` (girişsiz), `GET /v1/settings/{id}`, `PUT /v1/admin/settings/{id}`.
+  static bool get _api => BackendConfig.usesApi(BackendFeature.settings);
+
+  static Future<Map<String, dynamic>> _apiGet(String id) async {
+    final j = await ApiClient.instance.getMap(id == 'app' ? '/public/settings/app' : '/settings/$id', auth: id != 'app');
+    return ApiClient.asMap(j['data']);
+  }
+
+  static Future<void> _apiPut(String id, Map<String, dynamic> data) =>
+      ApiClient.instance.put('/admin/settings/$id', body: {'data': data, 'merge': true});
 
   /// Açılış okuması: hata/zaman aşımında null (engelleme yok).
   Future<PlatformAppSettings?> fetchApp({Duration timeout = const Duration(seconds: 5)}) async {
     try {
+      if (_api) return PlatformAppSettings.fromMap(await _apiGet('app').timeout(timeout));
       final snap = await _col.doc('app').get().timeout(timeout);
       return PlatformAppSettings.fromMap(snap.data() ?? const {});
     } catch (_) {
@@ -84,16 +99,22 @@ class PlatformSettingsService {
 
   /// Yönetim ekranı okuması (hata fırlatır).
   Future<PlatformAppSettings> loadApp() async {
+    if (_api) return PlatformAppSettings.fromMap(await _apiGet('app'));
     final snap = await _col.doc('app').get();
     return PlatformAppSettings.fromMap(snap.data() ?? const {});
   }
 
   Future<bool> loadDemoPayments() async {
+    if (_api) return (await _apiGet('payments'))['demo_payments'] == true;
     final snap = await _col.doc('payments').get();
     return snap.data()?['demo_payments'] == true;
   }
 
   Future<void> setDemoPayments(bool value, {required UserModel actor, required bool previous}) async {
+    if (_api) {
+      await _apiPut('payments', {'demo_payments': value}); // sunucu denetim kaydı yazar
+      return;
+    }
     await _col.doc('payments').set({
       'demo_payments': value,
       'updated_at': FieldValue.serverTimestamp(),
@@ -115,6 +136,10 @@ class PlatformSettingsService {
       for (final k in b.keys)
         if (a[k] != b[k]) k: {'from': a[k], 'to': b[k]},
     };
+    if (_api) {
+      await _apiPut('app', b); // sunucu denetim kaydı yazar
+      return changed.length;
+    }
     await _col.doc('app').set({...b, 'updated_at': FieldValue.serverTimestamp()}, SetOptions(merge: true));
     if (changed.isNotEmpty) {
       await AuditLog.write(
@@ -136,6 +161,10 @@ class PlatformSettingsService {
     final id = user.agencyId;
     if (id == null || id.isEmpty) return false;
     try {
+      if (_api) {
+        final a = await AgencyRepository.instance.getAgencyById(id).timeout(const Duration(seconds: 6));
+        return a != null && !a.isActive;
+      }
       final snap = await FirebaseFirestore.instance
           .collection('agencies')
           .doc(id)

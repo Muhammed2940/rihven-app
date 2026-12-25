@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/backend/backend_config.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -26,6 +27,7 @@ class _CcAuditScreenState extends State<CcAuditScreen> {
   final _search = TextEditingController();
   final List<AuditLogEntry> _items = [];
   DocumentSnapshot<Map<String, dynamic>>? _last;
+  String? _lastId;
   AuditCategory? _category;
   CcPeriod _period = CcPeriod.month;
   String _query = '';
@@ -64,6 +66,7 @@ class _CcAuditScreenState extends State<CcAuditScreen> {
     setState(() {
       _items.clear();
       _last = null;
+      _lastId = null;
       _hasMore = true;
       _error = false;
       _loading = false;
@@ -76,6 +79,19 @@ class _CcAuditScreenState extends State<CcAuditScreen> {
     final gen = _generation;
     setState(() => _loading = true);
     try {
+      if (BackendConfig.usesApi(BackendFeature.controlCenter)) {
+        // Sunucu tek eylem süzer; kategori (birden çok eylem) burada süzülür.
+        final page = await AuditLog.apiPage(from: _period.start, beforeId: _lastId, limit: _pageSize);
+        if (!mounted || gen != _generation) return;
+        final c = _category;
+        final allowed = c == null ? null : auditCategoryActions[c]!.toSet();
+        setState(() {
+          _items.addAll(allowed == null ? page : page.where((e) => allowed.contains(e.action)));
+          if (page.isNotEmpty) _lastId = page.last.id;
+          _hasMore = page.length == _pageSize;
+        });
+        return;
+      }
       var q = _query0();
       final last = _last;
       if (last != null) q = q.startAfterDocument(last);

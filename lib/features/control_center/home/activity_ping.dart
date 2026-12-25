@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../auth/data/api_auth_service.dart';
 import '../../auth/models/user_model.dart';
 
 /// DAU/MAU için `users/{uid}.last_active_at` damgası. En fazla 6 saatte bir yazılır;
@@ -27,6 +29,11 @@ class ActivityPing {
       final last = prefs.getInt(key);
       final now = DateTime.now().millisecondsSinceEpoch;
       if (last != null && now - last < _interval.inMilliseconds) return;
+      if (ApiAuthService.enabled) {
+        await ApiClient.instance.patch('/me', body: {'touch': true}).timeout(const Duration(seconds: 15));
+        await prefs.setInt(key, now);
+        return;
+      }
       await FirebaseFirestore.instance
           .collection('users')
           .doc(uid)

@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../../core/backend/backend_config.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 
@@ -74,10 +76,13 @@ class AuditLogEntry {
     this.createdAt,
   });
 
-  factory AuditLogEntry.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory AuditLogEntry.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      AuditLogEntry.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API satırı (`/v1/admin/audit-logs`, ISO tarih).
+  factory AuditLogEntry.fromMap(String id, Map<String, dynamic> d) {
     return AuditLogEntry(
-      id: doc.id,
+      id: id,
       actorUid: toStr(d['actor_uid']),
       actorName: toStr(d['actor_name']),
       actorRole: toStr(d['actor_role']),
@@ -94,6 +99,26 @@ class AuditLogEntry {
 class AuditLog {
   AuditLog._();
 
+  /// Sunucunun işlemle birlikte kendisi kaydettiği eylemler (API kipinde istemci yazmaz).
+  static const serverAudited = {
+    AuditAction.agencyCreate, AuditAction.agencyUpdate, AuditAction.agencyDelete,
+    AuditAction.userUpdate, AuditAction.userDelete, AuditAction.roleChange,
+    AuditAction.financeSettings, AuditAction.settlementPaid, AuditAction.settlementUpdate,
+    AuditAction.merchantCreate, AuditAction.couponCreate, AuditAction.couponDelete,
+    AuditAction.pointsRevert, AuditAction.pointsBulk, AuditAction.riskReview, AuditAction.messageSend,
+    AuditAction.entitlementUpdate, AuditAction.shopCreate, AuditAction.shopDelete, AuditAction.platformSettings, AuditAction.paymentsToggle,
+  };
+
+  /// API kipi: bir sayfa kayıt (yeniden eskiye). [beforeId] önceki sayfanın son kimliği.
+  static Future<List<AuditLogEntry>> apiPage({DateTime? from, String? beforeId, int limit = 50}) async {
+    final j = await ApiClient.instance.getMap('/admin/audit-logs', query: {
+      'from': ?from?.toUtc().toIso8601String(),
+      'before_id': ?beforeId,
+      'limit': '$limit',
+    });
+    return [for (final m in ApiClient.asList(j['items'])) AuditLogEntry.fromMap('${m['id']}', m)];
+  }
+
   static CollectionReference<Map<String, dynamic>> get collection =>
       FirebaseFirestore.instance.collection('audit_logs');
 
@@ -108,6 +133,18 @@ class AuditLog {
     Map<String, dynamic> details = const {},
   }) async {
     try {
+      if (BackendConfig.usesApi(BackendFeature.controlCenter)) {
+        // İşlemi yapan uç kaydı zaten yazıyorsa ikinci kez gönderilmez.
+        if (serverAudited.contains(action)) return;
+        await ApiClient.instance.post('/admin/audit-logs', body: {
+          'action': action,
+          'target_type': targetType,
+          'target_id': targetId,
+          'target_name': targetName,
+          'details': details,
+        });
+        return;
+      }
       final uid = actor?.id ?? FirebaseAuth.instance.currentUser?.uid;
       if (uid == null) return;
       await collection.add({

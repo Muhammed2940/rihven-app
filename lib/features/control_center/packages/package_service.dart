@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../../core/backend/backend_config.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
@@ -79,11 +81,37 @@ class PackageService {
   PackageService._();
   static final instance = PackageService._();
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
   CollectionReference<Map<String, dynamic>> get _col => _db.collection('entitlements');
+
+  /// API kipi (`/v1/admin/entitlements*`): sunucu denetim kaydını kendisi yazar.
+  static bool get _api => BackendConfig.usesApi(BackendFeature.controlCenter);
+  static ApiClient get _c => ApiClient.instance;
+
+  static PackageRow _fromApi(Map<String, dynamic> m) =>
+      PackageRow.fromMap('${m['uid']}', m, name: toStr(m['name']), email: toStr(m['email']));
+
+  /// API hatası: paket silinmişse [PackageGoneException], geçmiş tarih [PackageDatesPastException].
+  static Future<T> _call<T>(Future<T> Function() f) async {
+    try {
+      return await f();
+    } on ApiException catch (e) {
+      if (e.code == 'package_gone') throw const PackageGoneException();
+      if (e.code == 'dates_past') throw const PackageDatesPastException();
+      rethrow;
+    }
+  }
+
+  static String? _date(DateTime? d) => d == null
+      ? null
+      : '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   /// Tüm haklar; ad/e-posta için her sahibin kullanıcı belgesi okunur (veri küçük).
   Future<List<PackageRow>> loadAll() async {
+    if (_api) {
+      final j = await _c.getMap('/admin/entitlements');
+      return [for (final m in ApiClient.asList(j['items'])) _fromApi(m)];
+    }
     final snap = await _col.get();
     final users = await Future.wait([
       for (final d in snap.docs)
@@ -107,6 +135,14 @@ class PackageService {
 
   /// Bir kullanıcının hakkı (yoksa null); kullanıcı kartı için.
   Future<PackageRow?> forUser(String uid) async {
+    if (_api) {
+      try {
+        return _fromApi(ApiClient.asMap((await _c.getMap('/admin/entitlements/$uid'))['entitlement']));
+      } on ApiException catch (e) {
+        if (e.statusCode == 404) return null;
+        rethrow;
+      }
+    }
     final d = await _col.doc(uid).get();
     final m = d.data();
     return m == null ? null : PackageRow.fromMap(uid, m);
@@ -131,6 +167,17 @@ class PackageService {
     final last = ends.reduce((a, b) => a.isAfter(b) ? a : b);
     final until = _day(last).add(const Duration(days: 2));
     if (!until.isAfter(DateTime.now())) throw const PackageDatesPastException();
+    if (_api) {
+      await _call(() => _c.post('/admin/entitlements/${row.uid}/approve', body: {
+            'mekke_start': _date(mekkeStart),
+            'mekke_end': _date(mekkeEnd),
+            'medine_start': _date(medineStart),
+            'medine_end': _date(medineEnd),
+            'mekke_hotel': mekkeHotel.trim(),
+            'medine_hotel': medineHotel.trim(),
+          }));
+      return;
+    }
     Timestamp? ts(DateTime? d) => d == null ? null : Timestamp.fromDate(_day(d));
 
     final batch = _db.batch();
@@ -174,6 +221,10 @@ class PackageService {
   }) async {
     if (paket == PaketId.ucretsiz) throw ArgumentError('ücretsiz paket atanmaz');
     if (days < 1 || days > 366) throw ArgumentError('süre 1-366 gün');
+    if (_api) {
+      await _c.put('/admin/entitlements/$uid', body: {'paket': paket.name, 'days': days});
+      return;
+    }
     final until = DateTime.now().add(Duration(days: days));
     final batch = _db.batch();
     batch.set(_col.doc(uid), {
@@ -199,6 +250,10 @@ class PackageService {
 
   /// Süreyi 30 gün uzatır (bitmişse bugünden, sürüyorsa bitişten itibaren).
   Future<void> extend30({required UserModel actor, required PackageRow row}) async {
+    if (_api) {
+      await _call(() => _c.post('/admin/entitlements/${row.uid}/extend', body: {'days': 30}));
+      return;
+    }
     final now = DateTime.now();
     final base = row.paidUntil != null && row.paidUntil!.isAfter(now) ? row.paidUntil! : now;
     final until = base.add(const Duration(days: 30));
@@ -213,6 +268,10 @@ class PackageService {
 
   /// Hakkı siler (kullanıcı ücretsiz plana döner).
   Future<void> revoke({required UserModel actor, required PackageRow row}) async {
+    if (_api) {
+      await _call(() => _c.delete('/admin/entitlements/${row.uid}'));
+      return;
+    }
     final batch = _db.batch();
     batch.delete(_col.doc(row.uid));
     _audit(batch, actor, row, 'revoke', {'paket': row.paket.name, 'status': row.status});
