@@ -107,3 +107,10 @@ mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
   (bu bilgisayarda Mac yok). Hata çıkarsa kaydı (log) bana verin.
 - Satın alma akışı gerçek mağazada **denenmedi** (ürünler henüz tanımlı değil). Sunucu tarafı
   Apple/Google/Firestore taklidiyle 20 testle doğrulandı.
+
+## Play Console durumu (25 Aralık 2026)
+- Uygulama "Rıhven" oluşturuldu (şahsi geliştirici hesabı Hekzapot Software). Paket `com.hekzapot.umrerehberim`, varsayılan dil tr-TR, ücretsiz.
+- Dahili test: 1.0.0 (1) yayında, test listesi "Umrem Demo Tester" (17 kişi). Katılma: https://play.google.com/apps/internaltest/4700084867590577253
+- Play Uygulama İmzalama açık. İmzalama anahtarı SHA-1 `96:7E:32:EE:BB:BC:8E:D2:3D:FC:E1:63:D2:74:94:A8:D9:A5:75:47`, SHA-256 `46:35:83:78:66:91:FC:F4:55:28:37:76:05:62:2E:7E:EA:EC:99:1C:6D:B3:29:D7:3E:3C:00:A3:98:5F:D1:B6`; ikisi de Firebase Android uygulamasına eklendi. Yükleme anahtarı SHA-1 `38:0D:…:AF:32` (zaten kayıtlıydı).
+- Mağaza sürümünde paket satışı kapalı (`PAKET_SATISI`).
+- Sırada: mağaza girişi (metin, simge, ekran görüntüleri), Uygulama içeriği beyanları (gizlilik politikası, veri güvenliği, içerik derecelendirme, hedef kitle, reklam yok, uygulama erişimi için demo hesap), kapalı test (12+ kişi, 14 gün), sonra üretim başvurusu.
