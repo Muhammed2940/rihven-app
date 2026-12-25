@@ -1,0 +1,589 @@
+{
+ "id": "riyazus_salihin",
+ "bablar": [
+  {
+   "no": 1,
+   "ad": "İhlâs ve her işte niyeti hazır tutmak",
+   "arapcaAd": "باب الإخلاص وإحضار النية في جميع الأعمال والأقوال البارزة والخفية",
+   "ayetler": [
+    {
+     "sure": 98,
+     "sureAd": "Beyyine",
+     "ayet": "5",
+     "ar": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ",
+     "tr": "Hâlbuki onlara ancak, dini yalnız O'na has kılarak ve hakka yönelerek Allah'a kulluk etmeleri, namazı kılmaları ve zekâtı vermeleri emredilmişti. İşte dosdoğru din budur."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 1,
+     "ar": "وعن أمير المؤمنين أبي حفص عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن قرط بن رزاح بن عدى بن لؤى ابن غالب القرشى العدوى. رضي الله عنه، قال: سمعت رسول الله صلى الله عليه وسلم يقول: «إنما الأعمال بالنيات، وإنما لكل امرىء ما نوى فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها، أو امرأة ينكحها فهجرته إلى ما هاجر إليه».",
+     "tr": "Mü'minlerin emîri Ebû Hafs Ömer b. Hattâb b. Nüfeyl b. Abdiluzzâ b. Riyâh b. Kurt b. Rezâh b. Adî b. Lüey b. Gâlib el-Kureşî el-Adevî (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) şöyle buyururken işittim: “Ameller ancak niyetlere göredir. Herkese ancak niyet ettiği şey vardır. Kimin hicreti Allah'a ve Resûlü'ne ise, onun hicreti Allah'a ve Resûlü'nedir. Kimin hicreti de elde edeceği bir dünyalık ya da evleneceği bir kadın için ise, onun hicreti de hicret ettiği şeyedir.”",
+     "ravi": "Hz. Ömer b. Hattâb",
+     "kaynak": "Müttefekun aleyh (Buhârî, 1; Müslim, 1907).",
+     "aciklama": ""
+    },
+    {
+     "no": 3,
+     "ar": "وعن عائشة رضي الله عنها قالت قال النبي صلى الله عليه وسلم: «لا هجرة بعد الفتح، ولكن جهاد ونية، وإذا استنفرتم فانفروا».",
+     "tr": "Âişe (r.anhâ) şöyle dedi: Peygamber (s.a.v.) buyurdu ki: “Fetihten sonra hicret yoktur; fakat cihad ve niyet vardır. [Cihada] çıkmanız istendiğinde hemen çıkın.”",
+     "ravi": "Hz. Âişe",
+     "kaynak": "Müttefekun aleyh. Hz. Âişe rivayeti: Müslim, 1864 [aynı söz İbn Abbâs'tan: Buhârî, 2783].",
+     "aciklama": "Nevevî'nin açıklamasıyla: Mekke artık İslâm yurdu olduğu için oradan hicret gerekmez; ama hayırlı niyet ve Allah yolunda çaba devam eder."
+    },
+    {
+     "no": 5,
+     "ar": "وعن أبي يزيد معن بن يزيد بن الأخنس رضي الله عنهم، وهو وأبوه وجده صحابيون، قال: كان أبي يزيد أخرج دنانير يتصدق بها فوضعها عند رجل في المسجد فجئت فأخذتها فأتيته بها، فقال: والله ما إياك أردت، فخاصمته إلى رسول الله صلى الله عليه وسلم فقال: «لك ما نويت يا يزيد، ولك ما أخذت يامعن».",
+     "tr": "Ebû Yezîd Ma'n b. Yezîd b. Ahnes (r.anhum) –kendisi, babası ve dedesi sahâbîdir– şöyle dedi: Babam Yezîd sadaka olarak vermek üzere birkaç dinar çıkarmış ve onları mescitte bir adamın yanına bırakmıştı. Ben gelip onları aldım ve babama getirdim. Babam: “Vallahi ben seni kastetmemiştim” dedi. Bunun üzerine onunla Resûlullah'ın (s.a.v.) huzurunda davalaştım. Resûlullah (s.a.v.) buyurdu ki: “Ey Yezîd! Niyet ettiğin [sevap] senindir. Ey Ma'n! Aldığın da senindir.”",
+     "ravi": "Ma'n b. Yezîd",
+     "kaynak": "Buhârî rivayet etti (Buhârî, 1422).",
+     "aciklama": ""
+    },
+    {
+     "no": 7,
+     "ar": "وعن أبي هريرة عبد الرحمن بن صخر رضي الله عنه قال قال رسول الله صلى الله عليه وسلم: «إن الله لا ينظر إلى أجسامكم، ولا إلى صوركم، ولكن ينظر إلى قلوبكم وأعمالكم».",
+     "tr": "Ebû Hüreyre Abdurrahman b. Sahr (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Allah sizin bedenlerinize ve suretlerinize bakmaz; fakat kalplerinize ve amellerinize bakar.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müslim rivayet etti (Müslim, 2564).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "ad": "Tövbe",
+   "arapcaAd": "باب التوبة",
+   "ayetler": [
+    {
+     "sure": 24,
+     "sureAd": "Nûr",
+     "ayet": "31",
+     "ar": "وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ",
+     "tr": "Ey mü'minler! Hep birlikte Allah'a tövbe edin ki kurtuluşa eresiniz."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 13,
+     "ar": "وعن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة».",
+     "tr": "Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) şöyle buyururken işittim: “Vallahi ben günde yetmiş defadan fazla Allah'tan bağışlanma diler ve O'na tövbe ederim.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Buhârî rivayet etti (Buhârî, 6307).",
+     "aciklama": ""
+    },
+    {
+     "no": 14,
+     "ar": "وعن الأغر بن يسار المزنى رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «ياأيها الناس توبوا إلى الله واستغفروه فإنى أتوب في اليوم مائه مرة».",
+     "tr": "Eğar b. Yesâr el-Müzenî (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Ey insanlar! Allah'a tövbe edin ve O'ndan bağışlanma dileyin. Çünkü ben günde yüz defa tövbe ederim.”",
+     "ravi": "Eğar b. Yesâr el-Müzenî",
+     "kaynak": "Müslim rivayet etti (Müslim, 2702).",
+     "aciklama": ""
+    },
+    {
+     "no": 16,
+     "ar": "وعن أبي موسى عبد الله بن قيس الأشعرى رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إن الله تعالى يبسط يده بالليل ليتوب مسيء النهار، ويبسط يده بالنهار ليتوب مسيء الليل حتى تطلع الشمس من مغربها».",
+     "tr": "Ebû Mûsâ Abdullah b. Kays el-Eş'arî'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Yüce Allah, gündüz günah işleyen tövbe etsin diye gece elini açar; gece günah işleyen tövbe etsin diye de gündüz elini açar. Bu, güneş batıdan doğuncaya kadar [böyle devam eder].”",
+     "ravi": "Ebû Mûsâ el-Eş'arî",
+     "kaynak": "Müslim rivayet etti (Müslim, 2759).",
+     "aciklama": ""
+    },
+    {
+     "no": 17,
+     "ar": "وعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «من تاب قبل أن تطلع الشمس من مغربها تاب الله عليه».",
+     "tr": "Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Kim güneş batıdan doğmadan önce tövbe ederse, Allah onun tövbesini kabul eder.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müslim rivayet etti (Müslim, 2703).",
+     "aciklama": ""
+    },
+    {
+     "no": 18,
+     "ar": "وعن أبي عبد الرحمن عبد الله بن عمر بن الخطاب رضي الله عنهما عن النبي صلى الله عليه وسلم قال: «إن الله عز وجل يقبل توبة العبد ما لم يغرغر».",
+     "tr": "Ebû Abdurrahman Abdullah b. Ömer b. Hattâb'dan (r.anhumâ) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Aziz ve celil olan Allah, kulun tövbesini can boğaza gelmedikçe kabul eder.”",
+     "ravi": "Abdullah b. Ömer",
+     "kaynak": "Tirmizî rivayet etti, “hasen” dedi (Tirmizî, 3537).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ad": "Sabır",
+   "arapcaAd": "باب الصبر",
+   "ayetler": [
+    {
+     "sure": 39,
+     "sureAd": "Zümer",
+     "ayet": "10",
+     "ar": "إِنَّمَا يُوَفَّى ٱلصَّـٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ",
+     "tr": "Sabredenlere mükâfatları ancak hesapsız olarak ödenir."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 27,
+     "ar": "وعن أبي يحيى صهيب بن سنان رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم «عجبا لأمر المؤمن إن أمره كله له خير، وليس ذلك لأحد إلا للمؤمن: إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له».",
+     "tr": "Ebû Yahyâ Suheyb b. Sinân (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Mü'minin hâli ne şaşılacak [güzel] bir şeydir! Onun her işi kendisi için hayırlıdır. Bu, mü'minden başka kimseye nasip olmaz: Kendisine bir sevinç ulaşırsa şükreder, bu onun için hayır olur. Başına bir sıkıntı gelirse sabreder, bu da onun için hayır olur.”",
+     "ravi": "Suheyb b. Sinân",
+     "kaynak": "Müslim rivayet etti (Müslim, 2999).",
+     "aciklama": ""
+    },
+    {
+     "no": 31,
+     "ar": "وعن أنس رضي الله عنه قال: مر النبي صلى الله عليه وسلم بامرأة تبكي عند قبر فقال: «اتقي الله واصبري» فقالت: إليك عني، فإنك لم تصب بمصيبتي، ولم تعرفه، فقيل لها: إنه النبي صلى الله عليه وسلم، فأتت باب النبي صلى الله عليه وسلم، فلم تجد عنده بوابين، فقالت: لم أعرفك، فقال: «إنما الصبر عند الصدمة الأولى».",
+     "tr": "Enes (r.a.) şöyle dedi: Peygamber (s.a.v.) bir kabrin başında ağlayan bir kadının yanından geçti ve: “Allah'tan kork ve sabret” buyurdu. Kadın: “Benden uzak dur! Benim başıma gelen musibet senin başına gelmedi” dedi; onu tanımamıştı. Kendisine: “O, Peygamber'di (s.a.v.)” denildi. Bunun üzerine Peygamber'in (s.a.v.) kapısına geldi; yanında kapıcılar bulamadı. “Seni tanıyamadım” dedi. Peygamber (s.a.v.) şöyle buyurdu: “Sabır, ancak [musibetin] ilk çarptığı andadır.”",
+     "ravi": "Enes b. Mâlik",
+     "kaynak": "Müttefekun aleyh (Buhârî, 1283; Müslim, 926).",
+     "aciklama": ""
+    },
+    {
+     "no": 37,
+     "ar": "وعن أبي سعيد وأبي هريرة رضي الله عنهما عن النبي صلى الله عليه وسلم قال: «ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها إلا كفر الله بها من خطاياه». والوصب: المرض.",
+     "tr": "Ebû Saîd ile Ebû Hüreyre'den (r.anhumâ) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Müslümana isabet eden yorgunluk, hastalık, kaygı, hüzün, eziyet ve gamdan –ayağına batan dikene varıncaya kadar– hiçbir şey yoktur ki, Allah onunla onun günahlarından bir kısmını bağışlamasın.” [Nevevî:] Vasab, hastalık demektir.",
+     "ravi": "Ebû Saîd el-Hudrî ve Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 5641-5642; Müslim, 2573).",
+     "aciklama": ""
+    },
+    {
+     "no": 45,
+     "ar": "وعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «ليس الشديد بالصرعة، إنما الشديد الذى يملك نفسه عند الغضب».",
+     "tr": "Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Güçlü kimse, güreşte rakibini yenen değildir. Güçlü kimse, ancak öfke anında kendine hâkim olandır.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6114; Müslim, 2609).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "ad": "Doğruluk",
+   "arapcaAd": "باب الصدق",
+   "ayetler": [
+    {
+     "sure": 9,
+     "sureAd": "Tevbe",
+     "ayet": "119",
+     "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّـٰدِقِينَ",
+     "tr": "Ey îman edenler! Allah'tan sakının ve doğrularla beraber olun."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 54,
+     "ar": "عن ابن مسعود رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إن الصدق يهدي إلى البر وإن البر يهدي إلى الجنة، وإن الرجل ليصدق حتى يكتب عند الله صديقاً، وإن الكذب يهدي إلى الفجور، وإن الفجور يهدي إلى النار، وإن الرجل ليكذب حتى يكتب عند الله كذاباً».",
+     "tr": "İbn Mes'ûd'dan (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Doğruluk iyiliğe, iyilik de cennete götürür. Kişi doğru söyleye söyleye Allah katında ‘sıddîk’ [çok doğru sözlü] diye yazılır. Yalan ise kötülüğe, kötülük de cehenneme götürür. Kişi yalan söyleye söyleye Allah katında ‘kezzâb’ [çok yalancı] diye yazılır.”",
+     "ravi": "Abdullah b. Mes'ûd",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6094; Müslim, 2607).",
+     "aciklama": ""
+    },
+    {
+     "no": 55,
+     "ar": "عن أبي محمد الحسن بن علي بن أبي طالب، رضي الله عنهما، قال: حفظت من رسول الله، صلى الله عليه وسلم: «دع ما يريبك إلى ما لا يريبك؛ فإن الصدق طمأنينة، والكذب ريبةٌ».",
+     "tr": "Ebû Muhammed Hasan b. Ali b. Ebî Tâlib (r.anhumâ) şöyle dedi: Resûlullah'tan (s.a.v.) şunu ezberledim: “Seni şüpheye düşüreni bırak, şüpheye düşürmeyene bak. Çünkü doğruluk gönül huzurudur, yalan ise kuşkudur.”",
+     "ravi": "Hz. Hasan b. Ali",
+     "kaynak": "Tirmizî rivayet etti, “hasen sahih” dedi (Tirmizî, 2518).",
+     "aciklama": ""
+    },
+    {
+     "no": 57,
+     "ar": "عن أبي ثابت، وقيل أبي سعيد، وقيل أبي الوليد، سهل بن حنيف، وهو بدري، رضي الله عنه، أن النبي، صلى الله عليه وسلم، قال: «من سأل الله، تعالى، الشهادة بصدق بلغه الله منازل الشهداء، وإن مات على فراشه».",
+     "tr": "Ebû Sâbit –Ebû Saîd ve Ebu'l-Velîd de denilmiştir– Sehl b. Huneyf'ten (r.a.) –ki Bedir'e katılmıştır– rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Kim yüce Allah'tan samimiyetle şehitlik isterse, yatağında ölse bile Allah onu şehitlerin derecelerine ulaştırır.”",
+     "ravi": "Sehl b. Huneyf",
+     "kaynak": "Müslim rivayet etti (Müslim, 1909).",
+     "aciklama": ""
+    },
+    {
+     "no": 59,
+     "ar": "عن أبي خالد حكيم بن حزام. رضي الله عنه، قال: قال رسول الله صلى الله عليه وسلم: «البيعان بالخيار مالم يتفرقا، فإن صدقاً وبينا بورك لهما في بيعهما، وإن كتما وكذبا محقت بركة بيعهما».",
+     "tr": "Ebû Hâlid Hakîm b. Hizâm (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Alışveriş yapan iki taraf, birbirinden ayrılmadıkça [akdi bozup bozmamakta] serbesttir. Eğer doğru söyler ve [malın kusurunu] açıklarlarsa alışverişleri kendilerine bereketli kılınır. Eğer gizler ve yalan söylerlerse alışverişlerinin bereketi yok edilir.”",
+     "ravi": "Hakîm b. Hizâm",
+     "kaynak": "Müttefekun aleyh (Buhârî, 2079; Müslim, 1532).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "ad": "Murâkabe (Allah'ın her an gördüğünü bilmek)",
+   "arapcaAd": "باب المراقبة",
+   "ayetler": [
+    {
+     "sure": 26,
+     "sureAd": "Şuarâ",
+     "ayet": "218-219",
+     "ar": "ٱلَّذِى يَرَىٰكَ حِينَ تَقُومُ ۝ وَتَقَلُّبَكَ فِى ٱلسَّـٰجِدِينَ",
+     "tr": "O [Allah], [namaza] kalktığında seni görür; secde edenler arasında dönüp dolaşmanı da [görür]."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 61,
+     "ar": "عن أبي ذر جندب بن جنادة، وأبي عبد الرحمن معاذ بن جبل، رضي الله عنهما، عن رسول الله صلى الله عليه وسلم، قال: «اتق الله حيثما كنت واتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن».",
+     "tr": "Ebû Zer Cündüb b. Cünâde ile Ebû Abdurrahman Muâz b. Cebel'den (r.anhumâ) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Nerede olursan ol Allah'tan sakın. Kötülüğün ardından bir iyilik yap ki onu silsin. İnsanlara güzel ahlakla davran.”",
+     "ravi": "Ebû Zer ve Muâz b. Cebel",
+     "kaynak": "Tirmizî rivayet etti, “hasen” dedi (Tirmizî, 1987).",
+     "aciklama": ""
+    },
+    {
+     "no": 64,
+     "ar": "عن أبي هريرة، رضي الله عنه، عن النبي صلى الله عليه وسلم، قال: «إن الله تعالى يغار، وغيرة الله، تعالى، أن يأتي المرء ما حرم الله عليه».",
+     "tr": "Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Yüce Allah gayret eder [kıskanır]. Allah'ın gayreti, kişinin Allah'ın kendisine haram kıldığı şeyi işlemesi [sebebiyle]dir.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 5223; Müslim, 2761).",
+     "aciklama": ""
+    },
+    {
+     "no": 66,
+     "ar": "عن أبي يعلى شداد بن أوس رضي الله عنه عن النبي صلى الله عليه وسلم قال: «الكيس من دان نفسه، وعمل لما بعد الموت، والعاجز من أتبع نفسه هواها، وتمنى على الله».",
+     "tr": "Ebû Ya'lâ Şeddâd b. Evs'ten (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Akıllı kimse, nefsini hesaba çeken ve ölümden sonrası için çalışandır. Âciz kimse ise, nefsini arzularının peşine takan, sonra da Allah'tan [boş] umutlar besleyendir.”",
+     "ravi": "Şeddâd b. Evs",
+     "kaynak": "Tirmizî rivayet etti, “hasen” dedi (Tirmizî, 2459).",
+     "aciklama": ""
+    },
+    {
+     "no": 67,
+     "ar": "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «من حسن إسلام المرء تركه ما لا يعنيه».",
+     "tr": "Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Kişinin kendisini ilgilendirmeyen şeyi bırakması, Müslümanlığının güzelliğindendir.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Hasen bir hadistir; Tirmizî ve başkaları rivayet etti (Tirmizî, 2317).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "ad": "Takva",
+   "arapcaAd": "باب التقوى",
+   "ayetler": [
+    {
+     "sure": 3,
+     "sureAd": "Âl-i İmrân",
+     "ayet": "102",
+     "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسْلِمُونَ",
+     "tr": "Ey îman edenler! Allah'tan, O'na yaraşır şekilde sakının ve ancak Müslümanlar olarak can verin."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 70,
+     "ar": "عن أبي سعيد الخدري رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء؛ فإن أول فتنة بني إسرائيل كانت في النساء».",
+     "tr": "Ebû Saîd el-Hudrî'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Dünya tatlı ve yeşildir [göz alıcıdır]. Allah sizi orada halifeler kılacak ve nasıl davranacağınıza bakacaktır. Öyleyse dünyadan sakının, kadınlar [konusundaki fitneden] de sakının. Çünkü İsrâiloğulları'nın ilk fitnesi kadınlar hakkında olmuştu.”",
+     "ravi": "Ebû Saîd el-Hudrî",
+     "kaynak": "Müslim rivayet etti (Müslim, 2742).",
+     "aciklama": ""
+    },
+    {
+     "no": 71,
+     "ar": "عن ابن مسعود رضي الله عنه أن النبي صلى الله عليه وسلم كان يقول: «اللهم إني أسألك الهدى والتقى والعفاف والغنى».",
+     "tr": "İbn Mes'ûd'dan (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle dua ederdi: “Allah'ım! Senden hidayet, takva, iffet ve zenginlik [kimseye muhtaç olmamayı] isterim.”",
+     "ravi": "Abdullah b. Mes'ûd",
+     "kaynak": "Müslim rivayet etti (Müslim, 2721).",
+     "aciklama": ""
+    },
+    {
+     "no": 72,
+     "ar": "عن أبي طريف عدي بن حاتم الطائي رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «من حلف على يمين ثم رأى أتقى لله منها فليأت التقوى».",
+     "tr": "Ebû Tarîf Adî b. Hâtim et-Tâî (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) şöyle buyururken işittim: “Kim bir şeye yemin eder, sonra Allah'a karşı takvaya daha uygun olanını görürse, takvaya uygun olanı yapsın.”",
+     "ravi": "Adî b. Hâtim et-Tâî",
+     "kaynak": "Müslim rivayet etti (Müslim, 1651).",
+     "aciklama": "Âlimlere göre böyle bir durumda kişi daha hayırlı olanı yapar ve bozduğu yemin için kefaret öder."
+    },
+    {
+     "no": 73,
+     "ar": "عن أبي أمامة صدي بن عجلان الباهلي رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يخطب في حجة الوداع فقال: اتقوا الله، وصلوا خمسكم، وصوموا شهركم، وأدوا زكاة أموالكم، وأطيعوا أمراءكم، تدخلوا جنة ربكم.",
+     "tr": "Ebû Ümâme Sudey b. Aclân el-Bâhilî (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) Veda Haccı'nda hutbe verirken işittim. Şöyle buyurdu: “Allah'tan sakının, beş vakit namazınızı kılın, [Ramazan] ayınızın orucunu tutun, mallarınızın zekâtını verin, yöneticilerinize itaat edin; Rabbinizin cennetine girersiniz.”",
+     "ravi": "Ebû Ümâme el-Bâhilî",
+     "kaynak": "Tirmizî, Kitâbü's-Salât'ın sonunda rivayet etti, “hasen sahih” dedi (Tirmizî, 616).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "ad": "Yakîn ve tevekkül",
+   "arapcaAd": "باب اليقين والتوكل",
+   "ayetler": [
+    {
+     "sure": 65,
+     "sureAd": "Talâk",
+     "ayet": "3",
+     "ar": "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ",
+     "tr": "Kim Allah'a tevekkül ederse, O ona yeter."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 75,
+     "ar": "عن ابن عباس رضي الله عنهما أيضاً أن رسول الله صلى الله عليه وسلم كان يقول: «اللهم لك أسلمت وبك آمنت، وعليك توكلت، وإليك أنبت، وبك خاصمت. اللهم أعوذ بعزتك، لا إله إلا أنت أن تضلني، أنت الحي الذي لا تموت، والجن والإنس يموتون».",
+     "tr": "Yine İbn Abbâs'tan (r.anhumâ) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle dua ederdi: “Allah'ım! Sana teslim oldum, sana îman ettim, sana tevekkül ettim, sana yöneldim ve senin [yardımınla] mücadele ettim. Allah'ım! Beni saptırmandan senin izzetine sığınırım; senden başka ilâh yoktur. Sen ölmeyen diri olansın; cinler ve insanlar ise ölürler.”",
+     "ravi": "Abdullah b. Abbâs",
+     "kaynak": "Müttefekun aleyh; bu lafız Müslim'indir, Buhârî kısaltarak rivayet etti (Müslim, 2717; Buhârî, 7383).",
+     "aciklama": ""
+    },
+    {
+     "no": 76,
+     "ar": "عن ابن عباس رضي الله عنهما أيضاً قال: حسبنا الله ونعم الوكيل، قالها إبراهيم صلى الله عليه وسلم حين ألقي في النار، وقالها محمد صلى الله عليه وسلم حين قالوا: إن الناس قد جمعوا لكم فاخشوهم فزادهم إيمانا وقالوا: حسبنا الله ونعم الوكيل.",
+     "tr": "Yine İbn Abbâs (r.anhumâ) şöyle dedi: “Hasbünallahu ve ni'me'l-vekîl [Allah bize yeter, O ne güzel vekildir]” sözünü İbrâhim (a.s.) ateşe atıldığında söyledi. Muhammed (s.a.v.) de, ‘İnsanlar size karşı toplandılar, onlardan korkun’ dendiğinde söyledi; bu onların îmanını artırdı ve ‘Allah bize yeter, O ne güzel vekildir’ dediler [Âl-i İmrân 173].",
+     "ravi": "Abdullah b. Abbâs",
+     "kaynak": "Buhârî rivayet etti (Buhârî, 4563).",
+     "aciklama": ""
+    },
+    {
+     "no": 77,
+     "ar": "عن أبي هريرة رضي الله عنه عن النبي صلى الله عليه وسلم قال: «يدخل الجنة أقوام أفئدتهم مثل أفئدة الطير».",
+     "tr": "Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Cennete, kalpleri kuşların kalpleri gibi olan topluluklar girecektir.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müslim rivayet etti (Müslim, 2840).",
+     "aciklama": "Nevevî bunun iki anlamını nakleder: Kuşlar gibi Allah'a tevekkül edenler, ya da kalpleri yumuşak ve ince olanlar."
+    },
+    {
+     "no": 79,
+     "ar": "عن عمر رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «لو أنكم تتوكلون على الله حق توكله لرزقكم كما يرزق الطير، تغدو خماصاً وتروح بطاناً».",
+     "tr": "Ömer (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) şöyle buyururken işittim: “Eğer siz Allah'a hakkıyla tevekkül etseydiniz, kuşları rızıklandırdığı gibi sizi de rızıklandırırdı: Sabah aç çıkarlar, akşam tok dönerler.”",
+     "ravi": "Hz. Ömer b. Hattâb",
+     "kaynak": "Tirmizî rivayet etti, “hasen” dedi (Tirmizî, 2344).",
+     "aciklama": "Tevekkül, sebeplere sarılıp sonucu Allah'a bırakmaktır; kuşlar da rızık için yuvalarından çıkıp çaba gösterir."
+    }
+   ]
+  },
+  {
+   "no": 39,
+   "ad": "Komşu hakkı ve komşuya iyilik",
+   "arapcaAd": "باب حق الجار والوصية به",
+   "ayetler": [
+    {
+     "sure": 4,
+     "sureAd": "Nisâ",
+     "ayet": "36",
+     "ar": "وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًٔا ۖ وَبِٱلْوَٰلِدَيْنِ إِحْسَـٰنًا وَبِذِى ٱلْقُرْبَىٰ وَٱلْيَتَـٰمَىٰ وَٱلْمَسَـٰكِينِ وَٱلْجَارِ ذِى ٱلْقُرْبَىٰ وَٱلْجَارِ ٱلْجُنُبِ وَٱلصَّاحِبِ بِٱلْجَنۢبِ وَٱبْنِ ٱلسَّبِيلِ وَمَا مَلَكَتْ أَيْمَـٰنُكُمْ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا",
+     "tr": "Allah'a kulluk edin ve O'na hiçbir şeyi ortak koşmayın. Anne babaya, akrabaya, yetimlere, yoksullara, yakın komşuya, uzak komşuya, yanınızdaki arkadaşa, yolda kalmışa ve elinizin altındakilere iyilik edin. Şüphesiz Allah, kendini beğenip övünen kimseyi sevmez."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 303,
+     "ar": "وعن ابن عمر وعائشة رضي الله عنهما قالا: قال رسول الله صلى الله عليه وسلم: «ما زال جبريل يوصيني بالجار حتى ظننت أنه سيورثه».",
+     "tr": "İbn Ömer ile Âişe (r.anhum) şöyle dediler: Resûlullah (s.a.v.) buyurdu ki: “Cebrâil bana komşu hakkında o kadar çok tavsiyede bulundu ki, onu [komşuyu] mirasçı kılacak sandım.”",
+     "ravi": "Abdullah b. Ömer ve Hz. Âişe",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6014-6015; Müslim, 2624-2625).",
+     "aciklama": ""
+    },
+    {
+     "no": 305,
+     "ar": "وعن أبي هريرة رضي الله عنه أن النبي صلى الله عليه وسلم قال: «والله لا يؤمن، والله لايؤمن، والله لا يؤمن!» قيل: من يا رسول الله؟ قال: «الذي لا يأمن جاره بوائقه!» وفي رواية لمسلم: «لايدخل الجنة من لا يأمن جاره بوائقه».",
+     "tr": "Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.): “Vallahi îman etmiş olmaz! Vallahi îman etmiş olmaz! Vallahi îman etmiş olmaz!” buyurdu. “Kim, ey Allah'ın Resûlü?” denildi. “Komşusu kötülüklerinden emin olmayan kimse” buyurdu. Müslim'in bir rivayetinde ise: “Komşusu kötülüklerinden emin olmayan kimse cennete giremez.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6016); Müslim'in rivayeti: Müslim, 46.",
+     "aciklama": ""
+    },
+    {
+     "no": 306,
+     "ar": "وعنه قال: قال رسول الله صلى الله عليه وسلم: «يا نساء المسلمات لا تحقرن جارة لجارتها ولو فرسن شاة».",
+     "tr": "Yine Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Ey Müslüman kadınlar! Hiçbir komşu kadın, komşusuna [vereceği hediyeyi] bir koyun paçası bile olsa küçük görmesin.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 2566, 6017).",
+     "aciklama": ""
+    },
+    {
+     "no": 308,
+     "ar": "وعنه أن رسول الله صلى الله عليه وسلم قال: «من كان يؤمن بالله واليوم الآخر، فلا يؤذِ جاره، ومن كان يؤمن بالله واليوم الآخر، فليكرم ضيفه، ومن كان يؤمن بالله واليوم الآخر، فليقل خيرًا أو ليسكت».",
+     "tr": "Yine Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Allah'a ve âhiret gününe îman eden komşusuna eziyet etmesin. Allah'a ve âhiret gününe îman eden misafirine ikram etsin. Allah'a ve âhiret gününe îman eden ya hayır söylesin ya da sussun.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6018; Müslim, 47).",
+     "aciklama": ""
+    },
+    {
+     "no": 310,
+     "ar": "وعن عائشة رضي الله عنها قالت: قلت: يارسول الله إن لي جارين، فإلى أيهما أُهْدِي؟ قال: «إلى أقربهما منك بابًا».",
+     "tr": "Âişe (r.anhâ) şöyle dedi: “Ey Allah'ın Resûlü! İki komşum var; hangisine hediye vereyim?” dedim. “Kapısı sana daha yakın olana” buyurdu.",
+     "ravi": "Hz. Âişe",
+     "kaynak": "Buhârî rivayet etti (Buhârî, 2259, 6020).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 40,
+   "ad": "Anne babaya iyilik ve akrabayı gözetmek",
+   "arapcaAd": "باب بر الوالدين وصلة الأرحام",
+   "ayetler": [
+    {
+     "sure": 17,
+     "sureAd": "İsrâ",
+     "ayet": "23",
+     "ar": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَـٰنًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ ٱلْكِبَرَ أَحَدُهُمَآ أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا",
+     "tr": "Rabbin, kendisinden başkasına kulluk etmemenizi ve anne babaya iyilik etmenizi kesin olarak emretti. Onlardan biri ya da ikisi senin yanında yaşlılığa ulaşırsa onlara “öf” bile deme, onları azarlama; onlara güzel ve saygılı söz söyle."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 312,
+     "ar": "عن أبي عبد الرحمن عبد الله بن مسعود رضي الله عنه قال: سألت النبي صلى الله عليه وسلم: أي العمل أحب إلى الله تعالى؟ قال «الصلاة على وقتها» قلت: ثم أي؟ قال: «بر الوالدين» قلت: ثم أي؟ قال: «الجهاد في سبيل الله».",
+     "tr": "Ebû Abdurrahman Abdullah b. Mes'ûd (r.a.) şöyle dedi: Peygamber'e (s.a.v.): “Hangi amel yüce Allah'a daha sevimlidir?” diye sordum. “Vaktinde kılınan namaz” buyurdu. “Sonra hangisi?” dedim. “Anne babaya iyilik” buyurdu. “Sonra hangisi?” dedim. “Allah yolunda cihad” buyurdu.",
+     "ravi": "Abdullah b. Mes'ûd",
+     "kaynak": "Müttefekun aleyh (Buhârî, 527, 5970; Müslim, 85).",
+     "aciklama": ""
+    },
+    {
+     "no": 316,
+     "ar": "وعنه رضي الله عنه قال: جاء رجل إلى رسول الله صلى الله عليه وسلم فقال: يا رسول الله من أحق الناس بحسن صحابتي؟ قال: «أمك» قال: ثم من؟ قال: «أمك» قال: ثم من؟ قال: «أمك» قال: ثم من؟ قال: «أبوك». وفي رواية: يارسول الله من أحق بحسن الصحبة؟ قال: «أمك، ثم أمك، ثم أمك، ثم أباك، ثم أدناك أدناك».",
+     "tr": "Yine Ebû Hüreyre (r.a.) şöyle dedi: Bir adam Resûlullah'a (s.a.v.) gelip: “Ey Allah'ın Resûlü! İyi davranmama insanlardan en çok kim lâyıktır?” dedi. “Annen” buyurdu. “Sonra kim?” dedi. “Annen” buyurdu. “Sonra kim?” dedi. “Annen” buyurdu. “Sonra kim?” dedi. “Baban” buyurdu. Bir rivayette ise: “Ey Allah'ın Resûlü! İyi davranılmaya en çok kim lâyıktır?” dedi. “Annen, sonra annen, sonra annen, sonra baban, sonra sana en yakın olan, sonra en yakın olan” buyurdu.",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 5971; Müslim, 2548).",
+     "aciklama": ""
+    },
+    {
+     "no": 317,
+     "ar": "وعنه عن النبي صلى الله عليه وسلم قال: «رغم أنف، ثم رغم أنف، ثم رغم أنف من أدرك أبويه عند الكبر، أحدهما أو كليهما، فلم يدخل الجنة».",
+     "tr": "Yine Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Burnu yere sürtülsün, sonra burnu yere sürtülsün, sonra burnu yere sürtülsün o kimsenin ki, anne babasından birinin ya da ikisinin yaşlılığına yetişti de [onlara iyilik ederek] cennete giremedi.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müslim rivayet etti (Müslim, 2551).",
+     "aciklama": ""
+    },
+    {
+     "no": 319,
+     "ar": "وعن أنس رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «من أحب أن يبسط له في رزقه، وينسأ له في أثره، فليصل رحمه».",
+     "tr": "Enes'ten (r.a.) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Kim rızkının genişletilmesini ve ömrünün uzatılmasını isterse, akrabalık bağını gözetsin.”",
+     "ravi": "Enes b. Mâlik",
+     "kaynak": "Müttefekun aleyh (Buhârî, 5986; Müslim, 2557).",
+     "aciklama": ""
+    },
+    {
+     "no": 325,
+     "ar": "وعن أسماء بنت أبي بكر الصديق رضي الله عنهما قالت: قدمت على أمي وهي مشركة في عهد رسول الله صلى الله عليه وسلم، فاستفتيت رسول الله صلى الله عليه وسلم قلت: قدمت علي أمي وهي راغبة، أفأصل أمي؟ قال: «نعم صلي أمك».",
+     "tr": "Ebû Bekir es-Sıddîk'ın kızı Esmâ (r.anhumâ) şöyle dedi: Resûlullah (s.a.v.) zamanında, müşrik olan annem yanıma geldi. Resûlullah'a (s.a.v.) danışıp: “Annem [benden iyilik] umarak yanıma geldi; anneme iyilik edeyim mi?” dedim. “Evet, annene iyilik et” buyurdu.",
+     "ravi": "Esmâ bint Ebî Bekir",
+     "kaynak": "Müttefekun aleyh (Buhârî, 2620, 5979; Müslim, 1003).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 73,
+   "ad": "Güzel ahlak",
+   "arapcaAd": "باب حسن الخلق",
+   "ayetler": [
+    {
+     "sure": 68,
+     "sureAd": "Kalem",
+     "ayet": "4",
+     "ar": "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ",
+     "tr": "Şüphesiz sen yüce bir ahlak üzeresin."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 621,
+     "ar": "وعن أنس رضي الله عنه قال: كان رسول الله صلى الله عليه وسلم أحسن الناس خلقاً.",
+     "tr": "Enes (r.a.) şöyle dedi: Resûlullah (s.a.v.) ahlak bakımından insanların en güzeliydi.",
+     "ravi": "Enes b. Mâlik",
+     "kaynak": "Müttefekun aleyh (Buhârî, 6203; Müslim, 2310).",
+     "aciklama": ""
+    },
+    {
+     "no": 622,
+     "ar": "وعنه قال: ما مسست ديباجاً ولاحريراً ألين من كف رسول الله صلى الله عليه وسلم، ولا شممت رائحة قط أطيب من رائحة رسول الله صلى الله عليه وسلم ولقد خدمت رسول الله صلى الله عليه وسلم عشر سنين، فما قال لي قط: أف، ولا قال لشئ فعلته: لم فعلته؟ ولا لشئ لم أفعله: ألا فعلت كذا؟",
+     "tr": "Yine Enes (r.a.) şöyle dedi: Resûlullah'ın (s.a.v.) avucundan daha yumuşak ne bir atlas ne de bir ipek tuttum. Resûlullah'ın (s.a.v.) kokusundan daha güzel bir koku asla koklamadım. Resûlullah'a (s.a.v.) on yıl hizmet ettim; bana bir kez bile “Öf!” demedi. Yaptığım bir şey için “Bunu niçin yaptın?”, yapmadığım bir şey için de “Şunu yapsaydın ya!” demedi.",
+     "ravi": "Enes b. Mâlik",
+     "kaynak": "Müttefekun aleyh (Buhârî, 3561; Müslim, 2309, 2330).",
+     "aciklama": ""
+    },
+    {
+     "no": 624,
+     "ar": "وعن النواس بن سمعان رضي الله عنه قال: سألت رسول الله صلى الله عليه وسلم عن البر والإثم فقال: «البر حسن الخلق، والإثم: ما حاك في نفسك وكرهت أن يطلع عليه الناس».",
+     "tr": "Nevvâs b. Sem'ân (r.a.) şöyle dedi: Resûlullah'a (s.a.v.) iyiliği ve günahı sordum. Buyurdu ki: “İyilik güzel ahlaktır. Günah ise içinde rahatsızlık veren ve insanların öğrenmesinden hoşlanmadığın şeydir.”",
+     "ravi": "Nevvâs b. Sem'ân",
+     "kaynak": "Müslim rivayet etti (Müslim, 2553).",
+     "aciklama": ""
+    },
+    {
+     "no": 625,
+     "ar": "وعن عبد الله بن عمرو بن العاص رضي الله عنهما قال: لم يكن رسول الله صلى الله عليه وسلم فاحشاً ولا متفحشاً. وكان يقول: «إن من خياركم أحسنكم أخلاقاً».",
+     "tr": "Abdullah b. Amr b. Âs (r.anhumâ) şöyle dedi: Resûlullah (s.a.v.) ne kötü sözlüydü ne de kötü söz söylemeye yeltenirdi. Şöyle buyururdu: “Ahlakı en güzel olanlarınız, sizin en hayırlılarınızdandır.”",
+     "ravi": "Abdullah b. Amr b. Âs",
+     "kaynak": "Müttefekun aleyh (Buhârî, 3559, 6035; Müslim, 2321).",
+     "aciklama": ""
+    },
+    {
+     "no": 626,
+     "ar": "وعن أبى الدرداء رضي الله عنه: أن النبى صلى الله عليه وسلم قال: «ما من شئ أثقل في ميزان المؤمن يوم القيامة من حسن الخلق، وإن الله يبغض الفاحش البذي».",
+     "tr": "Ebu'd-Derdâ'dan (r.a.) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Kıyamet günü mü'minin terazisinde güzel ahlaktan daha ağır gelecek hiçbir şey yoktur. Allah, kötü ve çirkin sözlü kimseye buğzeder.”",
+     "ravi": "Ebu'd-Derdâ",
+     "kaynak": "Tirmizî rivayet etti, “hasen sahih” dedi (Tirmizî, 2002; Ebû Dâvûd, 4799).",
+     "aciklama": ""
+    },
+    {
+     "no": 628,
+     "ar": "وعنه قال رسول الله صلى الله عليه وسلم: «أكمل المؤمنين إيماناً أحسنهم خلقاً وخياركم خياركم لنسائهم».",
+     "tr": "Yine Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah (s.a.v.) buyurdu ki: “Mü'minlerin îmanca en olgunu, ahlakça en güzel olanıdır. Sizin en hayırlılarınız da hanımlarına karşı en hayırlı olanlarınızdır.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Tirmizî rivayet etti, “hasen sahih” dedi (Tirmizî, 1162).",
+     "aciklama": ""
+    }
+   ]
+  },
+  {
+   "no": 233,
+   "ad": "Haccın farz oluşu ve fazileti (Kitâbü'l-Hac)",
+   "arapcaAd": "باب وجوب الحج وفضله",
+   "ayetler": [
+    {
+     "sure": 3,
+     "sureAd": "Âl-i İmrân",
+     "ayet": "97",
+     "ar": "وَلِلَّهِ عَلَى ٱلنَّاسِ حِجُّ ٱلْبَيْتِ مَنِ ٱسْتَطَاعَ إِلَيْهِ سَبِيلًا ۚ وَمَن كَفَرَ فَإِنَّ ٱللَّهَ غَنِىٌّ عَنِ ٱلْعَـٰلَمِينَ",
+     "tr": "Ona bir yol bulabilenlerin [gücü yetenlerin] o Evi haccetmesi, Allah'ın insanlar üzerindeki bir hakkıdır. Kim inkâr ederse bilsin ki Allah âlemlerden müstağnidir."
+    }
+   ],
+   "hadisler": [
+    {
+     "no": 1273,
+     "ar": "وعنه قال: سئل النبي صلى الله عليه وسلم أي العمل أفضل؟ قال: «إيمان بالله ورسوله» قيل: ثم ماذا؟ قال: «الجهاد في سبيل الله» قيل ثم ماذا؟ قال: «حج مبرور». «المبرور» هو الذي لا يرتكب صاحبه فيه معصية.",
+     "tr": "Yine Ebû Hüreyre (r.a.) şöyle dedi: Peygamber'e (s.a.v.): “Hangi amel daha faziletlidir?” diye soruldu. “Allah'a ve Resûlü'ne îman” buyurdu. “Sonra hangisi?” denildi. “Allah yolunda cihad” buyurdu. “Sonra hangisi?” denildi. “Mebrûr hac” buyurdu. [Nevevî:] Mebrûr, sahibinin içinde hiçbir günah işlemediği hactır.",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 26, 1519; Müslim, 83).",
+     "aciklama": ""
+    },
+    {
+     "no": 1274,
+     "ar": "وعنه قال سمعت رسول الله صلى الله عليه وسلم يقول: «من حج، فلم يرفث ولم يفسق، رجع كيوم ولدته أمه».",
+     "tr": "Yine Ebû Hüreyre (r.a.) şöyle dedi: Resûlullah'ı (s.a.v.) şöyle buyururken işittim: “Kim hacceder de [ihramlıyken] cinsel ilişkiden ve çirkin sözden uzak durur, günaha da dalmazsa, annesinden doğduğu günkü gibi [günahsız olarak] döner.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 1521; Müslim, 1350).",
+     "aciklama": ""
+    },
+    {
+     "no": 1275,
+     "ar": "وعنه أن رسول الله صلى الله عليه وسلم قال: «العمرة إلى العمرة كفارة لما بينهما، والحج المبرور ليس له جزاء إلا الجنة».",
+     "tr": "Yine Ebû Hüreyre'den (r.a.) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Bir umre, diğer umreye kadar [aradaki günahlara] kefarettir. Mebrûr haccın karşılığı ise ancak cennettir.”",
+     "ravi": "Ebû Hüreyre",
+     "kaynak": "Müttefekun aleyh (Buhârî, 1773; Müslim, 1349).",
+     "aciklama": ""
+    },
+    {
+     "no": 1276,
+     "ar": "وعن عائشة رضي الله عنها قالت: قلت يا رسول الله نرى الجهاد أفضل العمل، أفلا نجاهد؟ فقال: «لَكُنّ أفضل الجهاد حج مبرور».",
+     "tr": "Âişe (r.anhâ) şöyle dedi: “Ey Allah'ın Resûlü! Cihadı amellerin en faziletlisi olarak görüyoruz; biz de cihad etmeyelim mi?” dedim. Buyurdu ki: “Sizin [kadınlar] için cihadın en faziletlisi mebrûr bir hactır.”",
+     "ravi": "Hz. Âişe",
+     "kaynak": "Buhârî rivayet etti (Buhârî, 1520).",
+     "aciklama": ""
+    },
+    {
+     "no": 1277,
+     "ar": "وعنها أن رسول الله صلى الله عليه وسلم، قال: «ما من يوم أكثر من أن يعتق الله فيه عبدًا من النار من يوم عرفة».",
+     "tr": "Yine Âişe'den (r.anhâ) rivayet edildiğine göre Resûlullah (s.a.v.) şöyle buyurdu: “Allah'ın kulları cehennemden azat ettiği, Arefe gününden daha çok [azat ettiği] bir gün yoktur.”",
+     "ravi": "Hz. Âişe",
+     "kaynak": "Müslim rivayet etti (Müslim, 1348).",
+     "aciklama": ""
+    },
+    {
+     "no": 1278,
+     "ar": "وعن ابن عباس رضي الله عنهما، أن النبي صلى الله عليه وسلم قال: «عمرة في رمضان تعدل حجة أو حجة معي».",
+     "tr": "İbn Abbâs'tan (r.anhumâ) rivayet edildiğine göre Peygamber (s.a.v.) şöyle buyurdu: “Ramazan'da yapılan umre bir hacca –ya da benimle yapılan bir hacca– denktir.”",
+     "ravi": "Abdullah b. Abbâs",
+     "kaynak": "Müttefekun aleyh (Buhârî, 1782, 1863).",
+     "aciklama": "Âlimler bunun sevapta denklik olduğunu, Ramazan umresinin farz olan haccın yerini tutmadığını belirtmişlerdir."
+    }
+   ]
+  }
+ ]
+}

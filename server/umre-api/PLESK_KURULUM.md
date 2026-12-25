@@ -272,3 +272,25 @@ Uç noktalar: `POST /v1/web/lead`, `POST /v1/web/deletion-request` (site formlar
 - PIN/şifre değişince/yenilenince hesabın tüm açık oturumları kapatılır.
 - Gizli klasör belge kökü dışında, 700/600 izinli; servis belge kökü içindeyse çalışmaz.
 - `config.php`, `service-account.json` ve `private-path.php` git'e ve pakete girmez.
+
+## PostgreSQL modu (geçiş; plan `docs/POSTGRES_GECIS.md`, sözleşme `API_SOZLESME.md`)
+
+Varsayılan `auth_mode` `firebase`tır; yukarıdaki adımlar aynen geçerlidir. PostgreSQL'e geçerken:
+
+1. **Eklentiler:** PHP 8.1+ ve `pdo_pgsql`, `openssl`, `sodium`, `mbstring`, `curl` açık olmalı. Argon2id için
+   `PASSWORD_ARGON2ID` tanımlı olmalı (yoksa özetler otomatik bcrypt kalır).
+2. **Veritabanı:** PostgreSQL 14+ (yerel testler 16 ile). `config.php`: `db_dsn`, `db_user`, `db_pass`
+   (uzaksa DSN'e `;sslmode=require`). Şema: `php bin/migrate.php` (iki kez çalıştırmak zararsızdır;
+   SSH yoksa Zamanlanmış Görevler'de bir kez "Şimdi çalıştır").
+3. **Jeton anahtarı:** `php bin/jwt_keygen.php` → çıktıdaki `jwt_keys` / `jwt_active_kid` satırları
+   `config.php`'ye. Anahtar gizli klasörde (`jwt/<kid>.pem`), pakete girmez.
+4. `config.php`: `'auth_mode' => 'pg'`, `'root_uid' => '<kök kullanıcının users.id değeri>'`. Google ile giriş
+   için `google_client_ids`. Geçiş döneminde Firebase'de kalan özellikler için `pg_bridge_firebase => true`
+   (servis hesabı gerekir).
+5. **Cron isteğe bağlı:** `bin/cleanup.php` saatte bir önerilir. Cron yoksa aynı bakım isteklerle birlikte
+   kendiliğinden çalışır (`maintenance_every`, varsayılan ~1/200 istek, en sık 10 dk'da bir).
+6. Sağlık: `GET /v1/health` → `{"ok":true,...,"db":"ok"}`. `db: "down"` ise 503.
+
+Yerel geliştirme (Windows, kurulumsuz): `powershell -ExecutionPolicy Bypass -File bin\yerel.ps1 kur`, sonra
+`... yerel.ps1 api` (http://127.0.0.1:8080) ve `... yerel.ps1 test`. Demo verisi: `php bin/seed.php`
+(PIN/şifreler `private/seed_sonuc.local.md`, git'e girmez).

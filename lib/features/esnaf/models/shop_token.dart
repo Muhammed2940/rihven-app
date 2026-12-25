@@ -53,10 +53,13 @@ class ShopToken {
 
   String get qrData => '${EsnafConfig.qrPrefix}$id';
 
-  factory ShopToken.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory ShopToken.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      ShopToken.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory ShopToken.fromMap(String docId, Map<String, dynamic> d) {
     return ShopToken(
-      id: doc.id,
+      id: docId,
       guestUid: toStr(d['guest_uid']),
       guestName: toStr(d['guest_name']),
       agencyId: toStr(d['agency_id']),

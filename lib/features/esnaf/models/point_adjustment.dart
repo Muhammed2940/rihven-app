@@ -47,10 +47,13 @@ class PointAdjustment {
   /// Geri alınabilir: geri alınmamış ve kendisi bir geri alma değil.
   bool get canRevert => !reverted && !isRevert;
 
-  factory PointAdjustment.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory PointAdjustment.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      PointAdjustment.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory PointAdjustment.fromMap(String docId, Map<String, dynamic> d) {
     return PointAdjustment(
-      id: doc.id,
+      id: docId,
       guestUid: toStr(d['guest_uid']),
       guestName: toStr(d['guest_name']),
       guestAgencyId: toStr(d['guest_agency_id']),

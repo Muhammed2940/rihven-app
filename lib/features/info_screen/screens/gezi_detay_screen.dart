@@ -9,6 +9,7 @@ import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
+import '../data/gezi_gorselleri.dart';
 import '../data/gezi_ui_texts.dart';
 import '../data/gezilecek_yerler_data.dart';
 import '../widgets/gezi_sesli_rehber.dart';
@@ -89,7 +90,10 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
   Widget build(BuildContext context) {
     final yer = _yer;
     if (yer == null) {
-      return Scaffold(appBar: AppBar(), body: Center(child: Text(GeziMetin.yerYok.of(context))));
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(GeziMetin.yerYok.of(context))),
+      );
     }
     return Scaffold(
       body: CustomScrollView(
@@ -101,10 +105,7 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
               children: [
                 _cipler(yer),
                 const SizedBox(height: 14),
-                if (_rehber != null)
-                  SesliRehberKart(controller: _rehber!)
-                else
-                  const _SesliRehberKilitli(),
+                if (_rehber != null) SesliRehberKart(controller: _rehber!) else const _SesliRehberKilitli(),
                 ExpandableInfoCard(
                   icon: Icons.info_outline_rounded,
                   title: GeziMetin.genel.of(context),
@@ -162,71 +163,67 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
   Widget _kapak(GeziYeri yer) {
     return SliverAppBar(
       pinned: true,
-      expandedHeight: 290,
+      expandedHeight: 320,
       foregroundColor: Colors.white,
       backgroundColor: AppColors.emerald800,
       title: Text(yer.ad.of(context), maxLines: 1, overflow: TextOverflow.ellipsis),
       flexibleSpace: FlexibleSpaceBar(
         collapseMode: CollapseMode.parallax,
-        background: Container(
-          decoration: BoxDecoration(gradient: geziGradyan(yer.bolge)),
-          child: Stack(
-            children: [
-              // Arka planda büyük, soluk ikon.
+        background: Stack(
+          fit: StackFit.expand,
+          children: [
+            Hero(
+              tag: 'gezi_${yer.id}',
+              child: GeziKapak(yer: yer, ikonBoyutu: 220, koyuluk: 0.92),
+            ),
+            if (kGeziGorselDosyalari[yer.id] case final dosya?)
               PositionedDirectional(
-                end: -30,
-                top: 30,
-                child: Icon(geziIkon(yer.tur), size: 220, color: Colors.white.withValues(alpha: 0.07)),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 64, 20, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Hero(
-                        tag: 'gezi_${yer.id}',
-                        child: Container(
-                          width: 72,
-                          height: 72,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(color: Colors.white24),
-                          ),
-                          child: Icon(geziIkon(yer.tur), color: Colors.white, size: 40),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        yer.ad.of(context),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 25,
-                          height: 1.2,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: Text(
-                          yer.arapcaAd.tr,
-                          style: const TextStyle(
-                            fontFamily: 'Amiri',
-                            color: AppColors.mint,
-                            fontSize: 20,
-                            height: 1.4,
-                          ),
-                        ),
-                      ),
-                    ],
+                end: 10,
+                bottom: 8,
+                child: GestureDetector(
+                  onTap: () => launchUrl(Uri.parse(commonsSayfasi(dosya)), mode: LaunchMode.externalApplication),
+                  child: Text(
+                    '© Wikimedia Commons',
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 10),
                   ),
                 ),
               ),
-            ],
-          ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 64, 20, 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      yer.ad.of(context),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 25,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800,
+                        shadows: [Shadow(color: Colors.black54, blurRadius: 10)],
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        yer.arapcaAd.tr,
+                        style: const TextStyle(
+                          fontFamily: 'Amiri',
+                          color: AppColors.goldLight,
+                          fontSize: 20,
+                          height: 1.4,
+                          shadows: [Shadow(color: Colors.black54, blurRadius: 8)],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -254,14 +251,7 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
 
   // ----------------------------------------------------------------- metin
 
-  List<Widget> _paragraflar(String s) => [
-        for (final p in s.split(RegExp(r'\n\s*\n')))
-          if (p.trim().isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(p.trim(), style: const TextStyle(fontSize: 14.5, height: 1.55, color: AppColors.text)),
-            ),
-      ];
+  List<Widget> _paragraflar(String s) => [OkumaMetni(s)];
 
   // ----------------------------------------------------------------- harita
 
@@ -305,12 +295,7 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
                   OsmMap.tileLayer(),
                   MarkerLayer(
                     markers: [
-                      placeMarker(
-                        point: yer.konum,
-                        label: yer.ad.of(context),
-                        icon: geziIkon(yer.tur),
-                        selected: true,
-                      ),
+                      placeMarker(point: yer.konum, label: yer.ad.of(context), icon: geziIkon(yer.tur), selected: true),
                     ],
                   ),
                   OsmMap.attribution(),
@@ -324,7 +309,6 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
       ),
     );
   }
-
 }
 
 /// Önemli olaylar: dikey zaman çizelgesi.
@@ -356,8 +340,7 @@ class _ZamanCizelgesi extends StatelessWidget {
                           border: Border.all(color: AppColors.primary, width: 3),
                         ),
                       ),
-                      if (i < olaylar.length - 1)
-                        Expanded(child: Container(width: 2, color: AppColors.primaryLight)),
+                      if (i < olaylar.length - 1) Expanded(child: Container(width: 2, color: AppColors.primaryLight)),
                     ],
                   ),
                 ),
@@ -453,19 +436,20 @@ class _SesliRehberKilitli extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.infoAudioGuideLocked,
-                      style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                  Text(
+                    l.infoAudioGuideLocked,
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text),
+                  ),
                   const SizedBox(height: 2),
-                  Text(l.infoAudioGuideLockedBody,
-                      style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.textMuted)),
+                  Text(
+                    l.infoAudioGuideLockedBody,
+                    style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.textMuted),
+                  ),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            TextButton(
-              onPressed: () => Navigator.of(context).pushNamed('/paketler'),
-              child: Text(l.paketlerBrowse),
-            ),
+            TextButton(onPressed: () => Navigator.of(context).pushNamed('/paketler'), child: Text(l.paketlerBrowse)),
           ],
         ),
       ),

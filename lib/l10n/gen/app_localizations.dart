@@ -2720,6 +2720,1038 @@ abstract class AppLocalizations {
   /// **'Rıhven'**
   String get appTitle;
 
+  /// No description provided for @arkadasAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get arkadasAccept;
+
+  /// No description provided for @arkadasAcceptedNotif.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} isteğinizi onayladı. Artık birbirinizi görebilirsiniz.'**
+  String arkadasAcceptedNotif(String name);
+
+  /// No description provided for @arkadasAddFriend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaş ekle'**
+  String get arkadasAddFriend;
+
+  /// No description provided for @arkadasAddIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanınızdaki kişi QR\'ınızı okutsun ya da siz onunkini okutun. İkiniz de onaylayınca konum paylaşımı başlar. QR 10 dakika geçerlidir ve bir kez kullanılır.'**
+  String get arkadasAddIntro;
+
+  /// No description provided for @arkadasAlertDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzaklaşma uyarısı'**
+  String get arkadasAlertDistance;
+
+  /// No description provided for @arkadasAlertFarBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} şu an yaklaşık {meters} m uzakta.'**
+  String arkadasAlertFarBody(String name, int meters);
+
+  /// No description provided for @arkadasAlertFarTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} uzaklaştı'**
+  String arkadasAlertFarTitle(String name);
+
+  /// No description provided for @arkadasAlertLost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kaybı uyarısı'**
+  String get arkadasAlertLost;
+
+  /// No description provided for @arkadasAlertLostBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 dakikadır {name} konumundan haber yok. Son bilinen konumu ekranda.'**
+  String arkadasAlertLostBody(String name);
+
+  /// No description provided for @arkadasAlertLostSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir arkadaşınızdan 10 dakika konum gelmezse'**
+  String get arkadasAlertLostSub;
+
+  /// No description provided for @arkadasAlertLostTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ile bağlantı koptu'**
+  String arkadasAlertLostTitle(String name);
+
+  /// No description provided for @arkadasAlertOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get arkadasAlertOff;
+
+  /// No description provided for @arkadasAlertsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarılar yalnız elde güncel konum varken verilir; eski konumla uzaklaşma uyarısı verilmez.'**
+  String get arkadasAlertsNote;
+
+  /// No description provided for @arkadasAlertsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarılar'**
+  String get arkadasAlertsTitle;
+
+  /// No description provided for @arkadasBleLimitedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefon Bluetooth yayını yapamıyor: başkalarını bulur, ama başkaları onu ancak kendileri bağlanınca görür.'**
+  String get arkadasBleLimitedNote;
+
+  /// No description provided for @arkadasBleNoPermission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth izni yok'**
+  String get arkadasBleNoPermission;
+
+  /// No description provided for @arkadasBleNoPermissionNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakındaki cihazlar (Bluetooth) izni verilmedi. Ayarlardan izin verirseniz internetsiz takip çalışır.'**
+  String get arkadasBleNoPermissionNote;
+
+  /// No description provided for @arkadasBleOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth kapalı'**
+  String get arkadasBleOff;
+
+  /// No description provided for @arkadasBleOffNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternetsiz takip için Bluetooth\'u açın.'**
+  String get arkadasBleOffNote;
+
+  /// No description provided for @arkadasBleUnsupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth desteklenmiyor'**
+  String get arkadasBleUnsupported;
+
+  /// No description provided for @arkadasBleUnsupportedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda Bluetooth LE yok. İnternet ve yerel ağ kullanılır.'**
+  String get arkadasBleUnsupportedNote;
+
+  /// No description provided for @arkadasCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get arkadasCancel;
+
+  /// No description provided for @arkadasChipNoAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap yok: yalnız çevrimdışı'**
+  String get arkadasChipNoAccount;
+
+  /// No description provided for @arkadasChipOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucu: bağlantı yok'**
+  String get arkadasChipOffline;
+
+  /// No description provided for @arkadasChipOnline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucu: bağlı'**
+  String get arkadasChipOnline;
+
+  /// No description provided for @arkadasCodeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık kodu'**
+  String get arkadasCodeLabel;
+
+  /// No description provided for @arkadasCodeNeedsOnline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık kodu için internet ve oturum gerekir.'**
+  String get arkadasCodeNeedsOnline;
+
+  /// No description provided for @arkadasCodeOfflineNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodla ekleme internet ister. İnternet yoksa QR kullanın.'**
+  String get arkadasCodeOfflineNote;
+
+  /// No description provided for @arkadasCompassNoGps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumunuz bekleniyor. Açık havada GPS daha hızlı bulunur.'**
+  String get arkadasCompassNoGps;
+
+  /// No description provided for @arkadasCompassNoSensor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefonda pusula sensörü yok: ok kuzeye göre gösterilir.'**
+  String get arkadasCompassNoSensor;
+
+  /// No description provided for @arkadasCompassStale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konum canlı değil. Arkadaşınız o zamandan beri yer değiştirmiş olabilir.'**
+  String get arkadasCompassStale;
+
+  /// No description provided for @arkadasCompassTip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu düz tutun. Metal ve mıknatıslardan uzak durun; ok sapıyorsa telefonu 8 çizerek kalibre edin.'**
+  String get arkadasCompassTip;
+
+  /// No description provided for @arkadasDurationAlways.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürekli (ben kapatana kadar)'**
+  String get arkadasDurationAlways;
+
+  /// No description provided for @arkadasDurationEndOfDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün sonuna kadar'**
+  String get arkadasDurationEndOfDay;
+
+  /// No description provided for @arkadasDurationHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} saat'**
+  String arkadasDurationHours(int hours);
+
+  /// No description provided for @arkadasDurationTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar süre paylaşılsın?'**
+  String get arkadasDurationTitle;
+
+  /// No description provided for @arkadasEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz arkadaş eklemediniz'**
+  String get arkadasEmpty;
+
+  /// No description provided for @arkadasEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanınızdaki kişiye QR\'ınızı okutun ya da onun QR\'ını okutun. İnternet gerekmez.'**
+  String get arkadasEmptyBody;
+
+  /// No description provided for @arkadasErrCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod bulunamadı ya da süresi doldu.'**
+  String get arkadasErrCode;
+
+  /// No description provided for @arkadasErrExists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişi zaten arkadaşınız.'**
+  String get arkadasErrExists;
+
+  /// No description provided for @arkadasErrExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR\'ın süresi dolmuş. Arkadaşınızdan yenisini isteyin.'**
+  String get arkadasErrExpired;
+
+  /// No description provided for @arkadasErrInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçersiz QR ya da kod.'**
+  String get arkadasErrInvalid;
+
+  /// No description provided for @arkadasErrSelf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi QR\'ınızı okuttunuz.'**
+  String get arkadasErrSelf;
+
+  /// No description provided for @arkadasError.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Tekrar deneyin.'**
+  String get arkadasError;
+
+  /// No description provided for @arkadasFingerprint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenlik kodu: {code}'**
+  String arkadasFingerprint(String code);
+
+  /// No description provided for @arkadasFriendsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlarım'**
+  String get arkadasFriendsTitle;
+
+  /// No description provided for @arkadasGroupAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get arkadasGroupAll;
+
+  /// No description provided for @arkadasGroupDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grubu sil'**
+  String get arkadasGroupDelete;
+
+  /// No description provided for @arkadasGroupHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Aile, Oda arkadaşları. Gruplar yalnız bu telefonda tutulur.'**
+  String get arkadasGroupHint;
+
+  /// No description provided for @arkadasGroupMembers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kişi'**
+  String arkadasGroupMembers(int count);
+
+  /// No description provided for @arkadasGroupNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni grup'**
+  String get arkadasGroupNew;
+
+  /// No description provided for @arkadasGroupsFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hangi gruplarda?'**
+  String arkadasGroupsFor(String name);
+
+  /// No description provided for @arkadasGroupsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile ve arkadaş grupları'**
+  String get arkadasGroupsTitle;
+
+  /// No description provided for @arkadasHotspotBadQr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir Wi-Fi QR\'ı değil.'**
+  String get arkadasHotspotBadQr;
+
+  /// No description provided for @arkadasHotspotClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot\'u kapat'**
+  String get arkadasHotspotClose;
+
+  /// No description provided for @arkadasHotspotFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot açılamadı. Wi-Fi\'ı kapatıp tekrar deneyin.'**
+  String get arkadasHotspotFailed;
+
+  /// No description provided for @arkadasHotspotIos.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone uygulama içinden hotspot açamaz. Ayarlar > Kişisel Erişim Noktası\'ndan açabilir ya da başkasının hotspot\'una katılabilirsiniz.'**
+  String get arkadasHotspotIos;
+
+  /// No description provided for @arkadasHotspotJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot QR\'ı okut ve katıl'**
+  String get arkadasHotspotJoin;
+
+  /// No description provided for @arkadasHotspotJoinManual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar > Wi-Fi\'dan {ssid} ağına bağlanın. Şifre: {password}'**
+  String arkadasHotspotJoinManual(String ssid, String password);
+
+  /// No description provided for @arkadasHotspotJoined.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ssid} ağına bağlandınız.'**
+  String arkadasHotspotJoined(String ssid);
+
+  /// No description provided for @arkadasHotspotLocationOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot için konum servisini açın.'**
+  String get arkadasHotspotLocationOff;
+
+  /// No description provided for @arkadasHotspotNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot\'a bağlıyken bu telefonun interneti o ağdan geçer; ağda internet yoksa sunucu bağlantısı kesilir, Bluetooth ve yerel ağ çalışmaya devam eder.'**
+  String get arkadasHotspotNote;
+
+  /// No description provided for @arkadasHotspotOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot aç'**
+  String get arkadasHotspotOpen;
+
+  /// No description provided for @arkadasHotspotPermission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot için konum / yakındaki cihazlar izni gerekli.'**
+  String get arkadasHotspotPermission;
+
+  /// No description provided for @arkadasHotspotScanHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hotspot\'u açan telefondaki Wi-Fi QR\'ını okutun'**
+  String get arkadasHotspotScanHint;
+
+  /// No description provided for @arkadasIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberden ve kafileden bağımsız olarak eklediğiniz kişilerle konumunuzu karşılıklı paylaşırsınız. İnternet varsa sunucu üzerinden, yoksa Bluetooth ve aynı Wi-Fi ağı üzerinden çalışır. Konumlar şifreli gider.'**
+  String get arkadasIntro;
+
+  /// No description provided for @arkadasIosNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone\'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone\'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.'**
+  String get arkadasIosNote;
+
+  /// No description provided for @arkadasLanBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı Wi-Fi ağındaki telefonlar internet olmadan konum paylaşır: otel Wi-Fi\'ı, rehberin ya da bir arkadaşın hotspot\'u. Bluetooth\'tan daha uzak mesafede çalışır.'**
+  String get arkadasLanBody;
+
+  /// No description provided for @arkadasLanOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel ağ: kapalı'**
+  String get arkadasLanOff;
+
+  /// No description provided for @arkadasLanPeers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel ağ: {count} telefon'**
+  String arkadasLanPeers(int count);
+
+  /// No description provided for @arkadasLanTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel ağ (hotspot)'**
+  String get arkadasLanTitle;
+
+  /// No description provided for @arkadasLimitAndroid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.'**
+  String get arkadasLimitAndroid;
+
+  /// No description provided for @arkadasLimitBattery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareket etmediğinizde tarama ve gönderim seyrekleşir; pil daha az harcanır.'**
+  String get arkadasLimitBattery;
+
+  /// No description provided for @arkadasLimitIos.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.'**
+  String get arkadasLimitIos;
+
+  /// No description provided for @arkadasLimitPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumlar uçtan uca şifrelidir (AES-256-GCM); sunucu dahil kimse okuyamaz. Geçmiş konum saklanmaz.'**
+  String get arkadasLimitPrivacy;
+
+  /// No description provided for @arkadasLimitRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth menzili açık alanda 50-100 m, kalabalıkta 20-40 m\'dir. Yerel ağ Wi-Fi kapsamı kadar çalışır.'**
+  String get arkadasLimitRange;
+
+  /// No description provided for @arkadasLimitRelay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kafile aktarma: uygulamayı kullanan yakındaki telefonlar şifreli konumları birbirine iletir; böylece menzil dışındaki arkadaşın son konumu da gelebilir. Aktaranlar konumu okuyamaz.'**
+  String get arkadasLimitRelay;
+
+  /// No description provided for @arkadasLimitsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilmeniz gerekenler'**
+  String get arkadasLimitsTitle;
+
+  /// No description provided for @arkadasLinkInternet.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet bağlı: canlı takip'**
+  String get arkadasLinkInternet;
+
+  /// No description provided for @arkadasLinkNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı yok: son bilinen konumlar gösteriliyor'**
+  String get arkadasLinkNone;
+
+  /// No description provided for @arkadasLinkOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok: Bluetooth ve yerel ağ ile çalışıyor'**
+  String get arkadasLinkOffline;
+
+  /// No description provided for @arkadasLinkStopped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takip kapalı'**
+  String get arkadasLinkStopped;
+
+  /// No description provided for @arkadasLive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canlı'**
+  String get arkadasLive;
+
+  /// No description provided for @arkadasLocationDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum izni verilmedi, paylaşım açılamadı.'**
+  String get arkadasLocationDenied;
+
+  /// No description provided for @arkadasMakeCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod oluştur'**
+  String get arkadasMakeCode;
+
+  /// No description provided for @arkadasMapHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gri işaretler eski konumdur. Buluşma noktası için haritaya uzun basın.'**
+  String get arkadasMapHint;
+
+  /// No description provided for @arkadasMapsOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke ve Medine haritalarını indir'**
+  String get arkadasMapsOpen;
+
+  /// No description provided for @arkadasMapsSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yokken de harita açılır'**
+  String get arkadasMapsSub;
+
+  /// No description provided for @arkadasMapsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı haritalar'**
+  String get arkadasMapsTitle;
+
+  /// No description provided for @arkadasMeetingClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get arkadasMeetingClear;
+
+  /// No description provided for @arkadasMeetingDuration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar geçerli?'**
+  String get arkadasMeetingDuration;
+
+  /// No description provided for @arkadasMeetingFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} belirledi'**
+  String arkadasMeetingFrom(String name);
+
+  /// No description provided for @arkadasMeetingHereSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anki konumunuz buluşma noktası olur. Haritada uzun basarak başka yer seçebilirsiniz.'**
+  String get arkadasMeetingHereSub;
+
+  /// No description provided for @arkadasMeetingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yer adı'**
+  String get arkadasMeetingLabel;
+
+  /// No description provided for @arkadasMeetingLabelHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Kral Fahd kapısı'**
+  String get arkadasMeetingLabelHint;
+
+  /// No description provided for @arkadasMeetingMapSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada seçtiğiniz yer buluşma noktası olur.'**
+  String get arkadasMeetingMapSub;
+
+  /// No description provided for @arkadasMeetingMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizin belirlediğiniz'**
+  String get arkadasMeetingMine;
+
+  /// No description provided for @arkadasMeetingNoFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir arkadaş ekleyin.'**
+  String get arkadasMeetingNoFriends;
+
+  /// No description provided for @arkadasMeetingNoPos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumunuz henüz bulunamadı. Haritada uzun basarak yer seçin.'**
+  String get arkadasMeetingNoPos;
+
+  /// No description provided for @arkadasMeetingNotifTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} buluşma noktası belirledi'**
+  String arkadasMeetingNotifTitle(String name);
+
+  /// No description provided for @arkadasMeetingSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get arkadasMeetingSend;
+
+  /// No description provided for @arkadasMeetingSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma noktası gönderildi.'**
+  String get arkadasMeetingSent;
+
+  /// No description provided for @arkadasMeetingSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma noktası'**
+  String get arkadasMeetingSet;
+
+  /// No description provided for @arkadasMeetingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma noktası'**
+  String get arkadasMeetingTitle;
+
+  /// No description provided for @arkadasMeetingTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimlere gönderilsin?'**
+  String get arkadasMeetingTo;
+
+  /// No description provided for @arkadasMeetingUntil.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} saatine kadar'**
+  String arkadasMeetingUntil(String time);
+
+  /// No description provided for @arkadasMenuAlertsOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarıları kapat'**
+  String get arkadasMenuAlertsOff;
+
+  /// No description provided for @arkadasMenuAlertsOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarıları aç'**
+  String get arkadasMenuAlertsOn;
+
+  /// No description provided for @arkadasMenuCompass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pusula ile bul'**
+  String get arkadasMenuCompass;
+
+  /// No description provided for @arkadasMenuGroups.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruplar'**
+  String get arkadasMenuGroups;
+
+  /// No description provided for @arkadasMenuMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada göster'**
+  String get arkadasMenuMap;
+
+  /// No description provided for @arkadasMenuRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlıktan çıkar'**
+  String get arkadasMenuRemove;
+
+  /// No description provided for @arkadasMenuRename.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden adlandır'**
+  String get arkadasMenuRename;
+
+  /// No description provided for @arkadasMyCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzaktaki biri için kod'**
+  String get arkadasMyCode;
+
+  /// No description provided for @arkadasMyCodeSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'8 karakterlik kodu telefonla ya da mesajla verin. 10 dakika geçerli, tek kullanımlık. Karşı taraf girince size onay isteği gelir.'**
+  String get arkadasMyCodeSub;
+
+  /// No description provided for @arkadasMyQr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benim QR\'ım'**
+  String get arkadasMyQr;
+
+  /// No description provided for @arkadasNoLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum yok'**
+  String get arkadasNoLocation;
+
+  /// No description provided for @arkadasNoLocationSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz konum gelmedi. Paylaşımı kapalı olabilir.'**
+  String get arkadasNoLocationSub;
+
+  /// No description provided for @arkadasNotifText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumunuz arkadaşlarınızla paylaşılıyor'**
+  String get arkadasNotifText;
+
+  /// No description provided for @arkadasNotifTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaş Takibi açık'**
+  String get arkadasNotifTitle;
+
+  /// No description provided for @arkadasPausedByThem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşımı durdurdu'**
+  String get arkadasPausedByThem;
+
+  /// No description provided for @arkadasPeers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth: {count} yakın telefon'**
+  String arkadasPeers(int count);
+
+  /// No description provided for @arkadasPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onay bekliyor'**
+  String get arkadasPending;
+
+  /// No description provided for @arkadasPendingSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karşı taraf onaylayınca konumu görünür.'**
+  String get arkadasPendingSub;
+
+  /// No description provided for @arkadasQrNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet gerekmez. Yalnız güvendiğiniz kişiye gösterin.'**
+  String get arkadasQrNote;
+
+  /// No description provided for @arkadasQrRenew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni QR'**
+  String get arkadasQrRenew;
+
+  /// No description provided for @arkadasQrValid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerlilik: {time}'**
+  String arkadasQrValid(String time);
+
+  /// No description provided for @arkadasQuickSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternetsiz de: arkadaşlarınızla birbirinizi bulun'**
+  String get arkadasQuickSub;
+
+  /// No description provided for @arkadasRecent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son bilinen'**
+  String get arkadasRecent;
+
+  /// No description provided for @arkadasReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get arkadasReject;
+
+  /// No description provided for @arkadasRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirinizin konumunu artık göremezsiniz. Güvenlik için konum anahtarınız yenilenir; diğer arkadaşlarınız etkilenmez.'**
+  String get arkadasRemoveBody;
+
+  /// No description provided for @arkadasRemoveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} çıkarılsın mı?'**
+  String arkadasRemoveTitle(String name);
+
+  /// No description provided for @arkadasReqBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onaylarsanız birbirinizin konumunu görürsünüz. Onaylamazsanız hiçbir konum paylaşılmaz.'**
+  String get arkadasReqBody;
+
+  /// No description provided for @arkadasReqNotifBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} konum paylaşmak istiyor. Onaylamak için Arkadaş Takibi\'ni açın.'**
+  String arkadasReqNotifBody(String name);
+
+  /// No description provided for @arkadasReqNotifTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık isteği'**
+  String get arkadasReqNotifTitle;
+
+  /// No description provided for @arkadasReqTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sizi eklemek istiyor'**
+  String arkadasReqTitle(String name);
+
+  /// No description provided for @arkadasReqVerifying.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek doğrulanıyor… Kişinin anahtarı gelince onaylayabilirsiniz.'**
+  String get arkadasReqVerifying;
+
+  /// No description provided for @arkadasRequestSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek gönderildi. Arkadaşınız onaylayınca birbirinizi göreceksiniz.'**
+  String get arkadasRequestSent;
+
+  /// No description provided for @arkadasRequestsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık istekleri'**
+  String get arkadasRequestsTitle;
+
+  /// No description provided for @arkadasSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get arkadasSave;
+
+  /// No description provided for @arkadasScanButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşın QR\'ını okut'**
+  String get arkadasScanButton;
+
+  /// No description provided for @arkadasScanHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşınızın ekranındaki QR\'ı çerçeveye getirin'**
+  String get arkadasScanHint;
+
+  /// No description provided for @arkadasScanTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR okut ya da kod gir'**
+  String get arkadasScanTitle;
+
+  /// No description provided for @arkadasSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get arkadasSettings;
+
+  /// No description provided for @arkadasShareOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım kapalı'**
+  String get arkadasShareOff;
+
+  /// No description provided for @arkadasShareOffSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne gönderilir ne alınır. Açtığınızda internet yoksa da Bluetooth ile çalışır.'**
+  String get arkadasShareOffSub;
+
+  /// No description provided for @arkadasShareOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumum paylaşılıyor'**
+  String get arkadasShareOn;
+
+  /// No description provided for @arkadasShareOnSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürekli paylaşım. Arkadaşlarınız sizi görür.'**
+  String get arkadasShareOnSub;
+
+  /// No description provided for @arkadasSharePause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get arkadasSharePause;
+
+  /// No description provided for @arkadasSharePaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım duraklatıldı'**
+  String get arkadasSharePaused;
+
+  /// No description provided for @arkadasSharePausedSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumunuz gönderilmiyor. Arkadaşlarınızın konumunu görmeye devam edersiniz.'**
+  String get arkadasSharePausedSub;
+
+  /// No description provided for @arkadasShareStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşımı aç'**
+  String get arkadasShareStart;
+
+  /// No description provided for @arkadasShareStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get arkadasShareStop;
+
+  /// No description provided for @arkadasShareUntil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçici paylaşım: {time} saatine kadar'**
+  String arkadasShareUntil(String time);
+
+  /// No description provided for @arkadasSosListen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakındaki yardım çağrılarını al ve aktar'**
+  String get arkadasSosListen;
+
+  /// No description provided for @arkadasSosListenSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım kapalıyken de Bluetooth ve yerel ağ açık kalır: arkadaşınızın ya da kafilenizin internetsiz SOS çağrısı size ulaşır ve sizin telefonunuz onu iletir. Pil kullanımı artar.'**
+  String get arkadasSosListenSub;
+
+  /// No description provided for @arkadasSourceBluetooth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bluetooth'**
+  String get arkadasSourceBluetooth;
+
+  /// No description provided for @arkadasSourceInternet.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet'**
+  String get arkadasSourceInternet;
+
+  /// No description provided for @arkadasSourceLan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel ağ'**
+  String get arkadasSourceLan;
+
+  /// No description provided for @arkadasSourceRelay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kafile aktarma ×{hops}'**
+  String arkadasSourceRelay(int hops);
+
+  /// No description provided for @arkadasStale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eski konum'**
+  String get arkadasStale;
+
+  /// No description provided for @arkadasTabList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste'**
+  String get arkadasTabList;
+
+  /// No description provided for @arkadasTabMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita'**
+  String get arkadasTabMap;
+
+  /// No description provided for @arkadasTempEnded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçici konum paylaşımınız sona erdi ve duraklatıldı.'**
+  String get arkadasTempEnded;
+
+  /// No description provided for @arkadasTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaş Takibi'**
+  String get arkadasTitle;
+
+  /// No description provided for @arkadasUpdated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleme: {time}'**
+  String arkadasUpdated(String time);
+
+  /// No description provided for @arkadasVeryClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok yakın'**
+  String get arkadasVeryClose;
+
+  /// No description provided for @arkadasWipe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm arkadaşlık verisini sil'**
+  String get arkadasWipe;
+
+  /// No description provided for @arkadasWipeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm arkadaşlarınız çıkarılır, anahtarlarınız ve son konumlar bu telefondan silinir.'**
+  String get arkadasWipeBody;
+
+  /// No description provided for @arkadasWipeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her şey silinsin mi?'**
+  String get arkadasWipeTitle;
+
+  /// No description provided for @arkadasWiped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık verisi silindi.'**
+  String get arkadasWiped;
+
+  /// No description provided for @arkadasWipedOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefondaki veri silindi. İnternet olmadığı için arkadaşlarınıza ayrılma bildirimi gidemedi.'**
+  String get arkadasWipedOffline;
+
   /// No description provided for @authAccountIsAdmin.
   ///
   /// In tr, this message translates to:
@@ -3097,6 +4129,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yeni değerler birbiriyle aynı değil.'**
   String get authApiMismatch;
+
+  /// No description provided for @authApiMustChangePassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenliğiniz için size verilen şifreyi şimdi değiştirin.'**
+  String get authApiMustChangePassword;
+
+  /// No description provided for @authApiMustChangePin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenliğiniz için size verilen PIN\'i şimdi değiştirin.'**
+  String get authApiMustChangePin;
 
   /// No description provided for @authApiNewPassword.
   ///
@@ -3626,6 +4670,300 @@ abstract class AppLocalizations {
   /// **'Ayet Ara'**
   String get ayetAraTitle;
 
+  /// No description provided for @ayetDuvarApplied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duvar kâğıdı güncellendi'**
+  String get ayetDuvarApplied;
+
+  /// No description provided for @ayetDuvarApplyFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duvar kâğıdı ayarlanamadı. Telefonun buna izin vermiyor olabilir.'**
+  String get ayetDuvarApplyFailed;
+
+  /// No description provided for @ayetDuvarApplyNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi uygula'**
+  String get ayetDuvarApplyNow;
+
+  /// No description provided for @ayetDuvarBadgeOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAPALI'**
+  String get ayetDuvarBadgeOff;
+
+  /// No description provided for @ayetDuvarBadgeOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'AÇIK'**
+  String get ayetDuvarBadgeOn;
+
+  /// No description provided for @ayetDuvarBrand.
+  ///
+  /// In tr, this message translates to:
+  /// **'RIHVEN · VAKİT AYETLERİ'**
+  String get ayetDuvarBrand;
+
+  /// No description provided for @ayetDuvarChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get ayetDuvarChange;
+
+  /// No description provided for @ayetDuvarChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum seç'**
+  String get ayetDuvarChoose;
+
+  /// No description provided for @ayetDuvarEnable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit ayetlerini aç'**
+  String get ayetDuvarEnable;
+
+  /// No description provided for @ayetDuvarEnableSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duvar kâğıdın vakit girince kendiliğinden değişir'**
+  String get ayetDuvarEnableSub;
+
+  /// No description provided for @ayetDuvarIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her namaz vakti girdiğinde ana ekranına ve kilit ekranına o vakte uygun bir ayet ve görsel yerleşir. Uygulama kapalıyken de çalışır.'**
+  String get ayetDuvarIntro;
+
+  /// No description provided for @ayetDuvarIosNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone\'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android\'de çalışır.'**
+  String get ayetDuvarIosNote;
+
+  /// No description provided for @ayetDuvarLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakitler'**
+  String get ayetDuvarLocation;
+
+  /// No description provided for @ayetDuvarLocationNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce vakitler için konum seç'**
+  String get ayetDuvarLocationNone;
+
+  /// No description provided for @ayetDuvarNotifBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ayetler hazırlansın diye Rıhven\'i bir kez aç.'**
+  String get ayetDuvarNotifBody;
+
+  /// No description provided for @ayetDuvarNotifTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit ayetleri bitmek üzere'**
+  String get ayetDuvarNotifTitle;
+
+  /// No description provided for @ayetDuvarNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an'**
+  String get ayetDuvarNow;
+
+  /// No description provided for @ayetDuvarOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit ayetleri kapatıldı. Duvar kâğıdın şimdiki haliyle kalır.'**
+  String get ayetDuvarOff;
+
+  /// No description provided for @ayetDuvarOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit ayetleri açıldı'**
+  String get ayetDuvarOn;
+
+  /// No description provided for @ayetDuvarPermBattery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pil kısıtlaması'**
+  String get ayetDuvarPermBattery;
+
+  /// No description provided for @ayetDuvarPermBatterySub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı telefonlar arka plandaki işleri durdurur. Listede Rıhven\'i bulup \"Kısıtlama yok\" seç.'**
+  String get ayetDuvarPermBatterySub;
+
+  /// No description provided for @ayetDuvarPermExact.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarm ve hatırlatıcı izni'**
+  String get ayetDuvarPermExact;
+
+  /// No description provided for @ayetDuvarPermExactSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit girdiği dakika değişmesi için. Kapalıysa birkaç dakika gecikebilir.'**
+  String get ayetDuvarPermExactSub;
+
+  /// No description provided for @ayetDuvarPermGrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin ver'**
+  String get ayetDuvarPermGrant;
+
+  /// No description provided for @ayetDuvarPermGranted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get ayetDuvarPermGranted;
+
+  /// No description provided for @ayetDuvarPermOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları aç'**
+  String get ayetDuvarPermOpen;
+
+  /// No description provided for @ayetDuvarPermTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam vaktinde değişsin'**
+  String get ayetDuvarPermTitle;
+
+  /// No description provided for @ayetDuvarPreparing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayetler hazırlanıyor…'**
+  String get ayetDuvarPreparing;
+
+  /// No description provided for @ayetDuvarPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki duvar kâğıdın'**
+  String get ayetDuvarPreview;
+
+  /// No description provided for @ayetDuvarShortcutSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her vakitte ekranında yeni bir ayet'**
+  String get ayetDuvarShortcutSub;
+
+  /// No description provided for @ayetDuvarSlotAksam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam vakti'**
+  String get ayetDuvarSlotAksam;
+
+  /// No description provided for @ayetDuvarSlotIkindi.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkindi vakti'**
+  String get ayetDuvarSlotIkindi;
+
+  /// No description provided for @ayetDuvarSlotImsak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah vakti'**
+  String get ayetDuvarSlotImsak;
+
+  /// No description provided for @ayetDuvarSlotOgle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğle vakti'**
+  String get ayetDuvarSlotOgle;
+
+  /// No description provided for @ayetDuvarSlotYatsi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatsı vakti'**
+  String get ayetDuvarSlotYatsi;
+
+  /// No description provided for @ayetDuvarSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Meal: Diyanet İşleri Başkanlığı. Arapça metin ve meal quran.com\'dan alınmıştır.'**
+  String get ayetDuvarSource;
+
+  /// No description provided for @ayetDuvarStyle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel'**
+  String get ayetDuvarStyle;
+
+  /// No description provided for @ayetDuvarStyleMix.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık'**
+  String get ayetDuvarStyleMix;
+
+  /// No description provided for @ayetDuvarStyleMixSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gökyüzü ve fotoğraflar sırayla'**
+  String get ayetDuvarStyleMixSub;
+
+  /// No description provided for @ayetDuvarStylePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harem fotoğrafları'**
+  String get ayetDuvarStylePhoto;
+
+  /// No description provided for @ayetDuvarStylePhotoSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mescid-i Haram, Mescid-i Nebevî, Kuba, Hira…'**
+  String get ayetDuvarStylePhotoSub;
+
+  /// No description provided for @ayetDuvarStyleSky.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakte uygun gökyüzü'**
+  String get ayetDuvarStyleSky;
+
+  /// No description provided for @ayetDuvarStyleSkySub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabahta tan yeri, akşamda gün batımı, yatsıda hilal'**
+  String get ayetDuvarStyleSkySub;
+
+  /// No description provided for @ayetDuvarTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nerede görünsün?'**
+  String get ayetDuvarTarget;
+
+  /// No description provided for @ayetDuvarTargetBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkisi de'**
+  String get ayetDuvarTargetBoth;
+
+  /// No description provided for @ayetDuvarTargetHome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana ekran'**
+  String get ayetDuvarTargetHome;
+
+  /// No description provided for @ayetDuvarTargetLock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilit ekranı'**
+  String get ayetDuvarTargetLock;
+
+  /// No description provided for @ayetDuvarTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit Ayetleri'**
+  String get ayetDuvarTitle;
+
+  /// No description provided for @ayetDuvarUpcoming.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki vakitler'**
+  String get ayetDuvarUpcoming;
+
   /// No description provided for @bireyselAccountBadge.
   ///
   /// In tr, this message translates to:
@@ -3859,6 +5197,414 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Apple hesabı: {email}'**
   String bireyselSignedInAsApple(String email);
+
+  /// No description provided for @camiApprove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla ve yayınla'**
+  String get camiApprove;
+
+  /// No description provided for @camiArchitect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mimar'**
+  String get camiArchitect;
+
+  /// No description provided for @camiAway.
+  ///
+  /// In tr, this message translates to:
+  /// **'{d}'**
+  String camiAway(String d);
+
+  /// No description provided for @camiBuilt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapım'**
+  String get camiBuilt;
+
+  /// No description provided for @camiCall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get camiCall;
+
+  /// No description provided for @camiCapacity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapasite'**
+  String get camiCapacity;
+
+  /// No description provided for @camiCapacityValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{v} kişi'**
+  String camiCapacityValue(String v);
+
+  /// No description provided for @camiClosest.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yakın cami'**
+  String get camiClosest;
+
+  /// No description provided for @camiDenomination.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mezhep'**
+  String get camiDenomination;
+
+  /// No description provided for @camiDirections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol tarifi'**
+  String get camiDirections;
+
+  /// No description provided for @camiEditInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgileri düzenle'**
+  String get camiEditInfo;
+
+  /// No description provided for @camiFeatAblution.
+  ///
+  /// In tr, this message translates to:
+  /// **'Abdesthane / WC'**
+  String get camiFeatAblution;
+
+  /// No description provided for @camiFeatAc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klima / ısıtma'**
+  String get camiFeatAc;
+
+  /// No description provided for @camiFeatAccessible.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelli erişimi'**
+  String get camiFeatAccessible;
+
+  /// No description provided for @camiFeatFuneral.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gasilhane / cenaze'**
+  String get camiFeatFuneral;
+
+  /// No description provided for @camiFeatKids.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk alanı'**
+  String get camiFeatKids;
+
+  /// No description provided for @camiFeatLibrary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kütüphane'**
+  String get camiFeatLibrary;
+
+  /// No description provided for @camiFeatParking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otopark'**
+  String get camiFeatParking;
+
+  /// No description provided for @camiFeatQuranCourse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur\'an kursu'**
+  String get camiFeatQuranCourse;
+
+  /// No description provided for @camiFeatWomen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadınlar bölümü'**
+  String get camiFeatWomen;
+
+  /// No description provided for @camiFeatYouth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gençlik merkezi'**
+  String get camiFeatYouth;
+
+  /// No description provided for @camiFeatures.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cami Özellikleri'**
+  String get camiFeatures;
+
+  /// No description provided for @camiFoundation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakıf / Dernek'**
+  String get camiFoundation;
+
+  /// No description provided for @camiFoundationName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakıf / dernek adı'**
+  String get camiFoundationName;
+
+  /// No description provided for @camiGo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol tarifi'**
+  String get camiGo;
+
+  /// No description provided for @camiHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihçe'**
+  String get camiHistory;
+
+  /// No description provided for @camiIbanCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'IBAN kopyalandı'**
+  String get camiIbanCopied;
+
+  /// No description provided for @camiInfoPublished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cami bilgileri yayınlandı'**
+  String get camiInfoPublished;
+
+  /// No description provided for @camiLibraryReading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kütüphane / okuma salonu'**
+  String get camiLibraryReading;
+
+  /// No description provided for @camiLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Camiler yüklenemedi. İnternet bağlantınızı kontrol edin.'**
+  String get camiLoadError;
+
+  /// No description provided for @camiLoginRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi eklemek için giriş yapın.'**
+  String get camiLoginRequired;
+
+  /// No description provided for @camiNearby.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevredeki İmkanlar'**
+  String get camiNearby;
+
+  /// No description provided for @camiNearbyFoundations.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakındaki vakıf ve dernekler'**
+  String get camiNearbyFoundations;
+
+  /// No description provided for @camiNearestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'En Yakın Cami'**
+  String get camiNearestTitle;
+
+  /// No description provided for @camiNoFeatureInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cami için henüz özellik bilgisi girilmemiş. Biliyorsanız aşağıdan ekleyebilirsiniz.'**
+  String get camiNoFeatureInfo;
+
+  /// No description provided for @camiNoFoundationInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakıf veya dernek bilgisi girilmemiş.'**
+  String get camiNoFoundationInfo;
+
+  /// No description provided for @camiNoNearbyRecord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında kayıtlı bir yer bulunamadı.'**
+  String get camiNoNearbyRecord;
+
+  /// No description provided for @camiNoneFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlarda kayıtlı cami bulunamadı.'**
+  String get camiNoneFound;
+
+  /// No description provided for @camiNotes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek Bilgiler'**
+  String get camiNotes;
+
+  /// No description provided for @camiNotesHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cuma vaazı, cemaat, ulaşım vb.'**
+  String get camiNotesHint;
+
+  /// No description provided for @camiOpenAppSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama ayarlarını aç'**
+  String get camiOpenAppSettings;
+
+  /// No description provided for @camiOpenLocationSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum ayarlarını aç'**
+  String get camiOpenLocationSettings;
+
+  /// No description provided for @camiOperator.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yöneten kurum'**
+  String get camiOperator;
+
+  /// No description provided for @camiParkCapacity.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} araç'**
+  String camiParkCapacity(int n);
+
+  /// No description provided for @camiParkFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get camiParkFree;
+
+  /// No description provided for @camiParkMulti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katlı'**
+  String get camiParkMulti;
+
+  /// No description provided for @camiParkPaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretli'**
+  String get camiParkPaid;
+
+  /// No description provided for @camiParkPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel'**
+  String get camiParkPrivate;
+
+  /// No description provided for @camiParkUnderground.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get camiParkUnderground;
+
+  /// No description provided for @camiPendingSuggestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen öneriler ({n})'**
+  String camiPendingSuggestions(int n);
+
+  /// No description provided for @camiPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get camiPhone;
+
+  /// No description provided for @camiPublish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayınla'**
+  String get camiPublish;
+
+  /// No description provided for @camiReadMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devamını oku'**
+  String get camiReadMore;
+
+  /// No description provided for @camiReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get camiReject;
+
+  /// No description provided for @camiSaveError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilemedi, tekrar deneyin.'**
+  String get camiSaveError;
+
+  /// No description provided for @camiSearching.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrenizdeki camiler aranıyor…'**
+  String get camiSearching;
+
+  /// No description provided for @camiSendSuggestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneri gönder'**
+  String get camiSendSuggestion;
+
+  /// No description provided for @camiShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get camiShare;
+
+  /// No description provided for @camiShortcutSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumunuza göre'**
+  String get camiShortcutSub;
+
+  /// No description provided for @camiSourceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veriler: OpenStreetMap katkıcıları, Vikipedi ve Rihven kullanıcıları. Eksik veya yanlış bilgiyi düzeltebilirsiniz.'**
+  String get camiSourceNote;
+
+  /// No description provided for @camiSuggestInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi ekle / düzelt'**
+  String get camiSuggestInfo;
+
+  /// No description provided for @camiSuggestNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderdiğiniz bilgiler yönetici onayından sonra yayınlanır.'**
+  String get camiSuggestNote;
+
+  /// No description provided for @camiSuggestionSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneriniz gönderildi, teşekkürler!'**
+  String get camiSuggestionSent;
+
+  /// No description provided for @camiToilets.
+  ///
+  /// In tr, this message translates to:
+  /// **'Umumi tuvalet'**
+  String get camiToilets;
+
+  /// No description provided for @camiUnnamed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cami / Mescit'**
+  String get camiUnnamed;
+
+  /// No description provided for @camiWalkMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dk} dk yürüme'**
+  String camiWalkMinutes(int dk);
+
+  /// No description provided for @camiWater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeşme / içme suyu'**
+  String get camiWater;
+
+  /// No description provided for @camiWebsite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Web sitesi'**
+  String get camiWebsite;
 
   /// No description provided for @canliBadge.
   ///
@@ -7286,6 +9032,54 @@ abstract class AppLocalizations {
   /// **'Kullanıcı paketi iptal etmiş; liste yenilendi.'**
   String get ccPkgGone;
 
+  /// No description provided for @ccPkgGrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket ata'**
+  String get ccPkgGrant;
+
+  /// No description provided for @ccPkgGrantBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için seçilen paket ödeme alınmadan hemen açılır (test ve elle atama). Mevcut paketin yerine geçer.'**
+  String ccPkgGrantBody(String name);
+
+  /// No description provided for @ccPkgGrantDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün'**
+  String ccPkgGrantDays(int count);
+
+  /// No description provided for @ccPkgGrantDuration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get ccPkgGrantDuration;
+
+  /// No description provided for @ccPkgGrantOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket atandı. Kullanıcı uygulamayı yeniden açınca özellikler açılır.'**
+  String get ccPkgGrantOk;
+
+  /// No description provided for @ccPkgGrantOnlyIndividual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket yalnız Google/Apple ile kaydolan bireysel hesaplara atanır. Acente hacıları özellikleri acenteden alır.'**
+  String get ccPkgGrantOnlyIndividual;
+
+  /// No description provided for @ccPkgGrantPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket'**
+  String get ccPkgGrantPackage;
+
+  /// No description provided for @ccPkgGrantTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket ata'**
+  String get ccPkgGrantTitle;
+
   /// No description provided for @ccPkgHotel.
   ///
   /// In tr, this message translates to:
@@ -8939,13 +10733,13 @@ abstract class AppLocalizations {
   /// No description provided for @coreNavInfo.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgi'**
+  /// **'Keşfet'**
   String get coreNavInfo;
 
   /// No description provided for @coreNavPrayers.
   ///
   /// In tr, this message translates to:
-  /// **'Dualar'**
+  /// **'İbadet'**
   String get coreNavPrayers;
 
   /// No description provided for @coreNavProfile.
@@ -9488,6 +11282,12 @@ abstract class AppLocalizations {
   /// **'Son gün {date}'**
   String cuzdanCouponValidUntil(String date);
 
+  /// No description provided for @cuzdanCoupons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kuponlar'**
+  String get cuzdanCoupons;
+
   /// No description provided for @cuzdanDaysAgo.
   ///
   /// In tr, this message translates to:
@@ -9542,6 +11342,12 @@ abstract class AppLocalizations {
   /// **'Tutar'**
   String get cuzdanGross;
 
+  /// No description provided for @cuzdanHello.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, {name}'**
+  String cuzdanHello(String name);
+
   /// No description provided for @cuzdanHideBalance.
   ///
   /// In tr, this message translates to:
@@ -9565,6 +11371,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Uygulama ödeme almaz; yalnızca alışverişinizi kaydeder.'**
   String get cuzdanHowRecord;
+
+  /// No description provided for @cuzdanHowShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl?'**
+  String get cuzdanHowShort;
 
   /// No description provided for @cuzdanHowTitle.
   ///
@@ -9608,6 +11420,24 @@ abstract class AppLocalizations {
   /// **'Puan'**
   String get cuzdanMethodPoints;
 
+  /// No description provided for @cuzdanMonthEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazanılan puan'**
+  String get cuzdanMonthEarned;
+
+  /// No description provided for @cuzdanMonthSpentPts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanla ödenen'**
+  String get cuzdanMonthSpentPts;
+
+  /// No description provided for @cuzdanMonthTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam harcama'**
+  String get cuzdanMonthTotal;
+
   /// No description provided for @cuzdanMyCoupons.
   ///
   /// In tr, this message translates to:
@@ -9625,6 +11455,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'QR\'ım'**
   String get cuzdanMyQr;
+
+  /// No description provided for @cuzdanNoCoupons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an kullanılabilir kuponun yok.'**
+  String get cuzdanNoCoupons;
 
   /// No description provided for @cuzdanNoFilterMatch.
   ///
@@ -9895,6 +11731,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Alışveriş kaydedildi'**
   String get cuzdanSuccessTitle;
+
+  /// No description provided for @cuzdanThisMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get cuzdanThisMonth;
 
   /// No description provided for @cuzdanTitle.
   ///
@@ -10604,6 +12446,12 @@ abstract class AppLocalizations {
   /// **'{count} isim'**
   String esmaCount(int count);
 
+  /// No description provided for @esmaDetailMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ismin ayrıntılı açıklaması hazırlanıyor.'**
+  String get esmaDetailMissing;
+
   /// No description provided for @esmaDraftNote.
   ///
   /// In tr, this message translates to:
@@ -10628,11 +12476,35 @@ abstract class AppLocalizations {
   /// **'Favoriler ({count})'**
   String esmaFavorites(int count);
 
+  /// No description provided for @esmaHikmet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikmeti ve bize dersi'**
+  String get esmaHikmet;
+
+  /// No description provided for @esmaInQuran.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur\'an\'da'**
+  String get esmaInQuran;
+
   /// No description provided for @esmaListen.
   ///
   /// In tr, this message translates to:
   /// **'Dinle'**
   String get esmaListen;
+
+  /// No description provided for @esmaMana.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manası'**
+  String get esmaMana;
+
+  /// No description provided for @esmaMenkibeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menkıbe: büyüklerimizden nakledilen ibretli hikâyedir; hadis veya ayet değildir.'**
+  String get esmaMenkibeNote;
 
   /// No description provided for @esmaNoVoice.
   ///
@@ -10645,6 +12517,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İsim, okunuş ya da anlam ara'**
   String get esmaSearchHint;
+
+  /// No description provided for @esmaSourceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlıca kaynaklar: Gazzâlî, el-Maksadü\'l-esnâ; TDV İslâm Ansiklopedisi. Sıra: Tirmizî, Daavât 82.'**
+  String get esmaSourceNote;
+
+  /// No description provided for @esmaStoryHadis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hadis'**
+  String get esmaStoryHadis;
+
+  /// No description provided for @esmaStoryKissa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur\'an kıssası'**
+  String get esmaStoryKissa;
+
+  /// No description provided for @esmaStoryMenkibe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menkıbe'**
+  String get esmaStoryMenkibe;
+
+  /// No description provided for @esmaStorySiyer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Siyer'**
+  String get esmaStorySiyer;
 
   /// No description provided for @esmaTitle.
   ///
@@ -10669,6 +12571,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ses seç'**
   String get esmaVoiceTitle;
+
+  /// No description provided for @esmaZikir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zikri şerifi'**
+  String get esmaZikir;
+
+  /// No description provided for @esmaZikirLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yâ {ad} · {sayi} defa'**
+  String esmaZikirLine(String ad, int sayi);
+
+  /// No description provided for @esmaZikirNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayı, ismin ebced değeridir; büyüklerimizin geleneğidir, dinî bir zorunluluk değildir.'**
+  String get esmaZikirNote;
 
   /// No description provided for @esnafAllTransactions.
   ///
@@ -11539,6 +13459,180 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Teknik destek'**
   String get guestSupport;
+
+  /// No description provided for @haritaAttribution.
+  ///
+  /// In tr, this message translates to:
+  /// **'© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.'**
+  String get haritaAttribution;
+
+  /// No description provided for @haritaCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get haritaCancel;
+
+  /// No description provided for @haritaDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get haritaDelete;
+
+  /// No description provided for @haritaDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} haritası cihazdan silinecek. İstediğiniz zaman tekrar indirebilirsiniz.'**
+  String haritaDeleteBody(String name);
+
+  /// No description provided for @haritaDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita silinsin mi?'**
+  String get haritaDeleteTitle;
+
+  /// No description provided for @haritaDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita silindi'**
+  String get haritaDeleted;
+
+  /// No description provided for @haritaDownload.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndir'**
+  String get haritaDownload;
+
+  /// No description provided for @haritaEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz harita paketi yok.'**
+  String get haritaEmpty;
+
+  /// No description provided for @haritaErrChecksum.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirilen dosya doğrulanamadı. Lütfen tekrar deneyin.'**
+  String get haritaErrChecksum;
+
+  /// No description provided for @haritaErrDisk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazda yeterli alan yok veya dosya yazılamadı.'**
+  String get haritaErrDisk;
+
+  /// No description provided for @haritaErrNetwork.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirme sırasında bağlantı hatası oluştu.'**
+  String get haritaErrNetwork;
+
+  /// No description provided for @haritaErrUnsafe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita paketi geçersiz, kurulmadı.'**
+  String get haritaErrUnsafe;
+
+  /// No description provided for @haritaInstalledOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita indirildi ve kuruldu'**
+  String get haritaInstalledOk;
+
+  /// No description provided for @haritaIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritalar internet yokken de açılsın diye önceden indirilir. Dosyalar büyük olduğundan Wi-Fi ile indirmeniz önerilir.'**
+  String get haritaIntro;
+
+  /// No description provided for @haritaManifestError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita listesi alınamadı. Yalnızca cihazda kurulu haritalar gösteriliyor.'**
+  String get haritaManifestError;
+
+  /// No description provided for @haritaQuickSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke ve Medine haritalarını önceden indir'**
+  String get haritaQuickSub;
+
+  /// No description provided for @haritaRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get haritaRetry;
+
+  /// No description provided for @haritaSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'{mb} MB'**
+  String haritaSize(String mb);
+
+  /// No description provided for @haritaStatusDownloading.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndiriliyor %{percent}'**
+  String haritaStatusDownloading(int percent);
+
+  /// No description provided for @haritaStatusInstalled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu'**
+  String get haritaStatusInstalled;
+
+  /// No description provided for @haritaStatusInstalling.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kuruluyor...'**
+  String get haritaStatusInstalling;
+
+  /// No description provided for @haritaStatusNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirilmedi'**
+  String get haritaStatusNone;
+
+  /// No description provided for @haritaStatusUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleme var'**
+  String get haritaStatusUpdate;
+
+  /// No description provided for @haritaTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı Haritalar'**
+  String get haritaTitle;
+
+  /// No description provided for @haritaTotalUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanılan alan: {size}'**
+  String haritaTotalUsed(String size);
+
+  /// No description provided for @haritaUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelle'**
+  String get haritaUpdate;
+
+  /// No description provided for @haritaVersionBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu sürüm: {installed} · Güncel sürüm: {latest}'**
+  String haritaVersionBoth(int installed, int latest);
+
+  /// No description provided for @haritaVersionInstalledOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu sürüm: {installed}'**
+  String haritaVersionInstalledOnly(int installed);
+
+  /// No description provided for @haritaVersionLatest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürüm: {latest}'**
+  String haritaVersionLatest(int latest);
 
   /// No description provided for @hatimBlock.
   ///
@@ -13370,11 +15464,125 @@ abstract class AppLocalizations {
   /// **'Çevriliyor… {done}/{total}'**
   String hutbeTranslating(int done, int total);
 
+  /// No description provided for @ibadetEnterIhram.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhrama Girme'**
+  String get ibadetEnterIhram;
+
+  /// No description provided for @ibadetEnterIhramSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşama aşama, konuma göre'**
+  String get ibadetEnterIhramSub;
+
+  /// No description provided for @ibadetIhramRulesSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhramlıyken yapılmayanlar'**
+  String get ibadetIhramRulesSub;
+
   /// No description provided for @ibadetSection.
   ///
   /// In tr, this message translates to:
   /// **'İbadet'**
   String get ibadetSection;
+
+  /// No description provided for @ibadetTabTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İbadet'**
+  String get ibadetTabTitle;
+
+  /// No description provided for @ibadetUmrahGuideSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Umre İbadeti'**
+  String get ibadetUmrahGuideSection;
+
+  /// No description provided for @ilmihalMeaning.
+  ///
+  /// In tr, this message translates to:
+  /// **'ANLAMI'**
+  String get ilmihalMeaning;
+
+  /// No description provided for @ilmihalMezhepIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mezhepler, Kur\'an ve sünneti anlamada ortaya çıkan ilmî yorum ekolleridir. Dördü de Ehl-i sünnettir; inanç esaslarında birdir, ayrıntıdaki farklar rahmettir. Herkes kendi mezhebine göre amel eder.'**
+  String get ilmihalMezhepIntro;
+
+  /// No description provided for @ilmihalMezhepIntroTab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mezhepler'**
+  String get ilmihalMezhepIntroTab;
+
+  /// No description provided for @ilmihalMezhepSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hanefî, Mâlikî, Şâfiî ve Hanbelî görüşleri yan yana'**
+  String get ilmihalMezhepSub;
+
+  /// No description provided for @ilmihalMezhepTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'4 Mezhep Fıkhı'**
+  String get ilmihalMezhepTitle;
+
+  /// No description provided for @ilmihalNamazIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Namaza hazırlıktan selam vermeye kadar adım adım. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.'**
+  String get ilmihalNamazIntro;
+
+  /// No description provided for @ilmihalNamazSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Abdest, gusül, namazın kılınışı ve duaları'**
+  String get ilmihalNamazSub;
+
+  /// No description provided for @ilmihalNamazTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Namaz Rehberi'**
+  String get ilmihalNamazTitle;
+
+  /// No description provided for @ilmihalNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki konu'**
+  String get ilmihalNext;
+
+  /// No description provided for @ilmihalPrev.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get ilmihalPrev;
+
+  /// No description provided for @ilmihalReading.
+  ///
+  /// In tr, this message translates to:
+  /// **'OKUNUŞU'**
+  String get ilmihalReading;
+
+  /// No description provided for @ilmihalSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Namaz ve İlmihal'**
+  String get ilmihalSection;
+
+  /// No description provided for @ilmihalShafiiNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şâfiî mezhebinde'**
+  String get ilmihalShafiiNote;
+
+  /// No description provided for @ilmihalTurkishOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bölümün içeriği şimdilik Türkçedir.'**
+  String get ilmihalTurkishOnly;
 
   /// No description provided for @infoAudioGuideLocked.
   ///
@@ -14306,6 +16514,78 @@ abstract class AppLocalizations {
   /// **'Talebi geri çek'**
   String get katilimWithdraw;
 
+  /// No description provided for @kesfetContactGuideSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberine ulaş'**
+  String get kesfetContactGuideSub;
+
+  /// No description provided for @kesfetHotelsSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harem çevresi'**
+  String get kesfetHotelsSub;
+
+  /// No description provided for @kesfetNeedListSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bavul kontrol listesi'**
+  String get kesfetNeedListSub;
+
+  /// No description provided for @kesfetNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'YENİ'**
+  String get kesfetNew;
+
+  /// No description provided for @kesfetPedometerSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük adımların'**
+  String get kesfetPedometerSub;
+
+  /// No description provided for @kesfetPlacesSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihî ve kutsal mekânlar'**
+  String get kesfetPlacesSub;
+
+  /// No description provided for @kesfetSectionHaremeyn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke ve Medine'**
+  String get kesfetSectionHaremeyn;
+
+  /// No description provided for @kesfetSectionHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yardım ve Destek'**
+  String get kesfetSectionHelp;
+
+  /// No description provided for @kesfetSectionTrip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk'**
+  String get kesfetSectionTrip;
+
+  /// No description provided for @kesfetTechSupportSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorun bildir'**
+  String get kesfetTechSupportSub;
+
+  /// No description provided for @kesfetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet'**
+  String get kesfetTitle;
+
+  /// No description provided for @kesfetTravelGuideSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık ve ipuçları'**
+  String get kesfetTravelGuideSub;
+
   /// No description provided for @kibleArMode.
   ///
   /// In tr, this message translates to:
@@ -14653,6 +16933,630 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sesli konuşma'**
   String get konusmaTitle;
+
+  /// No description provided for @kutuphaneAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitap hakkında'**
+  String get kutuphaneAbout;
+
+  /// No description provided for @kutuphaneChapterCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} bab'**
+  String kutuphaneChapterCount(int n);
+
+  /// No description provided for @kutuphaneChapterNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n}. Bab'**
+  String kutuphaneChapterNo(int n);
+
+  /// No description provided for @kutuphaneChapters.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bablar'**
+  String get kutuphaneChapters;
+
+  /// No description provided for @kutuphaneComplete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamı'**
+  String get kutuphaneComplete;
+
+  /// No description provided for @kutuphaneCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hadis panoya kopyalandı'**
+  String get kutuphaneCopied;
+
+  /// No description provided for @kutuphaneCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get kutuphaneCopy;
+
+  /// No description provided for @kutuphaneExplanation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama'**
+  String get kutuphaneExplanation;
+
+  /// No description provided for @kutuphaneFontSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazı boyutu'**
+  String get kutuphaneFontSize;
+
+  /// No description provided for @kutuphaneHadithCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} hadis'**
+  String kutuphaneHadithCount(int n);
+
+  /// No description provided for @kutuphaneHadithNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n}. Hadis'**
+  String kutuphaneHadithNo(int n);
+
+  /// No description provided for @kutuphaneHadiths.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hadisler'**
+  String get kutuphaneHadiths;
+
+  /// No description provided for @kutuphaneHeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik eserler rafı'**
+  String get kutuphaneHeader;
+
+  /// No description provided for @kutuphaneLarger.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıyı büyüt'**
+  String get kutuphaneLarger;
+
+  /// No description provided for @kutuphaneLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitap açılamadı. Lütfen tekrar deneyin.'**
+  String get kutuphaneLoadError;
+
+  /// No description provided for @kutuphaneNarration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rivayet'**
+  String get kutuphaneNarration;
+
+  /// No description provided for @kutuphaneNarrator.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ravi'**
+  String get kutuphaneNarrator;
+
+  /// No description provided for @kutuphaneNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get kutuphaneNext;
+
+  /// No description provided for @kutuphaneNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız telif hakkı bulunmayan klasik eserler; Arapça asılları ve Rıhven tercümesiyle.'**
+  String get kutuphaneNote;
+
+  /// No description provided for @kutuphanePosition.
+  ///
+  /// In tr, this message translates to:
+  /// **'{i} / {n}'**
+  String kutuphanePosition(int i, int n);
+
+  /// No description provided for @kutuphanePrev.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get kutuphanePrev;
+
+  /// No description provided for @kutuphaneRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get kutuphaneRetry;
+
+  /// No description provided for @kutuphaneSelections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeler'**
+  String get kutuphaneSelections;
+
+  /// No description provided for @kutuphaneShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get kutuphaneShare;
+
+  /// No description provided for @kutuphaneShareFooter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rıhven Kütüphane'**
+  String get kutuphaneShareFooter;
+
+  /// No description provided for @kutuphaneSmaller.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıyı küçült'**
+  String get kutuphaneSmaller;
+
+  /// No description provided for @kutuphaneSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak'**
+  String get kutuphaneSource;
+
+  /// No description provided for @kutuphaneSourceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metin ve tercüme notu'**
+  String get kutuphaneSourceNote;
+
+  /// No description provided for @kutuphaneSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik hadis kitapları, Arapça asılları ve tercümesiyle'**
+  String get kutuphaneSub;
+
+  /// No description provided for @kutuphaneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kütüphane'**
+  String get kutuphaneTitle;
+
+  /// No description provided for @kutuphaneTranslation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercüme'**
+  String get kutuphaneTranslation;
+
+  /// No description provided for @kutuphaneTurkishOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercümeler şimdilik yalnız Türkçedir.'**
+  String get kutuphaneTurkishOnly;
+
+  /// No description provided for @kutuphaneVerses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Babın başındaki ayet'**
+  String get kutuphaneVerses;
+
+  /// No description provided for @mesajAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul et'**
+  String get mesajAccept;
+
+  /// No description provided for @mesajActionFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem yapılamadı. İnternet bağlantını kontrol et.'**
+  String get mesajActionFailed;
+
+  /// No description provided for @mesajAddFriend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodla arkadaş ekle'**
+  String get mesajAddFriend;
+
+  /// No description provided for @mesajAlreadyFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişiyle zaten arkadaşsın.'**
+  String get mesajAlreadyFriends;
+
+  /// No description provided for @mesajCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal et'**
+  String get mesajCancel;
+
+  /// No description provided for @mesajCodeFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod alınamadı. İnternet bağlantını kontrol et.'**
+  String get mesajCodeFailed;
+
+  /// No description provided for @mesajCodeInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşının kodu (8 karakter)'**
+  String get mesajCodeInput;
+
+  /// No description provided for @mesajCodeNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu koda ait kimse bulunamadı. Kodu kontrol et.'**
+  String get mesajCodeNotFound;
+
+  /// No description provided for @mesajCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kopyalandı.'**
+  String get mesajCopied;
+
+  /// No description provided for @mesajCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get mesajCopy;
+
+  /// No description provided for @mesajDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajı sil'**
+  String get mesajDelete;
+
+  /// No description provided for @mesajDeleteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj silinemedi.'**
+  String get mesajDeleteFailed;
+
+  /// No description provided for @mesajDirect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birebir sohbetler'**
+  String get mesajDirect;
+
+  /// No description provided for @mesajEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz mesaj yok. Selam ver!'**
+  String get mesajEmpty;
+
+  /// No description provided for @mesajFind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişiyi bul'**
+  String get mesajFind;
+
+  /// No description provided for @mesajFriendRequestBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} seni arkadaş olarak eklemek istiyor.'**
+  String mesajFriendRequestBody(String ad);
+
+  /// No description provided for @mesajFriendRequestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık isteği'**
+  String get mesajFriendRequestTitle;
+
+  /// No description provided for @mesajFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlarım'**
+  String get mesajFriends;
+
+  /// No description provided for @mesajGiveUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get mesajGiveUp;
+
+  /// No description provided for @mesajGroupEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grupta henüz mesaj yok. İlk selamı sen ver!'**
+  String get mesajGroupEmpty;
+
+  /// No description provided for @mesajGroupName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acente Grubu'**
+  String get mesajGroupName;
+
+  /// No description provided for @mesajGroupSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acentendeki herkesle tek yerde konuş'**
+  String get mesajGroupSub;
+
+  /// No description provided for @mesajHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj yaz'**
+  String get mesajHint;
+
+  /// No description provided for @mesajIncoming.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelen istekler'**
+  String get mesajIncoming;
+
+  /// No description provided for @mesajLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar yüklenemedi. İnternet bağlantını kontrol et.'**
+  String get mesajLoadError;
+
+  /// No description provided for @mesajLocationDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum izni verilmedi.'**
+  String get mesajLocationDenied;
+
+  /// No description provided for @mesajLocationFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum alınamadı.'**
+  String get mesajLocationFailed;
+
+  /// No description provided for @mesajLocationText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumum'**
+  String get mesajLocationText;
+
+  /// No description provided for @mesajMyCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaş kodum'**
+  String get mesajMyCode;
+
+  /// No description provided for @mesajMyCodeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodu verdiğin kişi sana arkadaşlık isteği gönderebilir.'**
+  String get mesajMyCodeHint;
+
+  /// No description provided for @mesajNameMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce profiline adını yazman gerekiyor.'**
+  String get mesajNameMissing;
+
+  /// No description provided for @mesajNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sohbet'**
+  String get mesajNew;
+
+  /// No description provided for @mesajNewCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kod al'**
+  String get mesajNewCode;
+
+  /// No description provided for @mesajNewCodeConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eski kodun artık çalışmaz. Mevcut arkadaşların silinmez.'**
+  String get mesajNewCodeConfirm;
+
+  /// No description provided for @mesajNoAgency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlaşma, bir acenteye bağlı umreciler ve acente ekibi içindir.'**
+  String get mesajNoAgency;
+
+  /// No description provided for @mesajNoContacts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listede kimse yok. Diğer umrecilere grupta adlarına dokunarak yazabilirsin.'**
+  String get mesajNoContacts;
+
+  /// No description provided for @mesajNoDirect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz birebir sohbetin yok. Gruptaki bir mesaja basılı tutup \"Özel yanıtla\" diyebilir ya da yeni sohbet başlatabilirsin.'**
+  String get mesajNoDirect;
+
+  /// No description provided for @mesajNoFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz arkadaşın yok. Kodunu paylaş ya da arkadaşının kodunu ekle.'**
+  String get mesajNoFriends;
+
+  /// No description provided for @mesajNotFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişi arkadaş listende değil. Yeni mesaj gönderilemez.'**
+  String get mesajNotFriends;
+
+  /// No description provided for @mesajNowFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Artık arkadaşsınız.'**
+  String get mesajNowFriends;
+
+  /// No description provided for @mesajOpenFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet açılamadı.'**
+  String get mesajOpenFailed;
+
+  /// No description provided for @mesajOpenMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada aç'**
+  String get mesajOpenMap;
+
+  /// No description provided for @mesajOutgoing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderdiğim istekler'**
+  String get mesajOutgoing;
+
+  /// No description provided for @mesajOwnCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu senin kendi kodun.'**
+  String get mesajOwnCode;
+
+  /// No description provided for @mesajPickPerson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kime yazmak istersin?'**
+  String get mesajPickPerson;
+
+  /// No description provided for @mesajReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get mesajReject;
+
+  /// No description provided for @mesajRemoveFriend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlıktan çıkar'**
+  String get mesajRemoveFriend;
+
+  /// No description provided for @mesajRemoveFriendConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ad} arkadaş listenden çıkarılsın mı? Birbirinize yeni mesaj yazamazsınız.'**
+  String mesajRemoveFriendConfirm(String ad);
+
+  /// No description provided for @mesajReplyPrivately.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel yanıtla'**
+  String get mesajReplyPrivately;
+
+  /// No description provided for @mesajRequestAlready.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişiye zaten istek gönderdin.'**
+  String get mesajRequestAlready;
+
+  /// No description provided for @mesajRequestSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık isteği gönderildi.'**
+  String get mesajRequestSent;
+
+  /// No description provided for @mesajRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get mesajRetry;
+
+  /// No description provided for @mesajRoleAgency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acente yetkilisi'**
+  String get mesajRoleAgency;
+
+  /// No description provided for @mesajRoleGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber'**
+  String get mesajRoleGuide;
+
+  /// No description provided for @mesajRolePilgrim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Umreci'**
+  String get mesajRolePilgrim;
+
+  /// No description provided for @mesajSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get mesajSearch;
+
+  /// No description provided for @mesajSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüldü'**
+  String get mesajSeen;
+
+  /// No description provided for @mesajSendFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj gönderilemedi.'**
+  String get mesajSendFailed;
+
+  /// No description provided for @mesajSendRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek gönder'**
+  String get mesajSendRequest;
+
+  /// No description provided for @mesajSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderildi'**
+  String get mesajSent;
+
+  /// No description provided for @mesajShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get mesajShare;
+
+  /// No description provided for @mesajShareLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum paylaş'**
+  String get mesajShareLocation;
+
+  /// No description provided for @mesajShareText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rıhven\'de beni arkadaş olarak ekle. Arkadaş kodum: {kod}'**
+  String mesajShareText(String kod);
+
+  /// No description provided for @mesajStartHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbeti başlat'**
+  String get mesajStartHint;
+
+  /// No description provided for @mesajTabAgency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acente'**
+  String get mesajTabAgency;
+
+  /// No description provided for @mesajTabFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlar'**
+  String get mesajTabFriends;
+
+  /// No description provided for @mesajTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar'**
+  String get mesajTitle;
+
+  /// No description provided for @mesajToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get mesajToday;
+
+  /// No description provided for @mesajWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıt bekleniyor'**
+  String get mesajWaiting;
+
+  /// No description provided for @mesajYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get mesajYesterday;
+
+  /// No description provided for @mesajYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get mesajYou;
 
   /// No description provided for @odemeRowPackage.
   ///
@@ -15416,6 +18320,36 @@ abstract class AppLocalizations {
   /// **'Güncelleme gerekli'**
   String get platformUpdateTitle;
 
+  /// No description provided for @profilRolePilgrimHajj.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hacı'**
+  String get profilRolePilgrimHajj;
+
+  /// No description provided for @profilRolePilgrimUmrah.
+  ///
+  /// In tr, this message translates to:
+  /// **'Umreci'**
+  String get profilRolePilgrimUmrah;
+
+  /// No description provided for @profilSectionSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get profilSectionSettings;
+
+  /// No description provided for @profilSectionShortcuts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısayollar'**
+  String get profilSectionShortcuts;
+
+  /// No description provided for @profilWalletTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harcamalarım ve Puanlarım'**
+  String get profilWalletTitle;
+
   /// No description provided for @quranAddBookmark.
   ///
   /// In tr, this message translates to:
@@ -15961,6 +18895,162 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Destek'**
   String get rolesSupport;
+
+  /// No description provided for @sahabeBorn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğum'**
+  String get sahabeBorn;
+
+  /// No description provided for @sahabeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sahabe'**
+  String sahabeCount(int count);
+
+  /// No description provided for @sahabeDied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vefat'**
+  String get sahabeDied;
+
+  /// No description provided for @sahabeGrave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabri'**
+  String get sahabeGrave;
+
+  /// No description provided for @sahabeHadisNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rivayet sayıları Bakî b. Mahled\'in Müsned\'ine göre yaklaşık sayılardır; tekrarlanan rivayetleri de içerir.'**
+  String get sahabeHadisNote;
+
+  /// No description provided for @sahabeHadiths.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rivayet Ettiği Hadisler'**
+  String get sahabeHadiths;
+
+  /// No description provided for @sahabeIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahabe, Peygamberimizi mü\'min olarak görüp mü\'min olarak vefat eden kimsedir. Burada her sahabenin hayatı, öne çıkan ahlakı, Peygamberimizle yaşadığı hatıralar ve kaynakları yer alır.'**
+  String get sahabeIntro;
+
+  /// No description provided for @sahabeKesfetSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dört Halife, erkek ve kadın sahabeler, hadis râvileri'**
+  String get sahabeKesfetSub;
+
+  /// No description provided for @sahabeKesfetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahabeler'**
+  String get sahabeKesfetTitle;
+
+  /// No description provided for @sahabeLife.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayatı'**
+  String get sahabeLife;
+
+  /// No description provided for @sahabeMemories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peygamberimizle Hatıraları'**
+  String get sahabeMemories;
+
+  /// No description provided for @sahabeNarrations.
+  ///
+  /// In tr, this message translates to:
+  /// **'≈ {count} hadis'**
+  String sahabeNarrations(int count);
+
+  /// No description provided for @sahabeNoResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramanıza uygun sahabe bulunamadı.'**
+  String get sahabeNoResult;
+
+  /// No description provided for @sahabeSearchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahabe ara (ör. Bilâl, Hatice)'**
+  String get sahabeSearchHint;
+
+  /// No description provided for @sahabeSectionErkek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erkek Sahabeler'**
+  String get sahabeSectionErkek;
+
+  /// No description provided for @sahabeSectionErkekSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hz. Hamza\'dan Ebû Eyyûb el-Ensârî\'ye, İslam\'ın yiğitleri'**
+  String get sahabeSectionErkekSub;
+
+  /// No description provided for @sahabeSectionHadis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hadis Rivayet Eden Sahabeler'**
+  String get sahabeSectionHadis;
+
+  /// No description provided for @sahabeSectionHadisSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok hadis rivayet edenler (müksirûn) ve rivayet ettikleri hadisler'**
+  String get sahabeSectionHadisSub;
+
+  /// No description provided for @sahabeSectionHulefa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dört Büyük Sahabe'**
+  String get sahabeSectionHulefa;
+
+  /// No description provided for @sahabeSectionHulefaSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hulefâ-yi Râşidîn: Hz. Ebû Bekir, Hz. Ömer, Hz. Osman, Hz. Ali'**
+  String get sahabeSectionHulefaSub;
+
+  /// No description provided for @sahabeSectionKadin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadın Sahabeler'**
+  String get sahabeSectionKadin;
+
+  /// No description provided for @sahabeSectionKadinSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hz. Hatice, Hz. Âişe, Hz. Fâtıma ve hanım sahabiler'**
+  String get sahabeSectionKadinSub;
+
+  /// No description provided for @sahabeSources.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynaklar'**
+  String get sahabeSources;
+
+  /// No description provided for @sahabeSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peygamber Efendimizin (s.a.s.) güzide ashabı: hayatları, ahlakları ve onunla yaşadıkları'**
+  String get sahabeSubtitle;
+
+  /// No description provided for @sahabeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahabeler'**
+  String get sahabeTitle;
+
+  /// No description provided for @sahabeTraits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat Ettikleri ve Ahlakı'**
+  String get sahabeTraits;
 
   /// No description provided for @sayacCardSubtitle.
   ///
@@ -17006,6 +20096,294 @@ abstract class AppLocalizations {
   /// **'Ne yapılır?'**
   String get simWhatToDo;
 
+  /// No description provided for @siyerBackToMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritaya dön'**
+  String get siyerBackToMap;
+
+  /// No description provided for @siyerCardSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peygamberimizin hayatı: sesli ve görsel bir yolculuk'**
+  String get siyerCardSub;
+
+  /// No description provided for @siyerComplete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamladım'**
+  String get siyerComplete;
+
+  /// No description provided for @siyerCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durak tamamlandı'**
+  String get siyerCompleted;
+
+  /// No description provided for @siyerContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'DEVAM'**
+  String get siyerContinue;
+
+  /// No description provided for @siyerEndTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolun sonunda bir salavat'**
+  String get siyerEndTitle;
+
+  /// No description provided for @siyerFinishTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuğu tamamladın'**
+  String get siyerFinishTitle;
+
+  /// No description provided for @siyerLanguage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlatım dili'**
+  String get siyerLanguage;
+
+  /// No description provided for @siyerLesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu duraktan'**
+  String get siyerLesson;
+
+  /// No description provided for @siyerListen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli anlatımı dinle'**
+  String get siyerListen;
+
+  /// No description provided for @siyerListening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinleniyor…'**
+  String get siyerListening;
+
+  /// No description provided for @siyerNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki durak'**
+  String get siyerNext;
+
+  /// No description provided for @siyerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} durak'**
+  String siyerProgress(int done, int total);
+
+  /// No description provided for @siyerReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerlemeyi sıfırla'**
+  String get siyerReset;
+
+  /// No description provided for @siyerRestart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan'**
+  String get siyerRestart;
+
+  /// No description provided for @siyerSalavat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Allah\'ım, Muhammed\'e ve âline salât eyle.'**
+  String get siyerSalavat;
+
+  /// No description provided for @siyerSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynaklar: İbn Hişâm, es-Sîre; Diyanet İşleri Başkanlığı, Hz. Muhammed\'in Hayatı; TDV İslâm Ansiklopedisi. Ayet mealleri: Diyanet İşleri Başkanlığı (quran.com). Peygamberimiz ve sahâbîler tasvir edilmemiştir; görseller mekânlara aittir.'**
+  String get siyerSource;
+
+  /// No description provided for @siyerStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'BAŞLA'**
+  String get siyerStart;
+
+  /// No description provided for @siyerStation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durak {n} / {total}'**
+  String siyerStation(int n, int total);
+
+  /// No description provided for @siyerSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peygamber Efendimizin hayatı, durak durak'**
+  String get siyerSubtitle;
+
+  /// No description provided for @siyerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Siyer Atlası'**
+  String get siyerTitle;
+
+  /// No description provided for @siyerVerse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur\'an\'dan'**
+  String get siyerVerse;
+
+  /// No description provided for @siyerVoiceDevice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazın Türkçe sesiyle okunuyor'**
+  String get siyerVoiceDevice;
+
+  /// No description provided for @siyerVoiceRecorded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seslendirme'**
+  String get siyerVoiceRecorded;
+
+  /// No description provided for @siyerVoiceUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda Türkçe ses yok'**
+  String get siyerVoiceUnavailable;
+
+  /// No description provided for @sozAyet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayet'**
+  String get sozAyet;
+
+  /// No description provided for @sozBgColors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renkler'**
+  String get sozBgColors;
+
+  /// No description provided for @sozBgPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar'**
+  String get sozBgPhotos;
+
+  /// No description provided for @sozBgScenes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manzaralar'**
+  String get sozBgScenes;
+
+  /// No description provided for @sozCardSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayet, hadis ve güzel sözleri kart olarak paylaş'**
+  String get sozCardSub;
+
+  /// No description provided for @sozEsma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Esma'**
+  String get sozEsma;
+
+  /// No description provided for @sozHadis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hadis'**
+  String get sozHadis;
+
+  /// No description provided for @sozLabelAyet.
+  ///
+  /// In tr, this message translates to:
+  /// **'AYET-İ KERİME'**
+  String get sozLabelAyet;
+
+  /// No description provided for @sozLabelEsma.
+  ///
+  /// In tr, this message translates to:
+  /// **'ESMÂÜ\'L-HÜSNÂ'**
+  String get sozLabelEsma;
+
+  /// No description provided for @sozLabelHadis.
+  ///
+  /// In tr, this message translates to:
+  /// **'HADİS-İ ŞERİF'**
+  String get sozLabelHadis;
+
+  /// No description provided for @sozLabelSoz.
+  ///
+  /// In tr, this message translates to:
+  /// **'GÜZEL SÖZ'**
+  String get sozLabelSoz;
+
+  /// No description provided for @sozMealOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Meal için bir kez internet bağlantısı gerekir.'**
+  String get sozMealOffline;
+
+  /// No description provided for @sozPickAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karta koy'**
+  String get sozPickAdd;
+
+  /// No description provided for @sozPickFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç ayeti'**
+  String get sozPickFrom;
+
+  /// No description provided for @sozPickSurah.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sure'**
+  String get sozPickSurah;
+
+  /// No description provided for @sozPickTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş ayeti'**
+  String get sozPickTo;
+
+  /// No description provided for @sozPickVerse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sure ve ayet seç'**
+  String get sozPickVerse;
+
+  /// No description provided for @sozPost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderi'**
+  String get sozPost;
+
+  /// No description provided for @sozShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı Paylaş'**
+  String get sozShare;
+
+  /// No description provided for @sozShareFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart paylaşılamadı.'**
+  String get sozShareFailed;
+
+  /// No description provided for @sozSoz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güzel Söz'**
+  String get sozSoz;
+
+  /// No description provided for @sozStory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâye'**
+  String get sozStory;
+
+  /// No description provided for @sozTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım Kartları'**
+  String get sozTitle;
+
   /// No description provided for @telsizAllAgency.
   ///
   /// In tr, this message translates to:
@@ -17845,6 +21223,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İnternetsiz Tercüman'**
   String get tercumanTitle;
+
+  /// No description provided for @vakitCardChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum seç'**
+  String get vakitCardChoose;
+
+  /// No description provided for @vakitCardEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye\'deki il ve ilçenizi seçin, ezan vakitleri burada görünsün.'**
+  String get vakitCardEmptyBody;
+
+  /// No description provided for @vakitCardEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şehrinizin vakitleri'**
+  String get vakitCardEmptyTitle;
+
+  /// No description provided for @vakitChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumu değiştir'**
+  String get vakitChange;
+
+  /// No description provided for @vakitDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih'**
+  String get vakitDate;
+
+  /// No description provided for @vakitDistrictNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diyanet, merkez ilçeleri il adıyla tek vakitte birleştirir. İlçeniz listede yoksa il adını seçin.'**
+  String get vakitDistrictNote;
+
+  /// No description provided for @vakitDistrictsOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{il} İlçeleri'**
+  String vakitDistrictsOf(String il);
+
+  /// No description provided for @vakitErrAbroad.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye dışındasınız; listeden bir il seçebilirsiniz.'**
+  String get vakitErrAbroad;
+
+  /// No description provided for @vakitErrNoFix.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum alınamadı. Açık alanda tekrar deneyin.'**
+  String get vakitErrNoFix;
+
+  /// No description provided for @vakitErrNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulunduğunuz il/ilçe eşleştirilemedi, lütfen listeden seçin.'**
+  String get vakitErrNotFound;
+
+  /// No description provided for @vakitErrPermission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum izni verilmedi.'**
+  String get vakitErrPermission;
+
+  /// No description provided for @vakitErrServiceOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum servisi kapalı. Açıp tekrar deneyin.'**
+  String get vakitErrServiceOff;
+
+  /// No description provided for @vakitFinding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum aranıyor…'**
+  String get vakitFinding;
+
+  /// No description provided for @vakitLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakitler yüklenemedi. İnternet bağlantınızı kontrol edin.'**
+  String get vakitLoadError;
+
+  /// No description provided for @vakitRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenile'**
+  String get vakitRetry;
+
+  /// No description provided for @vakitSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'{yer} için vakitler ayarlandı'**
+  String vakitSaved(String yer);
+
+  /// No description provided for @vakitSearchDistrict.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlçe ara'**
+  String get vakitSearchDistrict;
+
+  /// No description provided for @vakitSearchProvince.
+  ///
+  /// In tr, this message translates to:
+  /// **'İl ara'**
+  String get vakitSearchProvince;
+
+  /// No description provided for @vakitSelectTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum Seç'**
+  String get vakitSelectTitle;
+
+  /// No description provided for @vakitShortcutSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'İl ve ilçenize göre'**
+  String get vakitShortcutSub;
+
+  /// No description provided for @vakitSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak: Diyanet İşleri Başkanlığı'**
+  String get vakitSource;
+
+  /// No description provided for @vakitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Namaz Vakitleri'**
+  String get vakitTitle;
+
+  /// No description provided for @vakitUseMyLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumumu kullan'**
+  String get vakitUseMyLocation;
+
+  /// No description provided for @vakitUseMyLocationSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'GPS ile il ve ilçenizi otomatik bulur'**
+  String get vakitUseMyLocationSub;
 
   /// No description provided for @weatherClear.
   ///

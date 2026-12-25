@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace UmreApi;
 
-/** Google securetoken sertifikalarını çeker ve Cache-Control süresince dosyada saklar. */
+/** Google sertifikalarını (varsayılan: securetoken; Google Sign-In için OAUTH_URL) çeker ve Cache-Control süresince dosyada saklar. */
 final class GoogleCerts implements CertSource
 {
     public const URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+    /** Google Sign-In (OIDC) id_token imza sertifikaları (kid => PEM). */
+    public const OAUTH_URL = 'https://www.googleapis.com/oauth2/v1/certs';
 
     /** Bilinmeyen kid yüzünden zorla yenileme en sık bu aralıkla (sn) olabilir. */
     private const MIN_REFRESH_GAP = 300;
@@ -18,14 +20,15 @@ final class GoogleCerts implements CertSource
         private HttpTransport $http,
         private FileCache $cache,
         private Clock $clock,
-        private string $url = self::URL
+        private string $url = self::URL,
+        private string $cacheKey = 'google_certs'
     ) {
     }
 
     public function keys(bool $refresh = false): array
     {
         $now = $this->clock->now();
-        $c = $this->cache->get('google_certs');
+        $c = $this->cache->get($this->cacheKey);
         if ($c !== null && isset($c['keys'], $c['expires_at'], $c['fetched_at']) && is_array($c['keys'])) {
             $fresh = (int)$c['expires_at'] > $now;
             $mayRefresh = $refresh && (int)$c['fetched_at'] + self::MIN_REFRESH_GAP <= $now;
@@ -59,7 +62,7 @@ final class GoogleCerts implements CertSource
                 $keys[(string)$kid] = $pem;
             }
         }
-        $this->cache->put('google_certs', ['keys' => $keys, 'fetched_at' => $now, 'expires_at' => $now + $maxAge]);
+        $this->cache->put($this->cacheKey, ['keys' => $keys, 'fetched_at' => $now, 'expires_at' => $now + $maxAge]);
         return $keys;
     }
 }

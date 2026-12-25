@@ -9,6 +9,42 @@ import 'package:intl/intl.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 
+/// Uzun okuma metni rengi: saf koyu yeşilden bir ton yumuşak (göz yormasın).
+const kOkumaRengi = Color(0xFF263F38);
+
+/// Uzun metni paragraflara bölüp rahat okunur gösterir: ilk paragraf giriş (biraz büyük),
+/// diğerleri 1,7 satır aralığıyla; paragraflar arasında boşluk. Boş satırla ayrılmış
+/// metin beklenir; tek satır sonları da paragraf sayılır.
+class OkumaMetni extends StatelessWidget {
+  const OkumaMetni(this.metin, {super.key, this.girisVurgulu = true});
+
+  final String metin;
+  final bool girisVurgulu;
+
+  @override
+  Widget build(BuildContext context) {
+    final paragraflar = [
+      for (final p in metin.split(RegExp(r'\n\s*\n|\n')))
+        if (p.trim().isNotEmpty) p.trim(),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < paragraflar.length; i++)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == paragraflar.length - 1 ? 2 : 14),
+            child: Text(
+              paragraflar[i],
+              style: (i == 0 && girisVurgulu && paragraflar.length > 1)
+                  ? const TextStyle(fontSize: 16, height: 1.65, fontWeight: FontWeight.w500, color: AppColors.text)
+                  : const TextStyle(fontSize: 15, height: 1.7, color: kOkumaRengi, letterSpacing: 0.1),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// Kart gölgesi (bildirimler/döviz kartlarıyla aynı).
 const kInfoCardShadow = [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 4))];
 
@@ -63,13 +99,15 @@ class InfoSectionLabel extends StatelessWidget {
             decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(4)),
           ),
           const SizedBox(width: 8),
-          if (icon != null) ...[
-            Icon(icon, size: 18, color: AppColors.primary),
-            const SizedBox(width: 6),
-          ],
+          if (icon != null) ...[Icon(icon, size: 18, color: AppColors.primary), const SizedBox(width: 6)],
           Text(
             title,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text, letterSpacing: 0.2),
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: AppColors.text,
+              letterSpacing: 0.2,
+            ),
           ),
         ],
       ),
@@ -139,9 +177,11 @@ class InfoChip extends StatelessWidget {
         children: [
           if (icon != null) ...[Icon(icon, size: 13, color: fg), const SizedBox(width: 4)],
           Flexible(
-            child: Text(text,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: fg)),
+            child: Text(
+              text,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: fg),
+            ),
           ),
         ],
       ),
@@ -181,12 +221,26 @@ class ExpandableInfoCard extends StatelessWidget {
         child: ExpansionTile(
           initiallyExpanded: initiallyExpanded,
           tilePadding: const EdgeInsets.fromLTRB(14, 6, 12, 6),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           iconColor: AppColors.primary,
           collapsedIconColor: AppColors.textMuted,
-          leading: InfoIconBadge(icon),
-          title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
+          leading: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              gradient: AppColors.primaryGradient,
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(color: AppColors.primary.withValues(alpha: 0.25), blurRadius: 8, offset: const Offset(0, 3)),
+              ],
+            ),
+            child: Icon(icon, color: Colors.white, size: 23),
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800, color: AppColors.text),
+          ),
           subtitle: subtitle == null
               ? null
               : Padding(
@@ -194,8 +248,12 @@ class ExpandableInfoCard extends StatelessWidget {
                   child: Text(subtitle!, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
                 ),
           children: [
-            const Divider(height: 1),
-            const SizedBox(height: 12),
+            Container(
+              height: 2,
+              width: 36,
+              margin: const EdgeInsetsDirectional.only(bottom: 14),
+              decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(2)),
+            ),
             ...children,
           ],
         ),
@@ -216,22 +274,30 @@ class BulletText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsetsDirectional.only(top: 7, end: 10),
-            width: 6,
-            height: 6,
-            decoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
+            margin: const EdgeInsetsDirectional.only(top: 8, end: 12),
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(
+              color: AppColors.accent,
+              shape: BoxShape.circle,
+              boxShadow: [BoxShadow(color: AppColors.accent.withValues(alpha: 0.35), blurRadius: 4)],
+            ),
           ),
           Expanded(
             child: Text.rich(
               TextSpan(
-                style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.text),
+                style: const TextStyle(fontSize: 14.5, height: 1.6, color: kOkumaRengi),
                 children: [
-                  if (bold != null) TextSpan(text: '$bold ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                  if (bold != null)
+                    TextSpan(
+                      text: '$bold ',
+                      style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text),
+                    ),
                   TextSpan(text: text),
                 ],
               ),
@@ -255,8 +321,8 @@ class InfoNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = warning ? AppColors.warning : AppColors.primary;
     return Container(
-      margin: const EdgeInsets.only(top: 4, bottom: 8),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(top: 4, bottom: 10),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
         color: c.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
@@ -267,7 +333,9 @@ class InfoNote extends StatelessWidget {
         children: [
           Icon(icon ?? (warning ? Icons.warning_amber_rounded : Icons.info_outline_rounded), color: c, size: 20),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.text))),
+          Expanded(
+            child: Text(text, style: const TextStyle(fontSize: 14, height: 1.55, color: kOkumaRengi)),
+          ),
         ],
       ),
     );

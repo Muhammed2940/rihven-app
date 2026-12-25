@@ -665,5 +665,50 @@
     "tr": "Açıklama",
     "en": "Note",
     "ar": "ملاحظة"
+  },
+  "cuzdanHello": {
+    "tr": "Merhaba, {name}",
+    "en": "Hello, {name}",
+    "ar": "مرحبًا، {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cuzdanCoupons": {
+    "tr": "Kuponlar",
+    "en": "Coupons",
+    "ar": "القسائم"
+  },
+  "cuzdanHowShort": {
+    "tr": "Nasıl?",
+    "en": "How?",
+    "ar": "كيف؟"
+  },
+  "cuzdanNoCoupons": {
+    "tr": "Şu an kullanılabilir kuponun yok.",
+    "en": "You have no usable coupons right now.",
+    "ar": "لا توجد لديك قسائم متاحة حاليًا."
+  },
+  "cuzdanThisMonth": {
+    "tr": "Bu ay",
+    "en": "This month",
+    "ar": "هذا الشهر"
+  },
+  "cuzdanMonthEarned": {
+    "tr": "Kazanılan puan",
+    "en": "Points earned",
+    "ar": "النقاط المكتسبة"
+  },
+  "cuzdanMonthSpentPts": {
+    "tr": "Puanla ödenen",
+    "en": "Paid with points",
+    "ar": "مدفوع بالنقاط"
+  },
+  "cuzdanMonthTotal": {
+    "tr": "Toplam harcama",
+    "en": "Total spent",
+    "ar": "إجمالي الإنفاق"
   }
 }

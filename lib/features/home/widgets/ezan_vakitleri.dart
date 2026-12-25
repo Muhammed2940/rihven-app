@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/providers/locale_provider.dart';
@@ -28,12 +29,24 @@ class PrayerTimesCard extends StatefulWidget {
   final String? hicri;
   final String? day;
 
+  /// Mekke/Medine dışı kartlarda (Türkiye il/ilçe) başlık; verilirse fotoğraf yerine
+  /// yeşil degrade zemin kullanılır.
+  final String? title;
+  final VoidCallback? onTap;
+
+  /// Ana sayfa üst alanında: kendi zemini/çerçevesi olmadan yalnız içerik çizilir
+  /// (fotoğraf ve degrade üst alanın kendisinde).
+  final bool bare;
+
   const PrayerTimesCard({
     super.key,
     required this.city,
     required this.times,
     this.hicri,
     this.day,
+    this.title,
+    this.onTap,
+    this.bare = false,
   });
 
   bool get isMekke => city == 'Mekke';
@@ -127,111 +140,136 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
     // Veritabanındaki gün/hicri metni Türkçe; seçili dile göre üret/çevir.
     final lang = localeProvider.locale.languageCode;
     final day = lang == 'tr' ? widget.day : DateFormat.EEEE().format(DateTime.now());
-    final subtitle = [day, _localizedHijri(widget.hicri, lang)]
-        .where((s) => s != null && s.trim().isNotEmpty)
-        .join(' • ');
+    final subtitle = [
+      day,
+      _localizedHijri(widget.hicri, lang),
+    ].where((s) => s != null && s.trim().isNotEmpty).join(' • ');
     final remaining = _remainingText(next);
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.accent.withValues(alpha: 0.55), width: 1.5),
-        // Yumuşak gölge: kaydırıcı sınırında kesilip kenarlarda koyu leke bırakmasın.
-        boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4))],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22.5),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              widget.isMekke ? 'assets/images/kabe.webp' : 'assets/images/medine.jpg',
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(color: AppColors.primaryDark),
-            ),
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withValues(alpha: 0.15),
-                      Colors.black.withValues(alpha: 0.35),
-                      AppColors.primaryDark.withValues(alpha: 0.92),
-                    ],
-                    stops: const [0, 0.45, 1],
+    if (widget.bare) {
+      return GestureDetector(
+        onTap: widget.onTap,
+        behavior: HitTestBehavior.opaque,
+        child: _content(context, subtitle, remaining, next, const EdgeInsets.fromLTRB(20, 4, 20, 26)),
+      );
+    }
+
+    return GestureDetector(
+      onTap: widget.onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.accent.withValues(alpha: 0.55), width: 1.5),
+          // Yumuşak gölge: kaydırıcı sınırında kesilip kenarlarda koyu leke bırakmasın.
+          boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4))],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22.5),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (widget.title != null)
+                Container(
+                  decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
+                  alignment: AlignmentDirectional.topEnd,
+                  padding: const EdgeInsetsDirectional.only(end: 6, top: 18),
+                  child: Icon(FlutterIslamicIcons.solidMosque, size: 120, color: Colors.white.withValues(alpha: 0.10)),
+                )
+              else
+                Image.asset(
+                  widget.isMekke ? 'assets/images/kabe.webp' : 'assets/images/medine.jpg',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(color: AppColors.primaryDark),
+                ),
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.15),
+                        Colors.black.withValues(alpha: 0.35),
+                        AppColors.primaryDark.withValues(alpha: 0.92),
+                      ],
+                      stops: const [0, 0.45, 1],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+              _content(context, subtitle, remaining, next, const EdgeInsets.all(14)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context, String subtitle, String? remaining, int next, EdgeInsets padding) {
+    return Padding(
+      padding: padding,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.location_on_rounded, color: Colors.white, size: 18),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  widget.title ?? (widget.isMekke ? context.l10n.commonMecca : context.l10n.commonMedina),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    shadows: [Shadow(color: Colors.black45, blurRadius: 6)],
+                  ),
+                ),
+              ),
+              if (remaining != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.accent.withValues(alpha: 0.8)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.location_on_rounded, color: Colors.white, size: 18),
+                      const Icon(Icons.schedule_rounded, size: 13, color: AppColors.accent),
                       const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          widget.isMekke ? context.l10n.commonMecca : context.l10n.commonMedina,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            shadows: [Shadow(color: Colors.black45, blurRadius: 6)],
-                          ),
-                        ),
+                      Text(
+                        remaining,
+                        style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w600),
                       ),
-                      if (remaining != null)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.35),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.accent.withValues(alpha: 0.8)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.schedule_rounded, size: 13, color: AppColors.accent),
-                              const SizedBox(width: 4),
-                              Text(remaining,
-                                  style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w600)),
-                            ],
-                          ),
-                        ),
                     ],
                   ),
-                  if (subtitle.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 22, top: 2),
-                      child: Text(
-                        subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12.5,
-                          shadows: [Shadow(color: Colors.black45, blurRadius: 6)],
-                        ),
-                      ),
-                    ),
-                  const Spacer(),
-                  Row(
-                    children: [
-                      for (var i = 0; i < widget.times.length; i++)
-                        _entry(widget.times[i], highlighted: i == next),
-                    ],
-                  ),
-                ],
+                ),
+            ],
+          ),
+          if (subtitle.isNotEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 22, top: 2),
+              child: Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12.5,
+                  shadows: [Shadow(color: Colors.black45, blurRadius: 6)],
+                ),
               ),
             ),
-          ],
-        ),
+          const Spacer(),
+          Row(
+            children: [for (var i = 0; i < widget.times.length; i++) _entry(widget.times[i], highlighted: i == next)],
+          ),
+        ],
       ),
     );
   }
@@ -249,9 +287,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
             color: highlighted ? Colors.white.withValues(alpha: 0.9) : Colors.white.withValues(alpha: 0.22),
             width: highlighted ? 1.5 : 1,
           ),
-          boxShadow: highlighted
-              ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.6), blurRadius: 12)]
-              : null,
+          boxShadow: highlighted ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.6), blurRadius: 12)] : null,
         ),
         child: Column(
           children: [
@@ -272,9 +308,10 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
               child: Text(
                 e.value.isEmpty ? '--:--' : e.value,
                 style: TextStyle(
-                    color: highlighted ? AppColors.emerald900 : Colors.white,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.bold),
+                  color: highlighted ? AppColors.emerald900 : Colors.white,
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],

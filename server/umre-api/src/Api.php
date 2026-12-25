@@ -3,58 +3,129 @@ declare(strict_types=1);
 
 namespace UmreApi;
 
+use UmreApi\Auth\PgAudit;
+use UmreApi\Http\Json;
+use UmreApi\Http\Router;
+
 /**
- * HTTP uç noktaları (sözleşme: tool/AUTH_SEMA.md). Ağa bağımlı her şey enjekte edilir;
- * testlerde sahte Firestore/Identity ile uçtan uca çalıştırılır.
+ * HTTP çekirdeği ve Firebase dönemi uçları (sözleşme: tool/AUTH_SEMA.md; yeni uçlar:
+ * API_SOZLESME.md). Yönlendirme Http\Router ile yapılır: eski uçlar registerLegacyRoutes()'ta,
+ * yeni modüller src/Modules/<X>/routes.php dosyalarında (glob ile yüklenir).
+ *
+ * auth_mode (config):
+ *   'firebase' (varsayılan): /v1/auth/login Firebase custom token döner; kimlik Firebase ID token'ı.
+ *   'pg': /v1/auth/* ve /v1/me* PostgreSQL + kendi JWT'miz (Modules/Auth, Modules/Me). Firestore'a
+ *         bağlı eski uçlar (track, web formları, panel) servis hesabı varsa çalışmaya devam eder ve
+ *         çağıranı yeni erişim jetonuyla tanır.
+ * Ağa bağımlı her şey enjekte edilir; testlerde sahte Firestore/Identity ile uçtan uca çalıştırılır.
  */
 final class Api
 {
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.2.0';
     public const MIGRATION_DOC = 'system/auth_migration';
 
     /** Girişte TEK hata: yanlış ID, yanlış gizli bilgi, kilit, devre dışı, hazır olmayan hesap. */
     public const MSG_INVALID = 'Kullanıcı ID veya PIN hatalı ya da çok fazla deneme yapıldı; biraz sonra tekrar deneyin.';
 
-    private Accounts $accounts;
-    private Lockout $lockout;
-    private Audit $audit;
+    private ?Accounts $accounts = null;
+    private ?Lockout $lockout = null;
+    private ?AuditSink $audit = null;
     private string $pepper;
     private int $cost;
+    private Services $services;
+    private Router $router;
 
-    /** @param array<string,mixed> $cfg Config::withDefaults() çıktısı */
+    /**
+     * Firebase parçaları (db, idp, verifier, minter) auth_mode='pg' iken null olabilir.
+     * @param array<string,mixed> $cfg Config::withDefaults() çıktısı
+     */
     public function __construct(
         private array $cfg,
-        private FirestoreClient $db,
-        private IdentityClient $idp,
-        private IdTokenVerifier $verifier,
-        private CustomTokenMinter $minter,
-        private RateLimiter $limiter,
+        private ?FirestoreClient $db,
+        private ?IdentityClient $idp,
+        private ?IdTokenVerifier $verifier,
+        private ?CustomTokenMinter $minter,
+        private HitLimiter $limiter,
         private Clock $clock,
         ?callable $idGen = null,
         private ?FileCache $cache = null,
         private ?RealtimeClient $rtdb = null,
-        private ?HttpTransport $http = null
+        private ?HttpTransport $http = null,
+        ?Db $pg = null
     ) {
         if (!Secrets::validPepper($cfg['pepper'] ?? null)) {
             throw new \RuntimeException('config.php: pepper eksik ya da 32 bayttan kısa.');
         }
         $this->pepper = (string)$cfg['pepper'];
         $this->cost = (int)$cfg['bcrypt_cost'];
-        $this->accounts = new Accounts($db, $clock, $this->cost, $this->pepper, $idGen);
-        $this->lockout = new Lockout($db, $clock, $this->pepper, (int)$cfg['max_failed'], (int)$cfg['lock_seconds']);
-        $this->audit = new Audit($db, $clock);
+        $this->services = new Services($cfg, $clock, $limiter, $pg, $cache, $http, $minter);
+        $this->services->idGen = $idGen;
+        $pgMode = $this->services->pgMode();
+        if ($pgMode && $pg === null) {
+            throw new \RuntimeException('config.php: auth_mode=pg için db_dsn gerekli.');
+        }
+        if (!$pgMode && ($db === null || $idp === null || $verifier === null || $minter === null)) {
+            throw new \RuntimeException('auth_mode=firebase için Firestore/Identity/verifier/minter gerekli.');
+        }
+        if ($db !== null) {
+            $this->accounts = new Accounts($db, $clock, $this->cost, $this->pepper, $idGen);
+            $this->lockout = new Lockout($db, $clock, $this->pepper, (int)$cfg['max_failed'], (int)$cfg['lock_seconds']);
+        }
+        // Denetim kaydı: pg modunda PostgreSQL'e, değilse Firestore'a.
+        $this->audit = $pgMode ? new PgAudit($pg, $clock) : ($db !== null ? new Audit($db, $clock) : null);
+        $this->router = new Router();
+        $this->registerLegacyRoutes($this->router, $pgMode);
+        $this->router->loadModules(__DIR__ . '/Modules', $this->services);
     }
 
     public const ROLES_PUBLISH = ['super_admin', 'yonetici'];
     public const ROLES_LEADS = ['super_admin', 'yonetici', 'destek'];
 
+    public function services(): Services
+    {
+        return $this->services;
+    }
+
+    public function router(): Router
+    {
+        return $this->router;
+    }
+
+    /** Firebase dönemi uçları. Tarayıcıdan çağrılabilenler cors seçeneği taşır. */
+    private function registerLegacyRoutes(Router $r, bool $pgMode): void
+    {
+        $h = fn(string $fn) => fn(Request $req, array $p) => $this->$fn($req);
+        $web = ['origins' => 'web_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type', 'expose' => ''];
+        $r->get('/v1/health', $h('health'), ['insecure' => true]);
+        if (!$pgMode) {
+            $r->post('/v1/auth/login', $h('login'));
+            $r->post('/v1/auth/change-secret', $h('changeSecret'));
+            $r->post('/v1/admin/accounts', $h('createAccount'));
+            $r->post('/v1/admin/reset-secret', $h('resetSecret'));
+            $r->post('/v1/admin/migrate', $h('migrate'));
+        }
+        // Aile Takibi: pg modunda Tracking modülü (PostgreSQL); track_source = 'firebase' ise eski Firestore + RTDB yolu.
+        if (!$pgMode || ($this->cfg['track_source'] ?? 'auto') === 'firebase') {
+            $r->post('/v1/track', $h('track'), ['cors' => $web]);
+        }
+        $r->post('/v1/web/lead', $h('webLead'), ['cors' => $web, 'body' => 'form']);
+        $r->post('/v1/web/deletion-request', $h('webDeletion'), ['cors' => $web, 'body' => 'form']);
+        $r->post('/v1/admin/site/publish', $h('sitePublish'), ['cors' => [
+            'origins' => 'panel_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type, Authorization', 'expose' => '']]);
+        $r->get('/v1/admin/lead-file', $h('leadFile'), ['cors' => [
+            'origins' => 'panel_origins', 'methods' => 'GET, OPTIONS', 'headers' => 'Authorization', 'expose' => 'Content-Disposition']]);
+    }
+
     public function handle(Request $req): Response
     {
+        $m = $this->router->match($req->method, $req->path);
         try {
-            $r = $this->withCors($req, $this->route($req));
+            $r = $this->withCors($req, $m['cors'], $this->dispatch($req, $m));
         } catch (ApiException $e) {
             $h = isset($e->extra['retry_after']) ? ['Retry-After' => (string)$e->extra['retry_after']] : [];
-            $r = $this->withCors($req, new Response($e->status, ['error' => $e->errorCode, 'message' => $e->getMessage()] + $e->extra, $h));
+            $r = $this->withCors($req, $m['cors'], new Response($e->status, ['error' => $e->errorCode, 'message' => $e->getMessage()] + $e->extra, $h));
+        } catch (DbUnavailable $e) {
+            $r = new Response(503, ['error' => 'db_unavailable', 'message' => 'Hizmet geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'], ['Retry-After' => '30']);
         } catch (UpstreamException $e) {
             error_log('Üst servis hatası: ' . $e->getMessage());
             $r = new Response(502, ['error' => 'upstream_error', 'message' => 'Sunucu şu an Google servislerine ulaşamıyor. Lütfen biraz sonra tekrar deneyin.']);
@@ -65,77 +136,50 @@ final class Api
         if ($req->secure) {
             $r = new Response($r->status, $r->body, $r->headers + ['Strict-Transport-Security' => 'max-age=31536000'], $r->raw);
         }
+        if ($this->services->db !== null) {
+            Maintenance::maybeRun($this->services);
+        }
         return $r;
     }
 
-    private function route(Request $req): Response
+    /** @param array{route:?array<string,mixed>,params:array<string,string>,methods:list<string>,cors:?array<string,string>} $m */
+    private function dispatch(Request $req, array $m): Response
     {
-        $path = '/' . trim($req->path, '/');
+        $route = $m['route'];
+        $cors = $m['cors'];
         // Tarayıcıdan gelen (Origin taşıyan) istekler kabul edilmez: istemci yalnız mobil uygulama.
-        // İstisnalar (corsSpec): Aile Takibi ve site formları (web_origins), panel uçları (panel_origins).
-        $cors = self::corsSpec($path);
+        // İstisnalar: cors seçeneği olan uçlar (web_origins / panel_origins).
         if ($req->hasHeader('origin') && !($cors !== null && $this->originAllowed($req->header('origin'), $cors['origins']))) {
             throw new ApiException(403, 'forbidden_origin', 'Bu servis tarayıcıdan kullanılamaz.');
         }
-        if (!$req->secure && !($path === '/v1/health' && $req->method === 'GET')) {
+        if (!$req->secure && !($route !== null && ($route['opts']['insecure'] ?? false) === true)) {
             throw new ApiException(403, 'https_required', 'Yalnız HTTPS ile bağlanılabilir.');
         }
-        // CORS ön isteği (başlıklar handle() içinde eklenir).
+        // CORS ön isteği (başlıklar withCors() ile eklenir).
         if ($cors !== null && $req->method === 'OPTIONS') {
             return new Response(204, []);
         }
-        $routes = [
-            '/v1/health' => ['GET', 'health'],
-            '/v1/auth/login' => ['POST', 'login'],
-            '/v1/auth/change-secret' => ['POST', 'changeSecret'],
-            '/v1/admin/accounts' => ['POST', 'createAccount'],
-            '/v1/admin/reset-secret' => ['POST', 'resetSecret'],
-            '/v1/admin/migrate' => ['POST', 'migrate'],
-            '/v1/track' => ['POST', 'track'],
-            '/v1/web/lead' => ['POST', 'webLead'],
-            '/v1/web/deletion-request' => ['POST', 'webDeletion'],
-            '/v1/admin/site/publish' => ['POST', 'sitePublish'],
-            '/v1/admin/lead-file' => ['GET', 'leadFile'],
-        ];
-        if (!isset($routes[$path])) {
+        if ($m['methods'] === []) {
             throw new ApiException(404, 'not_found', 'Böyle bir adres yok.');
         }
-        [$method, $fn] = $routes[$path];
-        if ($req->method !== $method) {
+        if ($route === null) {
             throw new ApiException(405, 'method_not_allowed', 'Bu adres için yöntem desteklenmiyor.');
         }
         if (strlen($req->body) > Request::MAX_BODY) {
             throw new ApiException(413, 'payload_too_large', 'İstek çok büyük.');
         }
-        if ($method === 'POST') {
+        $kind = $route['opts']['body'] ?? 'json';
+        if (in_array($req->method, ['POST', 'PUT', 'PATCH'], true) && $kind !== 'any') {
             $ct = strtolower(trim(explode(';', $req->header('content-type'))[0]));
-            $form = in_array($path, ['/v1/web/lead', '/v1/web/deletion-request'], true);
+            $form = $kind === 'form';
             if ($form ? !in_array($ct, ['multipart/form-data', 'application/x-www-form-urlencoded'], true) : $ct !== 'application/json') {
                 throw new ApiException(415, 'unsupported_media_type', $form ? 'İstek gövdesi form verisi (multipart/form-data) olmalı.' : 'İstek gövdesi application/json olmalı.');
             }
         }
-        return $this->$fn($req);
+        return ($route['handler'])($req, $m['params']);
     }
 
     // ---------------------------------------------------------------- CORS (yalnız seçili uçlar)
-
-    /**
-     * Tarayıcıdan çağrılabilen uçlar: izinli kökenlerin config anahtarı, yöntemler, istek başlıkları.
-     * Diğer tüm uçlar Origin taşıyan isteği reddeder.
-     * @return array{origins:string,methods:string,headers:string,expose:string}|null
-     */
-    private static function corsSpec(string $path): ?array
-    {
-        return match ($path) {
-            '/v1/track', '/v1/web/lead', '/v1/web/deletion-request'
-                => ['origins' => 'web_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type', 'expose' => ''],
-            '/v1/admin/site/publish'
-                => ['origins' => 'panel_origins', 'methods' => 'POST, OPTIONS', 'headers' => 'Content-Type, Authorization', 'expose' => ''],
-            '/v1/admin/lead-file'
-                => ['origins' => 'panel_origins', 'methods' => 'GET, OPTIONS', 'headers' => 'Authorization', 'expose' => 'Content-Disposition'],
-            default => null,
-        };
-    }
 
     private function originAllowed(string $origin, string $key = 'web_origins'): bool
     {
@@ -143,10 +187,12 @@ final class Api
         return $origin !== '' && in_array($origin, $list, true);
     }
 
-    /** İzinli kökenden gelen isteğin yanıtına (hata dahil) CORS başlıkları ekler. */
-    private function withCors(Request $req, Response $r): Response
+    /**
+     * İzinli kökenden gelen isteğin yanıtına (hata dahil) CORS başlıkları ekler.
+     * @param array<string,string>|null $spec
+     */
+    private function withCors(Request $req, ?array $spec, Response $r): Response
     {
-        $spec = self::corsSpec('/' . trim($req->path, '/'));
         if ($spec === null || !$this->originAllowed($req->header('origin'), $spec['origins'])) {
             return $r;
         }
@@ -157,7 +203,7 @@ final class Api
             'Access-Control-Allow-Headers' => $spec['headers'],
             'Access-Control-Max-Age' => '86400',
         ];
-        if ($spec['expose'] !== '') {
+        if (($spec['expose'] ?? '') !== '') {
             $h['Access-Control-Expose-Headers'] = $spec['expose'];
         }
         return new Response($r->status, $r->body, $r->headers + $h, $r->raw);
@@ -168,29 +214,7 @@ final class Api
     /** @return array<string,mixed> */
     private function json(Request $req): array
     {
-        if ($req->body === '') {
-            return [];
-        }
-        $j = str_contains($req->body, "\0") ? null : json_decode($req->body, true, 8);
-        if (!is_array($j) || ($j !== [] && array_is_list($j)) || self::hasNul($j)) {
-            throw new ApiException(400, 'invalid_request', 'İstek gövdesi geçerli bir JSON nesnesi olmalı.');
-        }
-        return $j;
-    }
-
-    private static function hasNul(mixed $v): bool
-    {
-        if (is_string($v)) {
-            return str_contains($v, "\0");
-        }
-        if (is_array($v)) {
-            foreach ($v as $k => $x) {
-                if (self::hasNul((string)$k) || self::hasNul($x)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return Json::body($req);
     }
 
     /** @param array<string,mixed> $data */
@@ -237,6 +261,9 @@ final class Api
      */
     private function caller(Request $req, ?int $maxAuthAge = null): array
     {
+        if ($this->services->pgMode()) {
+            return $this->services->auth()->authenticate($req, $maxAuthAge)->legacy();
+        }
         if (preg_match('/^Bearer\s+(\S+)$/i', $req->header('authorization'), $m) !== 1) {
             throw new ApiException(401, 'unauthorized', 'Bu işlem için giriş yapmalısınız.');
         }
@@ -298,13 +325,30 @@ final class Api
         return new ApiException(403, 'forbidden', 'Bu işlem için yetkiniz yok.');
     }
 
+    /** Firestore'a bağlı eski uçlar: pg modunda servis hesabı yoksa 503. */
+    private function fs(): FirestoreClient
+    {
+        if ($this->db === null) {
+            throw new ApiException(503, 'not_configured', 'Bu hizmet henüz yapılandırılmamış.');
+        }
+        return $this->db;
+    }
+
+    private function auditSink(): AuditSink
+    {
+        if ($this->audit === null) {
+            throw new ApiException(503, 'not_configured', 'Bu hizmet henüz yapılandırılmamış.');
+        }
+        return $this->audit;
+    }
+
     // ---------------------------------------------------------------- uç noktalar
 
     /** Aile Takibi: token'la hacının son konumu (herkese açık uç; yetki token'ın bilinmesidir). */
     private function track(Request $req): Response
     {
-        if ($this->cache === null || $this->rtdb === null) {
-            throw new \RuntimeException('Aile Takibi için önbellek ve Realtime DB istemcisi gerekli.');
+        if ($this->cache === null || $this->rtdb === null || $this->db === null) {
+            throw new ApiException(503, 'not_configured', 'Bu hizmet henüz yapılandırılmamış.');
         }
         $this->throttle('track:' . Request::ipKey($req->ip), (int)$this->cfg['track_limit'], (int)$this->cfg['track_window']);
         try {
@@ -344,7 +388,7 @@ final class Api
         $notify = array_values(array_filter(array_map('trim', is_array($notify) ? array_filter($notify, 'is_string') : [(string)$notify]),
             static fn(string $a) => $a !== '' && filter_var($a, FILTER_VALIDATE_EMAIL) !== false));
         $uploads = $this->cfg['uploads_dir'] ?? null;
-        $svc = new LeadService($this->db, $this->clock, is_string($uploads) ? $uploads : null, $notify);
+        $svc = new LeadService($this->fs(), $this->clock, is_string($uploads) ? $uploads : null, $notify);
         $svc->submit($forceTur, $req->post, $req->files);
         return $this->ok(['ok' => true]);
     }
@@ -373,7 +417,8 @@ final class Api
             throw new ApiException(503, 'not_configured', 'Yayın bağlantısı yapılandırılmamış.');
         }
         $this->throttle('act:publish:' . $c['uid'], (int)$this->cfg['publish_limit'], (int)$this->cfg['publish_window']);
-        $auditId = $this->audit->start($c, Audit::ACTION_SITE_PUBLISH, 'site', $repo, '', ['via' => 'auth_api', 'not' => $note]);
+        $audit = $this->auditSink();
+        $auditId = $audit->start($c, Audit::ACTION_SITE_PUBLISH, 'site', $repo, '', ['via' => 'auth_api', 'not' => $note]);
         try {
             $r = $this->http->request('POST', 'https://api.github.com/repos/' . $repo . '/dispatches', [
                 'Authorization: Bearer ' . $token,
@@ -383,16 +428,16 @@ final class Api
                 'Content-Type: application/json',
             ], json_encode(['event_type' => 'icerik-guncellendi']));
         } catch (\Throwable $e) {
-            $this->audit->finish($auditId, ['status' => 'failed']);
+            $audit->finish($auditId, ['status' => 'failed']);
             error_log('GitHub dispatch ağ hatası');
             throw new ApiException(502, 'dispatch_failed', 'Yayın isteği iletilemedi. Lütfen biraz sonra tekrar deneyin.');
         }
         if ($r['status'] !== 204) {
-            $this->audit->finish($auditId, ['status' => 'failed', 'details' => ['http' => $r['status']]]);
+            $audit->finish($auditId, ['status' => 'failed', 'details' => ['http' => $r['status']]]);
             error_log('GitHub dispatch reddedildi: HTTP ' . $r['status']);
             throw new ApiException(502, 'dispatch_failed', 'Yayın isteği kabul edilmedi. Yapılandırmayı kontrol edin.');
         }
-        $this->audit->finish($auditId, ['status' => 'ok']);
+        $audit->finish($auditId, ['status' => 'ok']);
         return $this->ok(['ok' => true]);
     }
 
@@ -404,7 +449,7 @@ final class Api
         if (!is_string($id) || !self::isId($id)) {
             throw new ApiException(400, 'invalid_request', 'Geçerli bir başvuru kimliği gerekli.');
         }
-        $lead = $this->db->get('leads/' . $id);
+        $lead = $this->fs()->get('leads/' . $id);
         $belge = is_array($lead) && is_array($lead['belge'] ?? null) ? $lead['belge'] : null;
         $key = is_array($belge) ? (string)($belge['anahtar'] ?? '') : '';
         // Yol geçişine karşı: yalnız bu sınıfın ürettiği biçimdeki anahtar kabul edilir.
@@ -429,7 +474,12 @@ final class Api
 
     private function health(Request $req): Response
     {
-        return $this->ok(['ok' => true, 'version' => self::VERSION]);
+        $db = $this->services->db;
+        if ($db === null) {
+            return $this->ok(['ok' => true, 'version' => self::VERSION]);
+        }
+        $up = $db->ping();
+        return new Response($up ? 200 : 503, ['ok' => $up, 'version' => self::VERSION, 'db' => $up ? 'ok' : 'down']);
     }
 
     private function invalidCredentials(): ApiException

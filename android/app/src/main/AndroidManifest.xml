@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Vakit ayetleri: duvar kâğıdı ve vakitte tam zamanlı alarm -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Telsiz (LiveKit / WebRTC sesi) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- Adım sayar (pedometer) -->
@@ -20,6 +23,9 @@
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <!-- Arkadaş Takibi (internetsiz): BLE ile yakındaki telefonları bulma ve yayın. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <!-- Telsiz hotspot modu (internetsiz): yalnız yerel hotspot + yerel ağda rehberi bulma -->
@@ -32,6 +38,7 @@
     <!-- Anlaşmalı dükkanlar: QR okutma (mobile_scanner) ve logo çekme (image_picker) -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
     <application
         android:label="Rıhven"
         android:name="${applicationName}"
@@ -93,6 +100,17 @@
             tools:ignore="Instantiatable">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+        <!-- Vakit ayetleri: vakit alarmı, açılış ve saat değişimi (AyetDuvar.kt) -->
+        <receiver
+            android:name=".AyetDuvarAlici"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
         <!-- FCM varsayılan bildirim kanalı (LocalNotificationService.channelId ile aynı) -->

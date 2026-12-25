@@ -34,12 +34,17 @@ const List<GeziYeri> kMekkeYerleriC = [
       en: "A library now stands where the Prophet is traditionally held to have been born",
       ar: "مكتبة تقوم اليوم في الموضع المعروف بمولد النبي ﷺ",
     ),
-    sehir: L10nText(tr: "Mescid-i Haram'ın doğusu, Mekke", en: "East of al-Masjid al-Haram, Makkah", ar: "شرق المسجد الحرام، مكة المكرمة"),
+    sehir: L10nText(
+      tr: "Mescid-i Haram'ın doğusu, Mekke",
+      en: "East of al-Masjid al-Haram, Makkah",
+      ar: "شرق المسجد الحرام، مكة المكرمة",
+    ),
     // OSM way 187609532 (مكتبة مكة المكرمة); OSM node 6844620719 aynı yeri
     // "The place where the Prophet Muhammad was born" olarak işaretler.
     konum: LatLng(21.42493, 39.82994),
     genel: L10nText(
-      tr: "Mescid-i Haram'ın doğu meydanında, Safâ ile Merve arasındaki mesâ binasının hemen karşısında, iki katlı sade "
+      tr:
+          "Mescid-i Haram'ın doğu meydanında, Safâ ile Merve arasındaki mesâ binasının hemen karşısında, iki katlı sade "
           "bir bina görürsünüz. Kapısının üzerinde “Mekke-i Mükerreme Kütüphanesi” yazar. Kaynaklarda Hz. Peygamber'in "
           "dünyaya geldiği ev olarak nakledilen yer burasıdır. Tarihçilerin çoğu bu yerin, eskiden Haşimoğullarının "
           "oturduğu Şi'b-i Ebû Tâlib (Şi'b-i Benî Hâşim) mahallesinde olduğunu söyler.\n\n"
@@ -49,7 +54,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "dışarıdan görür.\n\n"
           "Doğum yerinin tam olarak bu nokta olup olmadığı konusunda âlimler arasında farklı görüşler vardır. Bu yüzden "
           "burası, kesinliği tartışılan ama asırlardır böyle bilinen bir hatıra mekânı olarak anılmalıdır.",
-      en: "On the eastern square of al-Masjid al-Haram, right across from the Mas'a building between Safa and Marwah, "
+      en:
+          "On the eastern square of al-Masjid al-Haram, right across from the Mas'a building between Safa and Marwah, "
           "you will see a plain two-storey building. The sign above its door reads “Makkah al-Mukarramah Library”. "
           "This is the place reported in the sources as the house where the Prophet was born. Most historians place "
           "it in Shi'b Abi Talib (Shi'b Bani Hashim), the quarter where the Hashim clan once lived.\n\n"
@@ -60,7 +66,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Scholars differ on whether this is exactly the spot where the Prophet was born. It should therefore be "
           "seen as a place of remembrance that has been known as such for centuries, though its precise "
           "identification is debated.",
-      ar: "في الساحة الشرقية للمسجد الحرام، قبالة مبنى المسعى بين الصفا والمروة، ترى مبنى بسيطًا من طابقين كُتب على "
+      ar:
+          "في الساحة الشرقية للمسجد الحرام، قبالة مبنى المسعى بين الصفا والمروة، ترى مبنى بسيطًا من طابقين كُتب على "
           "بابه: «مكتبة مكة المكرمة». وهذا هو الموضع الذي تذكره المصادر دارًا وُلد فيها النبي ﷺ، ويذهب أكثر المؤرخين "
           "إلى أنه في شعب أبي طالب (شعب بني هاشم) الذي كان يسكنه بنو هاشم.\n\n"
           "وقد أُزيلت البيوت والأسواق التي حوله في توسعات الحرم، فبقي المبنى وحده في الساحة. ومساحته نحو 24 × 13 مترًا، "
@@ -70,7 +77,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "مع الخلاف في تعيينه على وجه القطع.",
     ),
     tarihce: L10nText(
-      tr: "Yaygın kabule göre Hz. Peygamber, Fil Vakası'nın yaşandığı yıl, 571'de Rebîülevvel ayında Mekke'de dünyaya "
+      tr:
+          "Yaygın kabule göre Hz. Peygamber, Fil Vakası'nın yaşandığı yıl, 571'de Rebîülevvel ayında Mekke'de dünyaya "
           "geldi. Kaynaklarda doğduğu evin dedesi Abdülmuttalib'e ait olduğu ve onun bu evi oğulları arasında paylaştırdığı "
           "nakledilir.\n\n"
           "Hz. Peygamber Medine'ye hicret edince ev, amcasının oğlu Akîl b. Ebû Tâlib'in eline geçti. Mekke'nin fethinde "
@@ -82,7 +90,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "himayesinde Mekke belediye başkanı Şeyh Abbas Kattân yeni bir bina yaptırdı ve kütüphane resmen 1370 (1951) "
           "yılında açıldı. Kütüphanenin çekirdeğini Şeyh Muhammed Tâhir el-Kürdî'nin kitapları oluşturdu. Bugün burada "
           "Mekke âlimlerinden kalan özel koleksiyonlar, yazmalar ve eski baskılar korunmaktadır.",
-      en: "According to the commonly accepted view, the Prophet was born in Makkah in the month of Rabi al-Awwal in "
+      en:
+          "According to the commonly accepted view, the Prophet was born in Makkah in the month of Rabi al-Awwal in "
           "571, the Year of the Elephant. The sources report that the house belonged to his grandfather Abd "
           "al-Muttalib, who divided it among his sons.\n\n"
           "When the Prophet emigrated to Madinah, the house passed into the hands of his cousin Aqil ibn Abi Talib. It "
@@ -95,7 +104,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Abbas Qattan, the mayor of Makkah, built a new building under the patronage of King Abdulaziz, and the "
           "library officially opened in 1370 AH (1951). Its core was the book collection of Sheikh Muhammad Tahir "
           "al-Kurdi. Today it holds private collections of Makkah scholars, manuscripts and early printed books.",
-      ar: "على القول المشهور وُلد النبي ﷺ بمكة في شهر ربيع الأول من عام الفيل سنة 571م. وتذكر المصادر أن الدار كانت "
+      ar:
+          "على القول المشهور وُلد النبي ﷺ بمكة في شهر ربيع الأول من عام الفيل سنة 571م. وتذكر المصادر أن الدار كانت "
           "لجده عبد المطلب، وأنه قسمها بين أبنائه.\n\n"
           "ولما هاجر النبي ﷺ إلى المدينة صارت الدار إلى ابن عمه عقيل بن أبي طالب، ويُروى أنه لما سُئل يوم الفتح: أتنزل في "
           "دارك؟ قال: «وهل ترك لنا عقيل من دار؟» ولم يستردها. وتذكر المصادر أن الدار بيعت بعد ذلك لمحمد بن يوسف أخي "
@@ -140,19 +150,22 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     fazilet: L10nText(
-      tr: "Bu mekân için dinî bir ibadet ya da özel bir fazilet bildirilmemiştir. Burada yapılması gereken belirli bir "
+      tr:
+          "Bu mekân için dinî bir ibadet ya da özel bir fazilet bildirilmemiştir. Burada yapılması gereken belirli bir "
           "namaz, dua veya âdet yoktur. Önemi, âlemlere rahmet olarak gönderilen Peygamberimizin dünyaya geldiği "
           "mahalleyi hatırlatmasından gelir.\n\n"
           "Burada durup Mekke'nin o günkü hâlini düşünmek, yetim doğan bir çocuğun bütün insanlığa yol gösteren bir "
           "peygamber oluşunu hatırlamak, ona salât ü selâm getirmek ve sünnetine bağlılığı tazelemek için güzel bir "
           "fırsattır.",
-      en: "No act of worship or special virtue is reported for this place. There is no particular prayer, "
+      en:
+          "No act of worship or special virtue is reported for this place. There is no particular prayer, "
           "supplication or custom to perform here. Its significance lies in reminding us of the quarter where the "
           "Prophet, sent as a mercy to the worlds, was born.\n\n"
           "Standing here is a good opportunity to picture Makkah as it was then, to remember how a child born an "
           "orphan became a prophet who guided all humanity, to send blessings upon him and to renew one's commitment "
           "to his Sunnah.",
-      ar: "لم يرد في هذا المكان عبادة مخصوصة ولا فضل خاص، وليس فيه صلاة أو دعاء أو عادة معينة. وإنما تأتي مكانته من أنه "
+      ar:
+          "لم يرد في هذا المكان عبادة مخصوصة ولا فضل خاص، وليس فيه صلاة أو دعاء أو عادة معينة. وإنما تأتي مكانته من أنه "
           "يذكّر بالحي الذي وُلد فيه النبي ﷺ المبعوث رحمة للعالمين.\n\n"
           "والوقوف هنا فرصة لتصوّر مكة في ذلك الزمان، وتذكّر كيف صار طفل وُلد يتيمًا نبيًا هدى الله به البشرية، وللصلاة "
           "والسلام عليه، وتجديد العهد باتباع سنته.",
@@ -191,18 +204,22 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     ziyaretNotu: L10nText(
-      tr: "Bina bir kütüphane olarak kullanılır ve genellikle ziyaretçilere açık değildir. Önünde zaman zaman "
+      tr:
+          "Bina bir kütüphane olarak kullanılır ve genellikle ziyaretçilere açık değildir. Önünde zaman zaman "
           "bilgilendirme levhaları ve görevliler bulunur. Harem çevresindeki düzenleme çalışmaları nedeniyle meydanın "
           "durumu değişebilir.",
-      en: "The building is used as a library and is generally not open to visitors. Information boards and staff are "
+      en:
+          "The building is used as a library and is generally not open to visitors. Information boards and staff are "
           "sometimes present in front of it. The square may change because of development works around the Haram.",
-      ar: "المبنى يُستعمل مكتبةً ولا يُفتح عادة للزوار، وقد توجد أمامه أحيانًا لوحات إرشادية ومسؤولون. وقد تتغير حال الساحة "
+      ar:
+          "المبنى يُستعمل مكتبةً ولا يُفتح عادة للزوار، وقد توجد أمامه أحيانًا لوحات إرشادية ومسؤولون. وقد تتغير حال الساحة "
           "بسبب أعمال التطوير حول الحرم.",
     ),
     uygunSaat: L10nText(tr: "Namaz vakitleri dışında", en: "Outside prayer times", ar: "في غير أوقات الصلاة"),
     ziyaretSuresi: L10nText(tr: "10-15 dakika", en: "10-15 minutes", ar: "10-15 دقيقة"),
     anlatim: L10nText(
-      tr: "Mescid-i Haram'ın doğu meydanındayız. Safâ ile Merve arasındaki sa'y yolunun hemen karşısında, iki katlı, "
+      tr:
+          "Mescid-i Haram'ın doğu meydanındayız. Safâ ile Merve arasındaki sa'y yolunun hemen karşısında, iki katlı, "
           "sade bir bina duruyor. Üzerinde Mekke-i Mükerreme Kütüphanesi yazıyor. Kaynaklar, Peygamber Efendimizin "
           "dünyaya geldiği evin burada olduğunu nakleder.\n\n"
           "On dört asır önce burası, Haşimoğullarının oturduğu dar bir vadiydi. Yaygın kabule göre beş yüz yetmiş bir "
@@ -218,7 +235,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Ama bu sade binaya bakarken şunu düşünebilirsiniz. Yetim doğan bir çocuk, Allah'ın izniyle bütün insanlığa "
           "rahmet olarak gönderilen bir peygamber oldu. Kur'an onun hakkında, Biz seni ancak âlemlere rahmet olarak "
           "gönderdik, buyurur. Ona salât ü selâm getirin ve sünnetine bağlılığınızı tazeleyin.",
-      en: "We are on the eastern square of al-Masjid al-Haram. Right across from the path of sa'y between Safa and "
+      en:
+          "We are on the eastern square of al-Masjid al-Haram. Right across from the path of sa'y between Safa and "
           "Marwah stands a plain two-storey building. It reads Makkah al-Mukarramah Library. The sources report that "
           "the house where the Prophet was born stood here.\n\n"
           "Fourteen centuries ago this was a narrow valley where the Hashim clan lived. According to the common view, "
@@ -236,7 +254,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "But as you look at this simple building, you may reflect on this: a child born an orphan became, by "
           "God's will, a prophet sent as a mercy to all humanity. The Qur'an says of him: We have not sent you except "
           "as a mercy to the worlds. Send blessings upon him and renew your commitment to his Sunnah.",
-      ar: "نحن في الساحة الشرقية للمسجد الحرام. وقبالة المسعى بين الصفا والمروة يقوم مبنى بسيط من طابقين كُتب عليه: مكتبة "
+      ar:
+          "نحن في الساحة الشرقية للمسجد الحرام. وقبالة المسعى بين الصفا والمروة يقوم مبنى بسيط من طابقين كُتب عليه: مكتبة "
           "مكة المكرمة. وتذكر المصادر أن الدار التي وُلد فيها النبي ﷺ كانت هنا.\n\n"
           "قبل أربعة عشر قرنًا كان هذا المكان شعبًا ضيقًا يسكنه بنو هاشم. وعلى القول المشهور، في سنة خمسمائة وإحدى وسبعين، "
           "في شهر ربيع الأول، وُلد طفل مات أبوه قبل مولده. فرعته أمه آمنة، وحمله جده عبد المطلب فرحًا إلى الكعبة وسماه "
@@ -252,8 +271,10 @@ const List<GeziYeri> kMekkeYerleriC = [
     kaynaklar: [
       GeziKaynak("TDV İslâm Ansiklopedisi: Mekke", "https://islamansiklopedisi.org.tr/mekke"),
       GeziKaynak("Vikipedi (ar): مكتبة مكة المكرمة", "https://ar.wikipedia.org/wiki/مكتبة_مكة_المكرمة"),
-      GeziKaynak("Al Jazeera (2015): بحثا عن مكان مولد الرسول الكريم",
-          "https://www.ajnet.me/news/2015/9/19/%d8%a8%d8%ad%d8%ab%d8%a7-%d8%b9%d9%86-%d9%85%d9%83%d8%a7%d9%86-%d9%85%d9%88%d9%84%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%84-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85"),
+      GeziKaynak(
+        "Al Jazeera (2015): بحثا عن مكان مولد الرسول الكريم",
+        "https://www.ajnet.me/news/2015/9/19/%d8%a8%d8%ad%d8%ab%d8%a7-%d8%b9%d9%86-%d9%85%d9%83%d8%a7%d9%86-%d9%85%d9%88%d9%84%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%84-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85",
+      ),
       GeziKaynak("OpenStreetMap: way 187609532", "https://www.openstreetmap.org/way/187609532"),
       GeziKaynak("OpenStreetMap: node 6844620719", "https://www.openstreetmap.org/node/6844620719"),
     ],
@@ -274,28 +295,32 @@ const List<GeziYeri> kMekkeYerleriC = [
     sehir: L10nText(tr: "Mina, Mekke", en: "Mina, Makkah", ar: "منى، مكة المكرمة"),
     konum: LatLng(21.42472, 39.86749), // OSM way 446941270
     genel: L10nText(
-      tr: "Mescid-i Biat, Mina'nın Mekke tarafındaki girişinde, Akabe cemresinin (büyük cemre) birkaç yüz metre "
+      tr:
+          "Mescid-i Biat, Mina'nın Mekke tarafındaki girişinde, Akabe cemresinin (büyük cemre) birkaç yüz metre "
           "kuzeybatısında, Sebîr dağının eteğindeki küçük bir vadide bulunur. Bu vadiye Şi'bü'l-Ensâr da denir. "
           "Mescit, Medineli Müslümanların 621 ve 622 yıllarında Hz. Peygamber'e burada verdikleri bağlılık sözlerini, "
           "yani Akabe biatlarını hatırlatmak için yapılmıştır. Mescid-i Akabe adıyla da anılır.\n\n"
           "Yapı, üstü açık bir avlu ile kıble tarafındaki iki sıra revaktan oluşan küçük ve sade bir mescittir. Alanı "
           "yaklaşık 500 metrekaredir. Kıble duvarındaki ve güney duvarındaki kitabeler, mescidin Abbâsî halifesi Ebû "
           "Ca'fer el-Mansûr tarafından yaptırıldığını gösterir. Çevresi demir parmaklıkla çevrilidir.",
-      en: "Al-Bay'ah Mosque stands at the Makkah-side entrance of Mina, a few hundred metres north-west of Jamrat "
+      en:
+          "Al-Bay'ah Mosque stands at the Makkah-side entrance of Mina, a few hundred metres north-west of Jamrat "
           "al-Aqabah (the large jamrah), in a small valley at the foot of Mount Thabir also called Shi'b al-Ansar. It "
           "was built to commemorate the pledges of loyalty that the Muslims of Madinah gave the Prophet here in 621 "
           "and 622, known as the Pledges of Aqabah. It is also called the Aqabah Mosque.\n\n"
           "It is a small, simple mosque consisting of an open courtyard and two rows of arcades on the qiblah side, "
           "covering about 500 square metres. Inscriptions on the qiblah wall and the southern wall show that it was "
           "built by the Abbasid caliph Abu Ja'far al-Mansur. It is surrounded by an iron fence.",
-      ar: "يقع مسجد البيعة عند مدخل منى من جهة مكة، على بعد بضع مئات من الأمتار شمال غرب جمرة العقبة الكبرى، في شعب صغير "
+      ar:
+          "يقع مسجد البيعة عند مدخل منى من جهة مكة، على بعد بضع مئات من الأمتار شمال غرب جمرة العقبة الكبرى، في شعب صغير "
           "عند سفح جبل ثبير يُعرف بشعب الأنصار. وقد بُني تذكارًا لبيعتي العقبة اللتين بايع فيهما مسلمو المدينة النبي ﷺ سنتي "
           "621 و622م، ويُسمّى أيضًا مسجد العقبة.\n\n"
           "وهو مسجد صغير بسيط يتكون من صحن مكشوف ورواقين في جهة القبلة، ومساحته نحو 500 متر مربع. وتدل النقوش على جداره "
           "القبلي وجداره الجنوبي على أن الخليفة العباسي أبا جعفر المنصور هو الذي بناه، ويحيط به سياج حديدي.",
     ),
     tarihce: L10nText(
-      tr: "Hz. Peygamber, peygamberliğinin ilk yıllarında hac mevsiminde Mekke'ye gelen kabileleri ziyaret ederek "
+      tr:
+          "Hz. Peygamber, peygamberliğinin ilk yıllarında hac mevsiminde Mekke'ye gelen kabileleri ziyaret ederek "
           "onları İslâm'a davet ediyordu. 620 yılında Yesrib'den (Medine) gelen Hazrec kabilesinden altı kişiyle "
           "Akabe'de buluştu ve onlar Müslüman oldu.\n\n"
           "Ertesi yıl, 621'de, on Hazrecli ve iki Evsli olmak üzere on iki kişi aynı yerde Hz. Peygamber'e biat etti. "
@@ -311,7 +336,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Zamanla Akabe tepesinin arkasında görünmez hâle geldi. 1428 (2007) yılında Cemerât bölgesindeki genişletme "
           "çalışmalarında tepe kaldırılınca yeniden açığa çıktı. 2022'de Suudi Arabistan'ın tarihî mescitleri "
           "yenileme projesinin ikinci aşamasına alındı.",
-      en: "In the early years of his prophethood, the Prophet visited the tribes that came to Makkah in the "
+      en:
+          "In the early years of his prophethood, the Prophet visited the tribes that came to Makkah in the "
           "pilgrimage season and invited them to Islam. In 620 he met six men of the Khazraj tribe from Yathrib "
           "(Madinah) at Aqabah, and they accepted Islam.\n\n"
           "The next year, in 621, twelve men, ten from Khazraj and two from Aws, pledged allegiance to the Prophet at "
@@ -328,7 +354,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Over time it became hidden behind the hill of Aqabah. In 1428 AH (2007), when the hill was removed during "
           "the expansion works around the Jamarat, it came to light again. In 2022 it was included in the second "
           "phase of Saudi Arabia's project to restore historic mosques.",
-      ar: "كان النبي ﷺ في السنوات الأولى من بعثته يعرض نفسه على القبائل القادمة إلى مكة في موسم الحج ويدعوها إلى الإسلام. "
+      ar:
+          "كان النبي ﷺ في السنوات الأولى من بعثته يعرض نفسه على القبائل القادمة إلى مكة في موسم الحج ويدعوها إلى الإسلام. "
           "وفي سنة 620م لقي عند العقبة ستة نفر من الخزرج من يثرب (المدينة) فأسلموا.\n\n"
           "وفي العام التالي سنة 621م بايعه في الموضع نفسه اثنا عشر رجلًا، عشرة من الخزرج واثنان من الأوس، على ألا يشركوا "
           "بالله شيئًا، ولا يسرقوا، ولا يزنوا، ولا يقتلوا أولادهم، ولا يعصوه في معروف. وهذه بيعة العقبة الأولى. وأرسل "
@@ -384,14 +411,16 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     fazilet: L10nText(
-      tr: "Akabe biatları, Medine'deki İslâm toplumunun ve hicretin temelini oluşturur. Mekke'de baskı altında olan "
+      tr:
+          "Akabe biatları, Medine'deki İslâm toplumunun ve hicretin temelini oluşturur. Mekke'de baskı altında olan "
           "Müslümanlar, bu sözlerden sonra güvenli bir yurda kavuştu. Ensâr'ın Allah ve Resûlü için canlarını ve "
           "mallarını ortaya koyması, sadakatin ve fedakârlığın en güzel örneklerinden biridir.\n\n"
           "Bu mescit için ayrıca bildirilmiş bir fazilet yoktur. Burada, Ensâr'ın imanını ve verdikleri söze "
           "bağlılığını hatırlamak, onlar için dua etmek ve kendi verdiğimiz sözleri gözden geçirmek uygun olur. "
           "Akabe'de bulunanlardan Ubâde b. Sâmit, Birinci Akabe Biatı'nda verilen sözleri anlatmıştır (Buhârî, "
           "Menâkıbü'l-ensâr; Müslim, Hudûd).",
-      en: "The Pledges of Aqabah laid the foundation of the Muslim community in Madinah and of the Hijrah. After "
+      en:
+          "The Pledges of Aqabah laid the foundation of the Muslim community in Madinah and of the Hijrah. After "
           "these promises the Muslims, who were under pressure in Makkah, found a safe home. The Ansar's readiness to "
           "give their lives and wealth for God and His Messenger is one of the finest examples of loyalty and "
           "sacrifice.\n\n"
@@ -399,7 +428,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "their faithfulness to their word, to pray for them and to reflect on the promises we ourselves have made. "
           "Ubadah ibn al-Samit, who was present at Aqabah, described the promises given at the First Pledge "
           "(al-Bukhari, Manaqib al-Ansar; Muslim, al-Hudud).",
-      ar: "بيعتا العقبة أساس المجتمع المسلم في المدينة وأساس الهجرة؛ فبعدهما وجد المسلمون المستضعفون في مكة دارًا آمنة. "
+      ar:
+          "بيعتا العقبة أساس المجتمع المسلم في المدينة وأساس الهجرة؛ فبعدهما وجد المسلمون المستضعفون في مكة دارًا آمنة. "
           "وبذلُ الأنصار أنفسهم وأموالهم لله ورسوله من أجمل أمثلة الوفاء والتضحية.\n\n"
           "ولم يرد لهذا المسجد فضل خاص، ويحسن هنا تذكّر إيمان الأنصار ووفائهم بالعهد، والدعاء لهم، ومراجعة عهودنا نحن. وقد "
           "حدّث عبادة بن الصامت، وكان ممن شهد العقبة، بما بايعوا عليه في البيعة الأولى (البخاري، مناقب الأنصار؛ مسلم، "
@@ -407,16 +437,20 @@ const List<GeziYeri> kMekkeYerleriC = [
     ),
     alintilar: [
       GeziAlinti(
-        arapca: "يَـٰٓأَيُّهَا ٱلنَّبِىُّ إِذَا جَآءَكَ ٱلْمُؤْمِنَـٰتُ يُبَايِعْنَكَ عَلَىٰٓ أَن لَّا يُشْرِكْنَ بِٱللَّهِ شَيْـًٔا وَلَا "
+        arapca:
+            "يَـٰٓأَيُّهَا ٱلنَّبِىُّ إِذَا جَآءَكَ ٱلْمُؤْمِنَـٰتُ يُبَايِعْنَكَ عَلَىٰٓ أَن لَّا يُشْرِكْنَ بِٱللَّهِ شَيْـًٔا وَلَا "
             "يَسْرِقْنَ وَلَا يَزْنِينَ وَلَا يَقْتُلْنَ أَوْلَـٰدَهُنَّ",
         meal: L10nText(
-          tr: "Ey Peygamber! İnanmış kadınlar, Allah'a hiçbir şeyi ortak koşmamak, hırsızlık yapmamak, zina etmemek, "
+          tr:
+              "Ey Peygamber! İnanmış kadınlar, Allah'a hiçbir şeyi ortak koşmamak, hırsızlık yapmamak, zina etmemek, "
               "çocuklarını öldürmemek üzere sana biat etmeye geldiklerinde... (Birinci Akabe Biatı'nın maddeleri bu "
               "ayettekilere benzediği için bu biata “Bey'atü'n-nisâ” da denir.)",
-          en: "O Prophet, when the believing women come to you pledging that they will not associate anything with "
+          en:
+              "O Prophet, when the believing women come to you pledging that they will not associate anything with "
               "God, nor steal, nor commit adultery, nor kill their children... (Because the terms of the First Pledge "
               "of Aqabah resemble those in this verse, it is also called the “Pledge of the Women”.)",
-          ar: "يَا أَيُّهَا النَّبِيُّ إِذَا جَاءَكَ الْمُؤْمِنَاتُ يُبَايِعْنَكَ عَلَى أَنْ لَا يُشْرِكْنَ بِاللَّهِ شَيْئًا وَلَا "
+          ar:
+              "يَا أَيُّهَا النَّبِيُّ إِذَا جَاءَكَ الْمُؤْمِنَاتُ يُبَايِعْنَكَ عَلَى أَنْ لَا يُشْرِكْنَ بِاللَّهِ شَيْئًا وَلَا "
               "يَسْرِقْنَ وَلَا يَزْنِينَ وَلَا يَقْتُلْنَ أَوْلَادَهُنَّ... (ولمشابهة بنود بيعة العقبة الأولى لما في هذه الآية سُمّيت "
               "«بيعة النساء».)",
         ),
@@ -450,19 +484,27 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     ziyaretNotu: L10nText(
-      tr: "Mescit demir parmaklıkla çevrilidir ve 2022'den beri tarihî mescitleri yenileme projesi kapsamındadır. "
+      tr:
+          "Mescit demir parmaklıkla çevrilidir ve 2022'den beri tarihî mescitleri yenileme projesi kapsamındadır. "
           "Kapıların açık olup olmadığı döneme göre değişir; çoğu ziyaretçi mescidi dışarıdan görür. Mina'ya araçla "
           "giriş hac dönemine yakın kısıtlanabilir.",
-      en: "The mosque is fenced with iron railings and has been part of the historic mosques restoration project "
+      en:
+          "The mosque is fenced with iron railings and has been part of the historic mosques restoration project "
           "since 2022. Whether the gates are open varies; most visitors see it from outside. Vehicle access to Mina "
           "may be restricted as the Hajj season approaches.",
-      ar: "المسجد محاط بسياج حديدي، وهو ضمن مشروع تطوير المساجد التاريخية منذ 2022م. ويختلف فتح أبوابه بحسب الأوقات، "
+      ar:
+          "المسجد محاط بسياج حديدي، وهو ضمن مشروع تطوير المساجد التاريخية منذ 2022م. ويختلف فتح أبوابه بحسب الأوقات، "
           "وأكثر الزوار يرونه من الخارج. وقد يُقيَّد دخول المركبات إلى منى مع اقتراب موسم الحج.",
     ),
-    uygunSaat: L10nText(tr: "Sabah ya da ikindiden sonra", en: "Morning or late afternoon", ar: "في الصباح أو بعد العصر"),
+    uygunSaat: L10nText(
+      tr: "Sabah ya da ikindiden sonra",
+      en: "Morning or late afternoon",
+      ar: "في الصباح أو بعد العصر",
+    ),
     ziyaretSuresi: L10nText(tr: "15-20 dakika", en: "15-20 minutes", ar: "15-20 دقيقة"),
     anlatim: L10nText(
-      tr: "Mina'nın girişindeyiz. Büyük cemrenin, yani Akabe cemresinin biraz ilerisinde, dağın eteğindeki küçük vadide, "
+      tr:
+          "Mina'nın girişindeyiz. Büyük cemrenin, yani Akabe cemresinin biraz ilerisinde, dağın eteğindeki küçük vadide, "
           "üstü açık, sade bir mescit görüyorsunuz. Burası Mescid-i Biat. İslâm tarihinin yönünü değiştiren bir buluşmanın "
           "hatırasını taşıyor.\n\n"
           "Peygamberimiz Mekke'de yıllarca tebliğ etti, ama kavminin çoğu ona sırt çevirdi. Hac mevsimlerinde Mekke'ye gelen "
@@ -481,7 +523,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Burada durduğunuzda Ensâr'ı hatırlayın. Hiç görmedikleri bir şehirden gelen muhacirlere kapılarını açan, Allah ve "
           "Resûlü için her şeyi göze alan o insanlar için dua edin. Ve kendinize sorun: Ben verdiğim sözlere ne kadar "
           "sadığım?",
-      en: "We are at the entrance to Mina. A little beyond the large jamrah, the Jamrat al-Aqabah, in a small valley at "
+      en:
+          "We are at the entrance to Mina. A little beyond the large jamrah, the Jamrat al-Aqabah, in a small valley at "
           "the foot of the mountain, you see a simple, open-roofed mosque. This is al-Bay'ah Mosque. It carries the "
           "memory of a meeting that changed the course of Islamic history.\n\n"
           "The Prophet preached in Makkah for years, but most of his people turned away from him. In the pilgrimage "
@@ -500,7 +543,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "As you stand here, remember the Ansar. Pray for those people who opened their doors to emigrants from a "
           "city they had never seen, and who risked everything for God and His Messenger. And ask yourself: how "
           "faithful am I to the promises I have made?",
-      ar: "نحن عند مدخل منى. وبعد الجمرة الكبرى، جمرة العقبة، بقليل، في شعب صغير عند سفح الجبل، ترى مسجدًا بسيطًا مكشوف "
+      ar:
+          "نحن عند مدخل منى. وبعد الجمرة الكبرى، جمرة العقبة، بقليل، في شعب صغير عند سفح الجبل، ترى مسجدًا بسيطًا مكشوف "
           "السقف. هذا مسجد البيعة، وهو يحمل ذكرى لقاء غيّر مجرى التاريخ الإسلامي.\n\n"
           "دعا النبي ﷺ في مكة سنوات، فأعرض عنه أكثر قومه. وكان في مواسم الحج يطوف على القبائل القادمة إلى مكة يدعوها إلى "
           "الله. وفي سنة ستمائة وعشرين كلّم هنا ستة نفر من يثرب فآمنوا.\n\n"
@@ -533,14 +577,19 @@ const List<GeziYeri> kMekkeYerleriC = [
       en: "The historic mountain rising just east of the Kaaba, at whose foot lies Safa",
       ar: "الجبل التاريخي المطل على الكعبة من الشرق، وفي سفحه الصفا",
     ),
-    sehir: L10nText(tr: "Mescid-i Haram'ın doğusu, Mekke", en: "East of al-Masjid al-Haram, Makkah", ar: "شرق المسجد الحرام، مكة المكرمة"),
+    sehir: L10nText(
+      tr: "Mescid-i Haram'ın doğusu, Mekke",
+      en: "East of al-Masjid al-Haram, Makkah",
+      ar: "شرق المسجد الحرام، مكة المكرمة",
+    ),
     // Dağın üzerindeki Safa Kraliyet Sarayı: OSM way 142133166. OSM'deki
     // "جبل أبي قبيس" zirve noktası (node 11934814306) ~1,5 km doğuda,
     // hatalı yerde olduğu için kullanılmadı. Vikipedi koordinatı
     // (21.42278, 39.82889) ile uyumlu.
     konum: LatLng(21.42241, 39.82867),
     genel: L10nText(
-      tr: "Ebû Kubeys, Kâbe'nin yaklaşık 100 metre doğusunda yükselen küçük bir dağdır. Mekke vadisi, doğudaki Ebû "
+      tr:
+          "Ebû Kubeys, Kâbe'nin yaklaşık 100 metre doğusunda yükselen küçük bir dağdır. Mekke vadisi, doğudaki Ebû "
           "Kubeys ile batıdaki Kuaykıân dağları arasında uzanır. Sa'yin başladığı Safâ tepesi bu dağın eteğindedir; "
           "Müslümanların ilk toplandığı Dârülerkam da eskiden onun yamacındaydı.\n\n"
           "Câhiliye döneminde “el-Emîn” adıyla da anılmış, ayrıca Şeyhü'l-cibâl (dağların şeyhi) gibi adlarla "
@@ -548,7 +597,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Mescid-i Haram'ı Azîziye ve Mina'ya bağlayan tüneller yapılmıştır. Bugün dağ, Safâ kapısı tarafından "
           "bakıldığında Harem'in doğusunda yükselen saray binalarının altında kalır ve ziyaretçilerin çıkmasına açık "
           "değildir.",
-      en: "Abu Qubays is a small mountain rising about 100 metres east of the Kaaba. The valley of Makkah lies between "
+      en:
+          "Abu Qubays is a small mountain rising about 100 metres east of the Kaaba. The valley of Makkah lies between "
           "Abu Qubays to the east and the Qu'ayqi'an mountains to the west. The hill of Safa, where sa'y begins, lies "
           "at its foot, and Dar al-Arqam, where the first Muslims gathered, once stood on its slope.\n\n"
           "In pre-Islamic times it was also called “al-Amin”, and it was described with names such as Shaykh al-Jibal "
@@ -556,14 +606,16 @@ const List<GeziYeri> kMekkeYerleriC = [
           "on top of it, and tunnels connecting al-Masjid al-Haram with al-Aziziyyah and Mina were cut beneath it. "
           "Today, seen from the Safa side, the mountain lies beneath the palace buildings rising east of the Haram, "
           "and it is not open for visitors to climb.",
-      ar: "أبو قبيس جبل صغير يرتفع على نحو مائة متر شرق الكعبة، ووادي مكة ممتد بينه في الشرق وبين جبال قعيقعان في الغرب. "
+      ar:
+          "أبو قبيس جبل صغير يرتفع على نحو مائة متر شرق الكعبة، ووادي مكة ممتد بينه في الشرق وبين جبال قعيقعان في الغرب. "
           "وفي سفحه الصفا الذي يبدأ منه السعي، وكانت دار الأرقم التي اجتمع فيها المسلمون الأوائل على سفحه.\n\n"
           "وكان يُسمّى في الجاهلية «الأمين»، ووُصف كذلك بشيخ الجبال. وبعد الثمانينيات الميلادية نُزعت ملكيته كله، فبُنيت على "
           "قمته قصور ملكية، وشُقّت تحته أنفاق تربط المسجد الحرام بالعزيزية ومنى. وهو اليوم إذا نظرت إليه من جهة الصفا تحت "
           "مباني القصر القائمة شرق الحرم، ولا يُسمح للزوار بصعوده.",
     ),
     tarihce: L10nText(
-      tr: "Ezrakī'ye göre dağ, adını burada bina yapmaya kalkışan Ebû Kubeys adlı bir kişiden alır; adının kaynağıyla "
+      tr:
+          "Ezrakī'ye göre dağ, adını burada bina yapmaya kalkışan Ebû Kubeys adlı bir kişiden alır; adının kaynağıyla "
           "ilgili başka rivayetler de vardır. Sel tehlikesinden uzak olduğu için Mekke'nin ilk sakinlerinin vadiye "
           "inmeden önce bu dağı yurt edindiği, Mekke'nin zâhid ve âbidlerinin de burada inzivaya çekildiği "
           "nakledilir.\n\n"
@@ -581,7 +633,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "yılında Hindistanlı bir Müslüman tarafından yeniden yaptırıldı ve 1980'li yıllara kadar ayakta kaldı. "
           "1837'de ilk Senûsî zâviyesi de bu dağda kurulmuştu. 1980'lerden sonra dağ tamamen kamulaştırıldı ve "
           "üzerine saraylar yapıldı.",
-      en: "According to al-Azraqi, the mountain takes its name from a man called Abu Qubays who tried to build on it; "
+      en:
+          "According to al-Azraqi, the mountain takes its name from a man called Abu Qubays who tried to build on it; "
           "there are other accounts of the origin of its name as well. It is reported that, being safe from floods, "
           "it was home to the first inhabitants of Makkah before they settled in the valley, and that the ascetics "
           "and worshippers of Makkah used to retreat here.\n\n"
@@ -601,7 +654,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Muslim from India in 1257 AH (1841) and survived until the 1980s. In 1837 the first Sanusi lodge was also "
           "founded on this mountain. After the 1980s the mountain was entirely expropriated and palaces were built "
           "on it.",
-      ar: "ذكر الأزرقي أن الجبل سُمّي باسم رجل يقال له أبو قبيس حاول البناء فيه، وفي أصل التسمية روايات أخرى. ويُذكر أن "
+      ar:
+          "ذكر الأزرقي أن الجبل سُمّي باسم رجل يقال له أبو قبيس حاول البناء فيه، وفي أصل التسمية روايات أخرى. ويُذكر أن "
           "أهل مكة الأوائل سكنوه قبل نزولهم الوادي لأنه في مأمن من السيول، وأن زهّاد مكة وعبّادها كانوا يعتزلون فيه.\n\n"
           "وفي المصادر روايات عن هذا الجبل، منها أن الحجر الأسود استُودع فيه زمن طوفان نوح، ومنه أُخذ حين بنى إبراهيم عليه "
           "السلام الكعبة، ولذلك سُمّي «الأمين». ويُروى كذلك أن إبراهيم عليه السلام صعده حين أذّن في الناس بالحج. وفي رواية "
@@ -649,16 +703,19 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     fazilet: L10nText(
-      tr: "Ebû Kubeys'e çıkmanın ya da orada ibadet etmenin özel bir fazileti bildirilmemiştir. Önemi, Kâbe'ye en "
+      tr:
+          "Ebû Kubeys'e çıkmanın ya da orada ibadet etmenin özel bir fazileti bildirilmemiştir. Önemi, Kâbe'ye en "
           "yakın dağ olarak İslâm'ın ilk yıllarının pek çok olayına tanıklık etmesinden gelir.\n\n"
           "Safâ'da sa'ye başlarken Peygamberimizin bu tepede kavmini tevhide çağırdığını, Tâif'te taşlandıktan sonra "
           "bile onların helakini değil hidayetini istediğini hatırlamak, insana sabrı ve merhameti öğretir.",
-      en: "No special virtue is reported for climbing Abu Qubays or worshipping there. Its importance lies in being the "
+      en:
+          "No special virtue is reported for climbing Abu Qubays or worshipping there. Its importance lies in being the "
           "mountain closest to the Kaaba and a witness to many events of the early years of Islam.\n\n"
           "When beginning sa'y at Safa, remembering that the Prophet called his people to the oneness of God on this "
           "hill, and that even after being stoned at Ta'if he wished for their guidance rather than their "
           "destruction, teaches patience and mercy.",
-      ar: "لم يرد في صعود أبي قبيس أو التعبد فيه فضل خاص، وإنما أهميته أنه أقرب الجبال إلى الكعبة، وشاهد على كثير من "
+      ar:
+          "لم يرد في صعود أبي قبيس أو التعبد فيه فضل خاص، وإنما أهميته أنه أقرب الجبال إلى الكعبة، وشاهد على كثير من "
           "أحداث صدر الإسلام.\n\n"
           "وحين تبدأ السعي من الصفا، فتذكّر أن النبي ﷺ دعا قومه إلى التوحيد على هذه الربوة، وأنه حتى بعد أن رُمي بالحجارة في "
           "الطائف أراد لهم الهداية لا الهلاك؛ ففي ذلك درس في الصبر والرحمة.",
@@ -674,11 +731,14 @@ const List<GeziYeri> kMekkeYerleriC = [
         kaynak: L10nText(tr: "Kamer 54/1", en: "Al-Qamar 54:1", ar: "القمر 54/1"),
       ),
       GeziAlinti(
-        arapca: "وَأَذِّن فِى ٱلنَّاسِ بِٱلْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ",
+        arapca:
+            "وَأَذِّن فِى ٱلنَّاسِ بِٱلْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ",
         meal: L10nText(
-          tr: "İnsanlar arasında haccı ilan et ki, gerek yaya olarak, gerekse her uzak yoldan gelen yorgun develer "
+          tr:
+              "İnsanlar arasında haccı ilan et ki, gerek yaya olarak, gerekse her uzak yoldan gelen yorgun develer "
               "üzerinde sana gelsinler.",
-          en: "And proclaim the pilgrimage among the people; they will come to you on foot and on every lean camel, "
+          en:
+              "And proclaim the pilgrimage among the people; they will come to you on foot and on every lean camel, "
               "coming from every distant pass.",
           ar: "وَأَذِّنْ فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَى كُلِّ ضَامِرٍ يَأْتِينَ مِنْ كُلِّ فَجٍّ عَمِيقٍ.",
         ),
@@ -703,18 +763,26 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     ziyaretNotu: L10nText(
-      tr: "Dağın üstü kraliyet sarayına ayrılmıştır ve ziyaretçilere kapalıdır. Altındaki tüneller araç ve yaya "
+      tr:
+          "Dağın üstü kraliyet sarayına ayrılmıştır ve ziyaretçilere kapalıdır. Altındaki tüneller araç ve yaya "
           "trafiği için kullanılır. Dağ, Safâ tepesinin bulunduğu mesâ binasından ve Harem'in doğu avlusundan "
           "görülebilir.",
-      en: "The top of the mountain is reserved for the royal palace and closed to visitors. The tunnels beneath it "
+      en:
+          "The top of the mountain is reserved for the royal palace and closed to visitors. The tunnels beneath it "
           "are used for vehicle and pedestrian traffic. The mountain can be seen from the Mas'a building, where the "
           "hill of Safa is, and from the eastern courtyard of the Haram.",
-      ar: "قمة الجبل مخصصة للقصر الملكي ومغلقة أمام الزوار، والأنفاق التي تحته تُستعمل لحركة المركبات والمشاة. ويمكن رؤية "
+      ar:
+          "قمة الجبل مخصصة للقصر الملكي ومغلقة أمام الزوار، والأنفاق التي تحته تُستعمل لحركة المركبات والمشاة. ويمكن رؤية "
           "الجبل من مبنى المسعى حيث الصفا، ومن الساحة الشرقية للحرم.",
     ),
-    ziyaretSuresi: L10nText(tr: "5-10 dakika (dışarıdan)", en: "5-10 minutes (from outside)", ar: "5-10 دقائق (من الخارج)"),
+    ziyaretSuresi: L10nText(
+      tr: "5-10 dakika (dışarıdan)",
+      en: "5-10 minutes (from outside)",
+      ar: "5-10 دقائق (من الخارج)",
+    ),
     anlatim: L10nText(
-      tr: "Safâ tepesinin yanındayız. Başınızı kaldırıp doğuya, Harem'in hemen arkasına baktığınızda, üzerinde büyük "
+      tr:
+          "Safâ tepesinin yanındayız. Başınızı kaldırıp doğuya, Harem'in hemen arkasına baktığınızda, üzerinde büyük "
           "binalar yükselen bir dağ görürsünüz. Burası Ebû Kubeys. Kâbe'ye en yakın dağ; Mekke'nin en eski tanığı.\n\n"
           "Eskiler bu dağa el-Emîn, yani güvenilir derlerdi. Rivayete göre Nûh tufanında Hacerülesved bu dağa emanet "
           "edilmiş, Hz. İbrâhim Kâbe'yi yaparken taşı buradan almıştı. Yine rivayete göre Hz. İbrâhim, insanları hacca "
@@ -730,7 +798,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Asırlar boyunca dağın tepesinde küçük bir mescit vardı. Bugün ise dağın üstünde saraylar, altında Harem'i "
           "şehrin doğusuna bağlayan tüneller bulunuyor. Dağa çıkılamıyor. Ama sa'ye başlarken bir an durup bu dağa "
           "bakın, burada yaşanan sabrı ve merhameti hatırlayın.",
-      en: "We are beside the hill of Safa. If you raise your head and look east, just behind the Haram, you will see a "
+      en:
+          "We are beside the hill of Safa. If you raise your head and look east, just behind the Haram, you will see a "
           "mountain with large buildings rising on it. This is Abu Qubays, the mountain closest to the Kaaba and the "
           "oldest witness of Makkah.\n\n"
           "People of old called this mountain al-Amin, the trustworthy. According to narrations, during the Flood of "
@@ -748,7 +817,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "For centuries a small mosque stood on its summit. Today there are palaces on top of the mountain and, "
           "beneath it, tunnels connecting the Haram with the east of the city. It cannot be climbed. But as you begin "
           "your sa'y, pause for a moment, look at this mountain and remember the patience and mercy it witnessed.",
-      ar: "نحن بجوار الصفا. إذا رفعت رأسك ونظرت إلى الشرق خلف الحرم مباشرة رأيت جبلًا تعلوه مبانٍ كبيرة. هذا أبو قبيس، "
+      ar:
+          "نحن بجوار الصفا. إذا رفعت رأسك ونظرت إلى الشرق خلف الحرم مباشرة رأيت جبلًا تعلوه مبانٍ كبيرة. هذا أبو قبيس، "
           "أقرب الجبال إلى الكعبة وأقدم شهود مكة.\n\n"
           "كان الأولون يسمّونه الأمين. ويُروى أن الحجر الأسود استُودع فيه زمن طوفان نوح، وأن إبراهيم عليه السلام أخذه منه "
           "حين بنى الكعبة. ويُروى كذلك أن إبراهيم صعده حين أذّن في الناس بالحج. وفي بعض هذه الأخبار ضعف، لكنها تدل على "
@@ -787,7 +857,8 @@ const List<GeziYeri> kMekkeYerleriC = [
     sehir: L10nText(tr: "Ümmü'l-Cûd, Mekke", en: "Umm al-Joud, Makkah", ar: "أم الجود، مكة المكرمة"),
     konum: LatLng(21.43429, 39.75639), // OSM way 444240921
     genel: L10nText(
-      tr: "Kral Abdülaziz Kâbe Örtüsü Kompleksi, Mekke'nin batısında, eski Mekke-Cidde yolu üzerindeki Ümmü'l-Cûd "
+      tr:
+          "Kral Abdülaziz Kâbe Örtüsü Kompleksi, Mekke'nin batısında, eski Mekke-Cidde yolu üzerindeki Ümmü'l-Cûd "
           "semtindedir. Kâbe'nin her yıl değiştirilen siyah örtüsü (kisve) burada hazırlanır. Harameyn Mimari Sergisi "
           "hemen yanındadır.\n\n"
           "Kompleks; boyama, makine dokuma, el dokuma, baskı, nakış, kuşak (hizâm) ve dikiş bölümleri ile bir "
@@ -796,7 +867,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Kâbe'nin dış örtüsünün yanı sıra iç örtüsü ve Hücre-i Saâdet'in iç örtüsü de burada hazırlanır.\n\n"
           "Dış örtü yaklaşık 670 kilogram ipekten, 47 parçadan oluşur; her parça yaklaşık 14 metre boyundadır. Bir "
           "örtünün hazırlanması yaklaşık on ay sürer ve maliyetinin 20 milyon riyali aştığı bildirilir.",
-      en: "The King Abdulaziz Complex for the Holy Kaaba Kiswa is in the Umm al-Joud district in western Makkah, on "
+      en:
+          "The King Abdulaziz Complex for the Holy Kaaba Kiswa is in the Umm al-Joud district in western Makkah, on "
           "the old Makkah-Jeddah road. The black covering of the Kaaba (kiswah), replaced every year, is prepared "
           "here. The Two Holy Mosques Architecture Exhibition is right next to it.\n\n"
           "The complex has sections for dyeing, machine weaving, hand weaving, printing, embroidery, the belt (hizam) "
@@ -806,7 +878,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "inner covering of the Kaaba and the inner covering of the Prophet's chamber are also made here.\n\n"
           "The outer covering uses about 670 kilograms of silk and consists of 47 pieces, each about 14 metres long. "
           "Preparing one covering takes about ten months, and its cost is reported to exceed 20 million riyals.",
-      ar: "يقع مجمع الملك عبد العزيز لكسوة الكعبة المشرفة في حي أم الجود غرب مكة على طريق مكة جدة القديم، وفيه تُصنع "
+      ar:
+          "يقع مجمع الملك عبد العزيز لكسوة الكعبة المشرفة في حي أم الجود غرب مكة على طريق مكة جدة القديم، وفيه تُصنع "
           "كسوة الكعبة السوداء التي تُستبدل كل عام. ويجاوره معرض عمارة الحرمين الشريفين.\n\n"
           "ويضم المجمع أقسام الصباغة والنسيج الآلي والنسيج اليدوي والطباعة والتطريز والحزام والخياطة، إضافة إلى مختبر، "
           "ويعمل فيه أكثر من مائتي صانع مدرَّب. ويُصبغ الحرير الخام المستورد بالسواد، ويُنسج قماشًا منقوشًا على أنوال "
@@ -816,7 +889,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "إعدادها نحو عشرة أشهر، وتتجاوز تكلفتها بحسب ما يُذكر 20 مليون ريال.",
     ),
     tarihce: L10nText(
-      tr: "Kâbe'yi örtmek İslâm'dan önce de bilinen bir gelenekti. İbn Hişâm, ilk örtüyü Yemen'deki Himyerî "
+      tr:
+          "Kâbe'yi örtmek İslâm'dan önce de bilinen bir gelenekti. İbn Hişâm, ilk örtüyü Yemen'deki Himyerî "
           "hükümdarlarından Tübba' Es'ad'ın yaptırdığını nakleder. Mekke'nin fethinden sonra Hz. Peygamber Kâbe'yi "
           "Yemen kumaşıyla örttü. Hz. Ömer Mısır'da dokunan kabâtî kumaşından örtüler gönderdi. Abbâsî halifesi "
           "Mehdî'nin döneminde, üst üste biriken örtülerin ağırlığı Kâbe'ye zarar vermesin diye örtünün her yıl "
@@ -830,7 +904,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "donatılan yeni tesis Ümmü'l-Cûd'da açıldı. Mayıs 2017'de adı “Kral Abdülaziz Kâbe Örtüsü Kompleksi” olarak "
           "değiştirildi. Örtü uzun yıllar Arefe günü değiştirilirken, 2022'den beri hicrî yılbaşında, Muharrem ayının "
           "başında değiştirilmektedir.",
-      en: "Covering the Kaaba was a tradition known before Islam. Ibn Hisham reports that the first covering was "
+      en:
+          "Covering the Kaaba was a tradition known before Islam. Ibn Hisham reports that the first covering was "
           "made by Tubba' As'ad, a Himyarite king of Yemen. After the conquest of Makkah the Prophet covered the "
           "Kaaba with Yemeni cloth. Umar sent coverings of qubati cloth woven in Egypt. In the time of the Abbasid "
           "caliph al-Mahdi, the practice of replacing the covering every year was established so that the weight of "
@@ -844,7 +919,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "AH (1977) a new facility equipped with modern machinery opened in Umm al-Joud. In May 2017 it was renamed "
           "the King Abdulaziz Complex for the Holy Kaaba Kiswa. For many years the covering was replaced on the Day "
           "of Arafah; since 2022 it has been replaced at the start of the Hijri year, at the beginning of Muharram.",
-      ar: "كسوة الكعبة عادة معروفة قبل الإسلام، وينقل ابن هشام أن أول من كساها تُبّع أسعد من ملوك حمير في اليمن. وبعد فتح "
+      ar:
+          "كسوة الكعبة عادة معروفة قبل الإسلام، وينقل ابن هشام أن أول من كساها تُبّع أسعد من ملوك حمير في اليمن. وبعد فتح "
           "مكة كساها النبي ﷺ الثياب اليمانية، وأرسل عمر رضي الله عنه كسوة من القباطي المصرية. وفي عهد الخليفة العباسي "
           "المهدي استقر العمل على تغيير الكسوة كل عام حتى لا يضر ثقل الكسى المتراكمة بالكعبة.\n\n"
           "ومن العهد الأيوبي ظلت الكسوة الخارجية تُرسل من مصر قرونًا طويلة، ويصحب قافلتها المحمل. وفي العهد العثماني كانت "
@@ -898,17 +974,20 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     fazilet: L10nText(
-      tr: "Burası bir ibadet yeri değil, bir atölyedir; ziyaretine özel bir fazilet bildirilmemiştir. Kâbe'yi örtmek, "
+      tr:
+          "Burası bir ibadet yeri değil, bir atölyedir; ziyaretine özel bir fazilet bildirilmemiştir. Kâbe'yi örtmek, "
           "Allah'ın evine gösterilen saygının ve onun şiarlarını yüceltmenin bir ifadesidir.\n\n"
           "Tavafta baktığınız örtünün nasıl bir emek ve özenle hazırlandığını görmek, Beytullah'a duyulan hürmeti "
           "derinleştirir. Örtünün üzerindeki kelime-i tevhid ve ayetler, Kâbe'nin yalnız Allah'a kulluk için "
           "kurulduğunu hatırlatır.",
-      en: "This is a workshop, not a place of worship, and no special virtue is reported for visiting it. Covering "
+      en:
+          "This is a workshop, not a place of worship, and no special virtue is reported for visiting it. Covering "
           "the Kaaba is an expression of respect for the House of God and of honouring His symbols.\n\n"
           "Seeing the effort and care with which the covering you look at during tawaf is made deepens one's "
           "reverence for the House of God. The declaration of faith and the verses on the covering remind us that "
           "the Kaaba was built only for the worship of God.",
-      ar: "هذا مصنع وليس مكان عبادة، ولم يرد في زيارته فضل خاص. وكسوة الكعبة تعبير عن تعظيم بيت الله وشعائره.\n\n"
+      ar:
+          "هذا مصنع وليس مكان عبادة، ولم يرد في زيارته فضل خاص. وكسوة الكعبة تعبير عن تعظيم بيت الله وشعائره.\n\n"
           "ورؤية ما يُبذل من جهد وعناية في صنع الكسوة التي تنظر إليها في الطواف تزيد تعظيم البيت في القلب، وكلمة التوحيد "
           "والآيات المطرزة عليها تذكّر بأن الكعبة إنما بُنيت لعبادة الله وحده.",
     ),
@@ -916,7 +995,8 @@ const List<GeziYeri> kMekkeYerleriC = [
       GeziAlinti(
         arapca: "ذَٰلِكَ وَمَن يُعَظِّمْ شَعَـٰٓئِرَ ٱللَّهِ فَإِنَّهَا مِن تَقْوَى ٱلْقُلُوبِ",
         meal: L10nText(
-          tr: "Durum budur. Her kim Allah'ın dininin nişanelerine saygı gösterirse, şüphesiz bu, kalplerin "
+          tr:
+              "Durum budur. Her kim Allah'ın dininin nişanelerine saygı gösterirse, şüphesiz bu, kalplerin "
               "takvasındandır.",
           en: "That is so. And whoever honours the symbols of God, that is from the piety of hearts.",
           ar: "ذَلِكَ وَمَنْ يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِنْ تَقْوَى الْقُلُوبِ.",
@@ -926,7 +1006,8 @@ const List<GeziYeri> kMekkeYerleriC = [
       GeziAlinti(
         arapca: "جَعَلَ ٱللَّهُ ٱلْكَعْبَةَ ٱلْبَيْتَ ٱلْحَرَامَ قِيَـٰمًا لِّلنَّاسِ",
         meal: L10nText(
-          tr: "Allah; Kâbe'yi, o saygıdeğer evi insanlar için bir kıyam (dinî ve dünyevî işlerinin düzene girmesine "
+          tr:
+              "Allah; Kâbe'yi, o saygıdeğer evi insanlar için bir kıyam (dinî ve dünyevî işlerinin düzene girmesine "
               "vesile) kıldı.",
           en: "God has made the Kaaba, the Sacred House, a means of support for the people.",
           ar: "جَعَلَ اللَّهُ الْكَعْبَةَ الْبَيْتَ الْحَرَامَ قِيَامًا لِلنَّاسِ.",
@@ -946,7 +1027,8 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
       L10nText(
         tr: "Tesis Mescid-i Haram'dan yaklaşık 8 km uzaktadır; Harameyn Mimari Sergisi ile aynı gün gezilebilir.",
-        en: "The complex is about 8 km from al-Masjid al-Haram; it can be visited on the same day as the Two Holy "
+        en:
+            "The complex is about 8 km from al-Masjid al-Haram; it can be visited on the same day as the Two Holy "
             "Mosques Architecture Exhibition.",
         ar: "يبعد المجمع نحو 8 كم عن المسجد الحرام، ويمكن زيارته مع معرض عمارة الحرمين في اليوم نفسه.",
       ),
@@ -962,19 +1044,23 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     ziyaretNotu: L10nText(
-      tr: "Kompleks, Mescid-i Haram ve Mescid-i Nebevî İşleri Genel Başkanlığı'na bağlıdır. Ziyaretler önceden kayıt "
+      tr:
+          "Kompleks, Mescid-i Haram ve Mescid-i Nebevî İşleri Genel Başkanlığı'na bağlıdır. Ziyaretler önceden kayıt "
           "ve randevu ile yapılır; ziyaret günleri, saatleri ve kayıt yöntemi dönemlere göre değişir. Gitmeden önce "
           "kafile rehberinize ya da resmî kanallara danışın.",
-      en: "The complex belongs to the General Authority for the Affairs of the Grand Mosque and the Prophet's Mosque. "
+      en:
+          "The complex belongs to the General Authority for the Affairs of the Grand Mosque and the Prophet's Mosque. "
           "Visits are by prior registration and appointment; the visiting days, hours and booking method change from "
           "season to season. Check with your group guide or official channels before going.",
-      ar: "يتبع المجمع الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي، والزيارة بتسجيل وموعد مسبقين، وتختلف أيام "
+      ar:
+          "يتبع المجمع الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي، والزيارة بتسجيل وموعد مسبقين، وتختلف أيام "
           "الزيارة وأوقاتها وطريقة الحجز باختلاف المواسم. فاستشر مرشد مجموعتك أو القنوات الرسمية قبل الذهاب.",
     ),
     uygunSaat: L10nText(tr: "Hafta içi sabah", en: "Weekday mornings", ar: "صباح أيام الأسبوع"),
     ziyaretSuresi: L10nText(tr: "45-60 dakika", en: "45-60 minutes", ar: "45-60 دقيقة"),
     anlatim: L10nText(
-      tr: "Mekke'nin batısında, Ümmü'l-Cûd semtindeyiz. Bu binalarda, tavafta hayranlıkla baktığınız siyah örtü, yani "
+      tr:
+          "Mekke'nin batısında, Ümmü'l-Cûd semtindeyiz. Bu binalarda, tavafta hayranlıkla baktığınız siyah örtü, yani "
           "Kâbe'nin kisvesi hazırlanıyor.\n\n"
           "Kâbe'yi örtmek çok eski bir gelenek. İslâm'dan önce de Kâbe örtülürdü. Mekke fethedildikten sonra Peygamber "
           "Efendimiz Kâbe'yi Yemen kumaşıyla örttü. Hz. Ömer, Mısır'da dokunan beyaz kumaşlar gönderdi. Asırlar boyunca "
@@ -991,7 +1077,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Kur'an, Allah'ın nişanelerine saygı göstermenin kalplerin takvasından olduğunu bildirir. Bu atölyeden "
           "çıkarken, bir dahaki tavafınızda Kâbe'nin örtüsüne baktığınızda, onun ardındaki emeği ve saygıyı "
           "hatırlayacaksınız.",
-      en: "We are in the Umm al-Joud district in the west of Makkah. In these buildings the black covering you admire "
+      en:
+          "We are in the Umm al-Joud district in the west of Makkah. In these buildings the black covering you admire "
           "during tawaf, the kiswah of the Kaaba, is made.\n\n"
           "Covering the Kaaba is a very old tradition. The Kaaba was covered even before Islam. After the conquest of "
           "Makkah the Prophet covered it with Yemeni cloth. Umar sent white cloth woven in Egypt. For centuries the "
@@ -1009,7 +1096,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "The Qur'an tells us that honouring the symbols of God is from the piety of hearts. When you leave this "
           "workshop, the next time you look at the covering of the Kaaba during tawaf you will remember the effort "
           "and reverence behind it.",
-      ar: "نحن في حي أم الجود غرب مكة. في هذه المباني تُصنع الكسوة السوداء التي تتأملها في الطواف، كسوة الكعبة.\n\n"
+      ar:
+          "نحن في حي أم الجود غرب مكة. في هذه المباني تُصنع الكسوة السوداء التي تتأملها في الطواف، كسوة الكعبة.\n\n"
           "كسوة الكعبة عادة قديمة جدًا، فقد كانت تُكسى قبل الإسلام. وبعد فتح مكة كساها النبي ﷺ الثياب اليمانية، وأرسل عمر "
           "رضي الله عنه القباطي البيضاء المنسوجة في مصر. وظلت الكسوة قرونًا تأتي من مصر في قافلة عظيمة، وكانت في العهد "
           "العثماني كذلك صلة محبة بين إسطنبول ومكة.\n\n"
@@ -1025,11 +1113,15 @@ const List<GeziYeri> kMekkeYerleriC = [
     ),
     kaynaklar: [
       GeziKaynak("TDV İslâm Ansiklopedisi: Mekke", "https://islamansiklopedisi.org.tr/mekke"),
-      GeziKaynak("Vikipedi (ar): مجمع الملك عبد العزيز لكسوة الكعبة المشرفة",
-          "https://ar.wikipedia.org/wiki/مجمع_الملك_عبد_العزيز_لكسوة_الكعبة_المشرفة"),
+      GeziKaynak(
+        "Vikipedi (ar): مجمع الملك عبد العزيز لكسوة الكعبة المشرفة",
+        "https://ar.wikipedia.org/wiki/مجمع_الملك_عبد_العزيز_لكسوة_الكعبة_المشرفة",
+      ),
       GeziKaynak("Wikipedia: Kiswah", "https://en.wikipedia.org/wiki/Kiswah"),
-      GeziKaynak("Visit Saudi: King Abdulaziz Complex for the Holy Kaaba Kiswa",
-          "https://visitsaudi.com/en/makkah/attractions/the-kiswa-factory-of-the-holy-kaaba-in-makkah"),
+      GeziKaynak(
+        "Visit Saudi: King Abdulaziz Complex for the Holy Kaaba Kiswa",
+        "https://visitsaudi.com/en/makkah/attractions/the-kiswa-factory-of-the-holy-kaaba-in-makkah",
+      ),
       GeziKaynak("OpenStreetMap: way 444240921", "https://www.openstreetmap.org/way/444240921"),
     ],
   ),
@@ -1046,13 +1138,18 @@ const List<GeziYeri> kMekkeYerleriC = [
       en: "A twelve-century-old aqueduct built to bring water to pilgrims, running from Arafat towards Makkah",
       ar: "قناة مائية عمرها نحو اثني عشر قرنًا أُنشئت لسقيا الحجاج، تمتد من عرفات نحو مكة",
     ),
-    sehir: L10nText(tr: "Nu'mân vadisi - Arafat - Mekke", en: "Wadi Nu'man - Arafat - Makkah", ar: "وادي نعمان - عرفات - مكة"),
+    sehir: L10nText(
+      tr: "Nu'mân vadisi - Arafat - Mekke",
+      en: "Wadi Nu'man - Arafat - Makkah",
+      ar: "وادي نعمان - عرفات - مكة",
+    ),
     // OSM node 11871306992 ("عين زبيدة", historic=ruins, GNS kaynaklı):
     // Nu'mân vadisindeki kaynak bölgesi. Kalıntılar Arafat ve Müzdelife
     // boyunca da görülür.
     konum: LatLng(21.32954, 40.03301),
     genel: L10nText(
-      tr: "Ayn-ı Zübeyde, Abbâsî halifesi Hârûnürreşîd'in eşi Zübeyde bint Ca'fer'in yaptırdığı, Mekke'ye ve hac "
+      tr:
+          "Ayn-ı Zübeyde, Abbâsî halifesi Hârûnürreşîd'in eşi Zübeyde bint Ca'fer'in yaptırdığı, Mekke'ye ve hac "
           "mekânlarına su taşıyan tarihî su yoludur. Su, Tâif yolu üzerinde, Kerâ dağının eteğindeki Nu'mân vadisinden "
           "alınır; Arafat ovasından ve Müzdelife tepelerinin kenarından geçerek Mekke'ye doğru akardı. Uzunluğu "
           "kaynaklarda 30 ile 38 kilometre arasında verilir.\n\n"
@@ -1062,7 +1159,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "sur gibi yükselen kanal duvarları hâlâ görülebilir.\n\n"
           "Su yolu bugün kurudur. Vakfı Suudi Arabistan Evkaf Genel İdaresi'ne bağlıdır; Mekke ve Kutsal Mekânlar "
           "Kraliyet Komisyonu kalıntıları korumak ve tanıtmak için çalışmalar yürütmektedir.",
-      en: "Ayn Zubaydah is the historic aqueduct built by Zubaydah bint Ja'far, wife of the Abbasid caliph Harun "
+      en:
+          "Ayn Zubaydah is the historic aqueduct built by Zubaydah bint Ja'far, wife of the Abbasid caliph Harun "
           "al-Rashid, to carry water to Makkah and the pilgrimage sites. The water was taken from Wadi Nu'man at the "
           "foot of Mount Kara on the Ta'if road, and flowed through the plain of Arafat and along the hills of "
           "Muzdalifah towards Makkah. Sources give its length as between 30 and 38 kilometres.\n\n"
@@ -1072,7 +1170,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "and channel walls rising like a fortress near Muzdalifah, can still be seen.\n\n"
           "The aqueduct is dry today. Its endowment is administered by the General Authority for Awqaf, and the "
           "Royal Commission for Makkah City and Holy Sites is working to preserve and present its remains.",
-      ar: "عين زبيدة قناة مائية تاريخية أنشأتها زبيدة بنت جعفر زوج الخليفة العباسي هارون الرشيد لسقيا مكة والمشاعر. وكان "
+      ar:
+          "عين زبيدة قناة مائية تاريخية أنشأتها زبيدة بنت جعفر زوج الخليفة العباسي هارون الرشيد لسقيا مكة والمشاعر. وكان "
           "ماؤها يؤخذ من وادي نعمان عند سفح جبل كرا على طريق الطائف، فيجري عبر سهل عرفات ومحاذيًا لجبال مزدلفة نحو مكة. "
           "وتذكر المصادر أن طولها بين 30 و38 كيلومترًا.\n\n"
           "والقناة مبنية بالحجر والنورة، تجري تحت الأرض في مواضع وفوقها في مواضع، وتُركت فيها فتحات (خرزات) كل نحو 50 "
@@ -1082,7 +1181,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "المقدسة على صون آثارها والتعريف بها.",
     ),
     tarihce: L10nText(
-      tr: "Zübeyde bint Ca'fer, 145 (762) yılında doğdu; Hârûnürreşîd'in eşi ve halife Emîn'in annesidir. Hac "
+      tr:
+          "Zübeyde bint Ca'fer, 145 (762) yılında doğdu; Hârûnürreşîd'in eşi ve halife Emîn'in annesidir. Hac "
           "yolculuklarında Mekke halkının ve hacıların su sıkıntısını gördüğü, bunun üzerine bir su yolu yaptırmaya "
           "karar verdiği nakledilir. Yapım tarihi için kaynaklar farklı yıllar verir; genellikle IX. yüzyılın başları "
           "gösterilir. Rivayete göre Zübeyde, mühendislere maliyeti ne olursa olsun işi tamamlamalarını söylemiş, "
@@ -1097,7 +1197,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "Zübeyde İdaresi” kuruldu. XX. yüzyılın ortalarından sonra yeraltı suyu azalıp modern şebekeler kurulunca su "
           "yolu kullanımdan çıktı. 2024'te Mekke ve Kutsal Mekânlar Kraliyet Komisyonu, Hâsıretü Ayn-ı Zübeyde adlı "
           "bir kültür ve gezi alanını sezonluk olarak ziyarete açtı.",
-      en: "Zubaydah bint Ja'far was born in 145 AH (762); she was the wife of Harun al-Rashid and the mother of the "
+      en:
+          "Zubaydah bint Ja'far was born in 145 AH (762); she was the wife of Harun al-Rashid and the mother of the "
           "caliph al-Amin. It is reported that on her pilgrimages she saw the water shortage suffered by the people "
           "of Makkah and the pilgrims and decided to build an aqueduct. The sources give different years for its "
           "construction, generally the early 9th century. According to the reports, Zubaydah told the engineers to "
@@ -1113,7 +1214,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "mid-20th century, as groundwater declined and modern networks were built, the aqueduct fell out of use. In "
           "2024 the Royal Commission for Makkah City and Holy Sites opened a seasonal cultural and walking area "
           "called Khasirat Ayn Zubaydah.",
-      ar: "وُلدت زبيدة بنت جعفر سنة 145هـ (762م)، وهي زوج هارون الرشيد وأم الخليفة الأمين. ويُذكر أنها رأت في حجها ما يلقاه "
+      ar:
+          "وُلدت زبيدة بنت جعفر سنة 145هـ (762م)، وهي زوج هارون الرشيد وأم الخليفة الأمين. ويُذكر أنها رأت في حجها ما يلقاه "
           "أهل مكة والحجاج من شح الماء فعزمت على إنشاء قناة. وتختلف المصادر في سنة إنشائها، وأكثرها على أوائل القرن الثالث "
           "الهجري (التاسع الميلادي). ويُروى أنها قالت للمهندسين: أتمّوا العمل مهما كلّف، وأن النفقة بلغت مليونًا وسبعمائة ألف "
           "مثقال من الذهب.\n\n"
@@ -1161,19 +1263,22 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     fazilet: L10nText(
-      tr: "Bu su yolu için özel bir ibadet ya da fazilet bildirilmemiştir. Önemi, hacılara su ulaştırmak için yapılmış "
+      tr:
+          "Bu su yolu için özel bir ibadet ya da fazilet bildirilmemiştir. Önemi, hacılara su ulaştırmak için yapılmış "
           "büyük bir hayır eseri, bir sadaka-i câriye olmasından gelir.\n\n"
           "Peygamberimiz, insan öldüğünde amelinin kesildiğini, ancak sadaka-i câriye, faydalanılan ilim ve kendisine "
           "dua eden hayırlı evlat hariç olduğunu bildirmiştir. Asırlarca milyonlarca hacının susuzluğunu gideren bu "
           "eser, bu hadisin canlı bir örneğidir. Burada Zübeyde Hanım'ı ve eserin yaşaması için emek verenleri hayırla "
           "anmak güzel olur.",
-      en: "No special worship or virtue is reported for this aqueduct. Its importance comes from being a great "
+      en:
+          "No special worship or virtue is reported for this aqueduct. Its importance comes from being a great "
           "charitable work built to bring water to pilgrims, a form of ongoing charity (sadaqah jariyah).\n\n"
           "The Prophet taught that when a person dies their deeds come to an end, except for ongoing charity, "
           "beneficial knowledge and a righteous child who prays for them. This work, which quenched the thirst of "
           "millions of pilgrims over the centuries, is a living example of that hadith. It is fitting here to "
           "remember Zubaydah and all who laboured to keep it alive with good words and prayers.",
-      ar: "لم يرد في هذه القناة عبادة مخصوصة ولا فضل خاص، وإنما مكانتها أنها عمل خيري عظيم أُنشئ لسقيا الحجاج، وصدقة "
+      ar:
+          "لم يرد في هذه القناة عبادة مخصوصة ولا فضل خاص، وإنما مكانتها أنها عمل خيري عظيم أُنشئ لسقيا الحجاج، وصدقة "
           "جارية.\n\n"
           "وقد أخبر النبي ﷺ أن الإنسان إذا مات انقطع عنه عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو "
           "له. وهذا الأثر الذي روى عطش ملايين الحجاج قرونًا مثال حيّ لهذا الحديث، فيحسن هنا ذكر زبيدة وكل من عمل على بقائه "
@@ -1181,14 +1286,18 @@ const List<GeziYeri> kMekkeYerleriC = [
     ),
     alintilar: [
       GeziAlinti(
-        arapca: "إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ "
+        arapca:
+            "إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ "
             "بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
         meal: L10nText(
-          tr: "İnsan ölünce ameli kesilir; ancak üç şey müstesnadır: sadaka-i câriye, faydalanılan ilim ve kendisine "
+          tr:
+              "İnsan ölünce ameli kesilir; ancak üç şey müstesnadır: sadaka-i câriye, faydalanılan ilim ve kendisine "
               "dua eden hayırlı evlat.",
-          en: "When a person dies, their deeds come to an end except for three: ongoing charity, knowledge from which "
+          en:
+              "When a person dies, their deeds come to an end except for three: ongoing charity, knowledge from which "
               "benefit is derived, and a righteous child who prays for them.",
-          ar: "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ "
+          ar:
+              "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ "
               "بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ.",
         ),
         kaynak: L10nText(tr: "Müslim, Vasiyyet, 14", en: "Muslim, al-Wasiyyah, 14", ar: "مسلم، الوصية، 14"),
@@ -1225,16 +1334,23 @@ const List<GeziYeri> kMekkeYerleriC = [
       ),
     ],
     ziyaretNotu: L10nText(
-      tr: "Su yolunun kalıntıları açık arazidedir ve büyük bölümü koruma altındadır. Hâsıretü Ayn-ı Zübeyde alanı "
+      tr:
+          "Su yolunun kalıntıları açık arazidedir ve büyük bölümü koruma altındadır. Hâsıretü Ayn-ı Zübeyde alanı "
           "sezonluk olarak açılır; açık olup olmadığını ve ziyaret koşullarını gitmeden önce resmî kanallardan "
           "öğrenin. Hac döneminde Meşâir bölgesine giriş kısıtlanır.",
-      en: "The remains of the aqueduct lie in open country, and most are protected. The Khasirat Ayn Zubaydah area "
+      en:
+          "The remains of the aqueduct lie in open country, and most are protected. The Khasirat Ayn Zubaydah area "
           "opens seasonally; check through official channels whether it is open and what the visiting conditions are "
           "before you go. Access to the area of the holy sites is restricted during the Hajj season.",
-      ar: "تقع آثار القناة في أرض مكشوفة وأكثرها محمي. وتُفتح منطقة خاصرة عين زبيدة موسميًا، فتحقق من القنوات الرسمية قبل "
+      ar:
+          "تقع آثار القناة في أرض مكشوفة وأكثرها محمي. وتُفتح منطقة خاصرة عين زبيدة موسميًا، فتحقق من القنوات الرسمية قبل "
           "الذهاب من فتحها وشروط زيارتها. ويُقيَّد الدخول إلى المشاعر في موسم الحج.",
     ),
-    uygunSaat: L10nText(tr: "Sabah erken ya da ikindiden sonra", en: "Early morning or late afternoon", ar: "في الصباح الباكر أو بعد العصر"),
+    uygunSaat: L10nText(
+      tr: "Sabah erken ya da ikindiden sonra",
+      en: "Early morning or late afternoon",
+      ar: "في الصباح الباكر أو بعد العصر",
+    ),
     ziyaretSuresi: L10nText(tr: "20-40 dakika", en: "20-40 minutes", ar: "20-40 دقيقة"),
     uzaklik: L10nText(
       tr: "Kaynak bölgesi Mescid-i Haram'a ~24 km; Arafat'taki kalıntılar ~20 km",
@@ -1242,7 +1358,8 @@ const List<GeziYeri> kMekkeYerleriC = [
       ar: "منطقة المنبع على نحو 24 كم من المسجد الحرام، والآثار في عرفات على نحو 20 كم",
     ),
     anlatim: L10nText(
-      tr: "Arafat'a giden yolda, bazen yerin altına dalan, bazen de sur gibi yükselen taş duvarlar görürsünüz. Bunlar, "
+      tr:
+          "Arafat'a giden yolda, bazen yerin altına dalan, bazen de sur gibi yükselen taş duvarlar görürsünüz. Bunlar, "
           "bin iki yüz yıldan uzun bir zaman önce hacılara su taşımak için yapılmış bir su yolunun kalıntıları. Adı Ayn-ı "
           "Zübeyde.\n\n"
           "Mekke, suyu az, kurak bir vadidir. Asırlar boyunca hacılar burada susuzlukla imtihan oldular. Abbâsî halifesi "
@@ -1260,7 +1377,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "bildirmiştir. Bu taş duvarlara baktığınızda, bir kadının hayır niyetinin asırlar boyunca milyonlarca insanın "
           "susuzluğunu nasıl giderdiğini düşünün. Zübeyde Hanım'ı ve bu eserin yaşaması için emek veren herkesi dua ile "
           "anın.",
-      en: "On the road to Arafat you will see stone walls that sometimes dip underground and sometimes rise like a "
+      en:
+          "On the road to Arafat you will see stone walls that sometimes dip underground and sometimes rise like a "
           "fortress. These are the remains of an aqueduct built more than twelve hundred years ago to carry water to "
           "pilgrims. Its name is Ayn Zubaydah.\n\n"
           "Makkah is a dry valley with little water. For centuries pilgrims here were tested by thirst. When "
@@ -1280,7 +1398,8 @@ const List<GeziYeri> kMekkeYerleriC = [
           "continues. As you look at these stone walls, think how one woman's charitable intention quenched the "
           "thirst of millions of people over the centuries. Remember Zubaydah and everyone who laboured to keep this "
           "work alive in your prayers.",
-      ar: "على الطريق إلى عرفات ترى جدرانًا حجرية تغوص تحت الأرض حينًا وترتفع كالأسوار حينًا آخر. هذه بقايا قناة بُنيت قبل "
+      ar:
+          "على الطريق إلى عرفات ترى جدرانًا حجرية تغوص تحت الأرض حينًا وترتفع كالأسوار حينًا آخر. هذه بقايا قناة بُنيت قبل "
           "أكثر من ألف ومائتي عام لسقيا الحجاج، واسمها عين زبيدة.\n\n"
           "مكة وادٍ جاف قليل الماء، وقد ابتُلي الحجاج فيها بالعطش قرونًا. فلما حجت زبيدة زوج الخليفة العباسي هارون الرشيد "
           "رأت هذه المشقة، فعزمت أن يُجلب الماء إلى مكة والمشاعر. ويُروى أنها قالت للمهندسين: أتمّوا العمل ولو كلّفت كل "
@@ -1295,12 +1414,19 @@ const List<GeziYeri> kMekkeYerleriC = [
           "فتأمل كيف روت نية امرأة صالحة عطش ملايين الناس قرونًا، واذكر زبيدة وكل من عمل على بقاء هذا الأثر بالدعاء.",
     ),
     kaynaklar: [
-      GeziKaynak("TDV İslâm Ansiklopedisi: Zübeyde bint Ca'fer", "https://islamansiklopedisi.org.tr/zubeyde-bint-cafer"),
-      GeziKaynak("Arab News: Ayn Zubaydah flows down memory lane",
-          "https://www.arabnews.com/saudi-arabia/ayn-zubaydah-flows-down-memory-lane"),
+      GeziKaynak(
+        "TDV İslâm Ansiklopedisi: Zübeyde bint Ca'fer",
+        "https://islamansiklopedisi.org.tr/zubeyde-bint-cafer",
+      ),
+      GeziKaynak(
+        "Arab News: Ayn Zubaydah flows down memory lane",
+        "https://www.arabnews.com/saudi-arabia/ayn-zubaydah-flows-down-memory-lane",
+      ),
       GeziKaynak("Arab News (2024): Khasirat Ayn Zubaida experience", "https://arabnews.com/node/2437751/saudi-arabia"),
-      GeziKaynak("Saudipedia: Where is Ain Zubaida located?",
-          "https://saudipedia.com/en/article/2465/history/landmarks-and-monuments/where-is-ain-zubaida-located"),
+      GeziKaynak(
+        "Saudipedia: Where is Ain Zubaida located?",
+        "https://saudipedia.com/en/article/2465/history/landmarks-and-monuments/where-is-ain-zubaida-located",
+      ),
       GeziKaynak("OpenStreetMap: node 11871306992", "https://www.openstreetmap.org/node/11871306992"),
     ],
   ),

@@ -118,10 +118,13 @@ class Coupon {
 
   static double _d(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 
-  factory Coupon.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory Coupon.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      Coupon.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory Coupon.fromMap(String docId, Map<String, dynamic> d) {
     return Coupon(
-      code: doc.id,
+      code: docId,
       title: toStr(d['title']),
       description: toStr(d['description']),
       type: toStr(d['type'], typePercent),
@@ -196,11 +199,14 @@ class CouponRedemption {
 
   static String docId(String code, String guestUid) => '${code}_$guestUid';
 
-  factory CouponRedemption.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory CouponRedemption.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      CouponRedemption.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory CouponRedemption.fromMap(String docKey, Map<String, dynamic> d) {
     final v = d['discount'];
     return CouponRedemption(
-      id: doc.id,
+      id: docKey,
       couponId: toStr(d['coupon_id']),
       guestUid: toStr(d['guest_uid']),
       shopId: toStr(d['shop_id']),

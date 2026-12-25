@@ -1,13 +1,20 @@
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/backend/backend_config.dart';
+
 /// RTDB `guide_assignments/{rehberUid}/{hacıUid} = true` aynası (tool/REHBER_SEMA.md).
 ///
 /// RTDB kuralları Firestore'u okuyamaz; rehberin `locations/{agencyId}/{hacıUid}` okuma yetkisi
 /// buradan doğar. Acente tarafı (acente_admin / genel admin) hem kişi bazlı (`rehber_uid`) hem
 /// sefer bazlı (`trip_managers`) atanan hacıların hepsi için yazar.
+///
+/// API modunda (`users` özelliği API'de) ayna sunucuda tutulur: `users.rehber_uid` değişikliği ve
+/// `guide_assignments` aynı SQL işleminde yazılır (API_SOZLESME §7.1); buradaki çağrılar işlem yapmaz.
 class GuideAssignmentService {
   GuideAssignmentService._();
+
+  static bool get _serverSide => BackendConfig.usesApi(BackendFeature.users);
 
   static DatabaseReference get _root => FirebaseDatabase.instance.ref();
 
@@ -16,6 +23,7 @@ class GuideAssignmentService {
   /// [before] ve [after]: hacı uid → o hacıyı gören rehber uid'leri. Farkı tek çok yollu
   /// güncellemeyle yazar (eklenen → true, çıkan → null). RTDB erişilemezse işlemi bozmaz.
   static Future<void> applyDiff(Map<String, Set<String>> before, Map<String, Set<String>> after) async {
+    if (_serverSide) return;
     final updates = <String, Object?>{};
     for (final guest in {...before.keys, ...after.keys}) {
       final b = before[guest] ?? const <String>{};
@@ -37,6 +45,7 @@ class GuideAssignmentService {
 
   /// Rehber silindi ya da rolü değişti: tüm atamalarını kaldırır.
   static Future<void> removeGuide(String rehberUid) async {
+    if (_serverSide) return;
     try {
       await _root.child('guide_assignments/$rehberUid').remove();
     } catch (e) {

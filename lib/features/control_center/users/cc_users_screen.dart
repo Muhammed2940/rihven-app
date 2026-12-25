@@ -13,6 +13,7 @@ import '../../auth/models/user_model.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
 import '../audit/audit_labels.dart';
 import '../packages/cc_packages_screen.dart';
+import '../packages/grant_package_dialog.dart';
 import '../packages/package_service.dart';
 import '../shared/cc_widgets.dart';
 
@@ -256,6 +257,17 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
                 if ((u.email ?? '').isNotEmpty) _info(Icons.alternate_email_rounded, t.ccPkgEmail, u.email!),
                 _PackageInfo(uid: u.id, info: _info),
                 if (me.isSuperAdmin) ...[
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: CcColors.gold),
+                    onPressed: () async {
+                      Navigator.pop(ctx);
+                      final ok = await showGrantPackageDialog(context, actor: me, uid: u.id, name: u.userName);
+                      if (ok && mounted) _refresh();
+                    },
+                    icon: const Icon(Icons.card_giftcard_rounded),
+                    label: Text(t.ccPkgGrant),
+                  ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
                     onPressed: () {

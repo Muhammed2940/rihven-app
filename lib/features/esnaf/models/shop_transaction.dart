@@ -73,10 +73,13 @@ class ShopTransaction {
 
   static double _d(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 
-  factory ShopTransaction.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory ShopTransaction.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      ShopTransaction.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory ShopTransaction.fromMap(String docId, Map<String, dynamic> d) {
     return ShopTransaction(
-      id: doc.id,
+      id: docId,
       shopId: toStr(d['shop_id']),
       shopName: toStr(d['shop_name']),
       shopAgencyId: toStr(d['shop_agency_id']),

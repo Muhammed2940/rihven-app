@@ -7,7 +7,6 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../common/services/location_firebase_service.dart';
 import '../../../common/widgets/osm_map.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -18,6 +17,9 @@ import '../../admin/models/agency_model.dart';
 import '../../admin/models/trip_model.dart';
 import '../../admin/screens/single_user_map_view.dart';
 import '../../auth/models/user_model.dart';
+import '../../admin/data/agency_repository.dart';
+import '../../admin/data/trip_repository.dart';
+import '../../auth/data/user_repository.dart';
 
 /// Rehberle (sefer yöneticisiyle) iletişim: aktif sefer, rehber bilgisi,
 /// arama / WhatsApp ve rehberin son konumu (Realtime DB `locations/{agencyId}/{uid}`).
@@ -29,8 +31,6 @@ class RehberIletisimPage extends StatefulWidget {
 }
 
 class _RehberIletisimPageState extends State<RehberIletisimPage> {
-  final FirestoreService _firestore = FirestoreService.instance;
-
   bool _loading = true;
   TripModel? _activeTrip;
   UserModel? _manager;
@@ -60,7 +60,7 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
       if (_activeTrip != null) await _loadTripManager(_activeTrip!.id, agencyId);
       if (_manager == null && agencyId != null) {
         try {
-          _agency = await _firestore.getAgencyById(agencyId);
+          _agency = await AgencyRepository.instance.getAgencyById(agencyId);
         } catch (e) {
           debugPrint('Acente bilgisi alınırken hata: $e');
         }
@@ -79,8 +79,8 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
     var medine = app.medineTrip;
     final user = app.currentUser;
     try {
-      if (mekke == null && user?.mekkeSeferiId != null) mekke = await _firestore.getTripById(user!.mekkeSeferiId!);
-      if (medine == null && user?.medineSeferiId != null) medine = await _firestore.getTripById(user!.medineSeferiId!);
+      if (mekke == null && user?.mekkeSeferiId != null) mekke = await TripRepository.instance.getTripById(user!.mekkeSeferiId!);
+      if (medine == null && user?.medineSeferiId != null) medine = await TripRepository.instance.getTripById(user!.medineSeferiId!);
     } catch (e) {
       debugPrint('Sefer bilgisi alınırken hata: $e');
     }
@@ -104,9 +104,9 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
 
   Future<void> _loadTripManager(String tripId, String? agencyId) async {
     try {
-      final ids = await _firestore.getTripManagerIds(tripId, agencyId: agencyId);
+      final ids = await TripRepository.instance.getTripManagerIds(tripId, agencyId: agencyId);
       for (final id in ids) {
-        final u = await _firestore.getUserByToken(id);
+        final u = await UserRepository.instance.getUserById(id);
         if (u != null) {
           _manager = u;
           return;
@@ -219,7 +219,10 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(trip.name, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold)),
+                Text(
+                  trip.name,
+                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 2),
                 Text(detay, style: const TextStyle(color: Colors.white70)),
               ],
@@ -287,7 +290,10 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Icon(icon, color: color),
               ),
               const SizedBox(width: 10),
@@ -310,8 +316,8 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
   Widget _buildMapSection() {
     final hasLocation = _lat != null && _lng != null;
     final point = hasLocation ? LatLng(_lat!, _lng!) : null;
-    final stale = _locationUpdatedAt != null &&
-        DateTime.now().difference(_locationUpdatedAt!) > const Duration(minutes: 15);
+    final stale =
+        _locationUpdatedAt != null && DateTime.now().difference(_locationUpdatedAt!) > const Duration(minutes: 15);
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -326,8 +332,10 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
             child: Row(
               children: [
-                Icon(hasLocation ? Icons.location_on_rounded : Icons.location_searching_rounded,
-                    color: hasLocation ? AppColors.error : AppColors.textMuted),
+                Icon(
+                  hasLocation ? Icons.location_on_rounded : Icons.location_searching_rounded,
+                  color: hasLocation ? AppColors.error : AppColors.textMuted,
+                ),
                 const SizedBox(width: 6),
                 Expanded(child: Text(context.l10n.homeGuideLocation, style: AppTextStyles.cardTitle)),
                 Text(hasLocation ? _formatLastUpdated() : '', style: AppTextStyles.muted.copyWith(fontSize: 12)),
@@ -355,15 +363,19 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
                         children: [
                           OsmMap.tileLayer(),
                           OsmMap.accuracyLayer([(point: point, accuracy: _accuracy ?? 0, stale: stale)]),
-                          MarkerLayer(markers: [
-                            OsmMap.personMarker(
-                              point: point,
-                              name: _manager?.userName.trim().isNotEmpty == true ? _manager!.userName.trim() : context.l10n.homeGuide,
-                              stale: stale,
-                              highlighted: true,
-                              accuracy: _accuracy ?? 0,
-                            ),
-                          ]),
+                          MarkerLayer(
+                            markers: [
+                              OsmMap.personMarker(
+                                point: point,
+                                name: _manager?.userName.trim().isNotEmpty == true
+                                    ? _manager!.userName.trim()
+                                    : context.l10n.homeGuide,
+                                stale: stale,
+                                highlighted: true,
+                                accuracy: _accuracy ?? 0,
+                              ),
+                            ],
+                          ),
                           OsmMap.attribution(),
                         ],
                       ),
@@ -380,8 +392,10 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
                     const Icon(Icons.open_in_full_rounded, size: 18, color: AppColors.primary),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(context.l10n.homeOpenBigMap,
-                          style: AppTextStyles.body.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                      child: Text(
+                        context.l10n.homeOpenBigMap,
+                        style: AppTextStyles.body.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ],
                 ),
@@ -490,5 +504,4 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
     if (digits.length == 10) digits = '90$digits';
     return _launch(Uri.parse('https://wa.me/$digits'), context.l10n.homeWhatsAppOpenFailed);
   }
-
 }

@@ -72,18 +72,22 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Kıble yönünü, ezan vakitlerini, yakındaki yerleri göstermek ve rehberinizin grubu bulabilmesi için konumunuz kullanılır.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Uygulama kapalıyken de rehberinizin ve izin verdiğiniz ailenizin sizi kalabalıkta bulabilmesi için konumunuz paylaşılır. İstediğiniz an kapatabilirsiniz.</string>
+	<string>Uygulama kapalıyken de rehberinizin, izin verdiğiniz ailenizin ve eklediğiniz arkadaşlarınızın sizi kalabalıkta bulabilmesi için konumunuz paylaşılır. İstediğiniz an kapatabilirsiniz.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Tavaf ve sa'y sırasında attığınız adımları saymak için hareket verisi kullanılır.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>İnternet olmadığında rehberin telefonundaki telsiz yayınına Wi-Fi üzerinden bağlanmak için yerel ağ kullanılır.</string>
+	<string>İnternet olmadığında rehberin telsiz yayınına bağlanmak ve aynı Wi-Fi ağındaki arkadaşlarınızla konum paylaşmak için yerel ağ kullanılır.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>İnternet yokken yakındaki arkadaşlarınızla şifreli konum paylaşmak için Bluetooth kullanılır.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Telsiz sesini Bluetooth kulaklıktan dinleyebilmeniz için Bluetooth kullanılır.</string>
+	<string>İnternet yokken yakındaki arkadaşlarınızla şifreli konum paylaşmak ve telsiz sesini Bluetooth kulaklıktan dinleyebilmeniz için Bluetooth kullanılır.</string>
 
 	<!-- Arka plan: telsiz/Kur'an sesi, konum paylaşımı, bildirimler. -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
 		<string>location</string>
 		<string>remote-notification</string>
 	</array>

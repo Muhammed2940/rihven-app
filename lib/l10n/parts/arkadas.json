@@ -1,0 +1,983 @@
+{
+ "arkadasTitle": {
+  "tr": "Arkadaş Takibi",
+  "en": "Friend Tracking",
+  "ar": "تتبع الأصدقاء"
+ },
+ "arkadasQuickSub": {
+  "tr": "İnternetsiz de: arkadaşlarınızla birbirinizi bulun",
+  "en": "Find each other, even without internet",
+  "ar": "اعثروا على بعضكم حتى بدون إنترنت"
+ },
+ "arkadasIntro": {
+  "tr": "Rehberden ve kafileden bağımsız olarak eklediğiniz kişilerle konumunuzu karşılıklı paylaşırsınız. İnternet varsa sunucu üzerinden, yoksa Bluetooth ve aynı Wi-Fi ağı üzerinden çalışır. Konumlar şifreli gider.",
+  "en": "Share your location with people you add, independently of your guide or group. Works over the internet, or via Bluetooth and the same Wi-Fi network when offline. Locations are encrypted.",
+  "ar": "شارك موقعك مع من تضيفهم بشكل مستقل عن المرشد والمجموعة. يعمل عبر الإنترنت، أو عبر البلوتوث وشبكة Wi-Fi نفسها دون إنترنت. المواقع مشفرة."
+ },
+ "arkadasAddFriend": {
+  "tr": "Arkadaş ekle",
+  "en": "Add friend",
+  "ar": "إضافة صديق"
+ },
+ "arkadasSettings": {
+  "tr": "Ayarlar",
+  "en": "Settings",
+  "ar": "الإعدادات"
+ },
+ "arkadasTabList": {
+  "tr": "Liste",
+  "en": "List",
+  "ar": "القائمة"
+ },
+ "arkadasTabMap": {
+  "tr": "Harita",
+  "en": "Map",
+  "ar": "الخريطة"
+ },
+ "arkadasError": {
+  "tr": "İşlem tamamlanamadı. Tekrar deneyin.",
+  "en": "The action could not be completed. Please try again.",
+  "ar": "تعذر إتمام العملية. حاول مرة أخرى."
+ },
+ "arkadasLocationDenied": {
+  "tr": "Konum izni verilmedi, paylaşım açılamadı.",
+  "en": "Location permission was not granted; sharing could not be turned on.",
+  "ar": "لم يتم منح إذن الموقع، تعذر تفعيل المشاركة."
+ },
+ "arkadasNotifTitle": {
+  "tr": "Arkadaş Takibi açık",
+  "en": "Friend Tracking is on",
+  "ar": "تتبع الأصدقاء مفعل"
+ },
+ "arkadasNotifText": {
+  "tr": "Konumunuz arkadaşlarınızla paylaşılıyor",
+  "en": "Your location is being shared with your friends",
+  "ar": "يتم مشاركة موقعك مع أصدقائك"
+ },
+ "arkadasShareOn": {
+  "tr": "Konumum paylaşılıyor",
+  "en": "Sharing my location",
+  "ar": "يتم مشاركة موقعي"
+ },
+ "arkadasShareOnSub": {
+  "tr": "Sürekli paylaşım. Arkadaşlarınız sizi görür.",
+  "en": "Continuous sharing. Your friends can see you.",
+  "ar": "مشاركة مستمرة. يراك أصدقاؤك."
+ },
+ "arkadasShareUntil": {
+  "tr": "Geçici paylaşım: {time} saatine kadar",
+  "en": "Temporary sharing until {time}",
+  "ar": "مشاركة مؤقتة حتى {time}",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasSharePaused": {
+  "tr": "Paylaşım duraklatıldı",
+  "en": "Sharing paused",
+  "ar": "المشاركة متوقفة مؤقتًا"
+ },
+ "arkadasSharePausedSub": {
+  "tr": "Konumunuz gönderilmiyor. Arkadaşlarınızın konumunu görmeye devam edersiniz.",
+  "en": "Your location is not sent. You still see your friends.",
+  "ar": "لا يتم إرسال موقعك. ستستمر في رؤية أصدقائك."
+ },
+ "arkadasShareOff": {
+  "tr": "Paylaşım kapalı",
+  "en": "Sharing off",
+  "ar": "المشاركة متوقفة"
+ },
+ "arkadasShareOffSub": {
+  "tr": "Ne gönderilir ne alınır. Açtığınızda internet yoksa da Bluetooth ile çalışır.",
+  "en": "Nothing is sent or received. When on, it also works via Bluetooth without internet.",
+  "ar": "لا يتم إرسال أو استقبال شيء. عند التفعيل يعمل أيضًا عبر البلوتوث دون إنترنت."
+ },
+ "arkadasShareStart": {
+  "tr": "Paylaşımı aç",
+  "en": "Start sharing",
+  "ar": "بدء المشاركة"
+ },
+ "arkadasSharePause": {
+  "tr": "Duraklat",
+  "en": "Pause",
+  "ar": "إيقاف مؤقت"
+ },
+ "arkadasShareStop": {
+  "tr": "Kapat",
+  "en": "Turn off",
+  "ar": "إيقاف"
+ },
+ "arkadasDurationTitle": {
+  "tr": "Ne kadar süre paylaşılsın?",
+  "en": "How long to share?",
+  "ar": "ما مدة المشاركة؟"
+ },
+ "arkadasDurationAlways": {
+  "tr": "Sürekli (ben kapatana kadar)",
+  "en": "Until I turn it off",
+  "ar": "حتى أوقفها"
+ },
+ "arkadasDurationHours": {
+  "tr": "{hours} saat",
+  "en": "{hours} h",
+  "ar": "{hours} ساعة",
+  "placeholders": {
+   "hours": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasDurationEndOfDay": {
+  "tr": "Gün sonuna kadar",
+  "en": "Until end of day",
+  "ar": "حتى نهاية اليوم"
+ },
+ "arkadasTempEnded": {
+  "tr": "Geçici konum paylaşımınız sona erdi ve duraklatıldı.",
+  "en": "Your temporary location sharing ended and was paused.",
+  "ar": "انتهت مشاركة الموقع المؤقتة وتم إيقافها."
+ },
+ "arkadasLinkInternet": {
+  "tr": "İnternet bağlı: canlı takip",
+  "en": "Online: live tracking",
+  "ar": "متصل: تتبع مباشر"
+ },
+ "arkadasLinkOffline": {
+  "tr": "İnternet yok: Bluetooth ve yerel ağ ile çalışıyor",
+  "en": "No internet: working via Bluetooth and local network",
+  "ar": "لا إنترنت: يعمل عبر البلوتوث والشبكة المحلية"
+ },
+ "arkadasLinkNone": {
+  "tr": "Bağlantı yok: son bilinen konumlar gösteriliyor",
+  "en": "No connection: showing last known locations",
+  "ar": "لا اتصال: يتم عرض آخر المواقع المعروفة"
+ },
+ "arkadasLinkStopped": {
+  "tr": "Takip kapalı",
+  "en": "Tracking is off",
+  "ar": "التتبع متوقف"
+ },
+ "arkadasChipOnline": {
+  "tr": "Sunucu: bağlı",
+  "en": "Server: connected",
+  "ar": "الخادم: متصل"
+ },
+ "arkadasChipOffline": {
+  "tr": "Sunucu: bağlantı yok",
+  "en": "Server: offline",
+  "ar": "الخادم: غير متصل"
+ },
+ "arkadasChipNoAccount": {
+  "tr": "Hesap yok: yalnız çevrimdışı",
+  "en": "No account: offline only",
+  "ar": "لا حساب: دون اتصال فقط"
+ },
+ "arkadasPeers": {
+  "tr": "Bluetooth: {count} yakın telefon",
+  "en": "Bluetooth: {count} nearby",
+  "ar": "بلوتوث: {count} قريب",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasLanPeers": {
+  "tr": "Yerel ağ: {count} telefon",
+  "en": "Local network: {count}",
+  "ar": "الشبكة المحلية: {count}",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasLanOff": {
+  "tr": "Yerel ağ: kapalı",
+  "en": "Local network: off",
+  "ar": "الشبكة المحلية: متوقفة"
+ },
+ "arkadasBleOff": {
+  "tr": "Bluetooth kapalı",
+  "en": "Bluetooth off",
+  "ar": "البلوتوث متوقف"
+ },
+ "arkadasBleNoPermission": {
+  "tr": "Bluetooth izni yok",
+  "en": "No Bluetooth permission",
+  "ar": "لا إذن بلوتوث"
+ },
+ "arkadasBleUnsupported": {
+  "tr": "Bluetooth desteklenmiyor",
+  "en": "Bluetooth unsupported",
+  "ar": "البلوتوث غير مدعوم"
+ },
+ "arkadasBleOffNote": {
+  "tr": "İnternetsiz takip için Bluetooth'u açın.",
+  "en": "Turn on Bluetooth for offline tracking.",
+  "ar": "شغّل البلوتوث للتتبع دون إنترنت."
+ },
+ "arkadasBleNoPermissionNote": {
+  "tr": "Yakındaki cihazlar (Bluetooth) izni verilmedi. Ayarlardan izin verirseniz internetsiz takip çalışır.",
+  "en": "Nearby devices (Bluetooth) permission was denied. Allow it in Settings for offline tracking.",
+  "ar": "تم رفض إذن الأجهزة القريبة (بلوتوث). اسمح به من الإعدادات للتتبع دون إنترنت."
+ },
+ "arkadasBleLimitedNote": {
+  "tr": "Bu telefon Bluetooth yayını yapamıyor: başkalarını bulur, ama başkaları onu ancak kendileri bağlanınca görür.",
+  "en": "This phone cannot advertise over Bluetooth: it finds others, but others see it only when they connect.",
+  "ar": "هذا الهاتف لا يستطيع البث عبر البلوتوث: يجد الآخرين، لكن الآخرين يرونه فقط عند الاتصال."
+ },
+ "arkadasBleUnsupportedNote": {
+  "tr": "Bu cihazda Bluetooth LE yok. İnternet ve yerel ağ kullanılır.",
+  "en": "This device has no Bluetooth LE. Internet and local network are used.",
+  "ar": "لا يوجد بلوتوث منخفض الطاقة في هذا الجهاز. يُستخدم الإنترنت والشبكة المحلية."
+ },
+ "arkadasIosNote": {
+  "tr": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.",
+  "en": "On iPhone keep the app open for best results. In the background, Android phones may not see the iPhone over Bluetooth; internet and local network keep working.",
+  "ar": "على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى هواتف أندرويد جهاز iPhone عبر البلوتوث؛ يستمر الإنترنت والشبكة المحلية."
+ },
+ "arkadasRequestsTitle": {
+  "tr": "Arkadaşlık istekleri",
+  "en": "Friend requests",
+  "ar": "طلبات الصداقة"
+ },
+ "arkadasReqTitle": {
+  "tr": "{name} sizi eklemek istiyor",
+  "en": "{name} wants to add you",
+  "ar": "{name} يريد إضافتك",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasReqBody": {
+  "tr": "Onaylarsanız birbirinizin konumunu görürsünüz. Onaylamazsanız hiçbir konum paylaşılmaz.",
+  "en": "If you accept, you will see each other's location. Otherwise nothing is shared.",
+  "ar": "إذا وافقت سترون مواقع بعضكم. وإلا فلن تتم مشاركة أي شيء."
+ },
+ "arkadasAccept": {
+  "tr": "Onayla",
+  "en": "Accept",
+  "ar": "موافقة"
+ },
+ "arkadasReject": {
+  "tr": "Reddet",
+  "en": "Decline",
+  "ar": "رفض"
+ },
+ "arkadasReqNotifTitle": {
+  "tr": "Arkadaşlık isteği",
+  "en": "Friend request",
+  "ar": "طلب صداقة"
+ },
+ "arkadasReqNotifBody": {
+  "tr": "{name} konum paylaşmak istiyor. Onaylamak için Arkadaş Takibi'ni açın.",
+  "en": "{name} wants to share locations. Open Friend Tracking to accept.",
+  "ar": "{name} يريد مشاركة الموقع. افتح تتبع الأصدقاء للموافقة.",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasAcceptedNotif": {
+  "tr": "{name} isteğinizi onayladı. Artık birbirinizi görebilirsiniz.",
+  "en": "{name} accepted your request. You can now see each other.",
+  "ar": "{name} وافق على طلبك. يمكنكم الآن رؤية بعضكم.",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasFriendsTitle": {
+  "tr": "Arkadaşlarım",
+  "en": "My friends",
+  "ar": "أصدقائي"
+ },
+ "arkadasGroupAll": {
+  "tr": "Tümü",
+  "en": "All",
+  "ar": "الكل"
+ },
+ "arkadasEmpty": {
+  "tr": "Henüz arkadaş eklemediniz",
+  "en": "No friends yet",
+  "ar": "لا يوجد أصدقاء بعد"
+ },
+ "arkadasEmptyBody": {
+  "tr": "Yanınızdaki kişiye QR'ınızı okutun ya da onun QR'ını okutun. İnternet gerekmez.",
+  "en": "Let the person next to you scan your QR, or scan theirs. No internet needed.",
+  "ar": "دع الشخص بجانبك يمسح رمزك أو امسح رمزه. لا حاجة للإنترنت."
+ },
+ "arkadasPending": {
+  "tr": "Onay bekliyor",
+  "en": "Awaiting approval",
+  "ar": "بانتظار الموافقة"
+ },
+ "arkadasPendingSub": {
+  "tr": "Karşı taraf onaylayınca konumu görünür.",
+  "en": "Location appears once they accept.",
+  "ar": "يظهر الموقع عند الموافقة."
+ },
+ "arkadasNoLocation": {
+  "tr": "Konum yok",
+  "en": "No location",
+  "ar": "لا موقع"
+ },
+ "arkadasNoLocationSub": {
+  "tr": "Henüz konum gelmedi. Paylaşımı kapalı olabilir.",
+  "en": "No location yet. Their sharing may be off.",
+  "ar": "لم يصل موقع بعد. قد تكون المشاركة متوقفة."
+ },
+ "arkadasPausedByThem": {
+  "tr": "Paylaşımı durdurdu",
+  "en": "Stopped sharing",
+  "ar": "أوقف المشاركة"
+ },
+ "arkadasLive": {
+  "tr": "Canlı",
+  "en": "Live",
+  "ar": "مباشر"
+ },
+ "arkadasRecent": {
+  "tr": "Son bilinen",
+  "en": "Last known",
+  "ar": "آخر موقع معروف"
+ },
+ "arkadasStale": {
+  "tr": "Eski konum",
+  "en": "Old location",
+  "ar": "موقع قديم"
+ },
+ "arkadasUpdated": {
+  "tr": "Güncelleme: {time}",
+  "en": "Updated: {time}",
+  "ar": "آخر تحديث: {time}",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasSourceInternet": {
+  "tr": "İnternet",
+  "en": "Internet",
+  "ar": "الإنترنت"
+ },
+ "arkadasSourceBluetooth": {
+  "tr": "Bluetooth",
+  "en": "Bluetooth",
+  "ar": "بلوتوث"
+ },
+ "arkadasSourceLan": {
+  "tr": "Yerel ağ",
+  "en": "Local network",
+  "ar": "الشبكة المحلية"
+ },
+ "arkadasSourceRelay": {
+  "tr": "Kafile aktarma ×{hops}",
+  "en": "Relayed ×{hops}",
+  "ar": "عبر المجموعة ×{hops}",
+  "placeholders": {
+   "hops": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasMenuCompass": {
+  "tr": "Pusula ile bul",
+  "en": "Find with compass",
+  "ar": "البحث بالبوصلة"
+ },
+ "arkadasMenuMap": {
+  "tr": "Haritada göster",
+  "en": "Show on map",
+  "ar": "عرض على الخريطة"
+ },
+ "arkadasMenuGroups": {
+  "tr": "Gruplar",
+  "en": "Groups",
+  "ar": "المجموعات"
+ },
+ "arkadasMenuRename": {
+  "tr": "Yeniden adlandır",
+  "en": "Rename",
+  "ar": "إعادة التسمية"
+ },
+ "arkadasMenuAlertsOff": {
+  "tr": "Uyarıları kapat",
+  "en": "Turn off alerts",
+  "ar": "إيقاف التنبيهات"
+ },
+ "arkadasMenuAlertsOn": {
+  "tr": "Uyarıları aç",
+  "en": "Turn on alerts",
+  "ar": "تفعيل التنبيهات"
+ },
+ "arkadasMenuRemove": {
+  "tr": "Arkadaşlıktan çıkar",
+  "en": "Remove friend",
+  "ar": "إزالة الصديق"
+ },
+ "arkadasRemoveTitle": {
+  "tr": "{name} çıkarılsın mı?",
+  "en": "Remove {name}?",
+  "ar": "إزالة {name}؟",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasRemoveBody": {
+  "tr": "Birbirinizin konumunu artık göremezsiniz. Güvenlik için konum anahtarınız yenilenir; diğer arkadaşlarınız etkilenmez.",
+  "en": "You will no longer see each other. Your location key is renewed for security; other friends are not affected.",
+  "ar": "لن تروا مواقع بعضكم بعد الآن. يتم تجديد مفتاح موقعك للأمان؛ ولا يتأثر الأصدقاء الآخرون."
+ },
+ "arkadasCancel": {
+  "tr": "Vazgeç",
+  "en": "Cancel",
+  "ar": "إلغاء"
+ },
+ "arkadasSave": {
+  "tr": "Kaydet",
+  "en": "Save",
+  "ar": "حفظ"
+ },
+ "arkadasGroupsFor": {
+  "tr": "{name} hangi gruplarda?",
+  "en": "Groups for {name}",
+  "ar": "مجموعات {name}",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasGroupNew": {
+  "tr": "Yeni grup",
+  "en": "New group",
+  "ar": "مجموعة جديدة"
+ },
+ "arkadasGroupsTitle": {
+  "tr": "Aile ve arkadaş grupları",
+  "en": "Family and friend groups",
+  "ar": "مجموعات العائلة والأصدقاء"
+ },
+ "arkadasGroupMembers": {
+  "tr": "{count} kişi",
+  "en": "{count} people",
+  "ar": "{count} أشخاص",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasGroupDelete": {
+  "tr": "Grubu sil",
+  "en": "Delete group",
+  "ar": "حذف المجموعة"
+ },
+ "arkadasGroupHint": {
+  "tr": "Örn. Aile, Oda arkadaşları. Gruplar yalnız bu telefonda tutulur.",
+  "en": "E.g. Family, Roommates. Groups are kept on this phone only.",
+  "ar": "مثل: العائلة، زملاء الغرفة. تُحفظ المجموعات على هذا الهاتف فقط."
+ },
+ "arkadasMeetingSet": {
+  "tr": "Buluşma noktası",
+  "en": "Meeting point",
+  "ar": "نقطة اللقاء"
+ },
+ "arkadasMeetingTitle": {
+  "tr": "Buluşma noktası",
+  "en": "Meeting point",
+  "ar": "نقطة اللقاء"
+ },
+ "arkadasMeetingHereSub": {
+  "tr": "Şu anki konumunuz buluşma noktası olur. Haritada uzun basarak başka yer seçebilirsiniz.",
+  "en": "Your current location becomes the meeting point. Long-press the map to pick another place.",
+  "ar": "يصبح موقعك الحالي نقطة اللقاء. اضغط مطولًا على الخريطة لاختيار مكان آخر."
+ },
+ "arkadasMeetingMapSub": {
+  "tr": "Haritada seçtiğiniz yer buluşma noktası olur.",
+  "en": "The place you picked on the map becomes the meeting point.",
+  "ar": "يصبح المكان الذي اخترته على الخريطة نقطة اللقاء."
+ },
+ "arkadasMeetingLabel": {
+  "tr": "Yer adı",
+  "en": "Place name",
+  "ar": "اسم المكان"
+ },
+ "arkadasMeetingLabelHint": {
+  "tr": "Örn. Kral Fahd kapısı",
+  "en": "E.g. King Fahd Gate",
+  "ar": "مثل: باب الملك فهد"
+ },
+ "arkadasMeetingDuration": {
+  "tr": "Ne kadar geçerli?",
+  "en": "Valid for",
+  "ar": "مدة الصلاحية"
+ },
+ "arkadasMeetingTo": {
+  "tr": "Kimlere gönderilsin?",
+  "en": "Send to",
+  "ar": "إرسال إلى"
+ },
+ "arkadasMeetingSend": {
+  "tr": "Gönder",
+  "en": "Send",
+  "ar": "إرسال"
+ },
+ "arkadasMeetingSent": {
+  "tr": "Buluşma noktası gönderildi.",
+  "en": "Meeting point sent.",
+  "ar": "تم إرسال نقطة اللقاء."
+ },
+ "arkadasMeetingNoPos": {
+  "tr": "Konumunuz henüz bulunamadı. Haritada uzun basarak yer seçin.",
+  "en": "Your location is not known yet. Long-press the map to pick a place.",
+  "ar": "موقعك غير معروف بعد. اضغط مطولًا على الخريطة لاختيار مكان."
+ },
+ "arkadasMeetingNoFriends": {
+  "tr": "Önce bir arkadaş ekleyin.",
+  "en": "Add a friend first.",
+  "ar": "أضف صديقًا أولًا."
+ },
+ "arkadasMeetingMine": {
+  "tr": "Sizin belirlediğiniz",
+  "en": "Set by you",
+  "ar": "حددتها أنت"
+ },
+ "arkadasMeetingFrom": {
+  "tr": "{name} belirledi",
+  "en": "Set by {name}",
+  "ar": "حددها {name}",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasMeetingUntil": {
+  "tr": "{time} saatine kadar",
+  "en": "until {time}",
+  "ar": "حتى {time}",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasMeetingClear": {
+  "tr": "Kaldır",
+  "en": "Remove",
+  "ar": "إزالة"
+ },
+ "arkadasMeetingNotifTitle": {
+  "tr": "{name} buluşma noktası belirledi",
+  "en": "{name} set a meeting point",
+  "ar": "{name} حدد نقطة لقاء",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasMapHint": {
+  "tr": "Gri işaretler eski konumdur. Buluşma noktası için haritaya uzun basın.",
+  "en": "Grey markers are old locations. Long-press to set a meeting point.",
+  "ar": "العلامات الرمادية مواقع قديمة. اضغط مطولًا لتحديد نقطة لقاء."
+ },
+ "arkadasAlertFarTitle": {
+  "tr": "{name} uzaklaştı",
+  "en": "{name} is far away",
+  "ar": "{name} ابتعد",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasAlertFarBody": {
+  "tr": "{name} şu an yaklaşık {meters} m uzakta.",
+  "en": "{name} is now about {meters} m away.",
+  "ar": "{name} على بعد {meters} م تقريبًا.",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "meters": {
+    "type": "int"
+   }
+  }
+ },
+ "arkadasAlertLostTitle": {
+  "tr": "{name} ile bağlantı koptu",
+  "en": "Lost contact with {name}",
+  "ar": "انقطع الاتصال مع {name}",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasAlertLostBody": {
+  "tr": "10 dakikadır {name} konumundan haber yok. Son bilinen konumu ekranda.",
+  "en": "No update from {name} for 10 minutes. The last known location is on screen.",
+  "ar": "لا تحديث من {name} منذ 10 دقائق. آخر موقع معروف على الشاشة.",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasAlertsTitle": {
+  "tr": "Uyarılar",
+  "en": "Alerts",
+  "ar": "التنبيهات"
+ },
+ "arkadasAlertDistance": {
+  "tr": "Uzaklaşma uyarısı",
+  "en": "Distance alert",
+  "ar": "تنبيه الابتعاد"
+ },
+ "arkadasAlertOff": {
+  "tr": "Kapalı",
+  "en": "Off",
+  "ar": "متوقف"
+ },
+ "arkadasAlertLost": {
+  "tr": "Bağlantı kaybı uyarısı",
+  "en": "Lost contact alert",
+  "ar": "تنبيه انقطاع الاتصال"
+ },
+ "arkadasAlertLostSub": {
+  "tr": "Bir arkadaşınızdan 10 dakika konum gelmezse",
+  "en": "When a friend sends no location for 10 minutes",
+  "ar": "عندما لا يرسل صديق موقعًا لمدة 10 دقائق"
+ },
+ "arkadasAlertsNote": {
+  "tr": "Uyarılar yalnız elde güncel konum varken verilir; eski konumla uzaklaşma uyarısı verilmez.",
+  "en": "Alerts are only based on fresh locations; no distance alert from old data.",
+  "ar": "تُعطى التنبيهات فقط بناءً على مواقع حديثة."
+ },
+ "arkadasAddIntro": {
+  "tr": "Yanınızdaki kişi QR'ınızı okutsun ya da siz onunkini okutun. İkiniz de onaylayınca konum paylaşımı başlar. QR 10 dakika geçerlidir ve bir kez kullanılır.",
+  "en": "Let the person next to you scan your QR, or scan theirs. Sharing starts when both approve. The QR is valid for 10 minutes and works once.",
+  "ar": "دع الشخص بجانبك يمسح رمزك أو امسح رمزه. تبدأ المشاركة عند موافقة الطرفين. الرمز صالح 10 دقائق ولمرة واحدة."
+ },
+ "arkadasMyQr": {
+  "tr": "Benim QR'ım",
+  "en": "My QR",
+  "ar": "رمزي"
+ },
+ "arkadasQrValid": {
+  "tr": "Geçerlilik: {time}",
+  "en": "Valid for {time}",
+  "ar": "صالح لمدة {time}",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasQrNote": {
+  "tr": "İnternet gerekmez. Yalnız güvendiğiniz kişiye gösterin.",
+  "en": "No internet needed. Show it only to people you trust.",
+  "ar": "لا حاجة للإنترنت. اعرضه فقط لمن تثق به."
+ },
+ "arkadasQrRenew": {
+  "tr": "Yeni QR",
+  "en": "New QR",
+  "ar": "رمز جديد"
+ },
+ "arkadasScanTitle": {
+  "tr": "QR okut ya da kod gir",
+  "en": "Scan QR or enter code",
+  "ar": "امسح الرمز أو أدخل الكود"
+ },
+ "arkadasScanButton": {
+  "tr": "Arkadaşın QR'ını okut",
+  "en": "Scan friend's QR",
+  "ar": "امسح رمز الصديق"
+ },
+ "arkadasScanHint": {
+  "tr": "Arkadaşınızın ekranındaki QR'ı çerçeveye getirin",
+  "en": "Point at the QR on your friend's screen",
+  "ar": "وجّه الكاميرا إلى الرمز على شاشة صديقك"
+ },
+ "arkadasCodeLabel": {
+  "tr": "Arkadaşlık kodu",
+  "en": "Friend code",
+  "ar": "كود الصداقة"
+ },
+ "arkadasCodeOfflineNote": {
+  "tr": "Kodla ekleme internet ister. İnternet yoksa QR kullanın.",
+  "en": "Adding by code needs internet. Use QR when offline.",
+  "ar": "الإضافة بالكود تحتاج إنترنت. استخدم الرمز دون إنترنت."
+ },
+ "arkadasCodeNeedsOnline": {
+  "tr": "Arkadaşlık kodu için internet ve oturum gerekir.",
+  "en": "A friend code needs internet and a signed-in account.",
+  "ar": "كود الصداقة يحتاج إنترنت وحسابًا مسجلًا."
+ },
+ "arkadasMyCode": {
+  "tr": "Uzaktaki biri için kod",
+  "en": "Code for someone far away",
+  "ar": "كود لشخص بعيد"
+ },
+ "arkadasMyCodeSub": {
+  "tr": "8 karakterlik kodu telefonla ya da mesajla verin. 10 dakika geçerli, tek kullanımlık. Karşı taraf girince size onay isteği gelir.",
+  "en": "Give the 8-character code by phone or message. Valid 10 minutes, one use. You will get a request to approve.",
+  "ar": "أعطِ الكود المكون من 8 أحرف عبر الهاتف أو رسالة. صالح 10 دقائق ولمرة واحدة. سيصلك طلب للموافقة."
+ },
+ "arkadasMakeCode": {
+  "tr": "Kod oluştur",
+  "en": "Create code",
+  "ar": "إنشاء كود"
+ },
+ "arkadasRequestSent": {
+  "tr": "İstek gönderildi. Arkadaşınız onaylayınca birbirinizi göreceksiniz.",
+  "en": "Request sent. You will see each other once your friend accepts.",
+  "ar": "تم إرسال الطلب. سترون بعضكم عند الموافقة."
+ },
+ "arkadasErrSelf": {
+  "tr": "Kendi QR'ınızı okuttunuz.",
+  "en": "That is your own QR.",
+  "ar": "هذا رمزك أنت."
+ },
+ "arkadasErrExpired": {
+  "tr": "QR'ın süresi dolmuş. Arkadaşınızdan yenisini isteyin.",
+  "en": "This QR has expired. Ask your friend for a new one.",
+  "ar": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا."
+ },
+ "arkadasErrExists": {
+  "tr": "Bu kişi zaten arkadaşınız.",
+  "en": "This person is already your friend.",
+  "ar": "هذا الشخص صديقك بالفعل."
+ },
+ "arkadasErrCode": {
+  "tr": "Kod bulunamadı ya da süresi doldu.",
+  "en": "Code not found or expired.",
+  "ar": "الكود غير موجود أو منتهي."
+ },
+ "arkadasErrInvalid": {
+  "tr": "Geçersiz QR ya da kod.",
+  "en": "Invalid QR or code.",
+  "ar": "رمز أو كود غير صالح."
+ },
+ "arkadasVeryClose": {
+  "tr": "Çok yakın",
+  "en": "Very close",
+  "ar": "قريب جدًا"
+ },
+ "arkadasCompassNoGps": {
+  "tr": "Konumunuz bekleniyor. Açık havada GPS daha hızlı bulunur.",
+  "en": "Waiting for your location. GPS is faster outdoors.",
+  "ar": "بانتظار موقعك. يعمل GPS أسرع في الأماكن المفتوحة."
+ },
+ "arkadasCompassNoSensor": {
+  "tr": "Bu telefonda pusula sensörü yok: ok kuzeye göre gösterilir.",
+  "en": "This phone has no compass: the arrow is relative to north.",
+  "ar": "لا توجد بوصلة في هذا الهاتف: السهم بالنسبة للشمال."
+ },
+ "arkadasCompassStale": {
+  "tr": "Bu konum canlı değil. Arkadaşınız o zamandan beri yer değiştirmiş olabilir.",
+  "en": "This location is not live. Your friend may have moved since.",
+  "ar": "هذا الموقع ليس مباشرًا. ربما تحرك صديقك منذ ذلك الحين."
+ },
+ "arkadasCompassTip": {
+  "tr": "Telefonu düz tutun. Metal ve mıknatıslardan uzak durun; ok sapıyorsa telefonu 8 çizerek kalibre edin.",
+  "en": "Hold the phone flat, away from metal. If the arrow drifts, calibrate by drawing a figure 8.",
+  "ar": "أمسك الهاتف بشكل مستوٍ بعيدًا عن المعادن. إذا انحرف السهم، عايره برسم رقم 8."
+ },
+ "arkadasLanTitle": {
+  "tr": "Yerel ağ (hotspot)",
+  "en": "Local network (hotspot)",
+  "ar": "الشبكة المحلية (نقطة اتصال)"
+ },
+ "arkadasLanBody": {
+  "tr": "Aynı Wi-Fi ağındaki telefonlar internet olmadan konum paylaşır: otel Wi-Fi'ı, rehberin ya da bir arkadaşın hotspot'u. Bluetooth'tan daha uzak mesafede çalışır.",
+  "en": "Phones on the same Wi-Fi share locations without internet: hotel Wi-Fi, the guide's or a friend's hotspot. Longer range than Bluetooth.",
+  "ar": "الهواتف على شبكة Wi-Fi نفسها تتشارك المواقع دون إنترنت: Wi-Fi الفندق أو نقطة اتصال المرشد أو صديق. مدى أطول من البلوتوث."
+ },
+ "arkadasHotspotOpen": {
+  "tr": "Hotspot aç",
+  "en": "Open hotspot",
+  "ar": "فتح نقطة اتصال"
+ },
+ "arkadasHotspotClose": {
+  "tr": "Hotspot'u kapat",
+  "en": "Close hotspot",
+  "ar": "إغلاق نقطة الاتصال"
+ },
+ "arkadasHotspotJoin": {
+  "tr": "Hotspot QR'ı okut ve katıl",
+  "en": "Scan hotspot QR and join",
+  "ar": "امسح رمز نقطة الاتصال وانضم"
+ },
+ "arkadasHotspotScanHint": {
+  "tr": "Hotspot'u açan telefondaki Wi-Fi QR'ını okutun",
+  "en": "Scan the Wi-Fi QR on the hotspot phone",
+  "ar": "امسح رمز Wi-Fi على هاتف نقطة الاتصال"
+ },
+ "arkadasHotspotBadQr": {
+  "tr": "Bu bir Wi-Fi QR'ı değil.",
+  "en": "This is not a Wi-Fi QR.",
+  "ar": "هذا ليس رمز Wi-Fi."
+ },
+ "arkadasHotspotJoined": {
+  "tr": "{ssid} ağına bağlandınız.",
+  "en": "Connected to {ssid}.",
+  "ar": "تم الاتصال بـ {ssid}.",
+  "placeholders": {
+   "ssid": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasHotspotJoinManual": {
+  "tr": "Ayarlar > Wi-Fi'dan {ssid} ağına bağlanın. Şifre: {password}",
+  "en": "Connect to {ssid} in Settings > Wi-Fi. Password: {password}",
+  "ar": "اتصل بـ {ssid} من الإعدادات > Wi-Fi. كلمة المرور: {password}",
+  "placeholders": {
+   "ssid": {
+    "type": "String"
+   },
+   "password": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasHotspotIos": {
+  "tr": "iPhone uygulama içinden hotspot açamaz. Ayarlar > Kişisel Erişim Noktası'ndan açabilir ya da başkasının hotspot'una katılabilirsiniz.",
+  "en": "iPhone cannot open a hotspot from an app. Use Settings > Personal Hotspot, or join someone else's.",
+  "ar": "لا يستطيع iPhone فتح نقطة اتصال من التطبيق. استخدم الإعدادات > نقطة الاتصال الشخصية، أو انضم إلى نقطة شخص آخر."
+ },
+ "arkadasHotspotNote": {
+  "tr": "Hotspot'a bağlıyken bu telefonun interneti o ağdan geçer; ağda internet yoksa sunucu bağlantısı kesilir, Bluetooth ve yerel ağ çalışmaya devam eder.",
+  "en": "While on the hotspot, internet goes through that network; if it has none, the server link drops but Bluetooth and local network keep working.",
+  "ar": "أثناء الاتصال بنقطة الاتصال يمر الإنترنت عبرها؛ إذا لم يكن فيها إنترنت ينقطع الخادم ويستمر البلوتوث والشبكة المحلية."
+ },
+ "arkadasHotspotPermission": {
+  "tr": "Hotspot için konum / yakındaki cihazlar izni gerekli.",
+  "en": "Hotspot needs location / nearby devices permission.",
+  "ar": "نقطة الاتصال تحتاج إذن الموقع / الأجهزة القريبة."
+ },
+ "arkadasHotspotLocationOff": {
+  "tr": "Hotspot için konum servisini açın.",
+  "en": "Turn on location services for the hotspot.",
+  "ar": "شغّل خدمة الموقع لنقطة الاتصال."
+ },
+ "arkadasHotspotFailed": {
+  "tr": "Hotspot açılamadı. Wi-Fi'ı kapatıp tekrar deneyin.",
+  "en": "Could not open the hotspot. Turn off Wi-Fi and try again.",
+  "ar": "تعذر فتح نقطة الاتصال. أوقف Wi-Fi وحاول مرة أخرى."
+ },
+ "arkadasMapsTitle": {
+  "tr": "Çevrimdışı haritalar",
+  "en": "Offline maps",
+  "ar": "الخرائط دون اتصال"
+ },
+ "arkadasMapsOpen": {
+  "tr": "Mekke ve Medine haritalarını indir",
+  "en": "Download Makkah and Madinah maps",
+  "ar": "تنزيل خرائط مكة والمدينة"
+ },
+ "arkadasMapsSub": {
+  "tr": "İnternet yokken de harita açılır",
+  "en": "Maps open without internet",
+  "ar": "تفتح الخرائط دون إنترنت"
+ },
+ "arkadasLimitsTitle": {
+  "tr": "Bilmeniz gerekenler",
+  "en": "Good to know",
+  "ar": "معلومات مهمة"
+ },
+ "arkadasLimitRange": {
+  "tr": "Bluetooth menzili açık alanda 50-100 m, kalabalıkta 20-40 m'dir. Yerel ağ Wi-Fi kapsamı kadar çalışır.",
+  "en": "Bluetooth range is 50-100 m outdoors, 20-40 m in crowds. Local network works within Wi-Fi coverage.",
+  "ar": "مدى البلوتوث 50-100 م في الأماكن المفتوحة و20-40 م في الزحام. تعمل الشبكة المحلية ضمن تغطية Wi-Fi."
+ },
+ "arkadasLimitRelay": {
+  "tr": "Kafile aktarma: uygulamayı kullanan yakındaki telefonlar şifreli konumları birbirine iletir; böylece menzil dışındaki arkadaşın son konumu da gelebilir. Aktaranlar konumu okuyamaz.",
+  "en": "Group relay: nearby phones with the app pass encrypted locations along, so a friend out of range can still reach you. Relayers cannot read locations.",
+  "ar": "النقل عبر المجموعة: تمرر الهواتف القريبة المواقع المشفرة، فيصلك موقع صديق خارج المدى. لا يستطيع الناقلون قراءة المواقع."
+ },
+ "arkadasLimitAndroid": {
+  "tr": "Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
+  "en": "Android: keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.",
+  "ar": "أندرويد: يعمل والشاشة مغلقة عبر إشعار دائم. إذا أوقفه توفير البطارية اختر \"غير مقيد\"."
+ },
+ "arkadasLimitIos": {
+  "tr": "iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.",
+  "en": "iPhone: location continues in the background, but Bluetooth discoverability drops. Keep the app open for best results.",
+  "ar": "iPhone: يستمر الموقع في الخلفية لكن تقل إمكانية الاكتشاف عبر البلوتوث. أبقِ التطبيق مفتوحًا."
+ },
+ "arkadasLimitBattery": {
+  "tr": "Hareket etmediğinizde tarama ve gönderim seyrekleşir; pil daha az harcanır.",
+  "en": "When you are still, scanning and sending slow down to save battery.",
+  "ar": "عندما تكون ثابتًا يقل البحث والإرسال لتوفير البطارية."
+ },
+ "arkadasLimitPrivacy": {
+  "tr": "Konumlar uçtan uca şifrelidir (AES-256-GCM); sunucu dahil kimse okuyamaz. Geçmiş konum saklanmaz.",
+  "en": "Locations are end-to-end encrypted (AES-256-GCM); nobody, including the server, can read them. No location history is kept.",
+  "ar": "المواقع مشفرة من طرف إلى طرف (AES-256-GCM)؛ لا يمكن لأحد قراءتها بما في ذلك الخادم. لا يُحفظ سجل المواقع."
+ },
+ "arkadasFingerprint": {
+  "tr": "Güvenlik kodu: {code}",
+  "en": "Security code: {code}",
+  "ar": "رمز الأمان: {code}",
+  "placeholders": {
+   "code": {
+    "type": "String"
+   }
+  }
+ },
+ "arkadasReqVerifying": {
+  "tr": "İstek doğrulanıyor… Kişinin anahtarı gelince onaylayabilirsiniz.",
+  "en": "Verifying the request… You can accept once their key arrives.",
+  "ar": "جارٍ التحقق من الطلب… يمكنك الموافقة عند وصول مفتاحه."
+ },
+ "arkadasWipedOffline": {
+  "tr": "Bu telefondaki veri silindi. İnternet olmadığı için arkadaşlarınıza ayrılma bildirimi gidemedi.",
+  "en": "Data deleted from this phone. Friends could not be notified because there is no internet.",
+  "ar": "تم حذف البيانات من هذا الهاتف. تعذر إبلاغ الأصدقاء لعدم وجود إنترنت."
+ },
+ "arkadasSosListen": {
+  "tr": "Yakındaki yardım çağrılarını al ve aktar",
+  "en": "Receive and relay nearby SOS calls",
+  "ar": "استقبال ونقل نداءات الاستغاثة القريبة"
+ },
+ "arkadasSosListenSub": {
+  "tr": "Paylaşım kapalıyken de Bluetooth ve yerel ağ açık kalır: arkadaşınızın ya da kafilenizin internetsiz SOS çağrısı size ulaşır ve sizin telefonunuz onu iletir. Pil kullanımı artar.",
+  "en": "Bluetooth and local network stay on even when sharing is off, so a friend's or group member's offline SOS reaches you and your phone passes it on. Uses more battery.",
+  "ar": "يبقى البلوتوث والشبكة المحلية مفعّلين حتى مع إيقاف المشاركة، فيصلك نداء استغاثة صديقك أو مجموعتك دون إنترنت ويمرره هاتفك. يزيد استهلاك البطارية."
+ },
+ "arkadasWipe": {
+  "tr": "Tüm arkadaşlık verisini sil",
+  "en": "Delete all friend data",
+  "ar": "حذف كل بيانات الأصدقاء"
+ },
+ "arkadasWipeTitle": {
+  "tr": "Her şey silinsin mi?",
+  "en": "Delete everything?",
+  "ar": "حذف كل شيء؟"
+ },
+ "arkadasWipeBody": {
+  "tr": "Tüm arkadaşlarınız çıkarılır, anahtarlarınız ve son konumlar bu telefondan silinir.",
+  "en": "All friends are removed; keys and last locations are deleted from this phone.",
+  "ar": "تتم إزالة جميع الأصدقاء وحذف المفاتيح وآخر المواقع من هذا الهاتف."
+ },
+ "arkadasWiped": {
+  "tr": "Arkadaşlık verisi silindi.",
+  "en": "Friend data deleted.",
+  "ar": "تم حذف بيانات الأصدقاء."
+ }
+}

@@ -7,7 +7,9 @@ import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../control_center/messages/agency_inbox_screen.dart';
+import '../../arkadas_takibi/providers/arkadas_takibi_provider.dart';
 import '../../sos/widgets/sos_alerts_card.dart';
+import '../../sos/widgets/sos_mesh_widgets.dart';
 import '../providers/admin_provider.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/drawer.dart';
@@ -80,6 +82,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 // Genel admin: seçili acente (yoksa tümü); acente admini: kendi acentesi.
                 if (user != null && (user.isGlobalAdmin || (user.isAgencyAdmin && (user.agencyId ?? '').isNotEmpty)))
                   SosAlertsCard(agencyId: user.isGlobalAdmin ? (p.overrideAgencyId ?? user.agencyId) : user.agencyId),
+                if (user != null && user.isAgencyAdmin) MeshSosAlertsCard(mesh: context.read<ArkadasTakibiProvider>().sos),
                 // Acente admini: Merkezden okunmamış mesaj şeridi (yoksa görünmez).
                 if (user != null && user.isAgencyAdmin && (user.agencyId ?? '').isNotEmpty)
                   AgencyInboxBanner(agencyId: user.agencyId!),

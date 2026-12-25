@@ -90,6 +90,51 @@ final class Config
             'track_view_interval' => 1800,
             // Hız sınırı klasöründe alt klasör (256 adet) başına en fazla dosya.
             'ratelimit_max_files' => 4000,
+            // ---------------------------------------------------------------- PostgreSQL (P0)
+            // 'firebase': bugünkü akış (Firebase custom token). 'pg': PostgreSQL + kendi JWT'miz
+            // (API_SOZLESME.md). Geçiş bayrağı; eski kod yolu silinmedi.
+            'auth_mode' => 'firebase',
+            // PDO DSN, ör. 'pgsql:host=127.0.0.1;port=5432;dbname=umre;sslmode=prefer'. null: DB yok.
+            'db_dsn' => null,
+            'db_user' => null,
+            'db_pass' => null,
+            'db_statement_timeout_ms' => 10000,
+            // Hız sınırı deposu: 'file' (private/ratelimit), 'pg' (rate_limit_hits), 'auto' (DB varsa pg).
+            'ratelimit_store' => 'auto',
+            // Erişim jetonu (ES256). jwt_keys: [kid => PEM ya da gizli klasöre göre dosya yolu].
+            'jwt_keys' => [],
+            'jwt_active_kid' => null,
+            'access_ttl' => 900,
+            // Yenileme jetonu kayan ömrü (sn): 60 gün.
+            'refresh_ttl' => 5184000,
+            'refresh_ip_limit' => 120,
+            'refresh_ip_window' => 600,
+            // Girişte 11 haneli TC kimlik no da Kullanıcı ID yerine kabul edilsin mi.
+            'login_by_tc' => true,
+            // Gizli bilgi özeti: 'argon2id' (PASSWORD_ARGON2ID varsa) ya da 'bcrypt'.
+            'hash_algo' => 'argon2id',
+            'argon_memory_kib' => 65536,
+            'argon_time' => 3,
+            // Google ile giriş: kabul edilen OAuth istemci kimlikleri (Android, iOS, Web). Boş: kapalı.
+            'google_client_ids' => [],
+            'google_certs_url' => GoogleCerts::OAUTH_URL,
+            // Geçiş dönemi: pg modunda girişte ek olarak Firebase custom token (servis hesabı gerekir).
+            'pg_bridge_firebase' => false,
+            // Cron yoksa bakım isteklerin ~1/N'inde çalışır (0: kapalı); en sık min_gap sn'de bir.
+            'maintenance_every' => 200,
+            'maintenance_min_gap' => 600,
+            // ---------------------------------------------------------------- P5 (konum, SOS, takip, telsiz)
+            // Konum geçmişi saklama süresi (gün). 0: geçmiş tutulmaz (yalnız son konum).
+            'location_history_days' => 7,
+            // Kullanıcı başına iki konum gönderimi arası en az (sn). Toplu gönderimde en çok 20 nokta.
+            'location_min_interval' => 10,
+            // Aile Takibi /v1/track kaynağı: 'auto' (pg modunda PostgreSQL, değilse Firestore+RTDB), 'firebase' (eski yol).
+            'track_source' => 'auto',
+            // LiveKit (telsiz). Anahtar ve gizli değer YALNIZ private/config.php'de; boşsa /v1/telsiz/token 503 döner.
+            'livekit_url' => null,
+            'livekit_api_key' => null,
+            'livekit_api_secret' => null,
+            'livekit_ttl' => 21600,
             'emulator' => false,
             'firestore_base' => 'https://firestore.googleapis.com/v1',
             'identity_base' => 'https://identitytoolkit.googleapis.com',

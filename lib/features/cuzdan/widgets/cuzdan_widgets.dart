@@ -18,14 +18,7 @@ class CouponTicket extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
-  const CouponTicket({
-    super.key,
-    required this.coupon,
-    this.shopName,
-    this.width,
-    this.selected = false,
-    this.onTap,
-  });
+  const CouponTicket({super.key, required this.coupon, this.shopName, this.width, this.selected = false, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -64,11 +57,15 @@ class CouponTicket extends StatelessWidget {
                       children: [
                         FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(big,
-                              style: const TextStyle(color: AppColors.surface, fontSize: 24, fontWeight: FontWeight.w900)),
+                          child: Text(
+                            big,
+                            style: const TextStyle(color: AppColors.surface, fontSize: 24, fontWeight: FontWeight.w900),
+                          ),
                         ),
-                        Text(t.cuzdanCouponOff,
-                            style: const TextStyle(color: AppColors.mint, fontSize: 12, fontWeight: FontWeight.w700)),
+                        Text(
+                          t.cuzdanCouponOff,
+                          style: const TextStyle(color: AppColors.mint, fontSize: 12, fontWeight: FontWeight.w700),
+                        ),
                       ],
                     ),
                   ),
@@ -82,19 +79,30 @@ class CouponTicket extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Text(c.title.isEmpty ? c.code : c.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                        fontSize: 14.5, fontWeight: FontWeight.w800, color: AppColors.text)),
+                                child: Text(
+                                  c.title.isEmpty ? c.code : c.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.text,
+                                  ),
+                                ),
                               ),
                               if (selected) const Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
                             ],
                           ),
                           const SizedBox(height: 2),
-                          Text(c.code,
-                              style: const TextStyle(
-                                  fontSize: 12, letterSpacing: 1.2, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text(
+                            c.code,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              letterSpacing: 1.2,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             [CouponText.value(context, c), minText].where((e) => e.isNotEmpty).join(' · '),
@@ -166,23 +174,29 @@ class TransactionBreakdown extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(18)),
       child: Column(
         children: [
           _row(t.cuzdanGross, t.cuzdanSar(formatSar(tx.amountGross))),
           if (tx.discountAmount > 0)
-            _row('${t.cuzdanDiscount} (%${tx.discountPercent})', '−${t.cuzdanSar(formatSar(tx.discountAmount))}',
-                color: AppColors.success),
+            _row(
+              '${t.cuzdanDiscount} (%${tx.discountPercent})',
+              '−${t.cuzdanSar(formatSar(tx.discountAmount))}',
+              color: AppColors.success,
+            ),
           if (tx.hasCoupon)
-            _row(t.cuzdanCouponUsed(tx.couponId), '−${t.cuzdanSar(formatSar(tx.couponDiscount))}',
-                color: AppColors.success),
+            _row(
+              t.cuzdanCouponUsed(tx.couponId),
+              '−${t.cuzdanSar(formatSar(tx.couponDiscount))}',
+              color: AppColors.success,
+            ),
           const Divider(color: AppColors.divider, height: 18),
           _row(t.cuzdanPaid, t.cuzdanSar(formatSar(tx.amountNet)), bold: true),
-          _row(t.cuzdanPaymentMethod, paymentMethodLabel(context, tx.paymentMethod),
-              icon: paymentMethodIcon(tx.paymentMethod)),
+          _row(
+            t.cuzdanPaymentMethod,
+            paymentMethodLabel(context, tx.paymentMethod),
+            icon: paymentMethodIcon(tx.paymentMethod),
+          ),
           if (tx.pointsEarned > 0)
             _row(t.cuzdanPointsEarned, t.cuzdanPointsPlus(tx.pointsEarned), color: AppColors.success, bold: true),
           if (tx.pointsSpent > 0)
@@ -193,21 +207,22 @@ class TransactionBreakdown extends StatelessWidget {
   }
 
   Widget _row(String label, String value, {Color? color, bool bold = false, IconData? icon}) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: const TextStyle(fontSize: 14, color: AppColors.textMuted))),
-            if (icon != null) ...[
-              Icon(icon, size: 18, color: AppColors.primary),
-              const SizedBox(width: 6),
-            ],
-            Text(value,
-                style: TextStyle(
-                  fontSize: bold ? 17 : 15,
-                  fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
-                  color: color ?? AppColors.text,
-                )),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(label, style: const TextStyle(fontSize: 14, color: AppColors.textMuted)),
         ),
-      );
+        if (icon != null) ...[Icon(icon, size: 18, color: AppColors.primary), const SizedBox(width: 6)],
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: bold ? 17 : 15,
+            fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
+            color: color ?? AppColors.text,
+          ),
+        ),
+      ],
+    ),
+  );
 }

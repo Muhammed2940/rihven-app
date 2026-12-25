@@ -70,8 +70,7 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
     final months = <DateTime>{
       for (final x in valid)
         if (x.createdAt != null) DateTime(x.createdAt!.toLocal().year, x.createdAt!.toLocal().month),
-    }.toList()
-      ..sort((a, b) => b.compareTo(a));
+    }.toList()..sort((a, b) => b.compareTo(a));
     if (_month != null && !months.contains(_month)) _month = null;
 
     final list = _month == null
@@ -106,8 +105,10 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
           Row(
             children: [
               Expanded(
-                child: Text(t.cuzdanAnalysisTitle,
-                    style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600, color: AppColors.text)),
+                child: Text(
+                  t.cuzdanAnalysisTitle,
+                  style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600, color: AppColors.text),
+                ),
               ),
               PopupMenuButton<DateTime>(
                 // "Tümü" için [_allMonths] (null değer menüde seçim sayılmaz).
@@ -131,8 +132,14 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(_month == null ? t.cuzdanFilterAll : monthFmt.format(_month!),
-                          style: const TextStyle(fontSize: 12.5, color: AppColors.emerald700, fontWeight: FontWeight.w500)),
+                      Text(
+                        _month == null ? t.cuzdanFilterAll : monthFmt.format(_month!),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.emerald700,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                       const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppColors.emerald700),
                     ],
                   ),
@@ -144,8 +151,11 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
           if (total <= 0)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Text(t.cuzdanAnalysisEmpty,
-                  textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted, fontSize: 13.5)),
+              child: Text(
+                t.cuzdanAnalysisEmpty,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 13.5),
+              ),
             )
           else ...[
             SizedBox(
@@ -190,8 +200,9 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        t.cuzdanSar(formatSar(
-                            _touched >= 0 && _touched < groups.length ? groups[_touched].value : total)),
+                        t.cuzdanSar(
+                          formatSar(_touched >= 0 && _touched < groups.length ? groups[_touched].value : total),
+                        ),
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.text),
                       ),
                     ],
@@ -214,8 +225,11 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
           Row(
             children: [
               _summaryItem(t.cuzdanTotalSpent, t.cuzdanSar(formatSar(summary.net))),
-              _summaryItem(t.cuzdanTotalDiscount, t.cuzdanSar(formatSar(summary.discount + summary.couponDiscount)),
-                  color: AppColors.success),
+              _summaryItem(
+                t.cuzdanTotalDiscount,
+                t.cuzdanSar(formatSar(summary.discount + summary.couponDiscount)),
+                color: AppColors.success,
+              ),
               _summaryItem(t.cuzdanPurchaseCountLabel, '${summary.count}'),
             ],
           ),
@@ -232,20 +246,31 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
         children: [
           Row(
             children: [
-              Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13.5, color: AppColors.text)),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13.5, color: AppColors.text),
+                ),
               ),
-              Text(t.cuzdanSar(formatSar(amount)),
-                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text)),
+              Text(
+                t.cuzdanSar(formatSar(amount)),
+                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text),
+              ),
               SizedBox(
                 width: 46,
-                child: Text('%${(fraction * 100).round()}',
-                    textAlign: TextAlign.end, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
+                child: Text(
+                  '%${(fraction * 100).round()}',
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                ),
               ),
             ],
           ),
@@ -268,19 +293,20 @@ class _SpendingAnalysisCardState extends State<SpendingAnalysisCard> {
   }
 
   Widget _summaryItem(String label, String value, {Color? color}) => Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(value,
-                  style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: color ?? AppColors.text)),
-            ),
-            const SizedBox(height: 2),
-            Text(label,
-                maxLines: 2, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.2)),
-          ],
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            value,
+            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: color ?? AppColors.text),
+          ),
         ),
-      );
+        const SizedBox(height: 2),
+        Text(label, maxLines: 2, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.2)),
+      ],
+    ),
+  );
 }

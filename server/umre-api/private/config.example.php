@@ -85,6 +85,56 @@ return [
     // Taşıma uç noktası (bir kez kullanılır). Taşıma bitince kendiliğinden kapanır.
     'migrate_enabled' => true,
 
+    // ---- PostgreSQL ve yeni kimlik (docs/POSTGRES_GECIS.md, API_SOZLESME.md) ----
+    // 'firebase' (bugünkü, varsayılan) ya da 'pg'. pg: /v1/auth/* ve /v1/me* PostgreSQL + kendi JWT'miz;
+    // servis hesabı gerekmez (varsa Firestore'a bağlı eski uçlar da çalışır).
+    'auth_mode' => 'firebase',
+    // PDO DSN. Yerel: 'pgsql:host=127.0.0.1;port=5433;dbname=umre_dev' (bin/yerel.ps1).
+    // Uzak sunucuda TLS: ';sslmode=require'. Şema: php bin/migrate.php
+    'db_dsn' => null,
+    'db_user' => null,
+    'db_pass' => null,
+    // 'db_statement_timeout_ms' => 10000,
+    // Hız sınırı deposu: 'auto' (DB varsa PostgreSQL), 'pg' ya da 'file'.
+    // 'ratelimit_store' => 'auto',
+    // Erişim jetonu imza anahtarı (ES256): php bin/jwt_keygen.php çıktısını buraya yazın.
+    'jwt_keys' => [
+        // 'k20261225' => 'jwt/k20261225.pem',
+    ],
+    'jwt_active_kid' => null,
+    // 'access_ttl' => 900,          // erişim jetonu 15 dk
+    // 'refresh_ttl' => 5184000,     // yenileme jetonu 60 gün (kayan)
+    // Kök süper admin pg modunda YALNIZ root_uid ile tanınır (yukarıdaki root_uid'yi doldurun;
+    // bin/seed.php demo kökü için '1000146' kimlikli kullanıcının uid'sini yazar).
+    // Girişte 11 haneli TC de Kullanıcı ID yerine kabul edilsin mi:
+    // 'login_by_tc' => true,
+    // Yeni PIN/şifre özeti: 'argon2id' (64 MB, t=3) ya da 'bcrypt'. Eski bcrypt özetleri girişte yükseltilir.
+    // 'hash_algo' => 'argon2id', 'argon_memory_kib' => 65536, 'argon_time' => 3,
+    // Google ile giriş (bireysel): kabul edilen OAuth istemci kimlikleri (Android, iOS, Web). Boş: kapalı.
+    'google_client_ids' => [
+        // '1234567890-xxxx.apps.googleusercontent.com',
+    ],
+    // Geçiş dönemi: pg modunda girişte ayrıca Firebase custom token dönsün (servis hesabı gerekir).
+    'pg_bridge_firebase' => false,
+    // Cron yoksa bakım (süresi dolan kayıtların silinmesi) isteklerin ~1/N'inde çalışır; 0: kapalı.
+    // Plesk'te zamanlanmış görev kurulabiliyorsa bin/cleanup.php saatte bir önerilir.
+    // 'maintenance_every' => 200, 'maintenance_min_gap' => 600,
+    // İlk şifrelerin (ilk_sifreler, 30 gün) AES-256-GCM anahtarı: base64(32 bayt), ör.
+    // php -r "echo base64_encode(random_bytes(32));". Boşsa biberden türetilir (biber değişirse eskiler okunamaz).
+    // 'data_key' => '',
+
+    // ---- P5: konum, Aile Takibi, telsiz ----------------------------------------
+    // Konum geçmişi saklama (gün; 0: geçmiş yok) ve kullanıcı başına gönderim aralığı (sn).
+    // 'location_history_days' => 7, 'location_min_interval' => 10,
+    // /v1/track kaynağı: 'auto' (pg modunda PostgreSQL) ya da 'firebase' (eski Firestore + RTDB yolu).
+    // 'track_source' => 'auto',
+    // LiveKit (POST /v1/telsiz/token). LiveKit Cloud → Settings → Keys. Gerçek değerleri YALNIZ sunucudaki
+    // private/config.php'ye yazın; bu örnek dosyada boş kalır. Boşsa uç 503 not_configured döner.
+    'livekit_url' => '',          // ör. wss://<proje>.livekit.cloud
+    'livekit_api_key' => '',
+    'livekit_api_secret' => '',
+    // 'livekit_ttl' => 21600,     // oda jetonu ömrü (sn), 6 saat
+
     // ---- Öykünücü (yerel test) -------------------------------------------------
     // true iken gerçek OAuth yapılmaz ("Bearer owner") ve imzasız ID jetonları kabul edilir.
     // Yalnız servis hesabı dosyası YOKKEN, adresler localhost iken ve istek 127.0.0.1'den

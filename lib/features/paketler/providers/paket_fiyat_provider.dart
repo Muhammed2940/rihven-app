@@ -1,10 +1,10 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../../common/services/exchange_rate_service.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../data/paket_repository.dart';
 import 'personal_plan_provider.dart';
 
 /// Paket fiyatlarının tek hesap yeri.
@@ -37,18 +37,16 @@ class PaketFiyatProvider extends ChangeNotifier {
   void _fiyatlariDinle() {
     if (_fiyatlarDinleniyor) return;
     _fiyatlarDinleniyor = true;
-    FirebaseFirestore.instance
-        .collection('paketler')
-        .snapshots()
+    PaketRepository.instance
+        .izle()
         .listen(
-          (snapshot) {
+          (belgeler) {
             final guncel = <PaketId, ({double tutar, String para})>{};
-            for (final belge in snapshot.docs) {
-              final veri = belge.data();
+            for (final veri in belgeler) {
               final tutar = veri['fiyat'];
               final para = veri['para'];
               final id = PaketId.values
-                  .where((p) => p.name == belge.id)
+                  .where((p) => p.name == veri['id'])
                   .firstOrNull;
               if (id != null &&
                   veri['demo_seed'] != true &&
@@ -67,7 +65,7 @@ class PaketFiyatProvider extends ChangeNotifier {
           },
           onError: (Object e) {
             _fiyatlarDinleniyor = false;
-            debugPrint('PaketFiyat: Firestore fiyatları alınamadı: $e');
+            debugPrint('PaketFiyat: paket fiyatları alınamadı: $e');
           },
           cancelOnError: true,
         );

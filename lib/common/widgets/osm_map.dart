@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -5,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../features/offline_harita/data/offline_map_store.dart';
+import '../../features/offline_harita/data/offline_tile_provider.dart';
 
 /// OpenStreetMap ortak parçaları (Google Maps faturalandırma istediği için kullanılmıyor).
 class OsmMap {
@@ -13,11 +17,17 @@ class OsmMap {
   /// Varsayılan merkez: Mekke (Mescid-i Haram).
   static const LatLng mekke = LatLng(21.4225, 39.8262);
 
-  static TileLayer tileLayer() => TileLayer(
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        userAgentPackageName: 'com.hekzapot.umrerehberim',
-        maxZoom: 19,
-      );
+  /// Önce cihazdaki indirilmiş harita paketine (Profil > Çevrimdışı Haritalar), yoksa ağa bakar.
+  static TileLayer tileLayer() {
+    // İlk kullanımda tembel başlatma; hazır olana dek karolar ağdan gelir.
+    unawaited(OfflineMapStore.instance.init().catchError((Object e) => debugPrint('OfflineMapStore: $e')));
+    return TileLayer(
+      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      userAgentPackageName: 'com.hekzapot.umrerehberim',
+      maxZoom: 19,
+      tileProvider: OfflineTileProvider(),
+    );
+  }
 
   static Widget attribution() => RichAttributionWidget(
         alignment: AttributionAlignment.bottomLeft,

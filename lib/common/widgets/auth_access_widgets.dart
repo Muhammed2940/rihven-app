@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/config/auth_api_config.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/global_snackbar.dart';
 import '../../features/auth/models/user_model.dart';
+import '../../core/backend/api_client.dart';
+import '../services/auth_account_service.dart';
 import '../services/auth_api_service.dart';
 import 'credentials_sheet.dart';
 
@@ -14,7 +15,7 @@ import 'credentials_sheet.dart';
 /// "Şifre sıfırlama sunucu kurulunca açılacak" der. TODO PHP kurulunca bu dal kalkar.
 Future<IssuedCredentials?> confirmAndResetSecret(BuildContext context, UserModel target) async {
   final t = context.l10n;
-  if (!authApiEnabled) {
+  if (!AuthApiService.pinAuth) {
     GlobalSnackbar.showInfo(t.authFbResetUnavailable);
     return null;
   }
@@ -39,9 +40,14 @@ Future<IssuedCredentials?> confirmAndResetSecret(BuildContext context, UserModel
 
   final IssuedCredentials issued;
   try {
-    issued = (await _withProgress(context, AuthApiService.resetSecret(target.id)))
-        .withUser(target.userName, target.userType);
+    final reset = AuthAccountService.usesApi
+        ? AuthAccountService.resetApiSecret(target.id)
+        : AuthApiService.resetSecret(target.id);
+    issued = (await _withProgress(context, reset)).withUser(target.userName, target.userType);
   } on AuthApiException catch (e) {
+    GlobalSnackbar.showError(e.message);
+    return null;
+  } on ApiException catch (e) {
     GlobalSnackbar.showError(e.message);
     return null;
   } catch (e) {
@@ -133,8 +139,8 @@ class ResetSecretButton extends StatelessWidget {
         if (issued != null) onIssued?.call(issued);
       },
       style: OutlinedButton.styleFrom(
-        foregroundColor: authApiEnabled ? AppColors.primary : AppColors.textMuted,
-        side: BorderSide(color: authApiEnabled ? AppColors.primary : AppColors.divider),
+        foregroundColor: AuthApiService.pinAuth ? AppColors.primary : AppColors.textMuted,
+        side: BorderSide(color: AuthApiService.pinAuth ? AppColors.primary : AppColors.divider),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
       ),

@@ -887,12 +887,27 @@ service cloud.firestore {
             && (d.get('accuracy', null) == null || (d.accuracy is number && d.accuracy >= 0))
             && (d.get('location_at', null) == null || d.location_at is timestamp);
       }
+      // Çevrimdışı/mesh alanları (hepsi isteğe bağlı): sos_type, battery (0..100 tamsayı), mesh_id.
+      function sosTypeOk(d) {
+        return d.get('sos_type', null) == null
+            || d.sos_type in ['lost', 'health', 'separated', 'unsafe', 'other'];
+      }
+      function sosBatteryOk(d) {
+        return d.get('battery', null) == null
+            || (d.battery is int && d.battery >= 0 && d.battery <= 100);
+      }
+      function sosExtraOk(d) { return sosTypeOk(d) && sosBatteryOk(d); }
+      // mesh_id varsa 16 küçük hex ve belge kimliği tam 'sos_' + mesh_id (tekrar/çift kayıt olmaz).
+      function sosMeshOk(d) {
+        return d.get('mesh_id', null) == null
+            || (d.mesh_id is string && d.mesh_id.matches('^[0-9a-f]{16}$') && id == 'sos_' + d.mesh_id);
+      }
       function sosCreateOk() {
         let d = request.resource.data;
         return agencyGuest()
             && d.keys().hasOnly(['uid', 'agency_id', 'user_name', 'user_tel', 'trip_id', 'trip_name',
                                  'hotel_name', 'status', 'latitude', 'longitude', 'accuracy',
-                                 'location_at', 'created_at', 'updated_at'])
+                                 'location_at', 'created_at', 'updated_at', 'sos_type', 'battery', 'mesh_id'])
             && d.uid == request.auth.uid
             && d.agency_id == agency()
             && d.status == 'active'
@@ -900,7 +915,54 @@ service cloud.firestore {
             && d.updated_at == request.time
             && sosStr(d, 'user_name', 100) && sosStr(d, 'user_tel', 30) && sosStr(d, 'trip_id', 100)
             && sosStr(d, 'trip_name', 150) && sosStr(d, 'hotel_name', 150)
-            && sosLocOk(d);
+            && sosLocOk(d)
+            && sosExtraOk(d)
+            && sosMeshOk(d);
+      }
+      // Aynı acentenin personeli (acente admini, genel admin, ya da acentesi aynı rehber).
+      // Sefer/kişi kapsamı aranmaz: çevrimdışı SOS'u kim aldıysa o taşır.
+      function sosAgencyStaff(d) {
+        return sameAgency(d) || (isRehber() && agency() != '' && agency() == d.agency_id);
+      }
+      // Personel aracılığı: çevrimdışı hacının SOS'unu internetli rehber / acente admini açar.
+      function sosRelayCreateOk() {
+        let d = request.resource.data;
+        return (isAgencyAdmin() || isRehber())
+            && agency() != ''
+            && d.keys().hasOnly(['uid', 'agency_id', 'user_name', 'user_tel', 'trip_id', 'trip_name',
+                                 'hotel_name', 'status', 'latitude', 'longitude', 'accuracy',
+                                 'location_at', 'created_at', 'updated_at', 'sos_type', 'battery',
+                                 'mesh_id', 'relayed_by', 'relayed_by_name'])
+            && d.keys().hasAll(['uid', 'agency_id', 'status', 'created_at', 'updated_at', 'mesh_id', 'relayed_by'])
+            && d.agency_id == agency()
+            && d.uid is string && d.uid.size() >= 1 && d.uid.size() <= 128
+            && d.uid != request.auth.uid
+            && get(/databases/$(database)/documents/users/$(d.uid)).data.get('agency_id', '') == agency()
+            && d.relayed_by == request.auth.uid
+            && sosStr(d, 'relayed_by_name', 100)
+            && d.status == 'active'
+            && d.created_at == request.time
+            && d.updated_at == request.time
+            && sosStr(d, 'user_name', 100) && sosStr(d, 'user_tel', 30) && sosStr(d, 'trip_id', 100)
+            && sosStr(d, 'trip_name', 150) && sosStr(d, 'hotel_name', 150)
+            && sosLocOk(d)
+            && sosExtraOk(d)
+            && d.mesh_id is string && sosMeshOk(d);
+      }
+      // Aracı personel: aktif uyarıda yalnız konum/pil/tür ve aracı bilgisini tazeler.
+      function sosRelayUpdateOk() {
+        let d = request.resource.data;
+        return signedIn()
+            && sosAgencyStaff(resource.data)
+            && resource.data.status == 'active'
+            && changed().hasOnly(['latitude', 'longitude', 'accuracy', 'location_at', 'battery', 'sos_type',
+                                  'relayed_by', 'relayed_by_name', 'updated_at'])
+            && d.status == 'active'
+            && d.updated_at == request.time
+            && d.get('relayed_by', '') == request.auth.uid
+            && sosStr(d, 'relayed_by_name', 100)
+            && sosLocOk(d)
+            && sosExtraOk(d);
       }
       // Hacı: konum güncelleme (status active kalır) ya da kendi kapatması (found / cancelled).
       function sosSelfUpdateOk() {
@@ -909,9 +971,11 @@ service cloud.firestore {
             && resource.data.uid == request.auth.uid
             && resource.data.status == 'active'
             && changed().hasOnly(['latitude', 'longitude', 'accuracy', 'location_at', 'updated_at',
+                                  'sos_type', 'battery',
                                   'status', 'resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
             && d.updated_at == request.time
             && sosLocOk(d)
+            && sosExtraOk(d)
             && (d.status == 'active'
                 ? !changed().hasAny(['resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
                 : (d.status == 'resolved'
@@ -933,26 +997,43 @@ service cloud.firestore {
       // Rehber / acente admini / genel admin: "gördüm" (status active) ya da "çözüldü".
       function sosStaffUpdateOk() {
         let d = request.resource.data;
-        return (sameAgency(resource.data) || sosRehberOk(resource.data))
-            && resource.data.status == 'active'
+        return resource.data.status == 'active'
             && changed().hasOnly(['status', 'updated_at', 'acked_by', 'acked_by_name', 'acked_at',
                                   'resolved_by', 'resolved_by_name', 'resolved_at', 'resolution'])
             && d.updated_at == request.time
             && (d.status == 'active'
-                ? (d.acked_by == request.auth.uid
+                ? ((sameAgency(resource.data) || sosRehberOk(resource.data))
+                   && d.acked_by == request.auth.uid
                    && d.acked_at == request.time
                    && sosStr(d, 'acked_by_name', 100)
                    && !changed().hasAny(['resolved_by', 'resolved_by_name', 'resolved_at', 'resolution']))
-                : (d.status == 'resolved'
+                : (sosAgencyStaff(resource.data)
+                   && d.status == 'resolved'
                    && d.resolved_by == request.auth.uid
                    && d.resolved_at == request.time
-                   && d.resolution == 'resolved'
+                   && d.resolution in ['resolved', 'cancelled']
                    && sosStr(d, 'resolved_by_name', 100)));
       }
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || sameAgency(resource.data)
-                                    || sosRehberOk(resource.data));
-      allow create: if sosCreateOk();
-      allow update: if sosSelfUpdateOk() || sosStaffUpdateOk();
+                                    || sosRehberOk(resource.data)
+                                    || resource.data.get('relayed_by', '') == request.auth.uid);
+      allow create: if sosCreateOk() || sosRelayCreateOk();
+      allow update: if sosSelfUpdateOk() || sosStaffUpdateOk() || sosRelayUpdateOk();
+      allow delete: if isSuper();
+    }
+
+    // Acentenin SOS anahtarı (base64 32 bayt). Acentedeki herkes okur: paketi bu anahtarla
+    // şifreler/çözer. İlk açan kazanır (create yalnız belge yokken); güncelleme yok.
+    match /agency_secrets/{agencyId} {
+      allow read: if signedIn() && (agency() == agencyId || isSuper());
+      allow create: if signedIn() && agency() == agencyId
+          && request.resource.data.keys().hasOnly(['sos_key', 'created_by', 'created_at'])
+          && request.resource.data.keys().hasAll(['sos_key', 'created_by', 'created_at'])
+          && request.resource.data.sos_key is string
+          && request.resource.data.sos_key.size() == 44
+          && request.resource.data.created_by == request.auth.uid
+          && request.resource.data.created_at == request.time;
+      allow update: if false;
       allow delete: if isSuper();
     }
 
@@ -1336,6 +1417,42 @@ service cloud.firestore {
     match /medine_prayer_times/{id} { allow read: if true; allow write: if isSuper(); }
 
     // Dualar vb. ortak içerik
+    // CAMİ BİLGİLERİ (En Yakın Cami) ------------------------------------------------
+    // cami_bilgileri/{osmTip_osmId}: OSM'de olmayan bilgiler (vakıf, IBAN, otopark notu…).
+    // Herkes (girişsiz de) okur; yalnız genel admin yayınlar.
+    function camiBilgiAlanlari() {
+      return ['vakif_adi', 'vakif_telefon', 'vakif_iban', 'vakif_web', 'otopark_bilgi',
+              'kuran_kursu_bilgi', 'genclik_bilgi', 'kutuphane_bilgi', 'aciklama', 'ozellikler'];
+    }
+    function camiBilgiOk(d) {
+      return shortStr(d, 'vakif_adi', 120) && shortStr(d, 'vakif_telefon', 20)
+          && shortStr(d, 'vakif_iban', 34) && shortStr(d, 'vakif_web', 200)
+          && shortStr(d, 'otopark_bilgi', 300) && shortStr(d, 'kuran_kursu_bilgi', 300)
+          && shortStr(d, 'genclik_bilgi', 300) && shortStr(d, 'kutuphane_bilgi', 300)
+          && shortStr(d, 'aciklama', 1000)
+          && d.get('ozellikler', {}) is map && d.get('ozellikler', {}).size() <= 10
+          && shortStr(d, 'cami_adi', 200) && d.lat is number && d.lng is number;
+    }
+    match /cami_bilgileri/{camiId} {
+      allow read: if true;
+      allow create, update: if isGlobal() && camiId.size() <= 40
+        && request.resource.data.keys().hasOnly(camiBilgiAlanlari().concat(['cami_adi', 'lat', 'lng', 'updated_by', 'updated_at']))
+        && camiBilgiOk(request.resource.data)
+        && request.resource.data.updated_by == request.auth.uid
+        && request.resource.data.updated_at == request.time;
+      allow delete: if isGlobal();
+    }
+    // cami_bilgi_onerileri: giriş yapmış kullanıcı öneri bırakır; genel admin okur, uygular, siler.
+    match /cami_bilgi_onerileri/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(camiBilgiAlanlari().concat(['cami_id', 'cami_adi', 'lat', 'lng', 'uid', 'created_at']))
+        && camiBilgiOk(request.resource.data)
+        && request.resource.data.cami_id is string && request.resource.data.cami_id.size() <= 40
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.created_at == request.time;
+      allow read, delete: if isGlobal();
+    }
+
     match /content/{doc=**} {
       allow read: if signedIn();
       allow write: if isSuper();
@@ -1627,6 +1744,166 @@ service cloud.firestore {
           && request.resource.data.guncelleyen_uid == request.auth.uid
           && ynStr(request.resource.data, 'guncelleyen_ad', 120)
           && request.resource.data.guncellendi == request.time;
+    }
+    // ---------------------------------------------------------------- ARKADAŞ MESAJLAŞMASI (lib/features/mesajlar)
+    // Acenteden bağımsız: arkadaş kodu -> istek -> kabul -> birebir sohbet (sohbetler/ar_<A>_<B>, A < B).
+    // Girişli herkes (anonim ve esnaf hariç). Sohbet ve mesaj kuralları MESAJLAŞMA bölümünde.
+    function arkadasKullanici() { return signedIn() && provider() != 'anonymous' && !isMerchant(); }
+    // Kimlik (önek_<A>_<B>) isteği yapanı içeriyor mu? Olmayan belgeyi okumak için.
+    function ciftteyim(id, onek) {
+      return id.matches(onek + '_' + request.auth.uid + '_.+') || id.matches(onek + '_.+_' + request.auth.uid);
+    }
+    // İki kişinin arkadaşlık belgesi ('kabul' olmalı).
+    function arkadasYolu(u) { return /databases/$(database)/documents/arkadasliklar/$('fr_' + u[0] + '_' + u[1]); }
+    function arkadasMi(u) { return exists(arkadasYolu(u)) && get(arkadasYolu(u)).data.durum == 'kabul'; }
+    // Kod ve istekteki ad, kişinin kendi users belgesindeki ad olmalı (başkasının adıyla istek atılamasın).
+    function kendiAdim(ad) { return ad is string && ad.size() >= 1 && ad.size() <= 80 && ad == me().get('user_name', ''); }
+
+    // arkadas_kodlari/{KOD}: 8 karakter (0/O, 1/I/L yok). Kodu bilen tek belge olarak okur;
+    // listeleme yalnız KENDİ kodları (where uid == ben), yani kodlar taranamaz.
+    match /arkadas_kodlari/{kod} {
+      allow get: if arkadasKullanici();
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if arkadasKullanici()
+          && kod.matches('^[A-HJKMNP-Z2-9]{8}$')
+          && request.resource.data.keys().hasOnly(['uid', 'ad', 'olusturuldu'])
+          && request.resource.data.uid == request.auth.uid
+          && kendiAdim(request.resource.data.ad)
+          && request.resource.data.olusturuldu == request.time;
+      allow update: if arkadasKullanici() && resource.data.uid == request.auth.uid
+          && changed().hasOnly(['ad'])
+          && kendiAdim(request.resource.data.ad);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // arkadasliklar/fr_<A>_<B>: isteyen karşı tarafın kodunu bilmek zorunda; yalnız karşı taraf kabul eder;
+    // iki taraf da silebilir (reddet / iptal / arkadaşlıktan çıkar).
+    match /arkadasliklar/{fid} {
+      allow get: if signedIn()
+          && (resource == null ? ciftteyim(fid, 'fr') : request.auth.uid in resource.data.uyeler);
+      allow list: if signedIn() && request.auth.uid in resource.data.uyeler;
+      allow create: if arkadasKullanici() && istekOk(request.resource.data);
+      allow update: if arkadasKullanici()
+          && request.auth.uid in resource.data.uyeler
+          && resource.data.isteyen != request.auth.uid
+          && resource.data.durum == 'bekliyor'
+          && request.resource.data.durum == 'kabul'
+          && changed().hasOnly(['durum', 'guncellendi'])
+          && request.resource.data.guncellendi == request.time;
+      allow delete: if signedIn() && request.auth.uid in resource.data.uyeler;
+
+      function istekOk(d) {
+        let u = d.uyeler;
+        let karsi = u[0] == request.auth.uid ? u[1] : u[0];
+        let k = get(/databases/$(database)/documents/arkadas_kodlari/$(d.kod)).data;
+        return d.keys().hasOnly(['uyeler', 'adlar', 'isteyen', 'kod', 'durum', 'olusturuldu', 'guncellendi'])
+            && u is list && u.size() == 2 && u[0] < u[1] && request.auth.uid in u
+            && fid == 'fr_' + u[0] + '_' + u[1]
+            && d.isteyen == request.auth.uid
+            && d.durum == 'bekliyor'
+            && d.olusturuldu == request.time && d.guncellendi == request.time
+            && d.kod is string && k.uid == karsi
+            && d.adlar is map && d.adlar.keys().hasOnly(u) && d.adlar.size() == 2
+            && kendiAdim(d.adlar[request.auth.uid])
+            && d.adlar[karsi] == k.ad;
+      }
+    }
+
+    // ---------------------------------------------------------------- MESAJLAŞMA (lib/features/mesajlar)
+    // sohbetler/ag_<acente>: acente grubu, acentedeki herkes (esnaf hariç) okur/yazar.
+    // sohbetler/dm_<uidA>_<uidB> (A < B): iki üye, ikisi de aynı acentede.
+    // sohbetler/ar_<uidA>_<uidB> (tur 'arkadas', agency_id yok): arkadaş sohbeti. İki üye her zaman okur;
+    // yeni mesaj yalnız arkadaşlık 'kabul' durumundayken.
+    // Alt koleksiyon mesajlar: yalnız ekleme ve silme (düzenleme yok).
+    match /sohbetler/{sid} {
+      function uyeAcente() { return signedIn() && hasAgency() && !isMerchant(); }
+      function okur(d) {
+        return uyeAcente() && d.get('agency_id', '') == agency()
+            && (d.tur == 'grup' || (d.tur == 'dm' && request.auth.uid in d.uyeler));
+      }
+      function arkadasOkur(d) { return d.tur == 'arkadas' && arkadasKullanici() && request.auth.uid in d.uyeler; }
+      function userAg(u) { return get(/databases/$(database)/documents/users/$(u)).data.get('agency_id', ''); }
+      // Okundu haritasında yalnız kendi anahtarı değişebilir; değer sunucu zamanı.
+      function okunduOk() {
+        let yeni = request.resource.data.get('okundu', {});
+        let eski = resource.data.get('okundu', {});
+        let k = yeni.diff(eski).affectedKeys();
+        return k.size() == 0 || (k.hasOnly([request.auth.uid]) && yeni[request.auth.uid] == request.time);
+      }
+      function sonMesajOk() {
+        let m = request.resource.data.son_mesaj;
+        return m.keys().hasOnly(['metin', 'gonderen']) && m.metin is string && m.metin.size() <= 300
+            && (m.gonderen == request.auth.uid || m == resource.data.son_mesaj);
+      }
+
+      // Var olmayan belgeyi okumak (yoksa oluştur akışı) bir şey sızdırmaz.
+      allow get: if uyeAcente() && (resource == null || okur(resource.data));
+      allow get: if arkadasKullanici()
+          && (resource == null ? ciftteyim(sid, 'ar') : arkadasOkur(resource.data));
+      // Liste yalnız birebir: where('uyeler', array-contains, uid) sorgusuyla kanıtlanır.
+      allow list: if uyeAcente() && request.auth.uid in resource.data.uyeler;
+      // Acentesiz kullanıcı: aynı sorgu + where('tur', ==, 'arkadas').
+      allow list: if arkadasOkur(resource.data);
+
+      allow create: if arkadasKullanici() && arkadasSohbetiOk(request.resource.data);
+      function arkadasSohbetiOk(d) {
+        let u = d.uyeler;
+        return d.tur == 'arkadas'
+            && d.keys().hasOnly(['tur', 'uyeler', 'adlar', 'guncellendi', 'son_mesaj', 'okundu'])
+            && u is list && u.size() == 2 && u[0] < u[1] && request.auth.uid in u
+            && sid == 'ar_' + u[0] + '_' + u[1]
+            && d.guncellendi == request.time && d.okundu == {}
+            && d.son_mesaj == {'metin': '', 'gonderen': ''}
+            && arkadasMi(u)
+            && d.adlar == get(arkadasYolu(u)).data.adlar;
+      }
+
+      allow create: if uyeAcente()
+          && request.resource.data.agency_id == agency()
+          && request.resource.data.guncellendi == request.time
+          && request.resource.data.okundu == {}
+          && request.resource.data.son_mesaj == {'metin': '', 'gonderen': ''}
+          && (
+            (request.resource.data.tur == 'grup' && sid == 'ag_' + agency()
+              && request.resource.data.keys().hasOnly(['tur', 'agency_id', 'guncellendi', 'son_mesaj', 'okundu']))
+            || (request.resource.data.tur == 'dm'
+              && request.resource.data.keys().hasOnly(['tur', 'agency_id', 'uyeler', 'adlar', 'guncellendi', 'son_mesaj', 'okundu'])
+              && request.resource.data.uyeler is list && request.resource.data.uyeler.size() == 2
+              && request.auth.uid in request.resource.data.uyeler
+              && request.resource.data.uyeler[0] < request.resource.data.uyeler[1]
+              && sid == 'dm_' + request.resource.data.uyeler[0] + '_' + request.resource.data.uyeler[1]
+              && userAg(request.resource.data.uyeler[0]) == agency()
+              && userAg(request.resource.data.uyeler[1]) == agency()
+              && request.resource.data.adlar is map && request.resource.data.adlar.size() <= 2)
+          );
+
+      // Mesaj gönderince son_mesaj + guncellendi; okuyunca yalnız okundu.<uid>.
+      // Arkadaşlık bittiyse yalnız okundu yazılabilir (son_mesaj ile metin itilemesin).
+      allow update: if (okur(resource.data)
+              || (arkadasOkur(resource.data)
+                  && (!changed().hasAny(['son_mesaj', 'guncellendi']) || arkadasMi(resource.data.uyeler))))
+          && changed().hasOnly(['son_mesaj', 'guncellendi', 'okundu'])
+          && okunduOk()
+          && (!('son_mesaj' in changed()) || (sonMesajOk() && request.resource.data.guncellendi == request.time))
+          && (!('guncellendi' in changed()) || request.resource.data.guncellendi == request.time);
+
+      match /mesajlar/{mid} {
+        function ust() { return get(/databases/$(database)/documents/sohbetler/$(sid)).data; }
+        allow read: if okur(ust()) || arkadasOkur(ust());
+        allow create: if (okur(ust()) || (arkadasOkur(ust()) && arkadasMi(ust().uyeler)))
+            && request.resource.data.keys().hasOnly(['gonderen', 'gonderen_ad', 'tur', 'metin', 'lat', 'lng', 'zaman'])
+            && request.resource.data.gonderen == request.auth.uid
+            && request.resource.data.gonderen_ad is string && request.resource.data.gonderen_ad.size() <= 80
+            && request.resource.data.metin is string && request.resource.data.metin.size() >= 1
+            && request.resource.data.metin.size() <= 2000
+            && request.resource.data.zaman == request.time
+            && (request.resource.data.tur == 'yazi'
+                || (request.resource.data.tur == 'konum'
+                    && request.resource.data.lat is number && request.resource.data.lng is number));
+        // Kendi mesajını herkes; acentedeki her mesajı acente yetkilisi silebilir.
+        allow delete: if okur(ust()) && (resource.data.gonderen == request.auth.uid || isAgencyAdmin());
+        allow delete: if arkadasOkur(ust()) && resource.data.gonderen == request.auth.uid;
+      }
     }
   }
 }

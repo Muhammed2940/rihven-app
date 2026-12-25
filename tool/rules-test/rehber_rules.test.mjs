@@ -184,7 +184,10 @@ await t('rehber çözer', () => assertSucceeds(updateDoc(doc(R(), 'sos_alerts', 
   { status: 'resolved', resolved_by: 'rh', resolved_by_name: 'Rehber A', resolved_at: serverTimestamp(), resolution: 'resolved', updated_at: serverTimestamp() })));
 await t('rehber bağlı hacının uyarısını çözer', () => assertSucceeds(updateDoc(doc(R(), 'sos_alerts', 's3'),
   { status: 'resolved', resolved_by: 'rh', resolved_by_name: 'Rehber A', resolved_at: serverTimestamp(), resolution: 'resolved', updated_at: serverTimestamp() })));
-await t('rehber başka seferin uyarısını ÇÖZEMEZ', () => assertFails(updateDoc(doc(R(), 'sos_alerts', 'sX'),
+await t('rehber başka seferin uyarısını "gördüm" İŞARETLEYEMEZ', () => assertFails(updateDoc(doc(R(), 'sos_alerts', 'sX'),
+  { acked_by: 'rh', acked_by_name: 'R', acked_at: serverTimestamp(), updated_at: serverTimestamp() })));
+// SOS aracılığı: aynı acentenin rehberi sefer kapsamı dışında da kapatma paketini (resolved/cancelled) taşıyabilir.
+await t('rehber başka seferin uyarısını aynı acente olduğu için kapatabilir (aracılık)', () => assertSucceeds(updateDoc(doc(R(), 'sos_alerts', 'sX'),
   { status: 'resolved', resolved_by: 'rh', resolved_by_name: 'R', resolved_at: serverTimestamp(), resolution: 'resolved', updated_at: serverTimestamp() })));
 await t('rehber SOS AÇAMAZ', () => assertFails(setDoc(doc(R(), 'sos_alerts', 'yeniS'), { uid: 'rh', agency_id: A, status: 'active',
   created_at: serverTimestamp(), updated_at: serverTimestamp() })));

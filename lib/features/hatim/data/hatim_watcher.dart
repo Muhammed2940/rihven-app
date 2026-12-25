@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../common/services/local_notification_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../models/hatim_group.dart';
+import 'hatim_backend.dart';
 
 /// Sunucusuz Toplu Hatim bildirimleri (tool/HATIM_SEMA.md "Bildirimler").
 ///
-/// Üyesi olunan `hatim_groups` dinlenir; bir grubun `last_event.at` değeri son
+/// Üyesi olunan gruplar ([HatimBackend.myGroups]; Firestore ya da API) dinlenir; bir grubun `last_event.at` değeri son
 /// görülenden (SharedPreferences `last_seen_hatim_ms`) yeniyse ve olayı başkası
 /// yaptıysa yerel bildirim gösterilir. Yalnız ana isolate'te çalışır; oturum
 /// açılınca [startFor], çıkışta [stop] çağrılır (BackgroundLocationService).
@@ -34,7 +34,7 @@ class HatimWatcher {
   /// Bildirim gösterilen olay tipleri.
   static const _notifiable = {'join', 'done', 'completed', 'new_round'};
 
-  static StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
+  static StreamSubscription<List<HatimGroup>>? _sub;
   static String? _uid;
 
   static bool get isRunning => _sub != null;
@@ -45,10 +45,8 @@ class HatimWatcher {
     if (_sub != null && _uid == uid) return;
     _sub?.cancel();
     _uid = uid;
-    _sub = FirebaseFirestore.instance
-        .collection('hatim_groups')
-        .where('members', arrayContains: uid)
-        .snapshots()
+    _sub = HatimBackend.instance
+        .myGroups(uid)
         .listen(_onSnapshot, onError: (Object e) => debugPrint('HatimWatcher: $e'));
   }
 
@@ -85,7 +83,7 @@ class HatimWatcher {
     return false;
   }
 
-  static Future<void> _onSnapshot(QuerySnapshot<Map<String, dynamic>> snap) async {
+  static Future<void> _onSnapshot(List<HatimGroup> snap) async {
     final me = _uid;
     if (me == null) return;
     try {
@@ -93,10 +91,7 @@ class HatimWatcher {
       final lastSeen = prefs.getInt(lastSeenKey);
 
       // Sunucu zamanı henüz atanmamış (yerel bekleyen) olaylar sonraki snapshot'ta gelir.
-      final groups = snap.docs
-          .map(HatimGroup.fromDoc)
-          .where((g) => g.lastEvent?.at != null)
-          .toList();
+      final groups = snap.where((g) => g.lastEvent?.at != null).toList();
       if (groups.isEmpty) {
         if (lastSeen == null) await prefs.setInt(lastSeenKey, DateTime.now().millisecondsSinceEpoch);
         return;

@@ -87,19 +87,37 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(t.hicriToday.toUpperCase(),
-                    style: const TextStyle(color: AppColors.goldLight, fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 0.8)),
+                Text(
+                  t.hicriToday.toUpperCase(),
+                  style: const TextStyle(
+                    color: AppColors.goldLight,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text('${h.hDay} ${kHicriAylar[h.hMonth - 1].of(context)} ${h.hYear}',
-                    style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800)),
+                Text(
+                  '${h.hDay} ${kHicriAylar[h.hMonth - 1].of(context)} ${h.hYear}',
+                  style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
+                ),
                 const SizedBox(height: 4),
-                Text(DateFormat('d MMMM y, EEEE', _dil).format(_bugun),
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5)),
+                Text(
+                  DateFormat('d MMMM y, EEEE', _dil).format(_bugun),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5),
+                ),
               ],
             ),
           ),
-          Text('${h.hDay}',
-              style: TextStyle(color: AppColors.gold.withValues(alpha: 0.9), fontSize: 54, fontWeight: FontWeight.w800, height: 1)),
+          Text(
+            '${h.hDay}',
+            style: TextStyle(
+              color: AppColors.gold.withValues(alpha: 0.9),
+              fontSize: 54,
+              fontWeight: FontWeight.w800,
+              height: 1,
+            ),
+          ),
         ],
       ),
     );
@@ -110,10 +128,14 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
     final ilk = cevir.hijriToGregorian(_yil, _ay, 1);
     final uzunluk = HijriCalendar.fromDate(ilk).lengthOfMonth;
     final bosluk = (ilk.weekday - DateTime.monday) % 7; // Pazartesi başlangıç
-    final ozel = {for (final g in kDiniGunler) if (g.ay == _ay) g.gun: g};
+    final ozel = {
+      for (final g in kDiniGunler)
+        if (g.ay == _ay) g.gun: g,
+    };
     // Hafta günü başlıkları: 2024-01-01 Pazartesi.
     final gunAdlari = [for (var i = 0; i < 7; i++) DateFormat.E(_dil).format(DateTime(2024, 1, 1 + i))];
-    final miladiAralik = '${DateFormat('d MMM', _dil).format(ilk)} – '
+    final miladiAralik =
+        '${DateFormat('d MMM', _dil).format(ilk)} – '
         '${DateFormat('d MMM y', _dil).format(ilk.add(Duration(days: uzunluk - 1)))}';
 
     return InfoCardBox(
@@ -126,8 +148,10 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
               Expanded(
                 child: Column(
                   children: [
-                    Text('${kHicriAylar[_ay - 1].of(context)} $_yil',
-                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.text)),
+                    Text(
+                      '${kHicriAylar[_ay - 1].of(context)} $_yil',
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.text),
+                    ),
                     Text(miladiAralik, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
                   ],
                 ),
@@ -140,9 +164,11 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
             children: [
               for (final g in gunAdlari)
                 Expanded(
-                  child: Text(g,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                  child: Text(
+                    g,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted),
+                  ),
                 ),
             ],
           ),
@@ -178,14 +204,18 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('$hGun',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: bugun ? Colors.white : (cuma ? AppColors.primary : AppColors.text),
-                )),
-            Text('${miladi.day}',
-                style: TextStyle(fontSize: 10.5, color: bugun ? Colors.white70 : AppColors.textMuted)),
+            Text(
+              '$hGun',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: bugun ? Colors.white : (cuma ? AppColors.primary : AppColors.text),
+              ),
+            ),
+            Text(
+              '${miladi.day}',
+              style: TextStyle(fontSize: 10.5, color: bugun ? Colors.white70 : AppColors.textMuted),
+            ),
             if (ozel != null)
               Container(
                 margin: const EdgeInsets.only(top: 2),
@@ -213,11 +243,16 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
             decoration: BoxDecoration(color: AppColors.goldSoft, borderRadius: BorderRadius.circular(10)),
             child: Column(
               children: [
-                Text('${g.gun}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.goldDark)),
-                Text(kHicriAylar[g.ay - 1].of(context),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 9.5, color: AppColors.goldDark)),
+                Text(
+                  '${g.gun}',
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.goldDark),
+                ),
+                Text(
+                  kHicriAylar[g.ay - 1].of(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 9.5, color: AppColors.goldDark),
+                ),
               ],
             ),
           ),
@@ -226,7 +261,10 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(g.ad.of(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text)),
+                Text(
+                  g.ad.of(context),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
+                ),
                 Text(
                   '${DateFormat('d MMMM y, EEEE', _dil).format(tarih)}${g.geceOnce ? ' · ${t.hicriEveBefore}' : ''}',
                   style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
@@ -234,8 +272,10 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
               ],
             ),
           ),
-          Text(kalan == 0 ? t.hicriTodayShort : t.hicriDaysLeft(kalan),
-              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.primary)),
+          Text(
+            kalan == 0 ? t.hicriTodayShort : t.hicriDaysLeft(kalan),
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.primary),
+          ),
         ],
       ),
     );

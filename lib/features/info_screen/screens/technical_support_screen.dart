@@ -49,10 +49,12 @@ class TechnicalSupportScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.infoTechContactUs, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                        Text(
+                          t.infoTechContactUs,
+                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                        ),
                         const SizedBox(height: 4),
-                        Text(t.infoTechContactUsBody,
-                            style: const TextStyle(color: Colors.white70, height: 1.4)),
+                        Text(t.infoTechContactUsBody, style: const TextStyle(color: Colors.white70, height: 1.4)),
                       ],
                     ),
                   ),
@@ -165,9 +167,15 @@ class TechnicalSupportScreen extends StatelessWidget {
   static Future<void> _launchPhone(BuildContext context, String phone) =>
       _open(context, Uri(scheme: 'tel', path: phone.replaceAll(' ', '')), context.l10n.infoTechPhoneFailed);
 
-  static Future<void> _launchEmail(BuildContext context, String email) =>
-      _open(context, Uri(scheme: 'mailto', path: email, query: 'subject=Umre%20Rehberim%20Destek'), context.l10n.infoTechEmailFailed);
+  static Future<void> _launchEmail(BuildContext context, String email) => _open(
+    context,
+    Uri(scheme: 'mailto', path: email, query: 'subject=Umre%20Rehberim%20Destek'),
+    context.l10n.infoTechEmailFailed,
+  );
 
-  static Future<void> _launchWhatsApp(BuildContext context, String phone) =>
-      _open(context, Uri.parse('https://wa.me/${phone.replaceAll(RegExp(r'[^0-9]'), '')}'), context.l10n.infoTechWhatsAppFailed);
+  static Future<void> _launchWhatsApp(BuildContext context, String phone) => _open(
+    context,
+    Uri.parse('https://wa.me/${phone.replaceAll(RegExp(r'[^0-9]'), '')}'),
+    context.l10n.infoTechWhatsAppFailed,
+  );
 }

@@ -8,6 +8,7 @@ import '../../../core/utils/global_snackbar.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../data/arapca_arama.dart';
 import '../data/esma_data.dart';
+import 'esma_detay_screen.dart';
 
 /// Esmaül Hüsna: 99 isim, arama (Arapça/okunuş/anlam), yerel favoriler, cihaz sesiyle okuma.
 /// İnternetsiz çalışır (veri uygulamanın içinde).
@@ -25,6 +26,7 @@ class _EsmaScreenState extends State<EsmaScreen> {
   final _tts = FlutterTts();
   Set<int> _fav = {};
   bool _yalnizFav = false;
+
   /// Ses hazır mı (dil koduna göre); null = henüz denenmedi.
   final Map<String, bool> _sesHazir = {};
   List<Map<String, String>> _sesler = const [];
@@ -61,10 +63,10 @@ class _EsmaScreenState extends State<EsmaScreen> {
 
   /// Okuma dili uygulama dilini izler: Türkçe arayüzde Türkçe okunuş + anlam.
   String get _dilKodu => switch (localeProvider.locale.languageCode) {
-        'ar' => 'ar-SA',
-        'en' => 'en-US',
-        _ => 'tr-TR',
-      };
+    'ar' => 'ar-SA',
+    'en' => 'en-US',
+    _ => 'tr-TR',
+  };
 
   String get _sesKey => 'esma_ses_$_dilKodu';
 
@@ -135,8 +137,10 @@ class _EsmaScreenState extends State<EsmaScreen> {
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             children: [
-              Text(ctx.l10n.esmaVoiceTitle,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.text)),
+              Text(
+                ctx.l10n.esmaVoiceTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.text),
+              ),
               const SizedBox(height: 4),
               Text(ctx.l10n.esmaVoiceHint, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
               const SizedBox(height: 8),
@@ -225,7 +229,11 @@ class _EsmaScreenState extends State<EsmaScreen> {
                 FilterChip(
                   selected: _yalnizFav,
                   onSelected: (v) => setState(() => _yalnizFav = v),
-                  avatar: Icon(_yalnizFav ? Icons.star_rounded : Icons.star_border_rounded, size: 18, color: AppColors.goldDark),
+                  avatar: Icon(
+                    _yalnizFav ? Icons.star_rounded : Icons.star_border_rounded,
+                    size: 18,
+                    color: AppColors.goldDark,
+                  ),
                   label: Text(t.esmaFavorites(_fav.length)),
                 ),
                 const Spacer(),
@@ -241,7 +249,11 @@ class _EsmaScreenState extends State<EsmaScreen> {
                 if (liste.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 40),
-                    child: Text(t.esmaEmpty, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                    child: Text(
+                      t.esmaEmpty,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.textMuted),
+                    ),
                   ),
               ],
             ),
@@ -268,29 +280,42 @@ class _EsmaScreenState extends State<EsmaScreen> {
                 height: 34,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(10)),
-                child: Text('${e.no}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                child: Text(
+                  '${e.no}',
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(e.okunus, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text)),
-                    Text(e.anlam.of(context),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.3)),
+                    Text(
+                      e.okunus,
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
+                    ),
+                    Text(
+                      e.anlam.of(context),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.3),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
-              Text(e.ar,
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(fontFamily: 'Amiri', fontSize: 22, color: AppColors.emerald800, height: 1.4)),
+              Text(
+                e.ar,
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(fontFamily: 'Amiri', fontSize: 22, color: AppColors.emerald800, height: 1.4),
+              ),
               IconButton(
                 tooltip: context.l10n.esmaFavorite,
                 onPressed: () => _favDegistir(e.no),
-                icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded, color: fav ? AppColors.gold : AppColors.textMuted),
+                icon: Icon(
+                  fav ? Icons.star_rounded : Icons.star_border_rounded,
+                  color: fav ? AppColors.gold : AppColors.textMuted,
+                ),
               ),
             ],
           ),
@@ -300,69 +325,14 @@ class _EsmaScreenState extends State<EsmaScreen> {
   }
 
   void _detay(EsmaIsmi e) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.background,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, yenile) {
-          final fav = _fav.contains(e.no);
-          final t = ctx.l10n;
-          return SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(2)),
-                  ),
-                  const SizedBox(height: 16),
-                  Text('${e.no} / 99', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.goldDark)),
-                  const SizedBox(height: 8),
-                  Text(e.ar,
-                      textDirection: TextDirection.rtl,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontFamily: 'Amiri', fontSize: 52, color: AppColors.emerald800, height: 1.5)),
-                  Text(e.okunus,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.text)),
-                  const SizedBox(height: 10),
-                  Container(height: 2, width: 60, color: AppColors.gold),
-                  const SizedBox(height: 12),
-                  Text(e.anlam.of(ctx),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 16, height: 1.45, color: AppColors.text)),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () => _dinle(e),
-                          icon: const Icon(Icons.volume_up_rounded),
-                          label: Text(t.esmaListen),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () async {
-                            await _favDegistir(e.no);
-                            yenile(() {});
-                          },
-                          icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded, color: AppColors.gold),
-                          label: Text(t.esmaFavorite),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => EsmaDetayScreen(
+          baslangic: kEsmaulHusna.indexOf(e),
+          favMi: _fav.contains,
+          onFav: _favDegistir,
+          onDinle: _dinle,
+        ),
       ),
     );
   }

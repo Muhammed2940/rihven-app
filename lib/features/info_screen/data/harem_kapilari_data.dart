@@ -75,6 +75,9 @@ class HaremKapisi {
   int get siraNo => int.tryParse(RegExp(r'\d+').stringMatch(no ?? '') ?? '') ?? 9999;
 }
 
+/// Resmî açıklamadaki [GPH] 5 ana kapı (Mescid-i Haram).
+const kAnaKapilar = {'h_abdulaziz', 'h_fetih', 'h_umre', 'h_fahd', 'h_abdullah'};
+
 /// Haritadaki ana işaretler.
 const kKapiKabe = LatLng(21.422517, 39.826182); // OSM way 103914569 (Kâbe)
 // Ravza: OSM'deki "Abu Lubabah Column" (24.467536, 39.611261) ve
@@ -91,16 +94,23 @@ class KapiMetin {
   static const tabHaram = L10nText(tr: 'Mescid-i Haram', en: 'Masjid al-Haram', ar: 'المسجد الحرام');
   static const tabNebevi = L10nText(tr: 'Mescid-i Nebevî', en: 'Masjid an-Nabawi', ar: 'المسجد النبوي');
   static const not = L10nText(
-    tr: 'Kapıların kullanımı (giriş/çıkış, kadınlara ayrılan kapılar, kapalı kapılar) yetkililer '
+    tr:
+        'Kapıların kullanımı (giriş/çıkış, kadınlara ayrılan kapılar, kapalı kapılar) yetkililer '
         'tarafından yoğunluğa ve genişletme çalışmalarına göre değiştirilebilir. Kapıdaki görevlilerin '
         've tabelaların yönlendirmesine uyun.',
-    en: 'Gate usage (entry/exit, women-only gates, closures) may be changed by the authorities depending '
+    en:
+        'Gate usage (entry/exit, women-only gates, closures) may be changed by the authorities depending '
         'on crowds and expansion works. Follow the staff and the signs at the gate.',
-    ar: 'قد تغيّر الجهات المختصة استخدام الأبواب (الدخول والخروج، الأبواب المخصصة للنساء، الإغلاق) '
+    ar:
+        'قد تغيّر الجهات المختصة استخدام الأبواب (الدخول والخروج، الأبواب المخصصة للنساء، الإغلاق) '
         'بحسب الزحام وأعمال التوسعة. اتبع توجيهات المنظمين واللوحات عند الباب.',
   );
   static const ara = L10nText(tr: 'Numara veya ad ile ara', en: 'Search by number or name', ar: 'ابحث بالرقم أو الاسم');
-  static const sonucYok = L10nText(tr: 'Aramanıza uyan kapı bulunamadı.', en: 'No gate matches your search.', ar: 'لا يوجد باب مطابق.');
+  static const sonucYok = L10nText(
+    tr: 'Aramanıza uyan kapı bulunamadı.',
+    en: 'No gate matches your search.',
+    ar: 'لا يوجد باب مطابق.',
+  );
   static const kapiSayisi = L10nText(tr: '{n} kapı', en: '{n} gates', ar: '{n} باب');
   static const anlam = L10nText(tr: 'Adının anlamı', en: 'Meaning of the name', ar: 'معنى الاسم');
   static const konum = L10nText(tr: 'Konumu ve yakınındakiler', en: 'Location and nearby', ar: 'الموقع وما حوله');
@@ -109,6 +119,8 @@ class KapiMetin {
   static const arapcaAd = L10nText(tr: 'Arapça adı', en: 'Arabic name', ar: 'الاسم بالعربية');
   static const kabe = L10nText(tr: 'Kâbe', en: 'Kaaba', ar: 'الكعبة');
   static const ravza = L10nText(tr: 'Ravza', en: 'Rawdah', ar: 'الروضة');
+  static const anaKapi = L10nText(tr: 'Ana kapı', en: 'Main gate', ar: 'باب رئيسي');
+  static const anaKapiSayisi = L10nText(tr: '{n} ana kapı', en: '{n} main gates', ar: '{n} أبواب رئيسية');
   static const numarasiz = L10nText(tr: 'Numarası tabelada', en: 'Number on signage', ar: 'الرقم على اللوحة');
 }
 
@@ -130,20 +142,24 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الجهة الجنوبية · مقابل برج الساعة (أبراج البيت)',
     ),
     konum: L10nText(
-      tr: 'Harem’in güney cephesinde, Rükn-i Yemânî tarafında; Ecyad Caddesi’nin ve Saat Kulesi’nin '
+      tr:
+          'Harem’in güney cephesinde, Rükn-i Yemânî tarafında; Ecyad Caddesi’nin ve Saat Kulesi’nin '
           '(Ebrâcü’l-Beyt) tam karşısındadır. Saat Kulesi otellerinden çıkınca ilk karşınıza çıkan büyük kapıdır.',
-      en: 'On the southern façade, on the Yemeni Corner side, directly opposite Ajyad Street and the Clock Tower '
+      en:
+          'On the southern façade, on the Yemeni Corner side, directly opposite Ajyad Street and the Clock Tower '
           '(Abraj al-Bait). It is the first big gate you see when leaving the Clock Tower hotels.',
       ar: 'في الواجهة الجنوبية جهة الركن اليماني، مقابل شارع أجياد وبرج الساعة (أبراج البيت).',
     ),
     anlam: L10nText(
-      tr: 'Suudi Arabistan’ın kurucusu Kral Abdülaziz bin Abdurrahman Âl-i Suûd’un adını taşır. '
+      tr:
+          'Suudi Arabistan’ın kurucusu Kral Abdülaziz bin Abdurrahman Âl-i Suûd’un adını taşır. '
           'Mescid-i Haram’ın beş ana kapısından biridir ve 1 numaralı kapıdır.',
       en: 'Named after King Abdulaziz Al Saud, founder of Saudi Arabia. It is Gate 1 and one of the five main gates.',
       ar: 'سمي باسم الملك عبد العزيز آل سعود مؤسس المملكة، وهو الباب رقم 1 وأحد الأبواب الرئيسة الخمسة.',
     ),
     ipucu: L10nText(
-      tr: 'Tekerlekli sandalye kullananlar için metafa (tavaf alanına) doğrudan erişim sağlayan kapılardan biridir. '
+      tr:
+          'Tekerlekli sandalye kullananlar için metafa (tavaf alanına) doğrudan erişim sağlayan kapılardan biridir. '
           'Ana kapıların üzerinde iki minare bulunur; uzaktan bu iki minareden tanınır.',
       en: 'One of the gates giving wheelchair users direct access to the mataf. Main gates are marked by two minarets above them.',
       ar: 'من الأبواب التي توفر وصولاً مباشراً إلى المطاف لمستخدمي الكراسي المتحركة. تعلو الأبواب الرئيسة مئذنتان.',
@@ -163,7 +179,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الجهة الجنوبية · حي أجياد والفنادق',
     ),
     konum: L10nText(
-      tr: 'Kral Abdülaziz Kapısı’nın hemen doğusunda, güney cephededir. Ecyad bölgesindeki ve Saat Kulesi '
+      tr:
+          'Kral Abdülaziz Kapısı’nın hemen doğusunda, güney cephededir. Ecyad bölgesindeki ve Saat Kulesi '
           'çevresindeki otellere en yakın kapılardandır.',
       en: 'On the southern façade just east of King Abdulaziz Gate; close to the Ajyad and Clock Tower hotels.',
       ar: 'في الواجهة الجنوبية شرق باب الملك عبد العزيز، قريب من فنادق أجياد وبرج الساعة.',
@@ -193,7 +210,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الجنوب الشرقي · جبل الصفا وبداية السعي',
     ),
     konum: L10nText(
-      tr: 'Safâ tepesinin bulunduğu tarafta, Mes‘â’nın (Safâ ile Merve arası) güney ucundadır. '
+      tr:
+          'Safâ tepesinin bulunduğu tarafta, Mes‘â’nın (Safâ ile Merve arası) güney ucundadır. '
           'Kapıdan girince sa‘yin başladığı Safâ’ya ve üst katlara ulaşılır.',
       en: 'On the Safa hill side, at the southern end of the Mas‘a (between Safa and Marwah). It leads to Safa, where Sa‘i begins, and to the upper floors.',
       ar: 'عند جبل الصفا في الطرف الجنوبي للمسعى، ويؤدي إلى بداية السعي والأدوار العليا.',
@@ -247,7 +265,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الجهة الشرقية · بين الصفا وباب علي',
     ),
     konum: L10nText(
-      tr: 'Mes‘â’nın doğu cephesinde, Ebû Kubeys Kapısı ile Ali Kapısı arasında, Safâ’ya yakındır. '
+      tr:
+          'Mes‘â’nın doğu cephesinde, Ebû Kubeys Kapısı ile Ali Kapısı arasında, Safâ’ya yakındır. '
           'Hemen yanındaki Nebî Köprüsü (15) üst katlara çıkar.',
       en: 'On the eastern façade of the Mas‘a, between Abu Qubais Gate and Ali Gate, near Safa. The Nabi Bridge (15) next to it leads to the upper floors.',
       ar: 'في الواجهة الشرقية للمسعى بين باب أبي قبيس وباب علي قرب الصفا، وبجواره جسر باب النبي (15) إلى الأدوار العليا.',
@@ -282,7 +301,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'نسبة إلى دار الصحابي الأرقم بن أبي الأرقم.',
     ),
     tarih: L10nText(
-      tr: 'Dârü’l-Erkam, Safâ tepesinin yakınındaydı. İslâm’ın ilk yıllarında Müslümanlar bu evde gizlice toplanır, '
+      tr:
+          'Dârü’l-Erkam, Safâ tepesinin yakınındaydı. İslâm’ın ilk yıllarında Müslümanlar bu evde gizlice toplanır, '
           'Peygamber Efendimiz burada ders verirdi. Hz. Ömer’in bu evde Müslüman olduğu rivayet edilir.',
       en: 'Dar al-Arqam stood near Safa. In the early years of Islam the Muslims met secretly in this house and the Prophet taught there. Umar is reported to have embraced Islam there.',
       ar: 'كانت دار الأرقم قرب الصفا، وفيها كان المسلمون يجتمعون سراً في أول الإسلام، ويُروى أن عمر رضي الله عنه أسلم فيها.',
@@ -302,7 +322,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الجهة الشرقية · وسط المسعى (الأميال الخضراء)',
     ),
     konum: L10nText(
-      tr: 'Mes‘â’nın doğu cephesinde, Bâbü’n-Nebî ile Abbas Kapısı arasındadır. Sa‘y yolunda erkeklerin hızlı yürüdüğü '
+      tr:
+          'Mes‘â’nın doğu cephesinde, Bâbü’n-Nebî ile Abbas Kapısı arasındadır. Sa‘y yolunda erkeklerin hızlı yürüdüğü '
           'yeşil ışıklı bölgeye (mîleyn-i ahdareyn) doğrudan açılır.',
       en: 'On the eastern façade of the Mas‘a between Al-Nabi and Abbas gates; it opens directly onto the green-lit stretch where men walk briskly during Sa‘i.',
       ar: 'في الواجهة الشرقية للمسعى بين باب النبي وباب العباس، ويفتح مباشرة على منطقة الميلين الأخضرين.',
@@ -343,12 +364,15 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'أي باب السلام والأمان.',
     ),
     tarih: L10nText(
-      tr: 'Benî Şeybe Kapısı olarak da anılır. Kâbe’nin anahtarı asırlardır Benî Şeybe ailesindedir. '
+      tr:
+          'Benî Şeybe Kapısı olarak da anılır. Kâbe’nin anahtarı asırlardır Benî Şeybe ailesindedir. '
           'Harem’e ilk kez gelenlerin kudüm tavafı için bu kapıdan girmesi eski bir gelenektir. '
           'Metafın içinde duran tarihî Benî Şeybe kemeri ise tavaf alanını genişletmek için 1960’larda kaldırıldı.',
-      en: 'Also known as the Gate of Bani Shaybah, the family that has kept the key of the Kaaba for centuries. '
+      en:
+          'Also known as the Gate of Bani Shaybah, the family that has kept the key of the Kaaba for centuries. '
           'Entering through it for the arrival tawaf is an old tradition. The historic Bani Shaybah arch inside the mataf was removed in the 1960s to widen the tawaf area.',
-      ar: 'ويعرف بباب بني شيبة، وهم سدنة الكعبة. ومن العادات القديمة أن يدخل منه القادم لأول مرة لطواف القدوم. '
+      ar:
+          'ويعرف بباب بني شيبة، وهم سدنة الكعبة. ومن العادات القديمة أن يدخل منه القادم لأول مرة لطواف القدوم. '
           'وأزيلت قنطرة باب بني شيبة التاريخية من المطاف في الستينيات لتوسعة الطواف.',
     ),
     ipucu: L10nText(
@@ -413,11 +437,7 @@ const kHaramKapilari = <HaremKapisi>[
     mescid: KapiMescid.haram,
     no: '22',
     ad: L10nText(tr: 'Benî Şeybe Kapısı', en: 'Bani Shaybah Gate', ar: 'باب بني شيبة'),
-    yakin: L10nText(
-      tr: 'Doğu cephe · Merve’ye yakın',
-      en: 'East side · near Marwah',
-      ar: 'الجهة الشرقية · قرب المروة',
-    ),
+    yakin: L10nText(tr: 'Doğu cephe · Merve’ye yakın', en: 'East side · near Marwah', ar: 'الجهة الشرقية · قرب المروة'),
     konum: L10nText(
       tr: 'Mes‘â’nın doğu cephesinde, Merve tarafına yakındır; sa‘y galerisine açılır.',
       en: 'On the eastern façade of the Mas‘a near Marwah; opens onto the Sa‘i gallery.',
@@ -526,16 +546,13 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الغرب · جهة جبل عمر، دخول مباشر إلى المطاف',
     ),
     konum: L10nText(
-      tr: 'Harem’in batı-kuzeybatı tarafında, Cebel-i Ömer bölgesine bakan cephededir. Beş ana kapıdan biridir; '
+      tr:
+          'Harem’in batı-kuzeybatı tarafında, Cebel-i Ömer bölgesine bakan cephededir. Beş ana kapıdan biridir; '
           'zemin kattan doğrudan metafa (tavaf alanına) ulaşılır.',
       en: 'On the west-northwest side, facing the Jabal Omar area. One of the five main gates; the ground floor leads directly to the mataf.',
       ar: 'في الجهة الغربية الشمالية مقابل منطقة جبل عمر، وهو أحد الأبواب الرئيسة الخمسة، ويؤدي دوره الأرضي مباشرة إلى المطاف.',
     ),
-    anlam: L10nText(
-      tr: '“Umre Kapısı” demektir.',
-      en: '"The Umrah Gate".',
-      ar: 'أي باب العمرة.',
-    ),
+    anlam: L10nText(tr: '“Umre Kapısı” demektir.', en: '"The Umrah Gate".', ar: 'أي باب العمرة.'),
     ipucu: L10nText(
       tr: 'İhramlı umrecilerin metafa girişi için ayrılan kapılardandır. Tavafa girmek için iyi bir seçenektir.',
       en: 'One of the gates assigned for Umrah pilgrims in ihram to enter the mataf; a good choice for tawaf.',
@@ -580,7 +597,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الغرب الجنوبي · جهة فنادق جبل عمر',
     ),
     konum: L10nText(
-      tr: 'Harem’in batı-güneybatı cephesindedir; Cebel-i Ömer otellerinin bulunduğu tarafa bakar. '
+      tr:
+          'Harem’in batı-güneybatı cephesindedir; Cebel-i Ömer otellerinin bulunduğu tarafa bakar. '
           'Beş ana kapıdan biridir; üç kemerli ve iki minarelidir.',
       en: 'On the west-southwest façade, facing the Jabal Omar hotels. One of the five main gates, with three arches and two minarets.',
       ar: 'في الواجهة الغربية الجنوبية جهة فنادق جبل عمر، وهو من الأبواب الرئيسة الخمسة، بثلاثة عقود ومئذنتين.',
@@ -663,7 +681,8 @@ const kHaramKapilari = <HaremKapisi>[
       ar: 'الشمال الغربي · توسعة الملك عبد الله',
     ),
     konum: L10nText(
-      tr: 'Harem’in kuzeybatısında, Kral Abdullah genişletmesinin ana girişidir. Üç kemerli, iki minareli büyük bir kapıdır; '
+      tr:
+          'Harem’in kuzeybatısında, Kral Abdullah genişletmesinin ana girişidir. Üç kemerli, iki minareli büyük bir kapıdır; '
           'iki yanında daha küçük kapılar bulunur.',
       en: 'On the northwest side; the central entrance of the King Abdullah expansion. A large gate with three arches and two minarets, flanked by smaller gates.',
       ar: 'في الشمال الغربي، وهو المدخل الرئيس لتوسعة الملك عبد الله، بثلاثة عقود ومئذنتين.',
@@ -700,7 +719,8 @@ const kNebeviKapilari = <HaremKapisi>[
       ar: 'الجدار الغربي الطرف الجنوبي · مدخل زيارة الروضة والقبر الشريف',
     ),
     konum: L10nText(
-      tr: 'Eski (Osmanlı) mescidin batı duvarının güney ucundadır. Buradan girip kıble duvarı boyunca ilerleyince '
+      tr:
+          'Eski (Osmanlı) mescidin batı duvarının güney ucundadır. Buradan girip kıble duvarı boyunca ilerleyince '
           'Ravza’ya ve Peygamber Efendimizin kabrinin önüne (Müvâcehe) ulaşılır.',
       en: 'At the southern end of the western wall of the old (Ottoman) mosque. Walking along the qibla wall from here leads to the Rawdah and in front of the Prophet’s grave.',
       ar: 'في الطرف الجنوبي للجدار الغربي للمسجد القديم، ومنه يسير الزائر بمحاذاة جدار القبلة إلى الروضة والمواجهة الشريفة.',
@@ -745,7 +765,8 @@ const kNebeviKapilari = <HaremKapisi>[
       ar: 'سمي باسم أبي بكر الصديق، ويعرف بخوخة أبي بكر.',
     ),
     tarih: L10nText(
-      tr: 'Buhârî’nin rivayetine göre Peygamber Efendimiz vefatından kısa süre önceki hutbesinde, mescide açılan bütün kapıların '
+      tr:
+          'Buhârî’nin rivayetine göre Peygamber Efendimiz vefatından kısa süre önceki hutbesinde, mescide açılan bütün kapıların '
           '(havhaların) kapatılmasını, yalnızca Ebû Bekir’in kapısının açık bırakılmasını emretti. Bu kapı o hatırayı yaşatır.',
       en: 'According to al-Bukhari, shortly before his death the Prophet ordered all doors opening into the mosque to be closed except the door of Abu Bakr. This gate preserves that memory.',
       ar: 'روى البخاري أن النبي ﷺ أمر في آخر حياته بسد الأبواب (الخوخ) المفتوحة على المسجد إلا خوخة أبي بكر.',
@@ -812,11 +833,7 @@ const kNebeviKapilari = <HaremKapisi>[
     mescid: KapiMescid.nebevi,
     no: '5',
     ad: L10nText(tr: 'Kubâ Kapısı', en: 'Quba Gate', ar: 'باب قباء'),
-    yakin: L10nText(
-      tr: 'Güneybatı · Kubâ yönü',
-      en: 'Southwest · towards Quba',
-      ar: 'الجنوب الغربي · باتجاه قباء',
-    ),
+    yakin: L10nText(tr: 'Güneybatı · Kubâ yönü', en: 'Southwest · towards Quba', ar: 'الجنوب الغربي · باتجاه قباء'),
     konum: L10nText(
       tr: 'Kral Fahd genişletmesinin güneybatı kanadındadır. Üç kemerlidir.',
       en: 'On the southwestern wing of the King Fahd extension; triple-arched.',
@@ -1164,13 +1181,10 @@ const kNebeviKapilari = <HaremKapisi>[
       en: 'On the eastern wall of the old mosque, north of Bab Jibril.',
       ar: 'في الجدار الشرقي للمسجد القديم شمال باب جبريل.',
     ),
-    anlam: L10nText(
-      tr: '“Kadınlar Kapısı” demektir.',
-      en: '"The Women’s Gate".',
-      ar: 'أي باب النساء.',
-    ),
+    anlam: L10nText(tr: '“Kadınlar Kapısı” demektir.', en: '"The Women’s Gate".', ar: 'أي باب النساء.'),
     tarih: L10nText(
-      tr: 'Ebû Dâvûd’un rivayetine göre Peygamber Efendimiz “Bu kapıyı kadınlara bıraksak” buyurdu; '
+      tr:
+          'Ebû Dâvûd’un rivayetine göre Peygamber Efendimiz “Bu kapıyı kadınlara bıraksak” buyurdu; '
           'Abdullah bin Ömer de vefatına kadar bu kapıdan hiç girmedi. Kapı Hz. Ömer döneminde açıldı.',
       en: 'According to Abu Dawud, the Prophet said "If only we left this door for the women", and Ibn Umar never entered through it until he died. The gate was opened in the time of Umar.',
       ar: 'روى أبو داود أن النبي ﷺ قال: «لو تركنا هذا الباب للنساء»، فلم يدخل منه ابن عمر حتى مات. وفتح الباب في عهد عمر رضي الله عنه.',
@@ -1200,7 +1214,8 @@ const kNebeviKapilari = <HaremKapisi>[
       ar: 'نسبة إلى جبريل عليه السلام، ويسمى أيضاً باب النبي.',
     ),
     tarih: L10nText(
-      tr: 'Rivayete göre Cebrail aleyhisselâm Peygamber Efendimize bu kapıdan gelmiştir; kapı adını buradan alır. '
+      tr:
+          'Rivayete göre Cebrail aleyhisselâm Peygamber Efendimize bu kapıdan gelmiştir; kapı adını buradan alır. '
           'Genişletmeler sırasında doğuya taşınmıştır.',
       en: 'Tradition holds that Gabriel came to the Prophet through this gate, hence the name. It was moved eastward during the expansions.',
       ar: 'يروى أن جبريل عليه السلام أتى النبي ﷺ من هذا الباب، ونقل شرقاً في التوسعات.',
@@ -1220,7 +1235,8 @@ const kNebeviKapilari = <HaremKapisi>[
       ar: 'الجدار الشرقي · مخرج الزيارة باتجاه البقيع',
     ),
     konum: L10nText(
-      tr: 'Eski mescidin doğu duvarının güney ucundadır; Kabr-i Şerif’e en yakın kapıdır ve Cennetü’l-Bakî kabristanına bakar. '
+      tr:
+          'Eski mescidin doğu duvarının güney ucundadır; Kabr-i Şerif’e en yakın kapıdır ve Cennetü’l-Bakî kabristanına bakar. '
           'Bâbü’s-Selâm ile aynı hizadadır.',
       en: 'At the southern end of the old mosque’s eastern wall; the closest gate to the Prophet’s grave, facing Jannat al-Baqi. It is aligned with Bab al-Salam.',
       ar: 'في الطرف الجنوبي للجدار الشرقي، أقرب باب إلى القبر الشريف، ويقابل البقيع، وعلى استقامة باب السلام.',
@@ -1259,11 +1275,7 @@ const kNebeviKapilari = <HaremKapisi>[
       en: '"The Imams’ Gate", used by the imams; also called Bab al-Janaiz.',
       ar: 'يستخدمه الأئمة، ويعرف أيضاً بباب الجنائز.',
     ),
-    ipucu: L10nText(
-      tr: 'Ziyaretçilere açık değildir.',
-      en: 'Not open to visitors.',
-      ar: 'غير مفتوح للزوار.',
-    ),
+    ipucu: L10nText(tr: 'Ziyaretçilere açık değildir.', en: 'Not open to visitors.', ar: 'غير مفتوح للزوار.'),
     point: LatLng(24.467333, 39.611149), // OSM "Door 42" (access=no)
   ),
 ];

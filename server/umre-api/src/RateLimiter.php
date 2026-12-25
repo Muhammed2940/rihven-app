@@ -9,7 +9,7 @@ namespace UmreApi;
  * Bir alt klasörde $maxFiles dosya varsa YENİ anahtar reddedilir (disk doldurma saldırısı).
  * Eski dosyaların temizliği istek yolunda değil, bin/cleanup.php ile (zamanlanmış görev).
  */
-final class RateLimiter
+final class RateLimiter implements HitLimiter
 {
     public function __construct(private string $dir, private Clock $clock, private int $maxFiles = 4000)
     {

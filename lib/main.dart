@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'app/routes.dart';
 import 'common/services/background_location_service.dart';
 import 'common/services/firebase_messaging_service.dart';
+import 'core/backend/feature_providers.dart';
 import 'core/providers/app_state_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/theme/app_theme.dart';
@@ -28,6 +29,7 @@ import 'features/splash/providers/splash_provider.dart';
 import 'core/utils/firebase_init.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'features/paketler/providers/personal_plan_provider.dart';
+import 'features/arkadas_takibi/providers/arkadas_takibi_provider.dart';
 import 'features/paketler/services/magaza_odeme_service.dart';
 
 /// Açılış: ekran HEMEN çizilir (logo + "Başlatılıyor..."), servisler arkadan
@@ -41,6 +43,8 @@ Future<void> main() async {
 /// runApp'ten önce yapılması gereken her şey. Sadece Firebase zorunlu;
 /// diğer adımlar başarısız olsa da uygulama açılır.
 Future<void> _initServices() async {
+  // Veri arka ucu (BACKEND=firebase|api): repository uygulamaları seçilir.
+  configureBackends();
   // Uygulama dili (tr / en / ar): kayıtlı seçim yüklenir, Intl tarih biçimleri hazırlanır.
   try {
     await localeProvider.load().timeout(const Duration(seconds: 5));
@@ -140,6 +144,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ...featureProviders(),
         ChangeNotifierProvider.value(value: localeProvider),
         ChangeNotifierProvider.value(value: personalPlan),
         ChangeNotifierProvider(create: (_) => AppStateProvider()),
@@ -154,6 +159,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => QuranProvider()),
         ChangeNotifierProvider(create: (_) => SayDualariDownloadProvider()),
         ChangeNotifierProvider(create: (_) => TavafDualariDownloadProvider()),
+        // Arkadaş Takibi: ekran kapalıyken de çalışsın diye uygulama boyu yaşar (lazy: false).
+        ChangeNotifierProxyProvider<AppStateProvider, ArkadasTakibiProvider>(
+          lazy: false,
+          create: (_) => ArkadasTakibiProvider(),
+          update: (_, app, p) => p!..onUser(app.currentUser),
+        ),
       ],
       child: const _AppContent(),
     );

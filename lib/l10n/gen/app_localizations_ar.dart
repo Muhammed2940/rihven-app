@@ -1500,6 +1500,609 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'دليل العمرة';
 
   @override
+  String get arkadasAccept => 'موافقة';
+
+  @override
+  String arkadasAcceptedNotif(String name) {
+    return '$name وافق على طلبك. يمكنكم الآن رؤية بعضكم.';
+  }
+
+  @override
+  String get arkadasAddFriend => 'إضافة صديق';
+
+  @override
+  String get arkadasAddIntro =>
+      'دع الشخص بجانبك يمسح رمزك أو امسح رمزه. تبدأ المشاركة عند موافقة الطرفين. الرمز صالح 10 دقائق ولمرة واحدة.';
+
+  @override
+  String get arkadasAlertDistance => 'تنبيه الابتعاد';
+
+  @override
+  String arkadasAlertFarBody(String name, int meters) {
+    return '$name على بعد $meters م تقريبًا.';
+  }
+
+  @override
+  String arkadasAlertFarTitle(String name) {
+    return '$name ابتعد';
+  }
+
+  @override
+  String get arkadasAlertLost => 'تنبيه انقطاع الاتصال';
+
+  @override
+  String arkadasAlertLostBody(String name) {
+    return 'لا تحديث من $name منذ 10 دقائق. آخر موقع معروف على الشاشة.';
+  }
+
+  @override
+  String get arkadasAlertLostSub => 'عندما لا يرسل صديق موقعًا لمدة 10 دقائق';
+
+  @override
+  String arkadasAlertLostTitle(String name) {
+    return 'انقطع الاتصال مع $name';
+  }
+
+  @override
+  String get arkadasAlertOff => 'متوقف';
+
+  @override
+  String get arkadasAlertsNote => 'تُعطى التنبيهات فقط بناءً على مواقع حديثة.';
+
+  @override
+  String get arkadasAlertsTitle => 'التنبيهات';
+
+  @override
+  String get arkadasBleLimitedNote =>
+      'هذا الهاتف لا يستطيع البث عبر البلوتوث: يجد الآخرين، لكن الآخرين يرونه فقط عند الاتصال.';
+
+  @override
+  String get arkadasBleNoPermission => 'لا إذن بلوتوث';
+
+  @override
+  String get arkadasBleNoPermissionNote =>
+      'تم رفض إذن الأجهزة القريبة (بلوتوث). اسمح به من الإعدادات للتتبع دون إنترنت.';
+
+  @override
+  String get arkadasBleOff => 'البلوتوث متوقف';
+
+  @override
+  String get arkadasBleOffNote => 'شغّل البلوتوث للتتبع دون إنترنت.';
+
+  @override
+  String get arkadasBleUnsupported => 'البلوتوث غير مدعوم';
+
+  @override
+  String get arkadasBleUnsupportedNote =>
+      'لا يوجد بلوتوث منخفض الطاقة في هذا الجهاز. يُستخدم الإنترنت والشبكة المحلية.';
+
+  @override
+  String get arkadasCancel => 'إلغاء';
+
+  @override
+  String get arkadasChipNoAccount => 'لا حساب: دون اتصال فقط';
+
+  @override
+  String get arkadasChipOffline => 'الخادم: غير متصل';
+
+  @override
+  String get arkadasChipOnline => 'الخادم: متصل';
+
+  @override
+  String get arkadasCodeLabel => 'كود الصداقة';
+
+  @override
+  String get arkadasCodeNeedsOnline =>
+      'كود الصداقة يحتاج إنترنت وحسابًا مسجلًا.';
+
+  @override
+  String get arkadasCodeOfflineNote =>
+      'الإضافة بالكود تحتاج إنترنت. استخدم الرمز دون إنترنت.';
+
+  @override
+  String get arkadasCompassNoGps =>
+      'بانتظار موقعك. يعمل GPS أسرع في الأماكن المفتوحة.';
+
+  @override
+  String get arkadasCompassNoSensor =>
+      'لا توجد بوصلة في هذا الهاتف: السهم بالنسبة للشمال.';
+
+  @override
+  String get arkadasCompassStale =>
+      'هذا الموقع ليس مباشرًا. ربما تحرك صديقك منذ ذلك الحين.';
+
+  @override
+  String get arkadasCompassTip =>
+      'أمسك الهاتف بشكل مستوٍ بعيدًا عن المعادن. إذا انحرف السهم، عايره برسم رقم 8.';
+
+  @override
+  String get arkadasDurationAlways => 'حتى أوقفها';
+
+  @override
+  String get arkadasDurationEndOfDay => 'حتى نهاية اليوم';
+
+  @override
+  String arkadasDurationHours(int hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String get arkadasDurationTitle => 'ما مدة المشاركة؟';
+
+  @override
+  String get arkadasEmpty => 'لا يوجد أصدقاء بعد';
+
+  @override
+  String get arkadasEmptyBody =>
+      'دع الشخص بجانبك يمسح رمزك أو امسح رمزه. لا حاجة للإنترنت.';
+
+  @override
+  String get arkadasErrCode => 'الكود غير موجود أو منتهي.';
+
+  @override
+  String get arkadasErrExists => 'هذا الشخص صديقك بالفعل.';
+
+  @override
+  String get arkadasErrExpired => 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.';
+
+  @override
+  String get arkadasErrInvalid => 'رمز أو كود غير صالح.';
+
+  @override
+  String get arkadasErrSelf => 'هذا رمزك أنت.';
+
+  @override
+  String get arkadasError => 'تعذر إتمام العملية. حاول مرة أخرى.';
+
+  @override
+  String arkadasFingerprint(String code) {
+    return 'رمز الأمان: $code';
+  }
+
+  @override
+  String get arkadasFriendsTitle => 'أصدقائي';
+
+  @override
+  String get arkadasGroupAll => 'الكل';
+
+  @override
+  String get arkadasGroupDelete => 'حذف المجموعة';
+
+  @override
+  String get arkadasGroupHint =>
+      'مثل: العائلة، زملاء الغرفة. تُحفظ المجموعات على هذا الهاتف فقط.';
+
+  @override
+  String arkadasGroupMembers(int count) {
+    return '$count أشخاص';
+  }
+
+  @override
+  String get arkadasGroupNew => 'مجموعة جديدة';
+
+  @override
+  String arkadasGroupsFor(String name) {
+    return 'مجموعات $name';
+  }
+
+  @override
+  String get arkadasGroupsTitle => 'مجموعات العائلة والأصدقاء';
+
+  @override
+  String get arkadasHotspotBadQr => 'هذا ليس رمز Wi-Fi.';
+
+  @override
+  String get arkadasHotspotClose => 'إغلاق نقطة الاتصال';
+
+  @override
+  String get arkadasHotspotFailed =>
+      'تعذر فتح نقطة الاتصال. أوقف Wi-Fi وحاول مرة أخرى.';
+
+  @override
+  String get arkadasHotspotIos =>
+      'لا يستطيع iPhone فتح نقطة اتصال من التطبيق. استخدم الإعدادات > نقطة الاتصال الشخصية، أو انضم إلى نقطة شخص آخر.';
+
+  @override
+  String get arkadasHotspotJoin => 'امسح رمز نقطة الاتصال وانضم';
+
+  @override
+  String arkadasHotspotJoinManual(String ssid, String password) {
+    return 'اتصل بـ $ssid من الإعدادات > Wi-Fi. كلمة المرور: $password';
+  }
+
+  @override
+  String arkadasHotspotJoined(String ssid) {
+    return 'تم الاتصال بـ $ssid.';
+  }
+
+  @override
+  String get arkadasHotspotLocationOff => 'شغّل خدمة الموقع لنقطة الاتصال.';
+
+  @override
+  String get arkadasHotspotNote =>
+      'أثناء الاتصال بنقطة الاتصال يمر الإنترنت عبرها؛ إذا لم يكن فيها إنترنت ينقطع الخادم ويستمر البلوتوث والشبكة المحلية.';
+
+  @override
+  String get arkadasHotspotOpen => 'فتح نقطة اتصال';
+
+  @override
+  String get arkadasHotspotPermission =>
+      'نقطة الاتصال تحتاج إذن الموقع / الأجهزة القريبة.';
+
+  @override
+  String get arkadasHotspotScanHint => 'امسح رمز Wi-Fi على هاتف نقطة الاتصال';
+
+  @override
+  String get arkadasIntro =>
+      'شارك موقعك مع من تضيفهم بشكل مستقل عن المرشد والمجموعة. يعمل عبر الإنترنت، أو عبر البلوتوث وشبكة Wi-Fi نفسها دون إنترنت. المواقع مشفرة.';
+
+  @override
+  String get arkadasIosNote =>
+      'على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى هواتف أندرويد جهاز iPhone عبر البلوتوث؛ يستمر الإنترنت والشبكة المحلية.';
+
+  @override
+  String get arkadasLanBody =>
+      'الهواتف على شبكة Wi-Fi نفسها تتشارك المواقع دون إنترنت: Wi-Fi الفندق أو نقطة اتصال المرشد أو صديق. مدى أطول من البلوتوث.';
+
+  @override
+  String get arkadasLanOff => 'الشبكة المحلية: متوقفة';
+
+  @override
+  String arkadasLanPeers(int count) {
+    return 'الشبكة المحلية: $count';
+  }
+
+  @override
+  String get arkadasLanTitle => 'الشبكة المحلية (نقطة اتصال)';
+
+  @override
+  String get arkadasLimitAndroid =>
+      'أندرويد: يعمل والشاشة مغلقة عبر إشعار دائم. إذا أوقفه توفير البطارية اختر \"غير مقيد\".';
+
+  @override
+  String get arkadasLimitBattery =>
+      'عندما تكون ثابتًا يقل البحث والإرسال لتوفير البطارية.';
+
+  @override
+  String get arkadasLimitIos =>
+      'iPhone: يستمر الموقع في الخلفية لكن تقل إمكانية الاكتشاف عبر البلوتوث. أبقِ التطبيق مفتوحًا.';
+
+  @override
+  String get arkadasLimitPrivacy =>
+      'المواقع مشفرة من طرف إلى طرف (AES-256-GCM)؛ لا يمكن لأحد قراءتها بما في ذلك الخادم. لا يُحفظ سجل المواقع.';
+
+  @override
+  String get arkadasLimitRange =>
+      'مدى البلوتوث 50-100 م في الأماكن المفتوحة و20-40 م في الزحام. تعمل الشبكة المحلية ضمن تغطية Wi-Fi.';
+
+  @override
+  String get arkadasLimitRelay =>
+      'النقل عبر المجموعة: تمرر الهواتف القريبة المواقع المشفرة، فيصلك موقع صديق خارج المدى. لا يستطيع الناقلون قراءة المواقع.';
+
+  @override
+  String get arkadasLimitsTitle => 'معلومات مهمة';
+
+  @override
+  String get arkadasLinkInternet => 'متصل: تتبع مباشر';
+
+  @override
+  String get arkadasLinkNone => 'لا اتصال: يتم عرض آخر المواقع المعروفة';
+
+  @override
+  String get arkadasLinkOffline =>
+      'لا إنترنت: يعمل عبر البلوتوث والشبكة المحلية';
+
+  @override
+  String get arkadasLinkStopped => 'التتبع متوقف';
+
+  @override
+  String get arkadasLive => 'مباشر';
+
+  @override
+  String get arkadasLocationDenied =>
+      'لم يتم منح إذن الموقع، تعذر تفعيل المشاركة.';
+
+  @override
+  String get arkadasMakeCode => 'إنشاء كود';
+
+  @override
+  String get arkadasMapHint =>
+      'العلامات الرمادية مواقع قديمة. اضغط مطولًا لتحديد نقطة لقاء.';
+
+  @override
+  String get arkadasMapsOpen => 'تنزيل خرائط مكة والمدينة';
+
+  @override
+  String get arkadasMapsSub => 'تفتح الخرائط دون إنترنت';
+
+  @override
+  String get arkadasMapsTitle => 'الخرائط دون اتصال';
+
+  @override
+  String get arkadasMeetingClear => 'إزالة';
+
+  @override
+  String get arkadasMeetingDuration => 'مدة الصلاحية';
+
+  @override
+  String arkadasMeetingFrom(String name) {
+    return 'حددها $name';
+  }
+
+  @override
+  String get arkadasMeetingHereSub =>
+      'يصبح موقعك الحالي نقطة اللقاء. اضغط مطولًا على الخريطة لاختيار مكان آخر.';
+
+  @override
+  String get arkadasMeetingLabel => 'اسم المكان';
+
+  @override
+  String get arkadasMeetingLabelHint => 'مثل: باب الملك فهد';
+
+  @override
+  String get arkadasMeetingMapSub =>
+      'يصبح المكان الذي اخترته على الخريطة نقطة اللقاء.';
+
+  @override
+  String get arkadasMeetingMine => 'حددتها أنت';
+
+  @override
+  String get arkadasMeetingNoFriends => 'أضف صديقًا أولًا.';
+
+  @override
+  String get arkadasMeetingNoPos =>
+      'موقعك غير معروف بعد. اضغط مطولًا على الخريطة لاختيار مكان.';
+
+  @override
+  String arkadasMeetingNotifTitle(String name) {
+    return '$name حدد نقطة لقاء';
+  }
+
+  @override
+  String get arkadasMeetingSend => 'إرسال';
+
+  @override
+  String get arkadasMeetingSent => 'تم إرسال نقطة اللقاء.';
+
+  @override
+  String get arkadasMeetingSet => 'نقطة اللقاء';
+
+  @override
+  String get arkadasMeetingTitle => 'نقطة اللقاء';
+
+  @override
+  String get arkadasMeetingTo => 'إرسال إلى';
+
+  @override
+  String arkadasMeetingUntil(String time) {
+    return 'حتى $time';
+  }
+
+  @override
+  String get arkadasMenuAlertsOff => 'إيقاف التنبيهات';
+
+  @override
+  String get arkadasMenuAlertsOn => 'تفعيل التنبيهات';
+
+  @override
+  String get arkadasMenuCompass => 'البحث بالبوصلة';
+
+  @override
+  String get arkadasMenuGroups => 'المجموعات';
+
+  @override
+  String get arkadasMenuMap => 'عرض على الخريطة';
+
+  @override
+  String get arkadasMenuRemove => 'إزالة الصديق';
+
+  @override
+  String get arkadasMenuRename => 'إعادة التسمية';
+
+  @override
+  String get arkadasMyCode => 'كود لشخص بعيد';
+
+  @override
+  String get arkadasMyCodeSub =>
+      'أعطِ الكود المكون من 8 أحرف عبر الهاتف أو رسالة. صالح 10 دقائق ولمرة واحدة. سيصلك طلب للموافقة.';
+
+  @override
+  String get arkadasMyQr => 'رمزي';
+
+  @override
+  String get arkadasNoLocation => 'لا موقع';
+
+  @override
+  String get arkadasNoLocationSub =>
+      'لم يصل موقع بعد. قد تكون المشاركة متوقفة.';
+
+  @override
+  String get arkadasNotifText => 'يتم مشاركة موقعك مع أصدقائك';
+
+  @override
+  String get arkadasNotifTitle => 'تتبع الأصدقاء مفعل';
+
+  @override
+  String get arkadasPausedByThem => 'أوقف المشاركة';
+
+  @override
+  String arkadasPeers(int count) {
+    return 'بلوتوث: $count قريب';
+  }
+
+  @override
+  String get arkadasPending => 'بانتظار الموافقة';
+
+  @override
+  String get arkadasPendingSub => 'يظهر الموقع عند الموافقة.';
+
+  @override
+  String get arkadasQrNote => 'لا حاجة للإنترنت. اعرضه فقط لمن تثق به.';
+
+  @override
+  String get arkadasQrRenew => 'رمز جديد';
+
+  @override
+  String arkadasQrValid(String time) {
+    return 'صالح لمدة $time';
+  }
+
+  @override
+  String get arkadasQuickSub => 'اعثروا على بعضكم حتى بدون إنترنت';
+
+  @override
+  String get arkadasRecent => 'آخر موقع معروف';
+
+  @override
+  String get arkadasReject => 'رفض';
+
+  @override
+  String get arkadasRemoveBody =>
+      'لن تروا مواقع بعضكم بعد الآن. يتم تجديد مفتاح موقعك للأمان؛ ولا يتأثر الأصدقاء الآخرون.';
+
+  @override
+  String arkadasRemoveTitle(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String get arkadasReqBody =>
+      'إذا وافقت سترون مواقع بعضكم. وإلا فلن تتم مشاركة أي شيء.';
+
+  @override
+  String arkadasReqNotifBody(String name) {
+    return '$name يريد مشاركة الموقع. افتح تتبع الأصدقاء للموافقة.';
+  }
+
+  @override
+  String get arkadasReqNotifTitle => 'طلب صداقة';
+
+  @override
+  String arkadasReqTitle(String name) {
+    return '$name يريد إضافتك';
+  }
+
+  @override
+  String get arkadasReqVerifying =>
+      'جارٍ التحقق من الطلب… يمكنك الموافقة عند وصول مفتاحه.';
+
+  @override
+  String get arkadasRequestSent => 'تم إرسال الطلب. سترون بعضكم عند الموافقة.';
+
+  @override
+  String get arkadasRequestsTitle => 'طلبات الصداقة';
+
+  @override
+  String get arkadasSave => 'حفظ';
+
+  @override
+  String get arkadasScanButton => 'امسح رمز الصديق';
+
+  @override
+  String get arkadasScanHint => 'وجّه الكاميرا إلى الرمز على شاشة صديقك';
+
+  @override
+  String get arkadasScanTitle => 'امسح الرمز أو أدخل الكود';
+
+  @override
+  String get arkadasSettings => 'الإعدادات';
+
+  @override
+  String get arkadasShareOff => 'المشاركة متوقفة';
+
+  @override
+  String get arkadasShareOffSub =>
+      'لا يتم إرسال أو استقبال شيء. عند التفعيل يعمل أيضًا عبر البلوتوث دون إنترنت.';
+
+  @override
+  String get arkadasShareOn => 'يتم مشاركة موقعي';
+
+  @override
+  String get arkadasShareOnSub => 'مشاركة مستمرة. يراك أصدقاؤك.';
+
+  @override
+  String get arkadasSharePause => 'إيقاف مؤقت';
+
+  @override
+  String get arkadasSharePaused => 'المشاركة متوقفة مؤقتًا';
+
+  @override
+  String get arkadasSharePausedSub =>
+      'لا يتم إرسال موقعك. ستستمر في رؤية أصدقائك.';
+
+  @override
+  String get arkadasShareStart => 'بدء المشاركة';
+
+  @override
+  String get arkadasShareStop => 'إيقاف';
+
+  @override
+  String arkadasShareUntil(String time) {
+    return 'مشاركة مؤقتة حتى $time';
+  }
+
+  @override
+  String get arkadasSosListen => 'استقبال ونقل نداءات الاستغاثة القريبة';
+
+  @override
+  String get arkadasSosListenSub =>
+      'يبقى البلوتوث والشبكة المحلية مفعّلين حتى مع إيقاف المشاركة، فيصلك نداء استغاثة صديقك أو مجموعتك دون إنترنت ويمرره هاتفك. يزيد استهلاك البطارية.';
+
+  @override
+  String get arkadasSourceBluetooth => 'بلوتوث';
+
+  @override
+  String get arkadasSourceInternet => 'الإنترنت';
+
+  @override
+  String get arkadasSourceLan => 'الشبكة المحلية';
+
+  @override
+  String arkadasSourceRelay(int hops) {
+    return 'عبر المجموعة ×$hops';
+  }
+
+  @override
+  String get arkadasStale => 'موقع قديم';
+
+  @override
+  String get arkadasTabList => 'القائمة';
+
+  @override
+  String get arkadasTabMap => 'الخريطة';
+
+  @override
+  String get arkadasTempEnded => 'انتهت مشاركة الموقع المؤقتة وتم إيقافها.';
+
+  @override
+  String get arkadasTitle => 'تتبع الأصدقاء';
+
+  @override
+  String arkadasUpdated(String time) {
+    return 'آخر تحديث: $time';
+  }
+
+  @override
+  String get arkadasVeryClose => 'قريب جدًا';
+
+  @override
+  String get arkadasWipe => 'حذف كل بيانات الأصدقاء';
+
+  @override
+  String get arkadasWipeBody =>
+      'تتم إزالة جميع الأصدقاء وحذف المفاتيح وآخر المواقع من هذا الهاتف.';
+
+  @override
+  String get arkadasWipeTitle => 'حذف كل شيء؟';
+
+  @override
+  String get arkadasWiped => 'تم حذف بيانات الأصدقاء.';
+
+  @override
+  String get arkadasWipedOffline =>
+      'تم حذف البيانات من هذا الهاتف. تعذر إبلاغ الأصدقاء لعدم وجود إنترنت.';
+
+  @override
   String get authAccountIsAdmin => 'هذا حساب مشرف.';
 
   @override
@@ -1721,6 +2324,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authApiMismatch => 'القيمتان الجديدتان غير متطابقتين.';
+
+  @override
+  String get authApiMustChangePassword =>
+      'لأمانك، يرجى تغيير كلمة المرور التي أُعطيت لك الآن.';
+
+  @override
+  String get authApiMustChangePin =>
+      'لأمانك، يرجى تغيير الرمز السري الذي أُعطي لك الآن.';
 
   @override
   String get authApiNewPassword => 'كلمة المرور الجديدة';
@@ -2019,6 +2630,160 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ayetAraTitle => 'البحث في الآيات';
 
   @override
+  String get ayetDuvarApplied => 'تم تحديث الخلفية';
+
+  @override
+  String get ayetDuvarApplyFailed =>
+      'تعذّر تعيين الخلفية. قد لا يسمح هاتفك بذلك.';
+
+  @override
+  String get ayetDuvarApplyNow => 'طبّق الآن';
+
+  @override
+  String get ayetDuvarBadgeOff => 'متوقف';
+
+  @override
+  String get ayetDuvarBadgeOn => 'مفعّل';
+
+  @override
+  String get ayetDuvarBrand => 'RIHVEN · آيات الأوقات';
+
+  @override
+  String get ayetDuvarChange => 'تغيير';
+
+  @override
+  String get ayetDuvarChoose => 'اختر الموقع';
+
+  @override
+  String get ayetDuvarEnable => 'تفعيل آيات الأوقات';
+
+  @override
+  String get ayetDuvarEnableSub => 'تتغير خلفيتك تلقائيًا عند دخول الوقت';
+
+  @override
+  String get ayetDuvarIntro =>
+      'عند دخول كل وقت صلاة تُوضع على شاشتك الرئيسية وشاشة القفل آيةٌ تناسب ذلك الوقت مع صورة. يعمل حتى والتطبيق مغلق.';
+
+  @override
+  String get ayetDuvarIosNote =>
+      'لا تستطيع التطبيقات تغيير الخلفية على iPhone. تعمل هذه الميزة حاليًا على Android فقط.';
+
+  @override
+  String get ayetDuvarLocation => 'المواقيت';
+
+  @override
+  String get ayetDuvarLocationNone => 'اختر موقعًا للمواقيت أولًا';
+
+  @override
+  String get ayetDuvarNotifBody => 'افتح Rıhven مرة واحدة لتجهيز آيات جديدة.';
+
+  @override
+  String get ayetDuvarNotifTitle => 'آيات الأوقات توشك على النفاد';
+
+  @override
+  String get ayetDuvarNow => 'الآن';
+
+  @override
+  String get ayetDuvarOff => 'تم إيقاف آيات الأوقات. تبقى خلفيتك كما هي الآن.';
+
+  @override
+  String get ayetDuvarOn => 'تم تفعيل آيات الأوقات';
+
+  @override
+  String get ayetDuvarPermBattery => 'قيود البطارية';
+
+  @override
+  String get ayetDuvarPermBatterySub =>
+      'بعض الهواتف توقف الأعمال في الخلفية. ابحث عن Rıhven في القائمة واختر «غير مقيد».';
+
+  @override
+  String get ayetDuvarPermExact => 'إذن المنبهات والتذكيرات';
+
+  @override
+  String get ayetDuvarPermExactSub =>
+      'ليتغير في دقيقة دخول الوقت. بدونه قد يتأخر بضع دقائق.';
+
+  @override
+  String get ayetDuvarPermGrant => 'اسمح';
+
+  @override
+  String get ayetDuvarPermGranted => 'مفعّل';
+
+  @override
+  String get ayetDuvarPermOpen => 'افتح الإعدادات';
+
+  @override
+  String get ayetDuvarPermTitle => 'ليتغير في وقته تمامًا';
+
+  @override
+  String get ayetDuvarPreparing => 'جارٍ تجهيز الآيات…';
+
+  @override
+  String get ayetDuvarPreview => 'خلفيتك القادمة';
+
+  @override
+  String get ayetDuvarShortcutSub => 'آية جديدة على شاشتك في كل وقت صلاة';
+
+  @override
+  String get ayetDuvarSlotAksam => 'وقت المغرب';
+
+  @override
+  String get ayetDuvarSlotIkindi => 'وقت العصر';
+
+  @override
+  String get ayetDuvarSlotImsak => 'وقت الفجر';
+
+  @override
+  String get ayetDuvarSlotOgle => 'وقت الظهر';
+
+  @override
+  String get ayetDuvarSlotYatsi => 'وقت العشاء';
+
+  @override
+  String get ayetDuvarSource => 'النص العربي من quran.com.';
+
+  @override
+  String get ayetDuvarStyle => 'الصورة';
+
+  @override
+  String get ayetDuvarStyleMix => 'مختلط';
+
+  @override
+  String get ayetDuvarStyleMixSub => 'السماء والصور بالتناوب';
+
+  @override
+  String get ayetDuvarStylePhoto => 'صور الأماكن المقدسة';
+
+  @override
+  String get ayetDuvarStylePhotoSub =>
+      'المسجد الحرام، المسجد النبوي، قباء، حراء…';
+
+  @override
+  String get ayetDuvarStyleSky => 'سماء الوقت';
+
+  @override
+  String get ayetDuvarStyleSkySub =>
+      'الفجر صباحًا، والغروب مغربًا، والهلال عشاءً';
+
+  @override
+  String get ayetDuvarTarget => 'أين تظهر؟';
+
+  @override
+  String get ayetDuvarTargetBoth => 'كلاهما';
+
+  @override
+  String get ayetDuvarTargetHome => 'الشاشة الرئيسية';
+
+  @override
+  String get ayetDuvarTargetLock => 'شاشة القفل';
+
+  @override
+  String get ayetDuvarTitle => 'آيات الأوقات';
+
+  @override
+  String get ayetDuvarUpcoming => 'الأوقات القادمة';
+
+  @override
   String get bireyselAccountBadge => 'حساب فردي';
 
   @override
@@ -2157,6 +2922,222 @@ class AppLocalizationsAr extends AppLocalizations {
   String bireyselSignedInAsApple(String email) {
     return 'حساب Apple: $email';
   }
+
+  @override
+  String get camiApprove => 'موافقة ونشر';
+
+  @override
+  String get camiArchitect => 'المعماري';
+
+  @override
+  String camiAway(String d) {
+    return '$d';
+  }
+
+  @override
+  String get camiBuilt => 'سنة البناء';
+
+  @override
+  String get camiCall => 'اتصال';
+
+  @override
+  String get camiCapacity => 'السعة';
+
+  @override
+  String camiCapacityValue(String v) {
+    return '$v شخص';
+  }
+
+  @override
+  String get camiClosest => 'أقرب مسجد';
+
+  @override
+  String get camiDenomination => 'المذهب';
+
+  @override
+  String get camiDirections => 'الاتجاهات';
+
+  @override
+  String get camiEditInfo => 'تعديل المعلومات';
+
+  @override
+  String get camiFeatAblution => 'الوضوء / دورات المياه';
+
+  @override
+  String get camiFeatAc => 'تكييف / تدفئة';
+
+  @override
+  String get camiFeatAccessible => 'وصول ذوي الإعاقة';
+
+  @override
+  String get camiFeatFuneral => 'مغسلة الموتى';
+
+  @override
+  String get camiFeatKids => 'ركن الأطفال';
+
+  @override
+  String get camiFeatLibrary => 'مكتبة';
+
+  @override
+  String get camiFeatParking => 'موقف سيارات';
+
+  @override
+  String get camiFeatQuranCourse => 'دورة القرآن';
+
+  @override
+  String get camiFeatWomen => 'مصلى النساء';
+
+  @override
+  String get camiFeatYouth => 'مركز الشباب';
+
+  @override
+  String get camiFeatures => 'مرافق المسجد';
+
+  @override
+  String get camiFoundation => 'الوقف / الجمعية';
+
+  @override
+  String get camiFoundationName => 'اسم الوقف / الجمعية';
+
+  @override
+  String get camiGo => 'الاتجاهات';
+
+  @override
+  String get camiHistory => 'نبذة تاريخية';
+
+  @override
+  String get camiIbanCopied => 'تم نسخ رقم الآيبان';
+
+  @override
+  String get camiInfoPublished => 'تم نشر معلومات المسجد';
+
+  @override
+  String get camiLibraryReading => 'مكتبة / قاعة مطالعة';
+
+  @override
+  String get camiLoadError => 'تعذر تحميل المساجد. تحقق من اتصال الإنترنت.';
+
+  @override
+  String get camiLoginRequired => 'سجّل الدخول لإضافة معلومات.';
+
+  @override
+  String get camiNearby => 'المرافق القريبة';
+
+  @override
+  String get camiNearbyFoundations => 'أوقاف وجمعيات قريبة';
+
+  @override
+  String get camiNearestTitle => 'أقرب مسجد';
+
+  @override
+  String get camiNoFeatureInfo =>
+      'لا توجد معلومات بعد عن هذا المسجد. يمكنك إضافتها أدناه.';
+
+  @override
+  String get camiNoFoundationInfo => 'لا توجد معلومات عن وقف أو جمعية.';
+
+  @override
+  String get camiNoNearbyRecord => 'لا يوجد مكان مسجل قريب.';
+
+  @override
+  String get camiNoneFound => 'لم يتم العثور على مساجد قريبة.';
+
+  @override
+  String get camiNotes => 'معلومات إضافية';
+
+  @override
+  String get camiNotesHint => 'خطبة الجمعة، الجماعة، المواصلات…';
+
+  @override
+  String get camiOpenAppSettings => 'فتح إعدادات التطبيق';
+
+  @override
+  String get camiOpenLocationSettings => 'فتح إعدادات الموقع';
+
+  @override
+  String get camiOperator => 'الجهة المشرفة';
+
+  @override
+  String camiParkCapacity(int n) {
+    return '$n سيارة';
+  }
+
+  @override
+  String get camiParkFree => 'مجاني';
+
+  @override
+  String get camiParkMulti => 'متعدد الطوابق';
+
+  @override
+  String get camiParkPaid => 'مدفوع';
+
+  @override
+  String get camiParkPrivate => 'خاص';
+
+  @override
+  String get camiParkUnderground => 'تحت الأرض';
+
+  @override
+  String camiPendingSuggestions(int n) {
+    return 'اقتراحات معلقة ($n)';
+  }
+
+  @override
+  String get camiPhone => 'الهاتف';
+
+  @override
+  String get camiPublish => 'نشر';
+
+  @override
+  String get camiReadMore => 'اقرأ المزيد';
+
+  @override
+  String get camiReject => 'رفض';
+
+  @override
+  String get camiSaveError => 'تعذر الحفظ، حاول مجددًا.';
+
+  @override
+  String get camiSearching => 'جارٍ البحث عن المساجد القريبة…';
+
+  @override
+  String get camiSendSuggestion => 'إرسال اقتراح';
+
+  @override
+  String get camiShare => 'مشاركة';
+
+  @override
+  String get camiShortcutSub => 'حسب موقعك';
+
+  @override
+  String get camiSourceNote =>
+      'البيانات: مساهمو OpenStreetMap وويكيبيديا ومستخدمو Rihven. يمكنك تصحيح المعلومات.';
+
+  @override
+  String get camiSuggestInfo => 'إضافة / تصحيح معلومات';
+
+  @override
+  String get camiSuggestNote => 'تُنشر معلوماتك بعد موافقة المشرف.';
+
+  @override
+  String get camiSuggestionSent => 'تم إرسال اقتراحك، شكرًا!';
+
+  @override
+  String get camiToilets => 'دورات مياه عامة';
+
+  @override
+  String get camiUnnamed => 'مسجد';
+
+  @override
+  String camiWalkMinutes(int dk) {
+    return '$dk د مشياً';
+  }
+
+  @override
+  String get camiWater => 'نافورة / مياه شرب';
+
+  @override
+  String get camiWebsite => 'الموقع الإلكتروني';
 
   @override
   String get canliBadge => 'مباشر';
@@ -4007,6 +4988,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ccPkgGone => 'ألغى المستخدم الباقة؛ تم تحديث القائمة.';
 
   @override
+  String get ccPkgGrant => 'تعيين باقة';
+
+  @override
+  String ccPkgGrantBody(String name) {
+    return 'تُفعَّل الباقة المختارة لـ $name فورًا دون دفع (للاختبار والتعيين اليدوي). وتحل محل الباقة الحالية.';
+  }
+
+  @override
+  String ccPkgGrantDays(int count) {
+    return '$count يومًا';
+  }
+
+  @override
+  String get ccPkgGrantDuration => 'المدة';
+
+  @override
+  String get ccPkgGrantOk =>
+      'تم تعيين الباقة. تُفتح الميزات عندما يعيد المستخدم فتح التطبيق.';
+
+  @override
+  String get ccPkgGrantOnlyIndividual =>
+      'تُعيَّن الباقات فقط للحسابات الفردية عبر Google/Apple. يحصل حجاج الوكالات على الميزات من وكالتهم.';
+
+  @override
+  String get ccPkgGrantPackage => 'الباقة';
+
+  @override
+  String get ccPkgGrantTitle => 'تعيين باقة';
+
+  @override
   String get ccPkgHotel => 'الفندق (اختياري)';
 
   @override
@@ -4926,10 +5937,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get coreNavHome => 'الرئيسية';
 
   @override
-  String get coreNavInfo => 'معلومات';
+  String get coreNavInfo => 'استكشف';
 
   @override
-  String get coreNavPrayers => 'الأدعية';
+  String get coreNavPrayers => 'العبادة';
 
   @override
   String get coreNavProfile => 'الملف الشخصي';
@@ -5243,6 +6254,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get cuzdanCoupons => 'القسائم';
+
+  @override
   String cuzdanDaysAgo(int days) {
     return 'قبل $days أيام';
   }
@@ -5273,6 +6287,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cuzdanGross => 'المبلغ';
 
   @override
+  String cuzdanHello(String name) {
+    return 'مرحبًا، $name';
+  }
+
+  @override
   String get cuzdanHideBalance => 'إخفاء الرصيد';
 
   @override
@@ -5285,6 +6304,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cuzdanHowRecord =>
       'التطبيق لا يستلم أي مدفوعات؛ إنه يسجل مشترياتك فقط.';
+
+  @override
+  String get cuzdanHowShort => 'كيف؟';
 
   @override
   String get cuzdanHowTitle => 'كيف تعمل النقاط؟';
@@ -5309,6 +6331,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cuzdanMethodPoints => 'نقاط';
 
   @override
+  String get cuzdanMonthEarned => 'النقاط المكتسبة';
+
+  @override
+  String get cuzdanMonthSpentPts => 'مدفوع بالنقاط';
+
+  @override
+  String get cuzdanMonthTotal => 'إجمالي الإنفاق';
+
+  @override
   String get cuzdanMyCoupons => 'قسائمي';
 
   @override
@@ -5316,6 +6347,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cuzdanMyQr => 'رمزي';
+
+  @override
+  String get cuzdanNoCoupons => 'لا توجد لديك قسائم متاحة حاليًا.';
 
   @override
   String get cuzdanNoFilterMatch => 'لا توجد عمليات تطابق هذا الفلتر.';
@@ -5471,6 +6505,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cuzdanSuccessTitle => 'تم تسجيل الشراء';
+
+  @override
+  String get cuzdanThisMonth => 'هذا الشهر';
 
   @override
   String get cuzdanTitle => 'مشترياتي ونقاطي';
@@ -5899,6 +6936,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get esmaDetailMissing => 'الشرح المفصّل لهذا الاسم قيد الإعداد.';
+
+  @override
   String get esmaDraftNote =>
       'هذا المحتوى بانتظار مراجعة محرر متخصص. النطق والمعاني شروح موجزة.';
 
@@ -5914,7 +6954,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get esmaHikmet => 'الحكمة والعبرة';
+
+  @override
+  String get esmaInQuran => 'في القرآن';
+
+  @override
   String get esmaListen => 'استمع';
+
+  @override
+  String get esmaMana => 'المعنى';
+
+  @override
+  String get esmaMenkibeNote =>
+      'منقبة: حكاية للعبرة منقولة عن الصالحين، وليست حديثاً ولا آية.';
 
   @override
   String get esmaNoVoice =>
@@ -5922,6 +6975,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get esmaSearchHint => 'ابحث بالاسم أو النطق أو المعنى';
+
+  @override
+  String get esmaSourceNote =>
+      'أهم المصادر: الغزالي، المقصد الأسنى؛ موسوعة الوقف التركي. الترتيب: الترمذي، الدعوات 82.';
+
+  @override
+  String get esmaStoryHadis => 'حديث';
+
+  @override
+  String get esmaStoryKissa => 'قصة قرآنية';
+
+  @override
+  String get esmaStoryMenkibe => 'منقبة';
+
+  @override
+  String get esmaStorySiyer => 'سيرة';
 
   @override
   String get esmaTitle => 'الأسماء الحسنى';
@@ -5937,6 +7006,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get esmaVoiceTitle => 'اختر الصوت';
+
+  @override
+  String get esmaZikir => 'الذكر';
+
+  @override
+  String esmaZikirLine(String ad, int sayi) {
+    return 'يا $ad · $sayi مرة';
+  }
+
+  @override
+  String get esmaZikirNote =>
+      'العدد هو قيمة الاسم بحساب الجُمَّل، وهو عادة عند بعض العلماء وليس واجباً شرعياً.';
 
   @override
   String get esnafAllTransactions => 'كل العمليات';
@@ -6427,6 +7508,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guestSupport => 'الدعم الفني';
+
+  @override
+  String get haritaAttribution =>
+      '© مساهمو OpenStreetMap. بيانات الخريطة متاحة بموجب رخصة ODbL.';
+
+  @override
+  String get haritaCancel => 'إلغاء';
+
+  @override
+  String get haritaDelete => 'حذف';
+
+  @override
+  String haritaDeleteBody(String name) {
+    return 'سيتم حذف خريطة $name من الجهاز. يمكنك تحميلها مجددًا في أي وقت.';
+  }
+
+  @override
+  String get haritaDeleteTitle => 'حذف هذه الخريطة؟';
+
+  @override
+  String get haritaDeleted => 'تم حذف الخريطة';
+
+  @override
+  String get haritaDownload => 'تحميل';
+
+  @override
+  String get haritaEmpty => 'لا توجد حزم خرائط بعد.';
+
+  @override
+  String get haritaErrChecksum =>
+      'تعذر التحقق من الملف الذي تم تحميله. يرجى المحاولة مجددًا.';
+
+  @override
+  String get haritaErrDisk =>
+      'لا توجد مساحة كافية على الجهاز أو تعذرت كتابة الملف.';
+
+  @override
+  String get haritaErrNetwork => 'حدث خطأ في الاتصال أثناء التحميل.';
+
+  @override
+  String get haritaErrUnsafe => 'حزمة الخريطة غير صالحة ولم يتم تثبيتها.';
+
+  @override
+  String get haritaInstalledOk => 'تم تحميل الخريطة وتثبيتها';
+
+  @override
+  String get haritaIntro =>
+      'تُحمَّل الخرائط مسبقًا لتعمل دون إنترنت. الملفات كبيرة، لذا يُنصح بالتحميل عبر Wi-Fi.';
+
+  @override
+  String get haritaManifestError =>
+      'تعذر تحميل قائمة الخرائط. تُعرض الخرائط المثبّتة على الجهاز فقط.';
+
+  @override
+  String get haritaQuickSub => 'حمّل خرائط مكة والمدينة مسبقًا';
+
+  @override
+  String get haritaRetry => 'إعادة المحاولة';
+
+  @override
+  String haritaSize(String mb) {
+    return '$mb م.ب';
+  }
+
+  @override
+  String haritaStatusDownloading(int percent) {
+    return 'جارٍ التحميل $percent%';
+  }
+
+  @override
+  String get haritaStatusInstalled => 'مثبّتة';
+
+  @override
+  String get haritaStatusInstalling => 'جارٍ التثبيت...';
+
+  @override
+  String get haritaStatusNone => 'لم يتم التحميل';
+
+  @override
+  String get haritaStatusUpdate => 'تحديث متاح';
+
+  @override
+  String get haritaTitle => 'الخرائط دون إنترنت';
+
+  @override
+  String haritaTotalUsed(String size) {
+    return 'المساحة المستخدمة: $size';
+  }
+
+  @override
+  String get haritaUpdate => 'تحديث';
+
+  @override
+  String haritaVersionBoth(int installed, int latest) {
+    return 'الإصدار المثبّت: $installed · الأحدث: $latest';
+  }
+
+  @override
+  String haritaVersionInstalledOnly(int installed) {
+    return 'الإصدار المثبّت: $installed';
+  }
+
+  @override
+  String haritaVersionLatest(int latest) {
+    return 'الإصدار: $latest';
+  }
 
   @override
   String get hatimBlock => 'حظر هذا الشخص';
@@ -7499,7 +8686,67 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ibadetEnterIhram => 'الإحرام';
+
+  @override
+  String get ibadetEnterIhramSub => 'خطوة بخطوة حسب موقعك';
+
+  @override
+  String get ibadetIhramRulesSub => 'محظورات الإحرام';
+
+  @override
   String get ibadetSection => 'العبادة';
+
+  @override
+  String get ibadetTabTitle => 'العبادة';
+
+  @override
+  String get ibadetUmrahGuideSection => 'مناسك العمرة';
+
+  @override
+  String get ilmihalMeaning => 'المعنى';
+
+  @override
+  String get ilmihalMezhepIntro =>
+      'المذاهب مدارس علمية في فهم القرآن والسنة، وكلها من أهل السنة، متفقة في أصول الاعتقاد، واختلافها في الفروع رحمة. ويعمل كل مسلم بمذهبه.';
+
+  @override
+  String get ilmihalMezhepIntroTab => 'المذاهب';
+
+  @override
+  String get ilmihalMezhepSub =>
+      'آراء الحنفية والمالكية والشافعية والحنابلة جنبًا إلى جنب';
+
+  @override
+  String get ilmihalMezhepTitle => 'المذاهب الأربعة';
+
+  @override
+  String get ilmihalNamazIntro =>
+      'خطوة بخطوة من الاستعداد للصلاة إلى التسليم. الأحكام على المذهب الحنفي، وما يختلف فيه المذهب الشافعي مبيَّن في المربعات الزرقاء.';
+
+  @override
+  String get ilmihalNamazSub => 'الوضوء والغسل وكيفية الصلاة وأدعيتها';
+
+  @override
+  String get ilmihalNamazTitle => 'دليل الصلاة';
+
+  @override
+  String get ilmihalNext => 'الموضوع التالي';
+
+  @override
+  String get ilmihalPrev => 'السابق';
+
+  @override
+  String get ilmihalReading => 'النطق';
+
+  @override
+  String get ilmihalSection => 'الصلاة والفقه';
+
+  @override
+  String get ilmihalShafiiNote => 'في المذهب الشافعي';
+
+  @override
+  String get ilmihalTurkishOnly => 'محتوى هذا القسم باللغة التركية حاليًا.';
 
   @override
   String get infoAudioGuideLocked => 'الدليل الصوتي للمشتركين';
@@ -8063,6 +9310,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get katilimWithdraw => 'سحب الطلب';
 
   @override
+  String get kesfetContactGuideSub => 'تواصل مع مرشدك';
+
+  @override
+  String get kesfetHotelsSub => 'حول الحرم';
+
+  @override
+  String get kesfetNeedListSub => 'قائمة الأمتعة';
+
+  @override
+  String get kesfetNew => 'جديد';
+
+  @override
+  String get kesfetPedometerSub => 'خطواتك اليومية';
+
+  @override
+  String get kesfetPlacesSub => 'الأماكن التاريخية والمقدسة';
+
+  @override
+  String get kesfetSectionHaremeyn => 'مكة والمدينة';
+
+  @override
+  String get kesfetSectionHelp => 'المساعدة والدعم';
+
+  @override
+  String get kesfetSectionTrip => 'الرحلة';
+
+  @override
+  String get kesfetTechSupportSub => 'أبلغ عن مشكلة';
+
+  @override
+  String get kesfetTitle => 'استكشف';
+
+  @override
+  String get kesfetTravelGuideSub => 'التحضير والنصائح';
+
+  @override
   String get kibleArMode => 'الواقع المعزز';
 
   @override
@@ -8253,6 +9536,340 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get konusmaTitle => 'محادثة صوتية';
+
+  @override
+  String get kutuphaneAbout => 'عن الكتاب';
+
+  @override
+  String kutuphaneChapterCount(int n) {
+    return '$n باب';
+  }
+
+  @override
+  String kutuphaneChapterNo(int n) {
+    return 'الباب $n';
+  }
+
+  @override
+  String get kutuphaneChapters => 'الأبواب';
+
+  @override
+  String get kutuphaneComplete => 'كاملًا';
+
+  @override
+  String get kutuphaneCopied => 'تم نسخ الحديث';
+
+  @override
+  String get kutuphaneCopy => 'نسخ';
+
+  @override
+  String get kutuphaneExplanation => 'شرح';
+
+  @override
+  String get kutuphaneFontSize => 'حجم الخط';
+
+  @override
+  String kutuphaneHadithCount(int n) {
+    return '$n حديث';
+  }
+
+  @override
+  String kutuphaneHadithNo(int n) {
+    return 'الحديث $n';
+  }
+
+  @override
+  String get kutuphaneHadiths => 'الأحاديث';
+
+  @override
+  String get kutuphaneHeader => 'رفّ الكتب التراثية';
+
+  @override
+  String get kutuphaneLarger => 'تكبير الخط';
+
+  @override
+  String get kutuphaneLoadError => 'تعذر فتح الكتاب. حاول مرة أخرى.';
+
+  @override
+  String get kutuphaneNarration => 'رواية';
+
+  @override
+  String get kutuphaneNarrator => 'الراوي';
+
+  @override
+  String get kutuphaneNext => 'التالي';
+
+  @override
+  String get kutuphaneNote =>
+      'مؤلفات تراثية لا حقوق نشر عليها فقط، بأصولها العربية وترجمة Rıhven.';
+
+  @override
+  String kutuphanePosition(int i, int n) {
+    return '$i / $n';
+  }
+
+  @override
+  String get kutuphanePrev => 'السابق';
+
+  @override
+  String get kutuphaneRetry => 'إعادة المحاولة';
+
+  @override
+  String get kutuphaneSelections => 'مختارات';
+
+  @override
+  String get kutuphaneShare => 'مشاركة';
+
+  @override
+  String get kutuphaneShareFooter => 'مكتبة Rıhven';
+
+  @override
+  String get kutuphaneSmaller => 'تصغير الخط';
+
+  @override
+  String get kutuphaneSource => 'المصدر';
+
+  @override
+  String get kutuphaneSourceNote => 'ملاحظة عن النص والترجمة';
+
+  @override
+  String get kutuphaneSub => 'كتب الحديث الكلاسيكية بأصولها العربية وترجمتها';
+
+  @override
+  String get kutuphaneTitle => 'المكتبة';
+
+  @override
+  String get kutuphaneTranslation => 'الترجمة';
+
+  @override
+  String get kutuphaneTurkishOnly => 'الترجمات باللغة التركية فقط حاليًا.';
+
+  @override
+  String get kutuphaneVerses => 'الآية في أول الباب';
+
+  @override
+  String get mesajAccept => 'قبول';
+
+  @override
+  String get mesajActionFailed => 'تعذّر تنفيذ العملية. تحقق من الاتصال.';
+
+  @override
+  String get mesajAddFriend => 'أضف صديقًا بالرمز';
+
+  @override
+  String get mesajAlreadyFriends => 'أنتما صديقان بالفعل.';
+
+  @override
+  String get mesajCancel => 'إلغاء';
+
+  @override
+  String get mesajCodeFailed => 'تعذّر الحصول على الرمز. تحقق من الاتصال.';
+
+  @override
+  String get mesajCodeInput => 'رمز صديقك (8 خانات)';
+
+  @override
+  String get mesajCodeNotFound => 'لم يُعثر على أحد بهذا الرمز. تحقق منه.';
+
+  @override
+  String get mesajCopied => 'تم نسخ الرمز.';
+
+  @override
+  String get mesajCopy => 'نسخ';
+
+  @override
+  String get mesajDelete => 'حذف الرسالة';
+
+  @override
+  String get mesajDeleteFailed => 'تعذّر حذف الرسالة.';
+
+  @override
+  String get mesajDirect => 'المحادثات الخاصة';
+
+  @override
+  String get mesajEmpty => 'لا رسائل بعد. قل السلام!';
+
+  @override
+  String get mesajFind => 'ابحث';
+
+  @override
+  String mesajFriendRequestBody(String ad) {
+    return '$ad يريد إضافتك صديقًا.';
+  }
+
+  @override
+  String get mesajFriendRequestTitle => 'طلب صداقة';
+
+  @override
+  String get mesajFriends => 'أصدقائي';
+
+  @override
+  String get mesajGiveUp => 'تراجع';
+
+  @override
+  String get mesajGroupEmpty => 'لا رسائل بعد. ابدأ بالسلام!';
+
+  @override
+  String get mesajGroupName => 'مجموعة الوكالة';
+
+  @override
+  String get mesajGroupSub => 'تحدث مع الجميع في وكالتك';
+
+  @override
+  String get mesajHint => 'اكتب رسالة';
+
+  @override
+  String get mesajIncoming => 'طلبات الصداقة';
+
+  @override
+  String get mesajLoadError => 'تعذّر تحميل الرسائل. تحقق من الاتصال.';
+
+  @override
+  String get mesajLocationDenied => 'لم يُمنح إذن الموقع.';
+
+  @override
+  String get mesajLocationFailed => 'تعذّر تحديد الموقع.';
+
+  @override
+  String get mesajLocationText => 'موقعي';
+
+  @override
+  String get mesajMyCode => 'رمز الصداقة الخاص بي';
+
+  @override
+  String get mesajMyCodeHint =>
+      'يمكن لمن تعطيه هذا الرمز أن يرسل إليك طلب صداقة.';
+
+  @override
+  String get mesajNameMissing => 'أضف اسمك إلى ملفك الشخصي أولًا.';
+
+  @override
+  String get mesajNew => 'محادثة جديدة';
+
+  @override
+  String get mesajNewCode => 'رمز جديد';
+
+  @override
+  String get mesajNewCodeConfirm =>
+      'لن يعمل رمزك القديم بعد الآن. لن يُحذف أصدقاؤك.';
+
+  @override
+  String get mesajNoAgency => 'المراسلة مخصصة للمعتمرين وفريق الوكالة.';
+
+  @override
+  String get mesajNoContacts =>
+      'لا أحد هنا. يمكنك مراسلة المعتمرين الآخرين بالنقر على أسمائهم في المجموعة.';
+
+  @override
+  String get mesajNoDirect =>
+      'لا توجد محادثات خاصة بعد. اضغط مطولًا على رسالة في المجموعة واختر \"رد خاص\" أو ابدأ محادثة جديدة.';
+
+  @override
+  String get mesajNoFriends => 'لا أصدقاء بعد. شارك رمزك أو أضف رمز صديقك.';
+
+  @override
+  String get mesajNotFriends =>
+      'هذا الشخص ليس في قائمة أصدقائك. لا يمكن إرسال رسائل جديدة.';
+
+  @override
+  String get mesajNowFriends => 'أصبحتما صديقين.';
+
+  @override
+  String get mesajOpenFailed => 'تعذّر فتح المحادثة.';
+
+  @override
+  String get mesajOpenMap => 'افتح في الخريطة';
+
+  @override
+  String get mesajOutgoing => 'الطلبات المرسلة';
+
+  @override
+  String get mesajOwnCode => 'هذا رمزك أنت.';
+
+  @override
+  String get mesajPickPerson => 'لمن تريد أن تكتب؟';
+
+  @override
+  String get mesajReject => 'رفض';
+
+  @override
+  String get mesajRemoveFriend => 'إزالة الصديق';
+
+  @override
+  String mesajRemoveFriendConfirm(String ad) {
+    return 'هل تريد إزالة $ad من أصدقائك؟ لن تتمكنا من تبادل الرسائل.';
+  }
+
+  @override
+  String get mesajReplyPrivately => 'رد خاص';
+
+  @override
+  String get mesajRequestAlready => 'لقد أرسلت طلبًا لهذا الشخص من قبل.';
+
+  @override
+  String get mesajRequestSent => 'تم إرسال طلب الصداقة.';
+
+  @override
+  String get mesajRetry => 'أعد المحاولة';
+
+  @override
+  String get mesajRoleAgency => 'موظف الوكالة';
+
+  @override
+  String get mesajRoleGuide => 'مرشد';
+
+  @override
+  String get mesajRolePilgrim => 'معتمر';
+
+  @override
+  String get mesajSearch => 'بحث';
+
+  @override
+  String get mesajSeen => 'تمت المشاهدة';
+
+  @override
+  String get mesajSendFailed => 'لم تُرسل الرسالة.';
+
+  @override
+  String get mesajSendRequest => 'أرسل الطلب';
+
+  @override
+  String get mesajSent => 'أُرسلت';
+
+  @override
+  String get mesajShare => 'مشاركة';
+
+  @override
+  String get mesajShareLocation => 'شارك الموقع';
+
+  @override
+  String mesajShareText(String kod) {
+    return 'أضفني صديقًا في Rıhven. رمز الصداقة: $kod';
+  }
+
+  @override
+  String get mesajStartHint => 'ابدأ المحادثة';
+
+  @override
+  String get mesajTabAgency => 'الوكالة';
+
+  @override
+  String get mesajTabFriends => 'الأصدقاء';
+
+  @override
+  String get mesajTitle => 'الرسائل';
+
+  @override
+  String get mesajToday => 'اليوم';
+
+  @override
+  String get mesajWaiting => 'بانتظار الرد';
+
+  @override
+  String get mesajYesterday => 'أمس';
+
+  @override
+  String get mesajYou => 'أنت';
 
   @override
   String get odemeRowPackage => 'الباقة';
@@ -8657,6 +10274,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get platformUpdateTitle => 'التحديث مطلوب';
 
   @override
+  String get profilRolePilgrimHajj => 'حاج';
+
+  @override
+  String get profilRolePilgrimUmrah => 'معتمر';
+
+  @override
+  String get profilSectionSettings => 'الإعدادات';
+
+  @override
+  String get profilSectionShortcuts => 'اختصارات';
+
+  @override
+  String get profilWalletTitle => 'مصروفاتي ونقاطي';
+
+  @override
   String get quranAddBookmark => 'إضافة علامة';
 
   @override
@@ -9030,6 +10662,92 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rolesSupport => 'الدعم';
+
+  @override
+  String get sahabeBorn => 'الولادة';
+
+  @override
+  String sahabeCount(int count) {
+    return '$count صحابي';
+  }
+
+  @override
+  String get sahabeDied => 'الوفاة';
+
+  @override
+  String get sahabeGrave => 'القبر';
+
+  @override
+  String get sahabeHadisNote =>
+      'أعداد المرويات تقريبية بحسب مسند بقي بن مخلد، وتشمل المكرر.';
+
+  @override
+  String get sahabeHadiths => 'أحاديث مما رواه';
+
+  @override
+  String get sahabeIntro =>
+      'الصحابي من لقي النبي ﷺ مؤمنًا به ومات على الإسلام. يعرض هذا القسم سيرة كل صحابي وأخلاقه وذكرياته مع النبي ﷺ ومصادرها.';
+
+  @override
+  String get sahabeKesfetSub =>
+      'الخلفاء الأربعة والصحابة والصحابيات ورواة الحديث';
+
+  @override
+  String get sahabeKesfetTitle => 'الصحابة';
+
+  @override
+  String get sahabeLife => 'سيرته';
+
+  @override
+  String get sahabeMemories => 'ذكرياته مع النبي ﷺ';
+
+  @override
+  String sahabeNarrations(int count) {
+    return '≈ $count حديث';
+  }
+
+  @override
+  String get sahabeNoResult => 'لا توجد نتائج مطابقة.';
+
+  @override
+  String get sahabeSearchHint => 'ابحث عن صحابي';
+
+  @override
+  String get sahabeSectionErkek => 'الصحابة من الرجال';
+
+  @override
+  String get sahabeSectionErkekSub => 'من حمزة إلى أبي أيوب الأنصاري';
+
+  @override
+  String get sahabeSectionHadis => 'رواة الحديث من الصحابة';
+
+  @override
+  String get sahabeSectionHadisSub => 'المكثرون من الرواية وأحاديث مما رووه';
+
+  @override
+  String get sahabeSectionHulefa => 'الخلفاء الراشدون';
+
+  @override
+  String get sahabeSectionHulefaSub => 'أبو بكر وعمر وعثمان وعلي رضي الله عنهم';
+
+  @override
+  String get sahabeSectionKadin => 'الصحابيات';
+
+  @override
+  String get sahabeSectionKadinSub => 'خديجة وعائشة وفاطمة والصحابيات';
+
+  @override
+  String get sahabeSources => 'المصادر';
+
+  @override
+  String get sahabeSubtitle =>
+      'صحابة النبي ﷺ الكرام: سيرهم وأخلاقهم وما عاشوه معه';
+
+  @override
+  String get sahabeTitle => 'الصحابة';
+
+  @override
+  String get sahabeTraits => 'أخلاقه وما اعتنى به';
 
   @override
   String get sayacCardSubtitle => 'عدّ الأشواط بلمسة';
@@ -9626,6 +11344,155 @@ class AppLocalizationsAr extends AppLocalizations {
   String get simWhatToDo => 'ماذا يُفعل؟';
 
   @override
+  String get siyerBackToMap => 'العودة إلى الخريطة';
+
+  @override
+  String get siyerCardSub => 'حياة النبي: رحلة مصوّرة مع سرد صوتي';
+
+  @override
+  String get siyerComplete => 'أكملتُ';
+
+  @override
+  String get siyerCompleted => 'اكتملت المحطة';
+
+  @override
+  String get siyerContinue => 'تابع';
+
+  @override
+  String get siyerEndTitle => 'صلاةٌ على النبي في آخر الطريق';
+
+  @override
+  String get siyerFinishTitle => 'أتممتَ الرحلة';
+
+  @override
+  String get siyerLanguage => 'لغة السرد';
+
+  @override
+  String get siyerLesson => 'من هذه المحطة';
+
+  @override
+  String get siyerListen => 'استمع إلى السرد';
+
+  @override
+  String get siyerListening => 'جارٍ الاستماع…';
+
+  @override
+  String get siyerNext => 'المحطة التالية';
+
+  @override
+  String siyerProgress(int done, int total) {
+    return '$done / $total محطة';
+  }
+
+  @override
+  String get siyerReset => 'إعادة ضبط التقدم';
+
+  @override
+  String get siyerRestart => 'من البداية';
+
+  @override
+  String get siyerSalavat => 'اللهم صلّ على محمد وعلى آل محمد';
+
+  @override
+  String get siyerSource =>
+      'المصادر: ابن هشام، السيرة النبوية؛ رئاسة الشؤون الدينية التركية؛ موسوعة وقف الديانة التركي. لا يُصوَّر النبي ﷺ ولا الصحابة؛ الصور للأماكن فقط.';
+
+  @override
+  String get siyerStart => 'ابدأ';
+
+  @override
+  String siyerStation(int n, int total) {
+    return 'المحطة $n / $total';
+  }
+
+  @override
+  String get siyerSubtitle => 'حياة النبي ﷺ محطةً محطة';
+
+  @override
+  String get siyerTitle => 'أطلس السيرة';
+
+  @override
+  String get siyerVerse => 'من القرآن';
+
+  @override
+  String get siyerVoiceDevice => 'يُقرأ بصوت الجهاز التركي';
+
+  @override
+  String get siyerVoiceRecorded => 'سرد صوتي';
+
+  @override
+  String get siyerVoiceUnavailable => 'لا يوجد صوت تركي على هذا الجهاز';
+
+  @override
+  String get sozAyet => 'آية';
+
+  @override
+  String get sozBgColors => 'الألوان';
+
+  @override
+  String get sozBgPhotos => 'صور';
+
+  @override
+  String get sozBgScenes => 'مناظر';
+
+  @override
+  String get sozCardSub => 'شارك الآيات والأحاديث والحكم كبطاقات';
+
+  @override
+  String get sozEsma => 'الأسماء';
+
+  @override
+  String get sozHadis => 'حديث';
+
+  @override
+  String get sozLabelAyet => 'آية كريمة';
+
+  @override
+  String get sozLabelEsma => 'الأسماء الحسنى';
+
+  @override
+  String get sozLabelHadis => 'حديث شريف';
+
+  @override
+  String get sozLabelSoz => 'حكمة';
+
+  @override
+  String get sozMealOffline => 'يلزم الاتصال بالإنترنت مرة واحدة لجلب الترجمة.';
+
+  @override
+  String get sozPickAdd => 'ضعها على البطاقة';
+
+  @override
+  String get sozPickFrom => 'من الآية';
+
+  @override
+  String get sozPickSurah => 'السورة';
+
+  @override
+  String get sozPickTo => 'إلى الآية';
+
+  @override
+  String get sozPickVerse => 'اختر السورة والآية';
+
+  @override
+  String get sozPost => 'منشور';
+
+  @override
+  String get sozShare => 'شارك البطاقة';
+
+  @override
+  String get sozShareFailed => 'تعذّرت مشاركة البطاقة.';
+
+  @override
+  String get sozSoz => 'حكمة';
+
+  @override
+  String get sozStory => 'قصة';
+
+  @override
+  String get sozTitle => 'بطاقات المشاركة';
+
+  @override
   String get telsizAllAgency => 'الوكالة بأكملها';
 
   @override
@@ -10087,6 +11954,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tercumanTitle => 'المترجم دون إنترنت';
+
+  @override
+  String get vakitCardChoose => 'اختر الموقع';
+
+  @override
+  String get vakitCardEmptyBody =>
+      'اختر مدينتك ومنطقتك في تركيا لتظهر المواقيت هنا.';
+
+  @override
+  String get vakitCardEmptyTitle => 'مواقيت مدينتك';
+
+  @override
+  String get vakitChange => 'تغيير الموقع';
+
+  @override
+  String get vakitDate => 'التاريخ';
+
+  @override
+  String get vakitDistrictNote =>
+      'تجمع رئاسة الشؤون الدينية المناطق المركزية تحت اسم المدينة. إن لم تجد منطقتك فاختر اسم المدينة.';
+
+  @override
+  String vakitDistrictsOf(String il) {
+    return 'مناطق $il';
+  }
+
+  @override
+  String get vakitErrAbroad => 'أنت خارج تركيا؛ يمكنك اختيار مدينة من القائمة.';
+
+  @override
+  String get vakitErrNoFix => 'تعذر تحديد موقعك. حاول مجددًا في مكان مفتوح.';
+
+  @override
+  String get vakitErrNotFound =>
+      'تعذرت مطابقة مدينتك، يرجى الاختيار من القائمة.';
+
+  @override
+  String get vakitErrPermission => 'لم يتم منح إذن الموقع.';
+
+  @override
+  String get vakitErrServiceOff => 'خدمة الموقع متوقفة. شغّلها وحاول مجددًا.';
+
+  @override
+  String get vakitFinding => 'جارٍ تحديد الموقع…';
+
+  @override
+  String get vakitLoadError => 'تعذر تحميل المواقيت. تحقق من اتصال الإنترنت.';
+
+  @override
+  String get vakitRetry => 'تحديث';
+
+  @override
+  String vakitSaved(String yer) {
+    return 'تم ضبط المواقيت لـ $yer';
+  }
+
+  @override
+  String get vakitSearchDistrict => 'ابحث عن منطقة';
+
+  @override
+  String get vakitSearchProvince => 'ابحث عن مدينة';
+
+  @override
+  String get vakitSelectTitle => 'اختر الموقع';
+
+  @override
+  String get vakitShortcutSub => 'حسب مدينتك ومنطقتك';
+
+  @override
+  String get vakitSource => 'المصدر: رئاسة الشؤون الدينية التركية';
+
+  @override
+  String get vakitTitle => 'مواقيت الصلاة';
+
+  @override
+  String get vakitUseMyLocation => 'استخدم موقعي';
+
+  @override
+  String get vakitUseMyLocationSub => 'يحدد مدينتك ومنطقتك عبر GPS';
 
   @override
   String get weatherClear => 'صافٍ';

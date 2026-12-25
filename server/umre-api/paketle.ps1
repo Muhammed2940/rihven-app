@@ -14,7 +14,7 @@ $zipPath = Join-Path $dist 'umre-api.zip'
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 # Pakete girecek klasörler (beyaz liste: yanlışlıkla gizli dosya girmesin).
-$roots = @('public', 'src', 'bin', 'private')
+$roots = @('public', 'src', 'bin', 'private', 'sql')
 $base = $PSScriptRoot.TrimEnd('\')
 
 $files = foreach ($r in $roots) {
@@ -28,6 +28,8 @@ $files = @($files | Where-Object {
         # yalnız .htaccess ve config.example.php girer
         return ($name -eq '.htaccess' -or $name -eq 'config.example.php')
     }
+    # Yalnız yerel geliştirme araçları (bin/yerel.ps1, bin/yerel_router.php) sunucuya gitmez.
+    if ($rel -like 'bin/yerel*') { return $false }
     return $true
 })
 
@@ -36,7 +38,7 @@ $forbiddenNames = @('config.php', '.env', 'key.properties', 'private-path.php')
 $forbiddenPatterns = @('service-account*', '*.jks', '*.keystore', '*.pem', '*.p12', '*.key', '*.zip')
 $bad = $files | Where-Object {
     $n = $_.Name
-    ($forbiddenNames -contains $n) -or (@($forbiddenPatterns | Where-Object { $n -like $_ }).Count -gt 0) -or
+    ($forbiddenNames -ccontains $n) -or (@($forbiddenPatterns | Where-Object { $n -like $_ }).Count -gt 0) -or
         ($_.FullName.Replace('\', '/') -match '/(cache|ratelimit)/')
 }
 if ($bad) { throw "Gizli dosya pakete girmek üzere: $(($bad | ForEach-Object FullName) -join ', ')" }

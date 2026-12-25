@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../models/notification_model.dart';
+import '../data/notification_repository.dart';
 
 /// Duyuru hedefi: tüm acente veya belirli sefer.
 enum NotificationTargetType { all, trip }
@@ -14,8 +14,6 @@ class NotificationProvider extends ChangeNotifier {
   NotificationProvider({this.tripScope});
 
   Set<String>? tripScope;
-
-  final FirestoreService _service = FirestoreService.instance;
 
   List<NotificationModel> history = [];
   bool isLoading = false;
@@ -32,8 +30,8 @@ class NotificationProvider extends ChangeNotifier {
     try {
       final scope = tripScope;
       history = scope != null
-          ? await _service.getNotificationsByTrips(agencyId, scope, limit: 50)
-          : await _service.getNotificationsByAgency(agencyId, limit: 50);
+          ? await NotificationRepository.instance.getNotificationsByTrips(agencyId, scope, limit: 50)
+          : await NotificationRepository.instance.getNotificationsByAgency(agencyId, limit: 50);
     } catch (e) {
       debugPrint('NotificationProvider.loadHistory: $e');
       GlobalSnackbar.showError(l10n.adminNotifyHistoryLoadFailed);
@@ -64,7 +62,7 @@ class NotificationProvider extends ChangeNotifier {
     isSending = true;
     notifyListeners();
     try {
-      await _service.createNotifications(
+      await NotificationRepository.instance.createNotifications(
         title: title.trim(),
         message: message.trim(),
         agencyId: agencyId,

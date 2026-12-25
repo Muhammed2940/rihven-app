@@ -81,5 +81,13 @@
     "tr": "Tarihleriniz yönetici tarafından girildi · değişiklik için iletişime geçin",
     "en": "Your dates were set by the admin · contact us to change",
     "ar": "أدخل المسؤول تواريخك · تواصل معنا للتعديل"
-  }
+  },
+  "ccPkgGrant": {"tr":"Paket ata","en":"Assign package","ar":"تعيين باقة"},
+  "ccPkgGrantTitle": {"tr":"Paket ata","en":"Assign package","ar":"تعيين باقة"},
+  "ccPkgGrantBody": {"tr":"{name} için seçilen paket ödeme alınmadan hemen açılır (test ve elle atama). Mevcut paketin yerine geçer.","en":"The selected package is activated for {name} right away without payment (testing and manual assignment). It replaces the current package.","ar":"تُفعَّل الباقة المختارة لـ {name} فورًا دون دفع (للاختبار والتعيين اليدوي). وتحل محل الباقة الحالية.","placeholders":{"name":{"type":"String"}}},
+  "ccPkgGrantPackage": {"tr":"Paket","en":"Package","ar":"الباقة"},
+  "ccPkgGrantDuration": {"tr":"Süre","en":"Duration","ar":"المدة"},
+  "ccPkgGrantDays": {"tr":"{count} gün","en":"{count} days","ar":"{count} يومًا","placeholders":{"count":{"type":"int"}}},
+  "ccPkgGrantOk": {"tr":"Paket atandı. Kullanıcı uygulamayı yeniden açınca özellikler açılır.","en":"Package assigned. Features unlock when the user reopens the app.","ar":"تم تعيين الباقة. تُفتح الميزات عندما يعيد المستخدم فتح التطبيق."},
+  "ccPkgGrantOnlyIndividual": {"tr":"Paket yalnız Google/Apple ile kaydolan bireysel hesaplara atanır. Acente hacıları özellikleri acenteden alır.","en":"Packages can only be assigned to individual Google/Apple accounts. Agency pilgrims get features from their agency.","ar":"تُعيَّن الباقات فقط للحسابات الفردية عبر Google/Apple. يحصل حجاج الوكالات على الميزات من وكالتهم."}
 }

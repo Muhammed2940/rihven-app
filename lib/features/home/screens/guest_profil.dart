@@ -15,24 +15,27 @@ class GuestProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     Widget row(IconData icon, String title, String body) => InfoCardBox(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InfoIconBadge(icon),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text)),
-                    const SizedBox(height: 4),
-                    Text(body, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textMuted)),
-                  ],
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InfoIconBadge(icon),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text),
                 ),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(body, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textMuted)),
+              ],
+            ),
           ),
-        );
+        ],
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(

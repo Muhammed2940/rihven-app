@@ -12,5 +12,7 @@ class MainActivity : AudioServiceActivity() {
         super.configureFlutterEngine(flutterEngine)
         // Telsiz hotspot modu (internetsiz yayın).
         LocalHotspot.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        // Vakit ayetleri (duvar kâğıdı).
+        AyetDuvar.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 }

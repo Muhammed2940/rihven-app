@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../mesh/sos_mesh.dart';
 import '../models/sos_alert.dart';
 
 /// `sos_alerts` okuma/yazma. Alan adları ve izinli değişiklikler firestore.rules ile birebir.
@@ -33,8 +34,12 @@ class SosRepository {
     required String tripName,
     required String hotelName,
     Position? position,
+    String? meshId,
+    String? sosType,
+    int? battery,
   }) {
-    final doc = _col.doc();
+    // İnternetsiz ağla aynı kimlik: aracı rehberin taşıdığı belge ile hacının yazdığı aynı olsun.
+    final doc = meshId == null ? _col.doc() : _col.doc('sos_$meshId');
     String cut(String s, int n) => s.length <= n ? s : s.substring(0, n);
     final committed = doc.set({
       'uid': uid,
@@ -46,16 +51,123 @@ class SosRepository {
       'hotel_name': cut(hotelName, 150),
       'status': SosAlert.statusActive,
       ..._loc(position),
+      'mesh_id': ?meshId,
+      'sos_type': ?sosType,
+      if (battery != null) 'battery': battery.clamp(0, 100),
       'created_at': FieldValue.serverTimestamp(),
       'updated_at': FieldValue.serverTimestamp(),
     });
     return (id: doc.id, committed: committed);
   }
 
-  static Future<void> updateLocation(String id, Position p) => ref(id).update({
-        ..._loc(p),
+  static Future<void> updateLocation(String id, Position? p, {String? sosType, int? battery}) => ref(id).update({
+        if (p != null) ..._loc(p),
+        'sos_type': ?sosType,
+        if (battery != null) 'battery': battery.clamp(0, 100),
         'updated_at': FieldValue.serverTimestamp(),
       });
+
+  /// Aracı personel (rehber / acente yöneticisi): internetsiz hacının Bluetooth ya da yerel
+  /// ağla gelen, imzası doğrulanmış SOS'unu `sos_alerts`'e taşır. Belge yoksa oluşturur, varsa
+  /// konumunu günceller, iptal paketinde kapatır. Kurallar: firestore.rules → sosRelay*.
+  static Future<bool> relayFromMesh(
+    MeshSosAlert a, {
+    required bool cancelled,
+    required String agencyId,
+    required String staffUid,
+    required String staffName,
+  }) async {
+    final doc = ref('sos_${a.id}');
+    String cut(String s, int n) => s.length <= n ? s : s.substring(0, n);
+    final p = a.plain;
+    final loc = <String, dynamic>{
+      'latitude': p.lat,
+      'longitude': p.lon,
+      'accuracy': p.hasLocation ? p.accuracy.toDouble() : null,
+      'location_at': p.fixAt == null ? null : Timestamp.fromDate(p.fixAt!),
+    };
+    DocumentSnapshot<Map<String, dynamic>>? snap;
+    try {
+      snap = await doc.get().timeout(const Duration(seconds: 10));
+    } catch (_) {
+      snap = null; // okunamadı (izin ya da ağ): oluşturmayı dene
+    }
+    if (snap == null || !snap.exists) {
+      if (cancelled && snap != null) return true; // hiç sunucuya çıkmamış ve iptal: taşımaya gerek yok
+      if (snap == null) {
+        // Belgeyi okuyamadık (kapsam dışı rehber): varsa yalnız güncelleme kuralı geçer.
+        // Sunucudaki konumun yaşını bilemediğimiz için konumsuz pakette alan silinmez.
+        if (!cancelled && !p.hasLocation) return false;
+        try {
+          await doc.update(cancelled
+              ? {
+                  'status': SosAlert.statusResolved,
+                  'resolved_by': staffUid,
+                  'resolved_by_name': cut(staffName, 100),
+                  'resolved_at': FieldValue.serverTimestamp(),
+                  'resolution': 'cancelled',
+                  'updated_at': FieldValue.serverTimestamp(),
+                }
+              : {
+                  ...loc,
+                  'sos_type': p.kind.code,
+                  'battery': ?p.battery,
+                  'relayed_by': staffUid,
+                  'relayed_by_name': cut(staffName, 100),
+                  'updated_at': FieldValue.serverTimestamp(),
+                }).timeout(const Duration(seconds: 10));
+          return true;
+        } catch (_) {
+          if (cancelled) return false;
+        }
+      }
+      await doc.set({
+        'uid': p.uid,
+        'agency_id': agencyId,
+        'user_name': cut(p.name, 100),
+        'user_tel': '',
+        'trip_id': '',
+        'trip_name': '',
+        'hotel_name': '',
+        'status': SosAlert.statusActive,
+        ...loc,
+        'mesh_id': a.id,
+        'sos_type': p.kind.code,
+        'battery': p.battery,
+        'relayed_by': staffUid,
+        'relayed_by_name': cut(staffName, 100),
+        'created_at': FieldValue.serverTimestamp(),
+        'updated_at': FieldValue.serverTimestamp(),
+      }).timeout(const Duration(seconds: 10));
+      return true;
+    }
+    final d = snap.data() ?? const {};
+    if (d['status'] != SosAlert.statusActive) return true;
+    if (cancelled) {
+      await doc.update({
+        'status': SosAlert.statusResolved,
+        'resolved_by': staffUid,
+        'resolved_by_name': cut(staffName, 100),
+        'resolved_at': FieldValue.serverTimestamp(),
+        'resolution': 'cancelled',
+        'updated_at': FieldValue.serverTimestamp(),
+      }).timeout(const Duration(seconds: 10));
+      return true;
+    }
+    // Sunucudaki konum daha yeniyse (hacı internetle yazmış) dokunma.
+    final at = d['location_at'];
+    if (at is Timestamp && p.fixAt != null && !p.fixAt!.isAfter(at.toDate())) return true;
+    if (!p.hasLocation) return true;
+    await doc.update({
+      ...loc,
+      'sos_type': p.kind.code,
+      'battery': ?p.battery,
+      'relayed_by': staffUid,
+      'relayed_by_name': cut(staffName, 100),
+      'updated_at': FieldValue.serverTimestamp(),
+    }).timeout(const Duration(seconds: 10));
+    return true;
+  }
 
   /// Misafirin kendi kapatması: [resolution] 'found' ya da 'cancelled'.
   static Future<void> closeBySelf(String id, {required String uid, required String name, required String resolution}) =>

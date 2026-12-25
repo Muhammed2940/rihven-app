@@ -1,0 +1,236 @@
+{
+ "sahabeler": [
+  {
+   "id": "ebuhureyre",
+   "ad": "Ebû Hüreyre",
+   "ar": "أبو هريرة",
+   "unvan": "Râviyetü'l-İslâm (İslam'ın en çok hadis rivayet eden sahabesi)",
+   "kisa": "Dört yıl boyunca Peygamberimizden ayrılmayan, en çok hadis rivayet eden sahabe.",
+   "dogum": "Yemen (Devs kabilesi); yılı bilinmiyor",
+   "vefat": "Medine, yaklaşık 57–59 H (677–678)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "rivayet": 5374,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Yemen'deki Devs kabilesindendir. Adı hakkında farklı rivayetler vardır; en meşhuru Abdurrahman b. Sahr'dır. Kabilesinden Tufeyl b. Amr'ın daveti ile Müslüman oldu ve 7 H yılında, Hayber seferi sırasında Medine'ye geldi. Küçük bir kediyi yanında taşıdığı için \"kedicik babası\" anlamında Ebû Hüreyre künyesiyle tanındı."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["Peygamberimizin vefatına kadar yaklaşık dört yıl, gece gündüz onun yanından ayrılmadı. Kendisi \"Muhâcirler çarşıda, Ensar tarlalarında meşgulken ben karın tokluğuna Peygamberimizin yanında bulunurdum\" der (Buhârî 118; Müslim 2492).", "Mescid-i Nebevî'deki Suffe'de kalan, kendini tamamen ilme veren sahabelerdendi.", "Peygamberimizin onun hafızası için dua ettiği sahih hadislerde bildirilir.", "Peygamberimizden sonra yaklaşık elli yıl yaşadı ve ömrünü hadis öğretmeye adadı; kendisinden sekiz yüz civarında kişinin rivayette bulunduğu nakledilir."]},
+    {"t": "p", "m": "Hz. Ömer döneminde Bahreyn'de valilik yaptı. Hayatının sonuna kadar Medine'de yaşadı, Akīk'te vefat etti ve Bakî'ye defnedildi."}
+   ],
+   "dikkat": [
+    "İlim için dünyalığı ikinci plana atmak.",
+    "Duyduğunu ezberlemek ve aynen aktarmak.",
+    "Anneye iyilik ve onun hidayeti için dua."
+   ],
+   "anilar": [
+    {"baslik": "Hırkanı yay", "metin": "Ebû Hüreyre Peygamberimize çok şey duyup unuttuğunu söyledi. Peygamberimiz \"Hırkanı yay\" buyurdu; o da yaydı. Peygamberimiz elleriyle bir şey avuçlar gibi yapıp hırkaya koydu ve \"Topla\" buyurdu. Ebû Hüreyre \"Topladım; bundan sonra hiçbir şeyi unutmadım\" der.", "kaynak": "Buhârî 119; Müslim 2492"},
+    {"baslik": "Annesi için dua", "metin": "Annesi henüz Müslüman değildi ve bir gün Peygamberimiz hakkında hoşa gitmeyen sözler söyledi. Ebû Hüreyre ağlayarak gelip dua istedi. Peygamberimiz dua etti; Ebû Hüreyre eve döndüğünde annesi gusletmiş, kelime-i şehadet getiriyordu.", "kaynak": "Müslim 2491"},
+    {"baslik": "Bir kâse süt", "metin": "Açlıktan karnına taş bağladığı bir gün Peygamberimiz onu çağırıp bir kâse sütü Suffe ehline dağıtmasını istedi. Herkes kanınca Peygamberimiz \"İç\" buyurdu; o da doyuncaya kadar içti. Kalanını Peygamberimiz içti.", "kaynak": "Buhârî 6452"}
+   ],
+   "hadisler": [
+    {"metin": "\"Bir umre, bir sonraki umreye kadar arada işlenen günahlara kefarettir. Kabul olmuş (mebrur) haccın karşılığı ise ancak cennettir.\"", "kaynak": "Buhârî 1773; Müslim 1349"},
+    {"metin": "\"Benim şu mescidimde kılınan bir namaz, Mescid-i Harâm dışındaki diğer mescitlerde kılınan bin namazdan daha hayırlıdır.\"", "kaynak": "Buhârî 1190; Müslim 1394"},
+    {"metin": "\"Allah'a ve ahiret gününe iman eden ya hayır söylesin ya sussun. Allah'a ve ahiret gününe iman eden komşusuna ikram etsin, misafirine ikram etsin.\"", "kaynak": "Buhârî 6018; Müslim 47"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ebû Hüreyre\" maddesi"]
+  },
+  {
+   "id": "ibnomer",
+   "ad": "Abdullah b. Ömer",
+   "ar": "عبد الله بن عمر",
+   "unvan": "Sünnete en çok bağlı olanlardan",
+   "kisa": "Hz. Ömer'in oğlu; Peygamberimizin izini adım adım takip eden, hac konusunda en çok başvurulan sahabe.",
+   "dogum": "Mekke, yaklaşık 610",
+   "vefat": "Mekke, 73 H (693)",
+   "kabir": "Mekke",
+   "rivayet": 2630,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Hz. Ömer'in oğlu, Hz. Hafsa'nın kardeşidir. Küçük yaşta babasıyla birlikte Müslüman oldu ve Medine'ye hicret etti. Uhud'a katılmak istediğinde on dört yaşında olduğu için Peygamberimiz izin vermedi; on beş yaşına girdiği Hendek'te izin verdi (Buhârî 2664; Müslim 1868)."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["Peygamberimizin yanında büyüdü; kız kardeşi Hz. Hafsa vasıtasıyla Peygamberimizin ev hayatına da yakındı.", "Peygamberimizin yaptığı her şeyi aynen yapmaya çalışırdı; yolculukta onun namaz kıldığı yerleri arayıp orada namaz kılardı (Buhârî, Salât).", "Peygamberimizden sonra yaklaşık altmış yıl yaşadı; hac ve ibadetler konusunda en çok başvurulan âlimlerden oldu.", "Rivayette çok titizdi; emin olmadığı şeyi söylemekten kaçınırdı."]},
+    {"t": "p", "m": "Peygamberimizin vefatından sonra çıkan iç karışıklıklarda tarafsız kalmayı, Müslümanların birliğini gözetmeyi tercih etti. 73 H yılında Mekke'de vefat etti."}
+   ],
+   "dikkat": [
+    "Sünnete titizlikle uymak.",
+    "Fitneden uzak durmak ve Müslümanların birliğini gözetmek.",
+    "Gece namazı ve dünyaya gönül bağlamamak."
+   ],
+   "anilar": [
+    {"baslik": "Keşke gece namazı kılsa", "metin": "Gençliğinde mescitte yatarken rüyasında cehennemi gördü ve bunu Hz. Hafsa'ya anlattı. Peygamberimiz \"Abdullah ne iyi adamdır, keşke geceleri namaz kılsa\" buyurdu. Ondan sonra geceleri çok az uyurdu.", "kaynak": "Buhârî 1121–1122; Müslim 2479"},
+    {"baslik": "Bir yolcu gibi ol", "metin": "Peygamberimiz omzundan tutarak \"Dünyada bir garip ya da bir yolcu gibi ol\" buyurdu. İbn Ömer de \"Akşama erdiğinde sabahı bekleme, sabaha erdiğinde akşamı bekleme; sağlığından hastalığın için, hayatından ölümün için pay ayır\" derdi.", "kaynak": "Buhârî 6416"}
+   ],
+   "hadisler": [
+    {"metin": "\"İslam beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in Allah'ın elçisi olduğuna şahitlik etmek, namazı kılmak, zekâtı vermek, haccetmek ve Ramazan orucunu tutmak.\"", "kaynak": "Buhârî 8; Müslim 16"},
+    {"metin": "\"Cemaatle kılınan namaz, tek başına kılınan namazdan yirmi yedi derece daha faziletlidir.\"", "kaynak": "Buhârî 645; Müslim 650"},
+    {"metin": "İbn Ömer \"Peygamberimizi Hacerülesved'e ve Rükn-i Yemânî'ye el sürerken gördüğümden beri, kalabalıkta da tenhada da bunu bırakmadım\" der.", "kaynak": "Buhârî 1606; Müslim 1268"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Abdullah b. Ömer\" maddesi"]
+  },
+  {
+   "id": "enes",
+   "ad": "Enes b. Mâlik",
+   "ar": "أنس بن مالك",
+   "unvan": "Hâdimü Resûlillah (Peygamberimizin hizmetkârı)",
+   "kisa": "On yıl boyunca Peygamberimize hizmet eden, onun duasıyla uzun ve bereketli bir ömür süren sahabe.",
+   "dogum": "Medine, yaklaşık 612",
+   "vefat": "Basra, yaklaşık 93 H (711–712)",
+   "kabir": "Basra yakınları (Irak)",
+   "rivayet": 2286,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Medine'nin Neccâroğulları kolundandır; annesi Ümmü Süleym'dir. Peygamberimiz Medine'ye geldiğinde annesi on yaşlarındaki Enes'i onun hizmetine verdi."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["On yıl boyunca Peygamberimizin evinde ve yolculuklarında hizmet etti; onun günlük hayatını, ibadetini ve ahlakını yakından gördü.", "Peygamberimizden sonra seksen yılı aşkın yaşadı; Basra'ya yerleşip uzun süre hadis öğretti.", "Basra'da vefat eden son sahabelerdendir; pek çok tâbiî ondan hadis öğrendi."]},
+    {"t": "p", "m": "Hz. Ebû Bekir döneminde Bahreyn'e zekât görevlisi olarak gönderildi. Ömrünün büyük kısmını Basra'da geçirdi ve 93 H civarında, yüz yaşına yakınken orada vefat etti."}
+   ],
+   "dikkat": [
+    "Hizmeti şeref bilmek.",
+    "Peygamberimizin ahlakını gözlemleyip aynen aktarmak.",
+    "Uzun ömrü ilim öğretmekle değerlendirmek."
+   ],
+   "anilar": [
+    {"baslik": "Bir kez bile \"öf\" demedi", "metin": "Enes \"Peygamberimize on yıl hizmet ettim. Bana bir kez bile 'öf' demedi; yaptığım bir şey için 'neden yaptın', yapmadığım bir şey için 'neden yapmadın' demedi\" der.", "kaynak": "Buhârî 6038; Müslim 2309"},
+    {"baslik": "Bereket duası", "metin": "Annesi Ümmü Süleym \"Ey Allah'ın Resulü, Enes senin hizmetkârın, onun için dua et\" dedi. Peygamberimiz \"Allahım, onun malını ve evladını çoğalt, verdiklerini ona mübarek kıl\" diye dua etti. Enes ömrünün sonunda evlat ve torunlarının yüz civarında olduğunu söylerdi.", "kaynak": "Buhârî 6334; Müslim 2480–2481"},
+    {"baslik": "Ey yavrucuğum", "metin": "Peygamberimiz Enes'e şefkatle \"Ey yavrucuğum\" diye hitap ederdi. Enes de \"Onun elinden daha yumuşak bir ipeğe dokunmadım, onun kokusundan daha güzel bir koku koklamadım\" derdi.", "kaynak": "Müslim 2151; Buhârî 3561; Müslim 2330"}
+   ],
+   "hadisler": [
+    {"metin": "\"Sizden biri, kendisi için istediğini kardeşi için de istemedikçe (gerçek anlamda) iman etmiş olmaz.\"", "kaynak": "Buhârî 13; Müslim 45"},
+    {"metin": "\"Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.\"", "kaynak": "Buhârî 69; Müslim 1734"},
+    {"metin": "\"Üç şey kimde bulunursa imanın tadını alır: Allah ve Resulünü her şeyden çok sevmek, sevdiğini yalnız Allah için sevmek ve Allah kendisini küfürden kurtardıktan sonra ona dönmeyi ateşe atılmak gibi çirkin görmek.\"", "kaynak": "Buhârî 16; Müslim 43"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Enes b. Mâlik\" maddesi"]
+  },
+  {
+   "id": "ibnabbas",
+   "ad": "Abdullah b. Abbas",
+   "ar": "عبد الله بن عباس",
+   "unvan": "Tercümânü'l-Kur'ân, Hibrü'l-ümme (Ümmetin âlimi)",
+   "kisa": "Peygamberimizin \"Allahım, onu dinde derin anlayış sahibi kıl\" diye dua ettiği büyük müfessir.",
+   "dogum": "Mekke, yaklaşık 619",
+   "vefat": "Tâif, 68 H (687–688)",
+   "kabir": "Tâif (Abdullah b. Abbas Camii yanında)",
+   "rivayet": 1660,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Peygamberimizin amcası Abbas ile Ümmü'l-Fadl'ın oğludur; teyzesi Hz. Meymûne Peygamberimizin hanımıdır. Hicretten yaklaşık üç yıl önce Mekke'de doğdu. Peygamberimiz vefat ettiğinde on üç yaşlarındaydı."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["Teyzesinin evinde kaldığı gecelerde Peygamberimizi yakından gördü.", "Peygamberimizin vefatından sonra büyük sahabelere gidip onlardan öğrendi; bir hadis için bir sahabenin kapısında, onu rahatsız etmemek için rüzgârın savurduğu tozlara aldırmadan beklediği nakledilir (Dârimî, Mukaddime).", "Hz. Ömer onu genç yaşına rağmen Bedir'e katılmış büyük sahabelerin meclisine alır, görüşünü sorardı (Buhârî 4970).", "Kur'an tefsirinde en büyük otorite kabul edildi; Mekke'de yetiştirdiği talebeler tefsir ilminin temelini oluşturdu."]},
+    {"t": "p", "m": "Ömrünün sonunda gözleri görmez oldu. Tâif'e yerleşti ve 68 H yılında orada vefat etti. Tâif'i ziyaret eden umreciler onun adını taşıyan camiyi de ziyaret eder."}
+   ],
+   "dikkat": [
+    "İlim için tevazu ve sabır: âlimin kapısında beklemek.",
+    "Kur'an'ı anlamaya ve açıklamaya ömür vermek.",
+    "Büyüklerden öğrenmek, öğrendiğini sorgulamak."
+   ],
+   "anilar": [
+    {"baslik": "Dinde derin anlayış duası", "metin": "Peygamberimiz tuvaletten çıkınca abdest suyunu hazır buldu ve \"Bunu kim koydu?\" diye sordu. İbn Abbas'ın koyduğunu öğrenince \"Allahım, onu dinde derin anlayış sahibi kıl\" diye dua etti. Başka bir defa da onu bağrına basıp \"Allahım, ona Kitab'ı öğret\" buyurdu.", "kaynak": "Buhârî 143, 75; Müslim 2477"},
+    {"baslik": "Teyzesinin evinde bir gece", "metin": "Teyzesi Meymûne'nin evinde kaldığı bir gece Peygamberimiz gece namazına kalktı. İbn Abbas da kalkıp onun soluna durdu; Peygamberimiz onu tutup sağına aldı.", "kaynak": "Buhârî 699; Müslim 763"}
+   ],
+   "hadisler": [
+    {"metin": "Peygamberimiz ona şöyle öğüt verdi: \"Ey çocuk! Allah'ı gözet ki Allah da seni gözetsin. Allah'ı gözet ki O'nu karşında bulasın. İstediğinde Allah'tan iste; yardım dilediğinde Allah'tan dile.\"", "kaynak": "Tirmizî, Sıfatü'l-kıyâme"},
+    {"metin": "\"İki nimet vardır ki insanların çoğu bunlarda aldanmıştır: sağlık ve boş vakit.\"", "kaynak": "Buhârî 6412"},
+    {"metin": "\"Kim bir iyilik yapmaya niyet eder de onu yapamazsa Allah ona tam bir iyilik sevabı yazar.\"", "kaynak": "Buhârî 6491; Müslim 131"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Abdullah b. Abbas\" maddesi"]
+  },
+  {
+   "id": "cabir",
+   "ad": "Câbir b. Abdullah",
+   "ar": "جابر بن عبد الله",
+   "unvan": "Peygamberimizin haccını anlatan sahabe",
+   "kisa": "Veda haccını en ayrıntılı anlatan, bir hadis için Şam'a bir aylık yol giden Ensar'dan sahabe.",
+   "dogum": "Medine, yaklaşık 607",
+   "vefat": "Medine, yaklaşık 78 H (697)",
+   "kabir": "Medine",
+   "rivayet": 1540,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Medine'nin Hazrec kabilesinin Selimeoğulları kolundandır. Henüz çocukken babası Abdullah ile birlikte ikinci Akabe biatında bulundu. Babası Uhud'da şehit düştü; geride borç ve dokuz kız kardeş bıraktı. Câbir kız kardeşlerine bakmak için büyük bir sorumluluk üstlendi."},
+    {"t": "p", "m": "Peygamberimizle birlikte on dokuz gazveye katıldığını söyler (Müslim 1813). Hendek'te ve diğer seferlerde Peygamberimizin pek çok mucizesine şahit oldu."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["Peygamberimizle uzun yıllar ve pek çok seferde birlikte bulundu.", "Peygamberimizin veda haccını baştan sona en ayrıntılı anlatan odur (Müslim 1218). Hac ve umrenin pek çok hükmü bu rivayetten öğrenilir.", "Bir tek hadisi bizzat duymak için Abdullah b. Üneys'e, Şam'a bir aylık yolculuk yaptı (Buhârî, İlim).", "Peygamberimizden sonra uzun yıllar Mescid-i Nebevî'de ders halkası kurdu; Medine'de vefat eden son sahabelerdendir."]},
+    {"t": "p", "m": "Ömrünün sonunda gözleri görmez oldu ve 78 H civarında Medine'de vefat etti (vefat yılı hakkında farklı rivayetler vardır)."}
+   ],
+   "dikkat": [
+    "İlim için yolculuk ve fedakârlık.",
+    "Ailesine, özellikle kız kardeşlerine karşı sorumluluk.",
+    "Gördüğünü ayrıntısıyla ve doğru aktarmak."
+   ],
+   "anilar": [
+    {"baslik": "Devesini satın alması", "metin": "Bir seferden dönerken Câbir'in devesi yorulup geride kaldı. Peygamberimiz deveyi dürtüp hızlandırdı, sonra onu Câbir'den satın aldı. Medine'ye varınca parasını ödedi, deveyi de ona geri verdi. Yolda evlendiğini öğrenince eşini sordu; Câbir dul bir hanımla evlendiğini, onun kız kardeşlerine bakacağını söyleyince Peygamberimiz ona dua etti.", "kaynak": "Buhârî 2097; Müslim 715"},
+    {"baslik": "Hendek'te bereketli sofra", "metin": "Hendek kazılırken Câbir Peygamberimizin aç olduğunu fark etti; evde biraz arpa ve küçük bir oğlak vardı. Peygamberimizi gizlice davet etti; Peygamberimiz ise hendekteki herkesi çağırdı. O az yemekten bin kişi doydu ve yemek yine artmıştı.", "kaynak": "Buhârî 4101–4102; Müslim 2039"}
+   ],
+   "hadisler": [
+    {"metin": "Câbir, veda haccında Peygamberimizin \"Hac ibadetlerinizi (menâsikinizi) benden alın\" buyurduğunu nakletmiştir.", "kaynak": "Müslim 1297"},
+    {"metin": "\"Her iyilik bir sadakadır.\"", "kaynak": "Buhârî 6021"},
+    {"metin": "\"Zulümden sakının; çünkü zulüm kıyamet gününde karanlıklardır. Cimrilikten sakının; çünkü cimrilik sizden öncekileri helak etti.\"", "kaynak": "Müslim 2578"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Câbir b. Abdullah\" maddesi"]
+  },
+  {
+   "id": "ebusaid",
+   "ad": "Ebû Saîd el-Hudrî",
+   "ar": "أبو سعيد الخدري",
+   "unvan": "Ensar'ın fakih gençlerinden",
+   "kisa": "Babasını Uhud'da kaybeden, fakirliğe rağmen kimseden bir şey istemeyen âlim sahabe.",
+   "dogum": "Medine, yaklaşık 612",
+   "vefat": "Medine, 74 H (693)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "rivayet": 1170,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Sa'd b. Mâlik'tir; Medine'nin Hazrec kabilesinin Hudreoğulları kolundandır. Uhud'a katılmak istediğinde yaşı küçük olduğu için Peygamberimiz onu geri çevirdi; babası Mâlik b. Sinân ise o savaşta şehit düştü (İbn Sa'd, et-Tabakât). Daha sonra on iki gazveye katıldı."},
+    {"t": "baslik", "m": "Bu kadar hadisi nasıl rivayet etti?"},
+    {"t": "liste", "m": ["Genç yaştan itibaren Peygamberimizin meclislerine devam etti.", "Peygamberimizden sonra Medine'de fetva veren ve ders okutan sahabelerden oldu.", "Hadisleri yazdırmaktan çok ezberlemeyi tavsiye eder, talebelerine \"Bizim öğrendiğimiz gibi siz de ezberleyin\" dediği nakledilir."]},
+    {"t": "p", "m": "Fakirlik içinde yaşamasına rağmen kimseden bir şey istemezdi. 74 H yılında Medine'de vefat etti ve Bakî'ye defnedildi."}
+   ],
+   "dikkat": [
+    "İffet: ihtiyaç içindeyken bile el açmamak.",
+    "Kötülüğü görünce gücü yettiğince düzeltmek.",
+    "Sahabelere ve büyüklere hürmet."
+   ],
+   "anilar": [
+    {"baslik": "Fâtiha ile şifa", "metin": "Bir yolculukta sahabeler, reisi yılan ya da akrep tarafından sokulan bir kabileye rastladı. İçlerinden biri Fâtiha sûresini okuyarak ona üfledi ve adam iyileşti. Karşılığında bir sürü koyun verildi. Peygamberimize gelip sorduklarında \"Onun bir rukye (şifa duası) olduğunu nereden bildin?\" buyurdu ve kendisine de pay ayırmalarını istedi.", "kaynak": "Buhârî 2276; Müslim 2201"}
+   ],
+   "hadisler": [
+    {"metin": "\"Sizden kim bir kötülük görürse onu eliyle düzeltsin; buna gücü yetmezse diliyle; buna da gücü yetmezse kalbiyle (buğzetsin). Bu da imanın en zayıf derecesidir.\"", "kaynak": "Müslim 49"},
+    {"metin": "\"Ashabıma sövmeyin! Sizden biri Uhud dağı kadar altın infak etse onların bir avuç, hatta yarım avuç infakının sevabına ulaşamaz.\"", "kaynak": "Buhârî 3673; Müslim 2541"},
+    {"metin": "\"Kim iffetli olmak isterse Allah onu iffetli kılar. Kim kimseye muhtaç olmamak isterse Allah onu muhtaç etmez. Kim sabretmeye çalışırsa Allah ona sabır verir. Hiç kimseye sabırdan daha hayırlı ve geniş bir nimet verilmemiştir.\"", "kaynak": "Buhârî 1469; Müslim 1053"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ebû Saîd el-Hudrî\" maddesi"]
+  },
+  {
+   "id": "ibnamr",
+   "ad": "Abdullah b. Amr b. Âs",
+   "ar": "عبد الله بن عمرو بن العاص",
+   "unvan": "Hadisleri yazan sahabe",
+   "kisa": "Peygamberimizden duyduklarını onun izniyle yazıya geçiren, ibadete çok düşkün sahabe.",
+   "dogum": "Mekke; yılı kesin bilinmiyor",
+   "vefat": "Yaklaşık 65 H (684); yeri ihtilaflı",
+   "kabir": "Kesin bilinmiyor (Mısır'da olduğu meşhurdur)",
+   "rivayet": 700,
+   "bolumler": ["hadis"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Sehm kolundandır; babası Amr b. Âs'tır. Babasından önce Müslüman olup Medine'ye hicret etti. Okuma yazma bilirdi."},
+    {"t": "baslik", "m": "Hadisleri yazması"},
+    {"t": "p", "m": "Peygamberimizden duyduklarını yazardı. Bazıları \"Peygamber bir insandır; öfkeliyken de hoşnutken de konuşur\" diyerek ona itiraz edince yazmayı bıraktı ve durumu Peygamberimize sordu. Peygamberimiz ağzını işaret ederek \"Yaz! Nefsim elinde olana yemin ederim ki buradan haktan başka bir şey çıkmaz\" buyurdu (Ebû Dâvûd, İlim). Yazdığı bu sayfalara \"es-Sahîfetü's-sâdıka\" (doğru sayfa) adını verdi. Ebû Hüreyre bile \"Sahabeler arasında benden fazla hadis bilen yalnız Abdullah b. Amr'dır; çünkü o yazardı, ben yazmazdım\" demiştir (Buhârî 113)."},
+    {"t": "p", "m": "Ömrünün büyük kısmını ibadet ve ilimle geçirdi. 65 H civarında vefat etti; vefat ettiği yer hakkında Mısır, Tâif ve Mekke gibi farklı rivayetler vardır."}
+   ],
+   "dikkat": [
+    "İlmi yazarak korumak.",
+    "İbadete düşkünlük, ama Peygamberimizin öğrettiği ölçüyü korumak.",
+    "Bedenin, ailenin ve nefsin haklarını gözetmek."
+   ],
+   "anilar": [
+    {"baslik": "Bedeninin de hakkı var", "metin": "Gündüzleri hep oruç tutup geceleri hiç uyumadan namaz kıldığını öğrenen Peygamberimiz \"Bunu yapma! Oruç tut, ara ver; namaz kıl, uyu da. Çünkü bedeninin, gözünün ve eşinin senin üzerinde hakkı vardır\" buyurdu ve ona en fazla Dâvûd orucunu (bir gün tutup bir gün ara vermeyi) tavsiye etti. Abdullah yaşlanınca \"Keşke Peygamberimizin verdiği ruhsatı kabul etseydim\" derdi.", "kaynak": "Buhârî 1975; Müslim 1159"}
+   ],
+   "hadisler": [
+    {"metin": "\"Müslüman, Müslümanların elinden ve dilinden emin olduğu kimsedir.\"", "kaynak": "Buhârî 10; Müslim 40"},
+    {"metin": "\"Merhamet edenlere Rahmân da merhamet eder. Yeryüzündekilere merhamet edin ki göktekiler de size merhamet etsin.\"", "kaynak": "Ebû Dâvûd, Edeb; Tirmizî, Birr"},
+    {"metin": "\"Benden bir âyet de olsa tebliğ edin.\"", "kaynak": "Buhârî 3461"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Abdullah b. Amr b. Âs\" maddesi"]
+  }
+ ]
+}

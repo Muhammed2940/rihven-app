@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -12,6 +11,7 @@ import '../shared/cc_widgets.dart';
 import 'agency_message_service.dart';
 import 'cc_broadcast_screen.dart';
 import 'chat_widgets.dart';
+import '../../admin/data/agency_repository.dart';
 
 /// Merkez (süper admin, yönetici, destek): acentelerle yazışmalar.
 /// Rota: /cc/messages
@@ -39,7 +39,7 @@ class _CcMessagesScreenState extends State<CcMessagesScreen> {
   @override
   void initState() {
     super.initState();
-    _agencies = FirestoreService.instance.getAgencies();
+    _agencies = AgencyRepository.instance.getAgencies();
     _overview = AgencyMessageService.instance.streamHqOverview();
   }
 
@@ -50,7 +50,7 @@ class _CcMessagesScreenState extends State<CcMessagesScreen> {
   }
 
   Future<void> _reload() async {
-    setState(() => _agencies = FirestoreService.instance.getAgencies());
+    setState(() => _agencies = AgencyRepository.instance.getAgencies());
     await _agencies;
   }
 

@@ -160,10 +160,12 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
             onPressed: () => setState(() => _gorselMod = !_gorselMod),
           ),
         ],
+        // Bölüm seçici app bar'ın içinde: yuvarlak alt köşe seçicinin altına gelir,
+        // ayrı şerit app bar'la çakışmaz.
+        bottom: PreferredSize(preferredSize: const Size.fromHeight(54), child: _buildSelector()),
       ),
       body: Column(
         children: [
-          _buildSelector(),
           Expanded(
             child: PageView.builder(
               controller: _pageController,
@@ -180,9 +182,8 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
 
   Widget _buildSelector() {
     return Container(
-      color: AppColors.primary,
-      padding: const EdgeInsets.only(bottom: 12, top: 4),
-      height: 56,
+      padding: const EdgeInsets.only(bottom: 14, top: 2),
+      height: 54,
       child: ListView.separated(
         controller: _chipScroll,
         scrollDirection: Axis.horizontal,

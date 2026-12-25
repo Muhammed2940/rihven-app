@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -6,6 +5,7 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../cuma/data/content_repository.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 
 /// Haremeyn Canlı: Mekke ve Medine'nin resmî 24 saat yayını, uygulamanın İÇİNDE oynatılır.
@@ -16,7 +16,7 @@ import '../../info_screen/widgets/info_widgets.dart';
 ///
 /// Kanallar (11 Ara 2026 doğrulandı, ikisi de gömülmeye açık): KSA Qur'an TV
 /// (UCos52azQNBgW63_9uDJoPDA) ve Sunnah TV (UCROKYPep-UuODNwyipe6JMw).
-/// Yönetim: Firestore `content/canli` = {mekke|medine: {enabled, videoId, channelId}}.
+/// Yönetim: `content/canli` (Firestore ya da API, ContentRepository) = {mekke|medine: {enabled, videoId, channelId}}.
 /// `enabled: false` yayını kapatır; `videoId` yayın değişince güncellenir. Video açılmazsa
 /// kanalın o anki canlı yayını (`live_stream?channel=`) denenir.
 class HaremeynCanliScreen extends StatefulWidget {
@@ -54,7 +54,7 @@ class _HaremeynCanliScreenState extends State<HaremeynCanliScreen> {
 
   Future<void> _ayarlariOku() async {
     try {
-      final d = (await FirebaseFirestore.instance.collection('content').doc('canli').get()).data();
+      final d = await ContentRepository.instance.get('canli');
       if (d == null || !mounted) return;
       setState(() {
         _yayinlar = {

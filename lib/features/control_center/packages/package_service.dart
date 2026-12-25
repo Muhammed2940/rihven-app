@@ -162,6 +162,41 @@ class PackageService {
     await _commit(batch);
   }
 
+  /// Süper admin elle paket atar (ödeme olmadan; test ve manuel satış). Mevcut hakkın yerine
+  /// geçer, `status: active`, `paid_until` = şimdi + [days] gün. Kurallar: `entitlements` create/update
+  /// yalnız süper admin. Kullanıcı tarafında özellikler `PersonalPlanProvider` sunucudan okuyunca açılır.
+  Future<void> grant({
+    required UserModel actor,
+    required String uid,
+    required String name,
+    required PaketId paket,
+    required int days,
+  }) async {
+    if (paket == PaketId.ucretsiz) throw ArgumentError('ücretsiz paket atanmaz');
+    if (days < 1 || days > 366) throw ArgumentError('süre 1-366 gün');
+    final until = DateTime.now().add(Duration(days: days));
+    final batch = _db.batch();
+    batch.set(_col.doc(uid), {
+      'paket': paket.name,
+      'status': 'active',
+      'paid_until': Timestamp.fromDate(until),
+      'source': 'admin',
+      'approved_by': actor.id,
+      'approved_at': FieldValue.serverTimestamp(),
+      'updated_at': FieldValue.serverTimestamp(),
+    });
+    AuditLog.addToBatch(
+      batch,
+      action: AuditAction.entitlementUpdate,
+      actor: actor,
+      targetType: 'entitlement',
+      targetId: uid,
+      targetName: name,
+      details: {'op': 'grant', 'paket': paket.name, 'days': days, 'paid_until': until.toIso8601String()},
+    );
+    await batch.commit();
+  }
+
   /// Süreyi 30 gün uzatır (bitmişse bugünden, sürüyorsa bitişten itibaren).
   Future<void> extend30({required UserModel actor, required PackageRow row}) async {
     final now = DateTime.now();

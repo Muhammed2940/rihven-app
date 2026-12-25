@@ -110,14 +110,20 @@ class _AyetAraScreenState extends State<AyetAraScreen> {
                 ] else if (!_araniyor && _sonuclar.isEmpty && !_hazirlaniyor)
                   Padding(
                     padding: const EdgeInsets.only(top: 32),
-                    child: Text(t.ayetAraEmpty, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                    child: Text(
+                      t.ayetAraEmpty,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.textMuted),
+                    ),
                   )
                 else ...[
                   if (_sonuclar.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8, left: 2),
                       child: Text(
-                        _toplam > _sonuclar.length ? t.ayetAraCountLimited(_toplam, _sonuclar.length) : t.ayetAraCount(_toplam),
+                        _toplam > _sonuclar.length
+                            ? t.ayetAraCountLimited(_toplam, _sonuclar.length)
+                            : t.ayetAraCount(_toplam),
                         style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.goldDark),
                       ),
                     ),
@@ -148,15 +154,22 @@ class _AyetAraScreenState extends State<AyetAraScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(8)),
-                    child: Text('${s.sure}:${s.ayet}',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                    child: Text(
+                      '${s.sure}:${s.ayet}',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(surahName(s.sure),
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.text)),
+                    child: Text(
+                      surahName(s.sure),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.text),
+                    ),
                   ),
-                  Text(arabicDigits(s.ayet), style: const TextStyle(fontFamily: 'AmiriQuran', color: AppColors.goldDark)),
+                  Text(
+                    arabicDigits(s.ayet),
+                    style: const TextStyle(fontFamily: 'AmiriQuran', color: AppColors.goldDark),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
@@ -206,11 +219,15 @@ class _DinleKarti extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(t.dinleCardTitle,
-                          style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                      Text(
+                        t.dinleCardTitle,
+                        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
+                      ),
                       const SizedBox(height: 4),
-                      Text(t.dinleCardSub,
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13, height: 1.35)),
+                      Text(
+                        t.dinleCardSub,
+                        style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13, height: 1.35),
+                      ),
                     ],
                   ),
                 ),

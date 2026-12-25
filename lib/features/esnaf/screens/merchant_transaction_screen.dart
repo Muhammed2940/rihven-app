@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/api_client.dart' show ApiException;
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../shops/models/shop_model.dart';
@@ -135,6 +136,13 @@ class _MerchantTransactionScreenState extends State<MerchantTransactionScreen> {
           setState(() {});
         });
       }
+    } on ApiException catch (e) {
+      debugPrint('Kod okunamadı: ${e.code} ${e.message}');
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _problem = e.isForbidden ? _Problem.notFound : _Problem.loadFailed;
+      });
     } on FirebaseException catch (e) {
       debugPrint('Kod okunamadı: ${e.code} ${e.message}');
       if (!mounted) return;
@@ -226,7 +234,7 @@ class _MerchantTransactionScreenState extends State<MerchantTransactionScreen> {
       pointsEarned: r.pointsEarned,
       pointsSpent: r.pointsSpent,
       commissionPercent: shop.commissionPercent,
-      cashierUid: FirebaseAuth.instance.currentUser?.uid ?? '',
+      cashierUid: EsnafService.instance.currentUid,
       note: _noteCtrl.text.trim(),
       createdAt: DateTime.now(),
       couponId: token.couponId,
@@ -234,15 +242,28 @@ class _MerchantTransactionScreenState extends State<MerchantTransactionScreen> {
     );
     setState(() => _saving = true);
     try {
-      await EsnafService.instance
+      // API modunda tutarlar sunucuda hesaplanır; ekranda KAYDEDİLEN işlem gösterilir.
+      final saved = await EsnafService.instance
           .recordTransaction(token: token, tx: tx, coupon: token.hasCoupon ? _coupon : null)
           .timeout(const Duration(seconds: 20));
       _ticker?.cancel();
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _saved = tx;
+        _saved = saved;
       });
+    } on ApiException catch (e) {
+      debugPrint('İşlem kaydedilemedi: ${e.code} ${e.message}');
+      if (!mounted) return;
+      setState(() => _saving = false);
+      final msg = switch (e.code) {
+        'coupon_invalid' || 'coupon_unavailable' => context.l10n.esnafCouponErrSave,
+        'code_used' || 'code_expired' || 'invalid_code' || 'shop_not_allowed' || 'not_found' =>
+          context.l10n.esnafErrInvalidCode,
+        'network' => context.l10n.esnafErrNetwork,
+        _ => context.l10n.esnafErrSave,
+      };
+      _showError(msg);
     } on FirebaseException catch (e) {
       debugPrint('İşlem kaydedilemedi: ${e.code} ${e.message}');
       if (!mounted) return;

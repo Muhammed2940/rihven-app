@@ -32,7 +32,12 @@ class _BildirimlerScreenState extends State<BildirimlerScreen> {
     final home = context.read<HomeProvider>();
     await home.loadInbox(context.read<AppStateProvider>().currentUser);
     if (!mounted) return;
-    setState(() => _unreadOnOpen = {for (final n in home.inbox) if (home.isUnread(n)) n.id});
+    setState(
+      () => _unreadOnOpen = {
+        for (final n in home.inbox)
+          if (home.isUnread(n)) n.id,
+      },
+    );
     await home.markAllRead();
   }
 
@@ -45,31 +50,33 @@ class _BildirimlerScreenState extends State<BildirimlerScreen> {
       body: RefreshIndicator(
         color: AppColors.primary,
         onRefresh: _load,
-        child: Builder(builder: (context) {
-          if (home.inboxLoading && list.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (list.isEmpty) {
-            return ListView(
+        child: Builder(
+          builder: (context) {
+            if (home.inboxLoading && list.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (list.isEmpty) {
+              return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  const SizedBox(height: 120),
+                  EmptyStateWidget(
+                    icon: Icons.notifications_none_rounded,
+                    message: home.inboxError ?? context.l10n.homeNoNotifications,
+                    subtitle: home.inboxError == null ? context.l10n.homeNoNotificationsHint : null,
+                  ),
+                ],
+              );
+            }
+            return ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                const SizedBox(height: 120),
-                EmptyStateWidget(
-                  icon: Icons.notifications_none_rounded,
-                  message: home.inboxError ?? context.l10n.homeNoNotifications,
-                  subtitle: home.inboxError == null ? context.l10n.homeNoNotificationsHint : null,
-                ),
-              ],
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              itemCount: list.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (_, i) => _NotificationTile(n: list[i], unread: _unreadOnOpen.contains(list[i].id)),
             );
-          }
-          return ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            itemCount: list.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 10),
-            itemBuilder: (_, i) => _NotificationTile(n: list[i], unread: _unreadOnOpen.contains(list[i].id)),
-          );
-        }),
+          },
+        ),
       ),
     );
   }
@@ -121,8 +128,10 @@ class _NotificationTile extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(n.title,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text)),
+                      child: Text(
+                        n.title,
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
+                      ),
                     ),
                     if (unread)
                       Container(
@@ -137,10 +146,15 @@ class _NotificationTile extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Text(personal ? context.l10n.homePersonal : context.l10n.homeAnnouncement,
-                        style: const TextStyle(fontSize: 11.5, color: AppColors.primary, fontWeight: FontWeight.w600)),
+                    Text(
+                      personal ? context.l10n.homePersonal : context.l10n.homeAnnouncement,
+                      style: const TextStyle(fontSize: 11.5, color: AppColors.primary, fontWeight: FontWeight.w600),
+                    ),
                     const Text('  •  ', style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
-                    Text(_when(context, n.createdAt), style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+                    Text(
+                      _when(context, n.createdAt),
+                      style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                    ),
                   ],
                 ),
               ],

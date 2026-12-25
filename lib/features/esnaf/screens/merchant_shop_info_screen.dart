@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../shops/models/shop_model.dart';
 import '../../shops/providers/logo_encoder.dart';
+import '../../shops/providers/shop_service.dart';
 import '../widgets/esnaf_widgets.dart';
 
 /// "Dükkan bilgilerim": esnafın düzenleyebildiği vitrin alanları.
@@ -82,14 +82,16 @@ class _MerchantShopInfoScreenState extends State<MerchantShopInfoScreen> {
     setState(() => _saving = true);
     final l = context.l10n;
     try {
-      await FirebaseFirestore.instance.collection('shops').doc(widget.shop.id).update({
-        'description': _desc.text.trim(),
-        'working_hours': _hours.text.trim(),
-        'phone': _phone.text.trim(),
-        'whatsapp': _whatsapp.text.trim(),
-        'logo_base64': _logo,
-        'updated_at': FieldValue.serverTimestamp(),
-      }).timeout(const Duration(seconds: 20));
+      await ShopService.instance
+          .updateMerchantInfo(
+            widget.shop.id,
+            description: _desc.text.trim(),
+            workingHours: _hours.text.trim(),
+            phone: _phone.text.trim(),
+            whatsapp: _whatsapp.text.trim(),
+            logoBase64: _logo,
+          )
+          .timeout(const Duration(seconds: 20));
       GlobalSnackbar.showSuccess(l.esnafShopSaved);
       if (mounted) Navigator.pop(context);
     } catch (e) {

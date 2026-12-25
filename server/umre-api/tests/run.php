@@ -2183,6 +2183,26 @@ test('sunucu CR/LF/U+2028 temizliği: lead alanları ve kuyruk (kime/kime_ad/kon
     ok(!preg_match("/[\u{2028}\u{2029}]/u", $msg) && !str_contains($msg, "\nBcc:"), 'başlıkta satır ayırıcı yok');
 });
 
+// ------------------------------------------------------------------ PostgreSQL (P0a/P0b)
+// UMRE_TEST_DSN tanımlıysa gerçek PostgreSQL'e karşı (bin/yerel.ps1 test). Yoksa atlanır.
+if (is_string(getenv('UMRE_TEST_DSN')) && getenv('UMRE_TEST_DSN') !== '') {
+    require __DIR__ . '/pg_tests.php';
+    // Modül testleri (sözleşme: tests/modules/README.md). Ada göre sıralı; her dosya bir fonksiyon döndürür.
+    $modTests = glob(__DIR__ . '/modules/*_test.php') ?: [];
+    sort($modTests, SORT_STRING);
+    foreach ($modTests as $mf) {
+        $reg = require $mf;
+        if (!is_callable($reg)) {
+            fwrite(STDERR, 'Modül testi bir fonksiyon döndürmeli: ' . basename($mf) . "\n");
+            exit(2);
+        }
+        echo '-- modül: ' . basename($mf) . "\n";
+        $reg();
+    }
+} else {
+    echo "PG testleri atlandı (UMRE_TEST_DSN yok).\n";
+}
+
 // ------------------------------------------------------------------ sonuç
 function rmrf(string $d): void
 {

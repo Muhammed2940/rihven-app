@@ -183,9 +183,9 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
     final (metin, ikon) = switch (_k.kaynak) {
       TakipKaynagi.elle => (TakipMetin.elleDurum, Icons.touch_app_rounded),
       TakipKaynagi.gps => (
-          _k.durum ?? (_k.dogruluk != null ? TakipMetin.gpsDogruluk(_k.dogruluk!) : TakipMetin.gpsBekleniyor),
-          Icons.gps_fixed_rounded
-        ),
+        _k.durum ?? (_k.dogruluk != null ? TakipMetin.gpsDogruluk(_k.dogruluk!) : TakipMetin.gpsBekleniyor),
+        Icons.gps_fixed_rounded,
+      ),
       TakipKaynagi.demo => (_k.durum ?? TakipMetin.demoHiz(_k.demoHizi), Icons.play_circle_rounded),
     };
     return [
@@ -196,7 +196,9 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Flexible(child: TakipHap(metin: metin, ikon: ikon)),
+            Flexible(
+              child: TakipHap(metin: metin, ikon: ikon),
+            ),
             if (_k.kaynak == TakipKaynagi.demo) ...[
               const SizedBox(width: 6),
               DemoHizSecici(secili: _k.demoHizi, onSec: _k.demoHiziAyarla, kompakt: true),
@@ -205,8 +207,10 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
                   padding: const EdgeInsets.all(4),
-                  decoration:
-                      BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(10)),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.92),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   child: const Icon(Icons.replay_rounded, size: 18, color: AppColors.primary),
                 ),
               ),
@@ -220,8 +224,11 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
         right: 8,
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
-          transitionBuilder: (c, a) =>
-              SizeTransition(sizeFactor: a, alignment: Alignment.topCenter, child: FadeTransition(opacity: a, child: c)),
+          transitionBuilder: (c, a) => SizeTransition(
+            sizeFactor: a,
+            alignment: Alignment.topCenter,
+            child: FadeTransition(opacity: a, child: c),
+          ),
           child: _k.hervele ? const _HerveleUyarisi() : const SizedBox.shrink(),
         ),
       ),
@@ -239,7 +246,9 @@ class _HerveleUyarisi extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [AppColors.gold, AppColors.goldLight]),
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: AppColors.gold.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(color: AppColors.gold.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 3)),
+        ],
       ),
       child: const Row(
         children: [
@@ -250,8 +259,10 @@ class _HerveleUyarisi extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(TakipMetin.herveleBaslik,
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.onAccent)),
+                Text(
+                  TakipMetin.herveleBaslik,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.onAccent),
+                ),
                 Text(TakipMetin.herveleMetin, style: TextStyle(fontSize: 11.5, color: AppColors.onAccent)),
               ],
             ),
@@ -275,8 +286,11 @@ class _Secici<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration:
-          BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), boxShadow: kInfoCardShadow),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: kInfoCardShadow,
+      ),
       child: Row(
         children: [
           for (final (v, ad, ikon) in secenekler)
@@ -298,13 +312,16 @@ class _Secici<T> extends StatelessWidget {
                         const SizedBox(width: 5),
                       ],
                       Flexible(
-                        child: Text(ad,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                fontSize: kucuk ? 12.5 : 15,
-                                fontWeight: FontWeight.w700,
-                                color: deger == v ? Colors.white : AppColors.textMuted)),
+                        child: Text(
+                          ad,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: kucuk ? 12.5 : 15,
+                            fontWeight: FontWeight.w700,
+                            color: deger == v ? Colors.white : AppColors.textMuted,
+                          ),
+                        ),
                       ),
                     ],
                   ),

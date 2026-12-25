@@ -1,0 +1,7 @@
+{
+ "profilRolePilgrimUmrah": {"tr": "Umreci", "en": "Umrah Pilgrim", "ar": "معتمر"},
+ "profilRolePilgrimHajj": {"tr": "Hacı", "en": "Hajj Pilgrim", "ar": "حاج"},
+ "profilSectionSettings": {"tr": "Ayarlar", "en": "Settings", "ar": "الإعدادات"},
+ "profilSectionShortcuts": {"tr": "Kısayollar", "en": "Shortcuts", "ar": "اختصارات"},
+ "profilWalletTitle": {"tr": "Harcamalarım ve Puanlarım", "en": "My Spending & Points", "ar": "مصروفاتي ونقاطي"}
+}

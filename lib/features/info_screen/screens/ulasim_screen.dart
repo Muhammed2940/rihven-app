@@ -432,7 +432,7 @@ class _HatKarti extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(n.of(context),
-                        style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textMuted)),
+                        style: const TextStyle(fontSize: 13.5, height: 1.55, color: kOkumaRengi)),
                   ),
                 ],
               ),

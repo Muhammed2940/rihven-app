@@ -1,0 +1,143 @@
+{
+ "siyerTitle": {
+  "tr": "Siyer Atlası",
+  "en": "Seerah Atlas",
+  "ar": "أطلس السيرة"
+ },
+ "siyerSubtitle": {
+  "tr": "Peygamber Efendimizin hayatı, durak durak",
+  "en": "The life of the Prophet ﷺ, stop by stop",
+  "ar": "حياة النبي ﷺ محطةً محطة"
+ },
+ "siyerCardSub": {
+  "tr": "Peygamberimizin hayatı: sesli ve görsel bir yolculuk",
+  "en": "The Prophet's life: an illustrated journey with narration",
+  "ar": "حياة النبي: رحلة مصوّرة مع سرد صوتي"
+ },
+ "siyerStart": {
+  "tr": "BAŞLA",
+  "en": "START",
+  "ar": "ابدأ"
+ },
+ "siyerContinue": {
+  "tr": "DEVAM",
+  "en": "CONTINUE",
+  "ar": "تابع"
+ },
+ "siyerListen": {
+  "tr": "Sesli anlatımı dinle",
+  "en": "Listen to the narration",
+  "ar": "استمع إلى السرد"
+ },
+ "siyerListening": {
+  "tr": "Dinleniyor…",
+  "en": "Playing…",
+  "ar": "جارٍ الاستماع…"
+ },
+ "siyerVoiceRecorded": {
+  "tr": "Seslendirme",
+  "en": "Narration",
+  "ar": "سرد صوتي"
+ },
+ "siyerVoiceDevice": {
+  "tr": "Cihazın Türkçe sesiyle okunuyor",
+  "en": "Read with the device's Turkish voice",
+  "ar": "يُقرأ بصوت الجهاز التركي"
+ },
+ "siyerVoiceUnavailable": {
+  "tr": "Bu cihazda Türkçe ses yok",
+  "en": "No Turkish voice on this device",
+  "ar": "لا يوجد صوت تركي على هذا الجهاز"
+ },
+ "siyerRestart": {
+  "tr": "Baştan",
+  "en": "Restart",
+  "ar": "من البداية"
+ },
+ "siyerLesson": {
+  "tr": "Bu duraktan",
+  "en": "From this stop",
+  "ar": "من هذه المحطة"
+ },
+ "siyerVerse": {
+  "tr": "Kur'an'dan",
+  "en": "From the Qur'an",
+  "ar": "من القرآن"
+ },
+ "siyerComplete": {
+  "tr": "Tamamladım",
+  "en": "I've completed it",
+  "ar": "أكملتُ"
+ },
+ "siyerNext": {
+  "tr": "Sonraki durak",
+  "en": "Next stop",
+  "ar": "المحطة التالية"
+ },
+ "siyerBackToMap": {
+  "tr": "Haritaya dön",
+  "en": "Back to the map",
+  "ar": "العودة إلى الخريطة"
+ },
+ "siyerCompleted": {
+  "tr": "Durak tamamlandı",
+  "en": "Stop completed",
+  "ar": "اكتملت المحطة"
+ },
+ "siyerReset": {
+  "tr": "İlerlemeyi sıfırla",
+  "en": "Reset progress",
+  "ar": "إعادة ضبط التقدم"
+ },
+ "siyerFinishTitle": {
+  "tr": "Yolculuğu tamamladın",
+  "en": "You completed the journey",
+  "ar": "أتممتَ الرحلة"
+ },
+ "siyerEndTitle": {
+  "tr": "Yolun sonunda bir salavat",
+  "en": "A blessing at the end of the road",
+  "ar": "صلاةٌ على النبي في آخر الطريق"
+ },
+ "siyerSalavat": {
+  "tr": "Allah'ım, Muhammed'e ve âline salât eyle.",
+  "en": "O Allah, send blessings upon Muhammad and his family.",
+  "ar": "اللهم صلّ على محمد وعلى آل محمد"
+ },
+ "siyerSource": {
+  "tr": "Kaynaklar: İbn Hişâm, es-Sîre; Diyanet İşleri Başkanlığı, Hz. Muhammed'in Hayatı; TDV İslâm Ansiklopedisi. Ayet mealleri: Diyanet İşleri Başkanlığı (quran.com). Peygamberimiz ve sahâbîler tasvir edilmemiştir; görseller mekânlara aittir.",
+  "en": "Sources: Ibn Hisham, al-Sira; Turkish Presidency of Religious Affairs; TDV Encyclopedia of Islam. The Prophet and the Companions are not depicted; images show places only.",
+  "ar": "المصادر: ابن هشام، السيرة النبوية؛ رئاسة الشؤون الدينية التركية؛ موسوعة وقف الديانة التركي. لا يُصوَّر النبي ﷺ ولا الصحابة؛ الصور للأماكن فقط."
+ },
+ "siyerProgress": {
+  "tr": "{done} / {total} durak",
+  "en": "{done} / {total} stops",
+  "ar": "{done} / {total} محطة",
+  "placeholders": {
+   "done": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "siyerStation": {
+  "tr": "Durak {n} / {total}",
+  "en": "Stop {n} / {total}",
+  "ar": "المحطة {n} / {total}",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "siyerLanguage": {
+  "tr": "Anlatım dili",
+  "en": "Narration language",
+  "ar": "لغة السرد"
+ }
+}

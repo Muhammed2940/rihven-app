@@ -1,17 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../control_center/audit/audit_labels.dart';
 import '../../control_center/shared/audit_log.dart';
 import '../models/agency_model.dart';
+import '../data/agency_repository.dart';
 
 /// Süper admin: acente yönetimi.
 class AgencyProvider extends ChangeNotifier {
   AgencyProvider();
-
-  final FirestoreService _service = FirestoreService.instance;
 
   List<AgencyModel> agencies = [];
   bool isLoading = false;
@@ -23,7 +21,7 @@ class AgencyProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     try {
-      agencies = await _service.getAgencies();
+      agencies = await AgencyRepository.instance.getAgencies();
     } catch (e) {
       debugPrint('AgencyProvider.load: $e');
       GlobalSnackbar.showError(l10n.adminAgencyLoadFailed);
@@ -37,7 +35,7 @@ class AgencyProvider extends ChangeNotifier {
     isSaving = true;
     notifyListeners();
     try {
-      final id = await _service.createAgency(agency);
+      final id = await AgencyRepository.instance.createAgency(agency);
       AuditLog.write(
         action: AuditAction.agencyCreate,
         actor: currentAuditActor(),
@@ -63,7 +61,7 @@ class AgencyProvider extends ChangeNotifier {
     notifyListeners();
     try {
       final data = agency.toFirestore()..remove('updated_at');
-      await _service.updateAgency(agency.id, data);
+      await AgencyRepository.instance.updateAgency(agency.id, data);
       final old = agencies.where((a) => a.id == agency.id).firstOrNull;
       AuditLog.write(
         action: AuditAction.agencyUpdate,
@@ -93,7 +91,7 @@ class AgencyProvider extends ChangeNotifier {
 
   Future<bool> deleteAgency(String id) async {
     try {
-      await _service.deleteAgency(id);
+      await AgencyRepository.instance.deleteAgency(id);
       AuditLog.write(
         action: AuditAction.agencyDelete,
         actor: currentAuditActor(),

@@ -1,0 +1,372 @@
+{
+ "mesajTitle": {
+  "tr": "Mesajlar",
+  "en": "Messages",
+  "ar": "الرسائل"
+ },
+ "mesajNew": {
+  "tr": "Yeni sohbet",
+  "en": "New chat",
+  "ar": "محادثة جديدة"
+ },
+ "mesajNoAgency": {
+  "tr": "Mesajlaşma, bir acenteye bağlı umreciler ve acente ekibi içindir.",
+  "en": "Messaging is for pilgrims and staff of an agency.",
+  "ar": "المراسلة مخصصة للمعتمرين وفريق الوكالة."
+ },
+ "mesajGroupName": {
+  "tr": "Acente Grubu",
+  "en": "Agency Group",
+  "ar": "مجموعة الوكالة"
+ },
+ "mesajGroupSub": {
+  "tr": "Acentendeki herkesle tek yerde konuş",
+  "en": "Talk with everyone in your agency",
+  "ar": "تحدث مع الجميع في وكالتك"
+ },
+ "mesajDirect": {
+  "tr": "Birebir sohbetler",
+  "en": "Direct messages",
+  "ar": "المحادثات الخاصة"
+ },
+ "mesajLoadError": {
+  "tr": "Mesajlar yüklenemedi. İnternet bağlantını kontrol et.",
+  "en": "Couldn't load messages. Check your connection.",
+  "ar": "تعذّر تحميل الرسائل. تحقق من الاتصال."
+ },
+ "mesajNoDirect": {
+  "tr": "Henüz birebir sohbetin yok. Gruptaki bir mesaja basılı tutup \"Özel yanıtla\" diyebilir ya da yeni sohbet başlatabilirsin.",
+  "en": "No direct chats yet. Long-press a group message and choose \"Reply privately\", or start a new chat.",
+  "ar": "لا توجد محادثات خاصة بعد. اضغط مطولًا على رسالة في المجموعة واختر \"رد خاص\" أو ابدأ محادثة جديدة."
+ },
+ "mesajOpenFailed": {
+  "tr": "Sohbet açılamadı.",
+  "en": "Couldn't open the chat.",
+  "ar": "تعذّر فتح المحادثة."
+ },
+ "mesajPickPerson": {
+  "tr": "Kime yazmak istersin?",
+  "en": "Who do you want to message?",
+  "ar": "لمن تريد أن تكتب؟"
+ },
+ "mesajSearch": {
+  "tr": "Ara",
+  "en": "Search",
+  "ar": "بحث"
+ },
+ "mesajNoContacts": {
+  "tr": "Listede kimse yok. Diğer umrecilere grupta adlarına dokunarak yazabilirsin.",
+  "en": "No one here. You can message other pilgrims by tapping their name in the group.",
+  "ar": "لا أحد هنا. يمكنك مراسلة المعتمرين الآخرين بالنقر على أسمائهم في المجموعة."
+ },
+ "mesajRoleGuide": {
+  "tr": "Rehber",
+  "en": "Guide",
+  "ar": "مرشد"
+ },
+ "mesajRoleAgency": {
+  "tr": "Acente yetkilisi",
+  "en": "Agency staff",
+  "ar": "موظف الوكالة"
+ },
+ "mesajRolePilgrim": {
+  "tr": "Umreci",
+  "en": "Pilgrim",
+  "ar": "معتمر"
+ },
+ "mesajStartHint": {
+  "tr": "Sohbeti başlat",
+  "en": "Start the chat",
+  "ar": "ابدأ المحادثة"
+ },
+ "mesajYou": {
+  "tr": "Sen",
+  "en": "You",
+  "ar": "أنت"
+ },
+ "mesajYesterday": {
+  "tr": "Dün",
+  "en": "Yesterday",
+  "ar": "أمس"
+ },
+ "mesajToday": {
+  "tr": "Bugün",
+  "en": "Today",
+  "ar": "اليوم"
+ },
+ "mesajSendFailed": {
+  "tr": "Mesaj gönderilemedi.",
+  "en": "Message not sent.",
+  "ar": "لم تُرسل الرسالة."
+ },
+ "mesajLocationDenied": {
+  "tr": "Konum izni verilmedi.",
+  "en": "Location permission denied.",
+  "ar": "لم يُمنح إذن الموقع."
+ },
+ "mesajLocationText": {
+  "tr": "Konumum",
+  "en": "My location",
+  "ar": "موقعي"
+ },
+ "mesajLocationFailed": {
+  "tr": "Konum alınamadı.",
+  "en": "Couldn't get location.",
+  "ar": "تعذّر تحديد الموقع."
+ },
+ "mesajReplyPrivately": {
+  "tr": "Özel yanıtla",
+  "en": "Reply privately",
+  "ar": "رد خاص"
+ },
+ "mesajDelete": {
+  "tr": "Mesajı sil",
+  "en": "Delete message",
+  "ar": "حذف الرسالة"
+ },
+ "mesajDeleteFailed": {
+  "tr": "Mesaj silinemedi.",
+  "en": "Couldn't delete the message.",
+  "ar": "تعذّر حذف الرسالة."
+ },
+ "mesajGroupEmpty": {
+  "tr": "Grupta henüz mesaj yok. İlk selamı sen ver!",
+  "en": "No messages yet. Say the first hello!",
+  "ar": "لا رسائل بعد. ابدأ بالسلام!"
+ },
+ "mesajEmpty": {
+  "tr": "Henüz mesaj yok. Selam ver!",
+  "en": "No messages yet. Say hello!",
+  "ar": "لا رسائل بعد. قل السلام!"
+ },
+ "mesajSeen": {
+  "tr": "Görüldü",
+  "en": "Seen",
+  "ar": "تمت المشاهدة"
+ },
+ "mesajSent": {
+  "tr": "Gönderildi",
+  "en": "Sent",
+  "ar": "أُرسلت"
+ },
+ "mesajOpenMap": {
+  "tr": "Haritada aç",
+  "en": "Open in maps",
+  "ar": "افتح في الخريطة"
+ },
+ "mesajShareLocation": {
+  "tr": "Konum paylaş",
+  "en": "Share location",
+  "ar": "شارك الموقع"
+ },
+ "mesajHint": {
+  "tr": "Mesaj yaz",
+  "en": "Type a message",
+  "ar": "اكتب رسالة"
+ },
+ "mesajTabAgency": {
+  "tr": "Acente",
+  "en": "Agency",
+  "ar": "الوكالة"
+ },
+ "mesajTabFriends": {
+  "tr": "Arkadaşlar",
+  "en": "Friends",
+  "ar": "الأصدقاء"
+ },
+ "mesajMyCode": {
+  "tr": "Arkadaş kodum",
+  "en": "My friend code",
+  "ar": "رمز الصداقة الخاص بي"
+ },
+ "mesajMyCodeHint": {
+  "tr": "Bu kodu verdiğin kişi sana arkadaşlık isteği gönderebilir.",
+  "en": "Anyone you give this code to can send you a friend request.",
+  "ar": "يمكن لمن تعطيه هذا الرمز أن يرسل إليك طلب صداقة."
+ },
+ "mesajCopy": {
+  "tr": "Kopyala",
+  "en": "Copy",
+  "ar": "نسخ"
+ },
+ "mesajCopied": {
+  "tr": "Kod kopyalandı.",
+  "en": "Code copied.",
+  "ar": "تم نسخ الرمز."
+ },
+ "mesajShare": {
+  "tr": "Paylaş",
+  "en": "Share",
+  "ar": "مشاركة"
+ },
+ "mesajShareText": {
+  "tr": "Rıhven'de beni arkadaş olarak ekle. Arkadaş kodum: {kod}",
+  "en": "Add me as a friend on Rıhven. My friend code: {kod}",
+  "ar": "أضفني صديقًا في Rıhven. رمز الصداقة: {kod}",
+  "placeholders": {
+   "kod": {
+    "type": "String"
+   }
+  }
+ },
+ "mesajNewCode": {
+  "tr": "Yeni kod al",
+  "en": "Get a new code",
+  "ar": "رمز جديد"
+ },
+ "mesajNewCodeConfirm": {
+  "tr": "Eski kodun artık çalışmaz. Mevcut arkadaşların silinmez.",
+  "en": "Your old code will stop working. Your friends are not removed.",
+  "ar": "لن يعمل رمزك القديم بعد الآن. لن يُحذف أصدقاؤك."
+ },
+ "mesajCodeFailed": {
+  "tr": "Kod alınamadı. İnternet bağlantını kontrol et.",
+  "en": "Couldn't get your code. Check your connection.",
+  "ar": "تعذّر الحصول على الرمز. تحقق من الاتصال."
+ },
+ "mesajRetry": {
+  "tr": "Tekrar dene",
+  "en": "Try again",
+  "ar": "أعد المحاولة"
+ },
+ "mesajNameMissing": {
+  "tr": "Önce profiline adını yazman gerekiyor.",
+  "en": "Add your name to your profile first.",
+  "ar": "أضف اسمك إلى ملفك الشخصي أولًا."
+ },
+ "mesajAddFriend": {
+  "tr": "Kodla arkadaş ekle",
+  "en": "Add a friend by code",
+  "ar": "أضف صديقًا بالرمز"
+ },
+ "mesajCodeInput": {
+  "tr": "Arkadaşının kodu (8 karakter)",
+  "en": "Your friend's code (8 characters)",
+  "ar": "رمز صديقك (8 خانات)"
+ },
+ "mesajFind": {
+  "tr": "Kişiyi bul",
+  "en": "Find",
+  "ar": "ابحث"
+ },
+ "mesajCodeNotFound": {
+  "tr": "Bu koda ait kimse bulunamadı. Kodu kontrol et.",
+  "en": "No one found for this code. Check the code.",
+  "ar": "لم يُعثر على أحد بهذا الرمز. تحقق منه."
+ },
+ "mesajOwnCode": {
+  "tr": "Bu senin kendi kodun.",
+  "en": "This is your own code.",
+  "ar": "هذا رمزك أنت."
+ },
+ "mesajSendRequest": {
+  "tr": "İstek gönder",
+  "en": "Send request",
+  "ar": "أرسل الطلب"
+ },
+ "mesajRequestSent": {
+  "tr": "Arkadaşlık isteği gönderildi.",
+  "en": "Friend request sent.",
+  "ar": "تم إرسال طلب الصداقة."
+ },
+ "mesajRequestAlready": {
+  "tr": "Bu kişiye zaten istek gönderdin.",
+  "en": "You already sent this person a request.",
+  "ar": "لقد أرسلت طلبًا لهذا الشخص من قبل."
+ },
+ "mesajAlreadyFriends": {
+  "tr": "Bu kişiyle zaten arkadaşsın.",
+  "en": "You are already friends.",
+  "ar": "أنتما صديقان بالفعل."
+ },
+ "mesajNowFriends": {
+  "tr": "Artık arkadaşsınız.",
+  "en": "You are now friends.",
+  "ar": "أصبحتما صديقين."
+ },
+ "mesajActionFailed": {
+  "tr": "İşlem yapılamadı. İnternet bağlantını kontrol et.",
+  "en": "Something went wrong. Check your connection.",
+  "ar": "تعذّر تنفيذ العملية. تحقق من الاتصال."
+ },
+ "mesajIncoming": {
+  "tr": "Gelen istekler",
+  "en": "Friend requests",
+  "ar": "طلبات الصداقة"
+ },
+ "mesajAccept": {
+  "tr": "Kabul et",
+  "en": "Accept",
+  "ar": "قبول"
+ },
+ "mesajReject": {
+  "tr": "Reddet",
+  "en": "Decline",
+  "ar": "رفض"
+ },
+ "mesajOutgoing": {
+  "tr": "Gönderdiğim istekler",
+  "en": "Sent requests",
+  "ar": "الطلبات المرسلة"
+ },
+ "mesajWaiting": {
+  "tr": "Yanıt bekleniyor",
+  "en": "Waiting for a reply",
+  "ar": "بانتظار الرد"
+ },
+ "mesajCancel": {
+  "tr": "İptal et",
+  "en": "Cancel",
+  "ar": "إلغاء"
+ },
+ "mesajFriends": {
+  "tr": "Arkadaşlarım",
+  "en": "My friends",
+  "ar": "أصدقائي"
+ },
+ "mesajNoFriends": {
+  "tr": "Henüz arkadaşın yok. Kodunu paylaş ya da arkadaşının kodunu ekle.",
+  "en": "No friends yet. Share your code or add a friend's code.",
+  "ar": "لا أصدقاء بعد. شارك رمزك أو أضف رمز صديقك."
+ },
+ "mesajRemoveFriend": {
+  "tr": "Arkadaşlıktan çıkar",
+  "en": "Remove friend",
+  "ar": "إزالة الصديق"
+ },
+ "mesajRemoveFriendConfirm": {
+  "tr": "{ad} arkadaş listenden çıkarılsın mı? Birbirinize yeni mesaj yazamazsınız.",
+  "en": "Remove {ad} from your friends? You won't be able to message each other.",
+  "ar": "هل تريد إزالة {ad} من أصدقائك؟ لن تتمكنا من تبادل الرسائل.",
+  "placeholders": {
+   "ad": {
+    "type": "String"
+   }
+  }
+ },
+ "mesajGiveUp": {
+  "tr": "Vazgeç",
+  "en": "Never mind",
+  "ar": "تراجع"
+ },
+ "mesajNotFriends": {
+  "tr": "Bu kişi arkadaş listende değil. Yeni mesaj gönderilemez.",
+  "en": "This person isn't in your friends list. You can't send new messages.",
+  "ar": "هذا الشخص ليس في قائمة أصدقائك. لا يمكن إرسال رسائل جديدة."
+ },
+ "mesajFriendRequestTitle": {
+  "tr": "Arkadaşlık isteği",
+  "en": "Friend request",
+  "ar": "طلب صداقة"
+ },
+ "mesajFriendRequestBody": {
+  "tr": "{ad} seni arkadaş olarak eklemek istiyor.",
+  "en": "{ad} wants to add you as a friend.",
+  "ar": "{ad} يريد إضافتك صديقًا.",
+  "placeholders": {
+   "ad": {
+    "type": "String"
+   }
+  }
+ }
+}

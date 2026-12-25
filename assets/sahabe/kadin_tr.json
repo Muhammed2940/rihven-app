@@ -1,0 +1,369 @@
+{
+ "sahabeler": [
+  {
+   "id": "hatice",
+   "ad": "Hatice",
+   "ar": "خديجة بنت خويلد",
+   "unvan": "Ümmü'l-mü'minîn, Hatîcetü'l-Kübrâ",
+   "kisa": "Peygamberimizin ilk eşi, ilk Müslüman ve en zor günlerinin en büyük destekçisi.",
+   "dogum": "Mekke, yaklaşık 555",
+   "vefat": "Mekke, nübüvvetin 10. yılı (yaklaşık 619)",
+   "kabir": "Cennetü'l-Muallâ, Mekke",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Babası Huveylid, Kureyş'in Esed kolundandır. Mekke'nin saygın ve varlıklı tüccarlarındandı; İslam'dan önce de iffeti sebebiyle \"Tâhire\" diye anılırdı (İbn Sa'd, et-Tabakât). Peygamberimizin güvenilirliğini duyunca ticaret kervanını onun idaresinde Şam'a gönderdi. Dönüşte onun emanetine ve ahlakına hayran kalarak evlenmeyi teklif etti. Evlendiklerinde Peygamberimiz yirmi beş yaşındaydı; Hz. Hatice'nin yaşı meşhur rivayete göre kırktı (farklı rivayetler de vardır)."},
+    {"t": "p", "m": "Peygamberimizin İbrâhim dışındaki bütün çocukları ondandır: Kāsım, Abdullah, Zeyneb, Rukiyye, Ümmü Gülsüm ve Fâtıma. Hz. Hatice hayattayken Peygamberimiz başka bir hanımla evlenmedi (Müslim 2436)."},
+    {"t": "p", "m": "Hira'da ilk vahiy geldiğinde titreyerek eve dönen Peygamberimizi teselli etti ve onu amcasının oğlu Varaka b. Nevfel'e götürdü. İnsanlar arasında ilk iman eden odur. Servetini İslam yolunda harcadı. Müşriklerin Müslümanları üç yıl boyunca kuşattığı boykot yıllarında Peygamberimizle birlikte Şi'b-i Ebî Tâlib'de sıkıntılara katlandı. Boykotun kalkmasından kısa süre sonra vefat etti. Aynı yıl Ebû Tâlib de vefat ettiği için bu yıl \"Hüzün Yılı\" diye anılır."},
+    {"t": "not", "m": "Mekke'deki Cennetü'l-Muallâ kabristanında medfundur. Mekke'de bulunanlar burayı ziyaret edip Hz. Hatice'ye selam verir."}
+   ],
+   "dikkat": [
+    "Eşine sadakat, güven ve en zor anda destek olmak.",
+    "Malını Allah yolunda seve seve harcamak.",
+    "Sabır: kuşatma yıllarının açlığına ve sıkıntısına katlanmak.",
+    "İffet ve ticarette dürüstlük."
+   ],
+   "anilar": [
+    {"baslik": "Allah seni asla utandırmaz", "metin": "İlk vahyin ardından Peygamberimiz \"Kendimden korktum\" deyince Hz. Hatice şöyle dedi: \"Hayır, vallahi Allah seni asla utandırmaz. Sen akrabanı gözetirsin, kimsesizin yükünü taşırsın, yoksula kazandırırsın, misafiri ağırlarsın, hak yolunda karşılaşılan musibetlerde yardım edersin.\"", "kaynak": "Buhârî 3; Müslim 160"},
+    {"baslik": "Rabbinden selam", "metin": "Cebrâil Peygamberimize gelip \"İşte Hatice geliyor. Ona Rabbinden ve benden selam söyle; onu cennette, içinde gürültü ve yorgunluk olmayan inciden bir köşkle müjdele\" dedi.", "kaynak": "Buhârî 3820; Müslim 2432"},
+    {"baslik": "Hiç unutulmayan vefa", "metin": "Hz. Âişe \"Peygamberimiz onu o kadar çok anardı ki hiçbir hanımını Hatice'yi kıskandığım kadar kıskanmadım\" der. Peygamberimiz bir koyun kestiğinde Hz. Hatice'nin dostlarına da gönderirdi. Kız kardeşi Hâle'nin kapıdan izin isteyen sesini duyunca Hz. Hatice'yi hatırlayıp duygulandı.", "kaynak": "Buhârî 3818, 3821; Müslim 2435, 2437"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Hatice\" maddesi"]
+  },
+  {
+   "id": "aise",
+   "ad": "Âişe",
+   "ar": "عائشة بنت أبي بكر",
+   "unvan": "Ümmü'l-mü'minîn, es-Sıddîka",
+   "kisa": "Peygamberimizin hanımı, Hz. Ebû Bekir'in kızı; ilmiyle sahabelerin danıştığı büyük âlime.",
+   "dogum": "Mekke, yaklaşık 614",
+   "vefat": "Medine, Ramazan 58 H (678)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "rivayet": 2210,
+   "bolumler": ["kadin", "hadis"],
+   "hayat": [
+    {"t": "p", "m": "Hz. Ebû Bekir ile Ümmü Rûmân'ın kızıdır; Müslüman bir evde doğup büyüdü. Hz. Hatice'nin vefatından sonra Peygamberimizle Mekke'de nikâhlandı, hicretten sonra Medine'de evlendiler."},
+    {"t": "p", "m": "Keskin zekâsı ve güçlü hafızasıyla Kur'an, hadis, fıkıh, şiir ve Arap tarihi alanlarında derin bir bilgiye sahipti. Peygamberimizin ev hayatına, ibadetine ve ahlakına dair pek çok bilgiyi ümmete o aktardı. Ebû Mûsâ el-Eş'arî \"Bir hadis konusunda zorlandığımızda Âişe'ye sorar, onda mutlaka bir bilgi bulurduk\" der (Tirmizî, Menâkıb)."},
+    {"t": "p", "m": "Peygamberimiz ona derin bir sevgi duyardı. Amr b. Âs \"İnsanlardan en çok kimi seversin?\" diye sorunca \"Âişe'yi\" buyurmuş, \"Erkeklerden?\" diye sorunca \"Onun babasını\" demiştir (Buhârî 3662; Müslim 2384)."},
+    {"t": "p", "m": "Benî Mustalik seferi dönüşünde kaybettiği gerdanlığını ararken kafileden geri kaldı; münafıklar bunu fırsat bilip ona iftira attı. Bir ay süren sıkıntının ardından Nûr sûresinin 11–20. âyetleri inerek onun temizliğini ilan etti (Buhârî 4750; Müslim 2770)."},
+    {"t": "p", "m": "Peygamberimiz son hastalığını onun odasında geçirdi, başı onun göğsüne yaslanmışken vefat etti ve bu odaya defnedildi. Hz. Âişe, Peygamberimizden sonra yaklaşık yarım asır boyunca Medine'de ilim öğretti. 58 H yılının Ramazan ayında vefat etti ve Bakî'ye defnedildi."}
+   ],
+   "dikkat": [
+    "İlmi öğrenmek, korumak ve doğru aktarmak.",
+    "Cömertlik: eline geçeni hemen dağıtır, kendine bırakmazdı.",
+    "Sünnete titizlikle uymak ve yanlış anlaşılanı düzeltmek.",
+    "İftira karşısında sabır ve yalnızca Allah'a sığınmak."
+   ],
+   "anilar": [
+    {"baslik": "Teyemmümün bereketi", "metin": "Bir yolculukta Hz. Âişe'nin gerdanlığı kayboldu; aranırken kafile susuz bir yerde konakladı ve namaz vakti geldi. Bunun üzerine teyemmüm âyeti indi. Üseyd b. Hudayr \"Ey Ebû Bekir ailesi, bu sizin ilk bereketiniz değil\" dedi.", "kaynak": "Buhârî 334; Müslim 367"},
+    {"baslik": "Koşu yarışı", "metin": "Hz. Âişe anlatır: Bir yolculukta Peygamberimizle koşu yarışı yaptık, ben geçtim. Yıllar sonra kilo aldığımda yine yarıştık, bu sefer o geçti ve gülerek \"Bu, o yarışın karşılığı\" buyurdu.", "kaynak": "Ebû Dâvûd, Cihâd"},
+    {"baslik": "Cebrâil'in selamı", "metin": "Peygamberimiz \"Ey Âişe! Şu Cebrâil, sana selam söylüyor\" buyurdu. Hz. Âişe \"Ve aleyhisselâm ve rahmetullah\" diye karşılık verdi.", "kaynak": "Buhârî 3768; Müslim 2447"},
+    {"baslik": "Tiridin üstünlüğü gibi", "metin": "Peygamberimiz \"Âişe'nin diğer kadınlara üstünlüğü, tiridin diğer yemeklere üstünlüğü gibidir\" buyurdu.", "kaynak": "Buhârî 3770; Müslim 2446"}
+   ],
+   "hadisler": [
+    {"metin": "Peygamberimizin ahlakı sorulduğunda Hz. Âişe \"Onun ahlakı Kur'an'dı\" cevabını verdi.", "kaynak": "Müslim 746"},
+    {"metin": "\"Allah katında amellerin en sevimlisi, az da olsa devamlı olanıdır.\"", "kaynak": "Buhârî 6464; Müslim 783"},
+    {"metin": "\"Allah yumuşaktır (refîk), yumuşaklığı sever. Sertliğe ve başka hiçbir şeye vermediğini yumuşaklığa verir.\"", "kaynak": "Müslim 2593"},
+    {"metin": "Peygamberimizin evinde ne yaptığı sorulunca \"Ailesinin işlerine yardım ederdi; namaz vakti gelince namaza çıkardı\" dedi.", "kaynak": "Buhârî 676"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "Bedreddin ez-Zerkeşî, el-İcâbe", "TDV İslâm Ansiklopedisi, \"Âişe\" maddesi"]
+  },
+  {
+   "id": "fatima",
+   "ad": "Fâtıma",
+   "ar": "فاطمة الزهراء",
+   "unvan": "ez-Zehrâ",
+   "kisa": "Peygamberimizin en küçük kızı, Hz. Ali'nin eşi, Hz. Hasan ve Hz. Hüseyin'in annesi.",
+   "dogum": "Mekke, yaklaşık 605 (farklı rivayetler vardır)",
+   "vefat": "Medine, 11 H (632)",
+   "kabir": "Cennetü'l-Bakî (kesin yeri bilinmiyor)",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Peygamberimiz ile Hz. Hatice'nin en küçük kızıdır. Mekke'de babasının çektiği sıkıntılara küçük yaşta şahit oldu. Bir gün Peygamberimiz Kâbe'nin yanında secdedeyken müşrikler sırtına deve işkembesi koydu; Hz. Fâtıma koşup onu babasının üzerinden kaldırdı (Buhârî 240; Müslim 1794)."},
+    {"t": "p", "m": "Medine'ye hicret etti. Hicretin ikinci yılında Hz. Ali ile evlendi; Hasan, Hüseyin, Zeyneb ve Ümmü Gülsüm bu evlilikten doğdu. Peygamberimizin soyu onun vasıtasıyla devam etmiştir. Evlerinde büyük bir sadelik ve yoksulluk vardı; değirmen taşı çevirmekten elleri nasır tutardı."},
+    {"t": "p", "m": "Yürüyüşü ve konuşması babasına çok benzerdi. Peygamberimiz ona geldiğinde ayağa kalkar, onu öper ve yerine oturturdu; o da babası gelince aynısını yapardı (Ebû Dâvûd, Edeb; Tirmizî, Menâkıb). Peygamberimizin vefatından yaklaşık altı ay sonra vefat etti (Buhârî 4240) ve Bakî'ye defnedildi."}
+   ],
+   "dikkat": [
+    "Babasına sevgi, vefa ve hizmet.",
+    "Kanaat: yoksulluğa sabır ve dünyalık istememek.",
+    "Hayâ ve ev hayatında emek.",
+    "Allah'ı anmayı en değerli azık bilmek."
+   ],
+   "anilar": [
+    {"baslik": "Hizmetçiden hayırlısı", "metin": "Değirmen çevirmekten ellerinin yorulduğunu söyleyip Peygamberimizden bir hizmetçi istedi. Peygamberimiz gece evlerine gelip \"Size istediğinizden daha hayırlısını söyleyeyim mi? Yatağınıza girdiğinizde otuz üç kere Sübhânallah, otuz üç kere Elhamdülillah, otuz dört kere Allâhu ekber deyin. Bu sizin için bir hizmetçiden daha hayırlıdır\" buyurdu.", "kaynak": "Buhârî 3705; Müslim 2727"},
+    {"baslik": "Benden bir parça", "metin": "Peygamberimiz \"Fâtıma benden bir parçadır; onu kızdıran beni kızdırmış olur\" buyurdu.", "kaynak": "Buhârî 3714; Müslim 2449"},
+    {"baslik": "Fısıldanan iki haber", "metin": "Peygamberimiz son hastalığında ona bir şey fısıldadı, ağladı; sonra bir şey daha fısıldadı, güldü. Vefattan sonra anlattı: İlkinde Peygamberimiz bu hastalıkta vefat edeceğini, ikincisinde ise ailesinden ona ilk kavuşacak kişinin kendisi olduğunu ve cennet kadınlarının hanımefendisi olacağını müjdelemişti.", "kaynak": "Buhârî 3623–3624; Müslim 2450"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Fâtıma\" maddesi"]
+  },
+  {
+   "id": "ummuseleme",
+   "ad": "Ümmü Seleme",
+   "ar": "أم سلمة هند بنت أبي أمية",
+   "unvan": "Ümmü'l-mü'minîn",
+   "kisa": "Hicret yolunda ailesinden ayrılmaya sabreden, aklı ve isabetli görüşüyle tanınan Peygamber hanımı.",
+   "dogum": "Mekke, yaklaşık 596",
+   "vefat": "Medine, yaklaşık 61 H (681)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Hind bint Ebî Ümeyye'dir; Kureyş'in Mahzûmoğulları kolundandır. İlk eşi, Peygamberimizin süt kardeşi Ebû Seleme ile birlikte ilk Müslümanlar arasına katıldı ve Habeşistan'a hicret etti."},
+    {"t": "p", "m": "Medine'ye hicret ederken ailesi onu kocasından, kocasının ailesi de küçük oğlu Seleme'yi ondan ayırdı. Yaklaşık bir yıl boyunca her gün ayrıldıkları yere gidip ağladı. Sonunda serbest bırakıldı ve oğluyla tek başına yola çıktı; Osman b. Talha ona Kubâ'ya kadar refakat etti (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Ebû Seleme Uhud'da aldığı yara sebebiyle vefat edince Peygamberimizle evlendi. Aklı, isabetli görüşü ve fıkıh bilgisiyle tanınırdı. Peygamberimizin hanımları arasında en son vefat edendir."}
+   ],
+   "dikkat": [
+    "Musibette sabır ve Allah'tan daha hayırlısını istemek.",
+    "Zor anda soğukkanlı ve isabetli görüş bildirmek.",
+    "İlmi korumak ve aktarmak."
+   ],
+   "anilar": [
+    {"baslik": "Musibetimde bana ecir ver", "metin": "Peygamberimizden şunu duymuştu: Musibete uğrayan bir Müslüman \"İnnâ lillâhi ve innâ ileyhi râciûn. Allahım, bu musibetimde bana ecir ver ve bunun yerine bana daha hayırlısını ver\" derse Allah ona daha hayırlısını verir. Ebû Seleme vefat edince bu duayı okudu ve \"Ebû Seleme'den daha hayırlı kim olabilir?\" diye düşündü. Allah ona Peygamberimizle evlenmeyi nasip etti.", "kaynak": "Müslim 918"},
+    {"baslik": "Hudeybiye'deki tavsiye", "metin": "Hudeybiye antlaşmasından sonra Peygamberimiz sahabelere kurbanlarını kesip tıraş olmalarını emretti; ancak üzüntüden kimse kalkmadı. Ümmü Seleme \"Kimseyle konuşmadan çık, kurbanını kes ve tıraşçını çağır\" dedi. Peygamberimiz öyle yapınca sahabeler de hemen kurbanlarını kesip tıraş oldular.", "kaynak": "Buhârî 2731–2732"}
+   ],
+   "hadisler": [
+    {"metin": "Peygamberimiz evinden çıkarken şöyle dua ederdi: \"Bismillâh, tevekkeltü alallâh. Allahım! Yoldan sapmaktan veya saptırılmaktan, ayağımın kaymasından veya kaydırılmaktan, zulmetmekten veya zulme uğramaktan, cahillik etmekten veya cahilliğe maruz kalmaktan sana sığınırım.\"", "kaynak": "Ebû Dâvûd, Edeb; Tirmizî, Daavât"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Ümmü Seleme\" maddesi"]
+  },
+  {
+   "id": "hafsa",
+   "ad": "Hafsa",
+   "ar": "حفصة بنت عمر",
+   "unvan": "Ümmü'l-mü'minîn",
+   "kisa": "Hz. Ömer'in kızı; ilk toplanan Kur'an sahifelerini emanet olarak koruyan Peygamber hanımı.",
+   "dogum": "Mekke, yaklaşık 605",
+   "vefat": "Medine, 41 H (661); 45 H olduğu da rivayet edilir",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Hz. Ömer ile Zeyneb bint Maz'ûn'un kızıdır. İlk eşi Huneys b. Huzâfe ile Medine'ye hicret etti. Huneys vefat edince Hz. Ömer kızını önce Hz. Osman'a, sonra Hz. Ebû Bekir'e teklif etti; ardından Peygamberimiz onunla evlendi (Buhârî 4005). Bu evlilik hicretin üçüncü yılında oldu."},
+    {"t": "p", "m": "Okuma yazma bilirdi; yazıyı Şifâ bint Abdullah'tan öğrendi (Ebû Dâvûd, Tıb). Oruç ve gece namazına düşkünlüğüyle tanınırdı."},
+    {"t": "baslik", "m": "Kur'an'ın emanetçisi"},
+    {"t": "p", "m": "Hz. Ebû Bekir döneminde toplanan Kur'an sahifeleri onun vefatından sonra Hz. Ömer'de, Hz. Ömer'in vefatından sonra da Hz. Hafsa'nın yanında kaldı. Hz. Osman bu sahifeleri isteyip çoğalttırdı ve aslını yine ona iade etti (Buhârî 4987). Böylece Kur'an'ın korunmasında önemli bir emanetçi oldu."}
+   ],
+   "dikkat": [
+    "Kur'an'a ve emanete sahip çıkmak.",
+    "Oruç ve gece ibadetine devam.",
+    "Öğrendiğini sorgulayarak derinleştirmek."
+   ],
+   "anilar": [
+    {"baslik": "Merak ettiği âyet", "metin": "Peygamberimiz \"Ağacın altında biat edenlerden hiçbiri cehenneme girmeyecektir\" buyurunca Hz. Hafsa \"Sizden oraya uğramayacak kimse yoktur\" âyetini (Meryem 19/71) hatırlattı. Peygamberimiz devamındaki âyeti okudu: \"Sonra Allah'a karşı gelmekten sakınanları kurtarırız\" (Meryem 19/72).", "kaynak": "Müslim 2496"}
+   ],
+   "hadisler": [
+    {"metin": "Peygamberimiz uyumak istediğinde sağ elini yanağının altına koyar ve üç kere \"Allahım! Kullarını dirilttiğin gün beni azabından koru\" derdi.", "kaynak": "Ebû Dâvûd, Edeb"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Hafsa\" maddesi"]
+  },
+  {
+   "id": "sumeyye",
+   "ad": "Sümeyye",
+   "ar": "سمية بنت خياط",
+   "unvan": "İslam'ın ilk şehidi",
+   "kisa": "İmanından dönmediği için canını veren, İslam'ın ilk şehidi Ammâr b. Yâsir'in annesi.",
+   "dogum": "Yılı bilinmiyor",
+   "vefat": "Mekke, hicretten önce (yaklaşık 615)",
+   "kabir": "Mekke (yeri bilinmiyor)",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Sümeyye bint Hayyât, Mekke'de Mahzûmoğullarından Ebû Huzeyfe b. Mugîre'nin câriyesiydi. Yemen'den gelen Yâsir ile evlendi; Ebû Huzeyfe onu azat etti. Bu evlilikten Ammâr doğdu."},
+    {"t": "p", "m": "Aile, İslam'ı ilk kabul edenler arasındaydı. Abdullah b. Mes'ûd İslam'ı ilk açıkça ilan edenlerin yedi kişi olduğunu söyler ve aralarında Sümeyye'yi de sayar (İbn Mâce, Mukaddime)."},
+    {"t": "p", "m": "Hiçbir kabile korumasına sahip olmadıkları için Mahzûmoğulları aileye ağır işkenceler yaptı. Yaşlı bir kadın olmasına rağmen Sümeyye imanından vazgeçmedi ve Ebû Cehil tarafından öldürüldü. Böylece İslam'ın ilk şehidi oldu (İbn Sa'd, et-Tabakât; İbn Hişâm, es-Sîre)."}
+   ],
+   "dikkat": [
+    "İman uğrunda her şeye katlanan sarsılmaz sebat.",
+    "Zayıf görünenin imanla nasıl güçlü olabileceğinin örneği.",
+    "Ailece hakka bağlılık."
+   ],
+   "anilar": [
+    {"baslik": "Sabredin ey Yâsir ailesi", "metin": "Peygamberimiz işkence gören Yâsir ailesinin yanından geçerken \"Sabredin ey Yâsir ailesi! Sizin varacağınız yer cennettir\" buyurduğu nakledilir.", "kaynak": "İbn Hişâm, es-Sîre; Hâkim, el-Müstedrek"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Sümeyye bint Hayyât\" maddesi"]
+  },
+  {
+   "id": "ummuumare",
+   "ad": "Ümmü Umâre",
+   "ar": "أم عمارة نسيبة بنت كعب",
+   "unvan": "Uhud'un kahraman hanımı",
+   "kisa": "Akabe'de biat eden, Uhud'da Peygamberimizi kılıcıyla savunan Ensar'dan hanım sahabi.",
+   "dogum": "Medine (Yesrib); yılı bilinmiyor",
+   "vefat": "Hz. Ebû Bekir döneminden sonra; yılı bilinmiyor",
+   "kabir": "Bilinmiyor",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Nesîbe bint Ka'b'dır; Medine'nin Hazrec kabilesinin Neccâroğulları kolundandır. İkinci Akabe biatında Peygamberimize biat eden iki kadından biridir (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Uhud'a su taşımak ve yaralılara bakmak için çıktı. Müslümanlar dağılıp Peygamberimiz tehlikeye düşünce kılıç ve okla onu savundu; omzundan ağır yara aldı (İbn Hişâm, es-Sîre; İbn Sa'd, et-Tabakât). Hudeybiye, Hayber ve Huneyn'de de bulunduğu nakledilir."},
+    {"t": "p", "m": "Oğlu Habîb b. Zeyd, yalancı peygamber Müseylime'ye elçi olarak gitti ve onun tarafından şehit edildi. Ümmü Umâre Hz. Ebû Bekir döneminde Yemâme savaşına katıldı; bu savaşta yaralandığı ve bir elini kaybettiği nakledilir (İbn Sa'd, et-Tabakât)."}
+   ],
+   "dikkat": [
+    "Peygamberimizi canından aziz bilmek.",
+    "Hizmet ve cesareti bir arada taşımak.",
+    "Evladının acısına sabretmek."
+   ],
+   "anilar": [
+    {"baslik": "Kadınlar da anılsın", "metin": "Ümmü Umâre Peygamberimize gelip \"Her şeyin erkekler için anıldığını görüyorum; kadınların bir şeyle anıldığını görmüyorum\" dedi. Bunun üzerine Müslüman erkekleri ve kadınları birlikte anan âyet (Ahzâb 33/35) indi.", "kaynak": "Tirmizî, Tefsîr"},
+    {"baslik": "Uhud'da sağımda solumda", "metin": "İbn Sa'd'ın naklettiğine göre Peygamberimiz Uhud için \"O gün sağıma da soluma da baktıysam onu beni korumak için çarpışırken gördüm\" buyurmuştur.", "kaynak": "İbn Sa'd, et-Tabakât"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Ümmü Umâre\" maddesi"]
+  },
+  {
+   "id": "esma",
+   "ad": "Esmâ bint Ebî Bekir",
+   "ar": "أسماء بنت أبي بكر",
+   "unvan": "Zâtü'n-nitâkayn (İki kuşaklı)",
+   "kisa": "Hicret gecesi Sevr mağarasına azık taşıyan, kuşağını ikiye bölen yiğit hanım.",
+   "dogum": "Mekke, yaklaşık 595",
+   "vefat": "Mekke, 73 H (692)",
+   "kabir": "Mekke",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Hz. Ebû Bekir'in büyük kızı, Hz. Âişe'nin baba bir kız kardeşidir. İlk Müslümanlar arasındadır. Zübeyr b. Avvâm ile evlendi."},
+    {"t": "baslik", "m": "Hicret gecesi"},
+    {"t": "p", "m": "Peygamberimiz ve babası Sevr mağarasında saklanırken onlara yiyecek taşıdı. Azık ve su kabını bağlayacak bir şey bulamayınca belindeki kuşağı ikiye ayırdı; biriyle azığı, öbürüyle su kabını bağladı. Bu yüzden \"iki kuşaklı\" diye anıldı (Buhârî 2979, 3907)."},
+    {"t": "p", "m": "Babası bütün parasını yanına alıp gitmişti. Gözleri görmeyen dedesi Ebû Kuhâfe torunlarını parasız bıraktığı için üzülünce Esmâ, para konulan yere taşlar doldurup üstünü örttü ve dedesinin elini üzerine koyarak onu teselli etti (İbn Hişâm, es-Sîre). Ebû Cehil eve gelip babasının yerini sorduğunda söylemedi ve ondan tokat yedi."},
+    {"t": "p", "m": "Hamile olarak Medine'ye hicret etti ve Kubâ'da oğlu Abdullah'ı doğurdu. İlk yıllarda büyük bir yoksulluk içinde eşinin atına bakar, hurma çekirdeği taşırdı (Buhârî 5224; Müslim 2182). Yüz yaşına yakın yaşadı; ömrünün sonunda gözleri görmez olmuştu. Oğlu Abdullah b. Zübeyr'in şehadetinden kısa süre sonra Mekke'de vefat etti."}
+   ],
+   "dikkat": [
+    "Tehlike anında cesaret ve sır tutmak.",
+    "Yoksulluğa sabır, çalışkanlık.",
+    "Cömertlik ve akrabayla bağı koparmamak."
+   ],
+   "anilar": [
+    {"baslik": "Annenle bağını koparma", "metin": "Henüz Müslüman olmayan annesi Kuteyle onu ziyarete geldi. Esmâ Peygamberimize \"Annem geldi, benden yakınlık bekliyor; ona iyilik edeyim mi?\" diye sordu. Peygamberimiz \"Evet, annenle bağını sürdür\" buyurdu.", "kaynak": "Buhârî 2620; Müslim 1003"},
+    {"baslik": "Kubâ'da doğan ilk çocuk", "metin": "Oğlu Abdullah doğunca onu Peygamberimize getirdi. Peygamberimiz bir hurmayı çiğneyip bebeğin ağzına verdi ve ona dua etti. Abdullah, hicretten sonra Muhâcirler arasında doğan ilk çocuktur.", "kaynak": "Buhârî 3909; Müslim 2146"}
+   ],
+   "hadisler": [
+    {"metin": "Peygamberimiz ona \"Sadaka ver; sayıp saklama, yoksa Allah da sana sayarak verir\" buyurdu.", "kaynak": "Buhârî 1433; Müslim 1029"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Esmâ bint Ebû Bekir\" maddesi"]
+  },
+  {
+   "id": "ummusuleym",
+   "ad": "Ümmü Süleym",
+   "ar": "أم سليم بنت ملحان",
+   "unvan": "Enes b. Mâlik'in annesi",
+   "kisa": "Mehrini İslam olarak isteyen, oğlunu Peygamberimizin hizmetine veren sabırlı Ensar hanımı.",
+   "dogum": "Medine (Yesrib); yılı bilinmiyor",
+   "vefat": "Medine; yılı kesin bilinmiyor",
+   "kabir": "Medine",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Ümmü Süleym bint Milhân, Medine'nin Neccâroğulları kolundandır; adının Rumeysâ ya da Gumeysâ olduğu rivayet edilir. Medine'de ilk Müslüman olanlardandır. İlk eşi Mâlik b. Nadr İslam'a karşı çıktı ve Şam'da öldü; bu evlilikten Enes b. Mâlik doğdu."},
+    {"t": "p", "m": "Ebû Talha ona evlenme teklif edince, Müslüman olmasını mehir olarak istedi. Ebû Talha Müslüman oldu ve evlendiler (Nesâî, Nikâh). Oğlu Enes'i on yaşlarında Peygamberimizin hizmetine verdi ve onun için dua istedi."},
+    {"t": "p", "m": "Uhud'da Hz. Âişe ile birlikte su tulumlarını taşıyıp yaralılara su verdi (Buhârî 2880; Müslim 1811). Huneyn'de yanında kendini korumak için bir hançer taşıyordu (Müslim 1809). Peygamberimiz evlerine sık sık uğrar, orada dinlenirdi."}
+   ],
+   "dikkat": [
+    "İmanı dünyalıktan üstün tutmak.",
+    "Evladını en güzel terbiyeye emanet etmek.",
+    "Acı anında bile teslimiyet ve sabır."
+   ],
+   "anilar": [
+    {"baslik": "Emanet sahibine döndü", "metin": "Ebû Talha'dan olan küçük oğulları vefat etti. Ebû Talha eve döndüğünde Ümmü Süleym önce ona yemek verdi, sonra \"Bir topluluk bir aileye emanet verse, sonra geri istese verilmez mi?\" diye sordu ve oğullarının vefatını haber verdi. Peygamberimiz o geceleri için dua etti; ardından oğulları Abdullah doğdu. Abdullah'ın Kur'an okuyan dokuz çocuğu olduğu nakledilir.", "kaynak": "Buhârî 1301, 5470; Müslim 2144"},
+    {"baslik": "Cennette duyulan ayak sesi", "metin": "Peygamberimiz \"Cennete girdim, bir ayak sesi duydum. 'Bu kim?' dedim; 'Gumeysâ bint Milhân' dediler\" buyurdu.", "kaynak": "Müslim 2456"},
+    {"baslik": "Ebû Umeyr'in kuşu", "metin": "Peygamberimiz onların evine geldiğinde küçük oğulları Ebû Umeyr'e takılır, \"Ey Ebû Umeyr, serçeciğe ne oldu?\" diye sorardı. Bu, Peygamberimizin çocuklara gösterdiği şefkatin güzel bir örneğidir.", "kaynak": "Buhârî 6129; Müslim 2150"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ümmü Süleym\" maddesi"]
+  },
+  {
+   "id": "rufeyde",
+   "ad": "Rufeyde el-Eslemiyye",
+   "ar": "رفيدة الأسلمية",
+   "unvan": "İlk hemşire olarak anılan sahabi",
+   "kisa": "Mescid-i Nebevî'nin yanındaki çadırında yaralıları tedavi eden şefkatli hanım sahabi.",
+   "dogum": "Yılı bilinmiyor",
+   "vefat": "Yılı bilinmiyor",
+   "kabir": "Bilinmiyor",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Eslem kabilesindendir; Ensar'dan olduğu da söylenir. Mescid-i Nebevî'nin yanında bir çadırı vardı; orada yaralıları tedavi eder, bakıma muhtaç Müslümanlarla ilgilenirdi."},
+    {"t": "p", "m": "Hendek savaşında okla ağır yaralanan Sa'd b. Muâz'ı Peygamberimiz, onu yakından ziyaret edebilmek için Rufeyde'nin mescitteki çadırına yerleştirdi (İbn Hişâm, es-Sîre). Hayber seferine katılan kadınlar arasında bulunduğu da nakledilir (İbn Hacer, el-İsâbe)."},
+    {"t": "not", "m": "Hayatına dair kaynaklarda ayrıntılı bilgi azdır. Burada yalnız sağlam kaynaklarda geçen bilgilere yer verilmiştir. Yaralılara bakma hizmeti sebebiyle günümüzde İslam tarihinin ilk hemşiresi olarak anılır."}
+   ],
+   "dikkat": [
+    "Hastaya ve yaralıya şefkat.",
+    "Bilgisini ve emeğini topluma adamak.",
+    "Hizmeti gösterişsiz yapmak."
+   ],
+   "anilar": [
+    {"baslik": "Mescitteki çadır", "metin": "Peygamberimiz Hendek'te yaralanan Sa'd b. Muâz'ı yakından ziyaret edebilmek için onu mescitte kurulan çadıra yerleştirdi; bu çadır yaralıları tedavi eden Rufeyde'nindi.", "kaynak": "Buhârî 463; İbn Hişâm, es-Sîre"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe"]
+  },
+  {
+   "id": "zeyneb",
+   "ad": "Zeyneb bint Resûlillah",
+   "ar": "زينب بنت رسول الله",
+   "unvan": "Peygamberimizin büyük kızı",
+   "kisa": "Kocasını kurtarmak için annesinin gerdanlığını gönderen, Peygamberimizin en büyük kızı.",
+   "dogum": "Mekke, yaklaşık 600",
+   "vefat": "Medine, 8 H (629)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Peygamberimiz ile Hz. Hatice'nin en büyük kızıdır. Hz. Hatice'nin kız kardeşi Hâle'nin oğlu Ebü'l-Âs b. Rebî' ile evlendi. İslam gelince hemen Müslüman oldu; kocası ise uzun süre müşrik kaldı. Bu yüzden Mekke'de kocasının yanında yaşamaya devam etti."},
+    {"t": "p", "m": "Ebü'l-Âs, Bedir'de Kureyş ordusunda esir düştü. Zeyneb onun fidyesi olarak, evlendiğinde annesi Hz. Hatice'nin kendisine taktığı gerdanlığı gönderdi (Ebû Dâvûd, Cihâd). Ebü'l-Âs serbest bırakıldı ve Zeyneb'in Medine'ye gelmesine izin verdi. Hicret yolunda müşriklerin saldırısına uğradı, devesinden düştü ve rahatsızlandı (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Ebü'l-Âs daha sonra Müslüman olup Medine'ye geldi ve aile yeniden bir araya geldi. Zeyneb 8 H yılında Medine'de vefat etti."}
+   ],
+   "dikkat": [
+    "İmanı her şeyin üstünde tutmak.",
+    "Eşine vefa ve iyiliği unutmamak.",
+    "Sıkıntılar karşısında sabır."
+   ],
+   "anilar": [
+    {"baslik": "Annesinin gerdanlığı", "metin": "Fidye olarak gelen gerdanlığı gören Peygamberimiz Hz. Hatice'yi hatırlayıp çok duygulandı. Sahabelere \"Uygun görürseniz onun esirini serbest bırakın, gerdanlığını da geri verin\" buyurdu; onlar da kabul etti.", "kaynak": "Ebû Dâvûd, Cihâd"},
+    {"baslik": "Namazda torun", "metin": "Peygamberimiz Zeyneb'in kızı Ümâme'yi omzunda taşıyarak namaz kılardı; secdeye varınca onu yere bırakır, kalkınca yine kucağına alırdı.", "kaynak": "Buhârî 516; Müslim 543"},
+    {"baslik": "Son hizmet", "metin": "Zeyneb vefat edince Peygamberimiz onu yıkayan hanımlara nasıl yıkayacaklarını tarif etti ve kendi izârını kefen içine konulmak üzere verdi.", "kaynak": "Buhârî 1253; Müslim 939"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Zeyneb\" maddesi"]
+  },
+  {
+   "id": "ummueymen",
+   "ad": "Ümmü Eymen",
+   "ar": "أم أيمن بركة",
+   "unvan": "Peygamberimizin dadısı",
+   "kisa": "Peygamberimizi çocukluğundan beri büyüten, onun \"annemden sonra annem\" diye andığı nakledilen hanım.",
+   "dogum": "Habeş asıllı; yılı bilinmiyor",
+   "vefat": "Medine, Peygamberimizin vefatından sonra (yılı ihtilaflı)",
+   "kabir": "Bilinmiyor",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Bereke'dir; Habeş asıllıdır. Peygamberimizin babası Abdullah'ın câriyesiydi. Annesi Âmine Ebvâ'da vefat ettiğinde altı yaşındaki Peygamberimizin yanındaydı ve onu Mekke'ye getirdi (İbn Sa'd, et-Tabakât). Peygamberimiz onu azat etti; ona annesi gibi saygı gösterirdi."},
+    {"t": "p", "m": "İlk eşinden Eymen adında bir oğlu oldu; Eymen Huneyn'de şehit düştü. Daha sonra Zeyd b. Hârise ile evlendi ve Üsâme b. Zeyd doğdu. Uhud'da su taşıyıp yaralılarla ilgilendiği nakledilir (İbn Sa'd, et-Tabakât)."},
+    {"t": "p", "m": "Peygamberimizin vefatından sonra vefat etti; vefat yılı hakkında farklı rivayetler vardır."}
+   ],
+   "dikkat": [
+    "Peygamberimize ömür boyu süren sevgi ve vefa.",
+    "Açık sözlülük ve samimiyet.",
+    "Vahyin değerini bilmek."
+   ],
+   "anilar": [
+    {"baslik": "Vahyin kesilmesine ağlamak", "metin": "Peygamberimizin vefatından sonra Hz. Ebû Bekir ve Hz. Ömer, Peygamberimizin ziyaret ettiği gibi Ümmü Eymen'i ziyarete gittiler. O ağlamaya başladı. \"Allah katındakinin Peygamberimiz için daha hayırlı olduğunu bilmiyor musun?\" deyince \"Biliyorum; ben gökten gelen vahyin kesildiğine ağlıyorum\" dedi. Onlar da ağlamaya başladılar.", "kaynak": "Müslim 2454"},
+    {"baslik": "On katı", "metin": "Ensar'ın verdiği hurmalıklar sahiplerine iade edilirken Ümmü Eymen kendisine verilen bahçeyi bırakmak istemedi. Peygamberimiz ona karşılığında kat kat fazlasını verinceye kadar gönlünü aldı.", "kaynak": "Buhârî 4120; Müslim 1771"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ümmü Eymen\" maddesi"]
+  },
+  {
+   "id": "sifa",
+   "ad": "Şifâ bint Abdullah",
+   "ar": "الشفاء بنت عبد الله",
+   "unvan": "Muallime sahabi",
+   "kisa": "Okuma yazma bilen ilk hanım sahabilerden; Hz. Hafsa'ya yazı öğreten hanım.",
+   "dogum": "Mekke; yılı bilinmiyor",
+   "vefat": "Medine, yaklaşık 20 H (641)",
+   "kabir": "Bilinmiyor",
+   "bolumler": ["kadin"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Adiyy oğulları kolundandır; Hz. Ömer'in akrabasıdır. Asıl adının Leylâ olduğu, Şifâ'nın lakabı olduğu nakledilir (İbn Sa'd, et-Tabakât). Hicretten önce Müslüman oldu ve Medine'ye hicret etti."},
+    {"t": "p", "m": "O dönemde okuma yazma bilen az sayıdaki kadından biriydi. Peygamberimiz ondan Hz. Hafsa'ya yazı öğretmesini istedi. Peygamberimiz onu ziyaret eder, ona saygı gösterirdi."},
+    {"t": "p", "m": "Hz. Ömer'in onun görüşüne değer verdiği, çarşı işlerinde ona bazı görevler verdiği rivayet edilir; ancak bu rivayetin sağlamlığı tartışılmıştır (İbn Abdilber, el-İstîâb). Hz. Ömer döneminde vefat ettiği nakledilir."}
+   ],
+   "dikkat": [
+    "İlim öğrenmek ve öğretmek.",
+    "Bilgisini başkalarının faydasına sunmak.",
+    "Toplum işlerinde sorumluluk almak."
+   ],
+   "anilar": [
+    {"baslik": "Hafsa'ya yazı öğret", "metin": "Peygamberimiz Hz. Hafsa'nın yanındayken Şifâ'ya \"Ona yazıyı öğrettiğin gibi bu rukyeyi (şifa duasını) da öğretmez misin?\" buyurdu.", "kaynak": "Ebû Dâvûd, Tıb"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ, VIII", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Şifâ bint Abdullah\" maddesi"]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../models/event_model.dart';
+import '../data/event_repository.dart';
 
 /// Etkinlik takvimi: seçili günün etkinlikleri.
 class EventProvider extends ChangeNotifier {
@@ -12,8 +12,6 @@ class EventProvider extends ChangeNotifier {
   EventProvider({this.tripScope});
 
   Set<String>? tripScope;
-
-  final FirestoreService _service = FirestoreService.instance;
 
   DateTime selectedDate = _today();
   List<EventModel> events = [];
@@ -39,8 +37,8 @@ class EventProvider extends ChangeNotifier {
     try {
       final scope = tripScope;
       events = scope != null
-          ? await _service.getEventsByTrips(agencyId, scope, day: selectedDate)
-          : await _service.getEventsByAgency(agencyId, from: selectedDate, to: selectedDate);
+          ? await EventRepository.instance.getEventsByTrips(agencyId, scope, day: selectedDate)
+          : await EventRepository.instance.getEventsByAgency(agencyId, from: selectedDate, to: selectedDate);
     } catch (e) {
       debugPrint('EventProvider.load: $e');
       events = [];
@@ -62,9 +60,9 @@ class EventProvider extends ChangeNotifier {
     final isNew = event.id.isEmpty;
     try {
       if (isNew) {
-        await _service.createEvent(event.copyWith(agencyId: _agencyId));
+        await EventRepository.instance.createEvent(event.copyWith(agencyId: _agencyId));
       } else {
-        await _service.updateEvent(event);
+        await EventRepository.instance.updateEvent(event);
       }
       GlobalSnackbar.showSuccess(isNew ? l10n.adminEventAdded : l10n.adminEventUpdated);
       await load(_agencyId);
@@ -81,7 +79,7 @@ class EventProvider extends ChangeNotifier {
 
   Future<bool> delete(EventModel event) async {
     try {
-      await _service.deleteEvent(event.id);
+      await EventRepository.instance.deleteEvent(event.id);
       events = events.where((e) => e.id != event.id).toList();
       GlobalSnackbar.showSuccess(l10n.adminEventDeleted);
       notifyListeners();

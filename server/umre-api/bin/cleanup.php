@@ -1,12 +1,16 @@
 <?php
 declare(strict_types=1);
 
-// Hız sınırı ve önbellek klasörlerinin bakımı (istek yolunda temizlik yapılmaz).
-// Plesk: Zamanlanmış Görevler > PHP betiği > bu dosya, her gün (ör. 04:00).
+// Hız sınırı ve önbellek klasörlerinin bakımı (istek yolunda temizlik yapılmaz) ve db_dsn
+// tanımlıysa PostgreSQL bakımı (süresi dolan auth_attempts, rate_limit_hits, yenileme jetonları,
+// rt_events, ilk_sifreler). Cron yoksa aynı PG bakımı isteklerle de (piggyback) çalışır.
+// Plesk: Zamanlanmış Görevler > PHP betiği > bu dosya, saatte bir (en az günde bir).
 // Kullanım:  php bin/cleanup.php
 
 use UmreApi\Clock;
 use UmreApi\Config;
+use UmreApi\Db;
+use UmreApi\Maintenance;
 use UmreApi\Factory;
 use UmreApi\RateLimiter;
 
@@ -31,3 +35,14 @@ foreach (array_merge(glob($privateDir . '/cache/*.tmp') ?: [], glob($privateDir 
     }
 }
 echo "Silinen hız sınırı dosyası: $n, geçici/takip önbellek dosyası: $t\n";
+
+$db = Db::fromConfig($cfg);
+if ($db !== null) {
+    try {
+        $r = Maintenance::run($db, new Clock(), 0, $cfg);
+        echo $r === null ? "PG bakımı: başka bir çalışma sürüyor, atlandı.\n" : 'PG bakımı: ' . json_encode($r) . "\n";
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'PG bakımı başarısız: ' . $e->getMessage() . "\n");
+        exit(1);
+    }
+}

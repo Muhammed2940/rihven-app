@@ -1,0 +1,102 @@
+{
+  "haritaTitle": { "tr": "Çevrimdışı Haritalar", "en": "Offline Maps", "ar": "الخرائط دون إنترنت" },
+  "haritaQuickSub": {
+    "tr": "Mekke ve Medine haritalarını önceden indir",
+    "en": "Download Makkah and Madinah maps in advance",
+    "ar": "حمّل خرائط مكة والمدينة مسبقًا"
+  },
+  "haritaIntro": {
+    "tr": "Haritalar internet yokken de açılsın diye önceden indirilir. Dosyalar büyük olduğundan Wi-Fi ile indirmeniz önerilir.",
+    "en": "Maps are downloaded in advance so they open even without internet. The files are large, so downloading over Wi-Fi is recommended.",
+    "ar": "تُحمَّل الخرائط مسبقًا لتعمل دون إنترنت. الملفات كبيرة، لذا يُنصح بالتحميل عبر Wi-Fi."
+  },
+  "haritaTotalUsed": {
+    "tr": "Kullanılan alan: {size}",
+    "en": "Space used: {size}",
+    "ar": "المساحة المستخدمة: {size}",
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "haritaStatusNone": { "tr": "İndirilmedi", "en": "Not downloaded", "ar": "لم يتم التحميل" },
+  "haritaStatusDownloading": {
+    "tr": "İndiriliyor %{percent}",
+    "en": "Downloading {percent}%",
+    "ar": "جارٍ التحميل {percent}%",
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "haritaStatusInstalling": { "tr": "Kuruluyor...", "en": "Installing...", "ar": "جارٍ التثبيت..." },
+  "haritaStatusInstalled": { "tr": "Kurulu", "en": "Installed", "ar": "مثبّتة" },
+  "haritaStatusUpdate": { "tr": "Güncelleme var", "en": "Update available", "ar": "تحديث متاح" },
+  "haritaVersionBoth": {
+    "tr": "Kurulu sürüm: {installed} · Güncel sürüm: {latest}",
+    "en": "Installed version: {installed} · Latest version: {latest}",
+    "ar": "الإصدار المثبّت: {installed} · الأحدث: {latest}",
+    "placeholders": { "installed": { "type": "int" }, "latest": { "type": "int" } }
+  },
+  "haritaVersionLatest": {
+    "tr": "Sürüm: {latest}",
+    "en": "Version: {latest}",
+    "ar": "الإصدار: {latest}",
+    "placeholders": { "latest": { "type": "int" } }
+  },
+  "haritaVersionInstalledOnly": {
+    "tr": "Kurulu sürüm: {installed}",
+    "en": "Installed version: {installed}",
+    "ar": "الإصدار المثبّت: {installed}",
+    "placeholders": { "installed": { "type": "int" } }
+  },
+  "haritaSize": {
+    "tr": "{mb} MB",
+    "en": "{mb} MB",
+    "ar": "{mb} م.ب",
+    "placeholders": { "mb": { "type": "String" } }
+  },
+  "haritaDownload": { "tr": "İndir", "en": "Download", "ar": "تحميل" },
+  "haritaUpdate": { "tr": "Güncelle", "en": "Update", "ar": "تحديث" },
+  "haritaDelete": { "tr": "Sil", "en": "Delete", "ar": "حذف" },
+  "haritaCancel": { "tr": "İptal", "en": "Cancel", "ar": "إلغاء" },
+  "haritaRetry": { "tr": "Tekrar dene", "en": "Retry", "ar": "إعادة المحاولة" },
+  "haritaDeleteTitle": { "tr": "Harita silinsin mi?", "en": "Delete this map?", "ar": "حذف هذه الخريطة؟" },
+  "haritaDeleteBody": {
+    "tr": "{name} haritası cihazdan silinecek. İstediğiniz zaman tekrar indirebilirsiniz.",
+    "en": "The {name} map will be removed from this device. You can download it again any time.",
+    "ar": "سيتم حذف خريطة {name} من الجهاز. يمكنك تحميلها مجددًا في أي وقت.",
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "haritaDeleted": { "tr": "Harita silindi", "en": "Map deleted", "ar": "تم حذف الخريطة" },
+  "haritaInstalledOk": {
+    "tr": "Harita indirildi ve kuruldu",
+    "en": "Map downloaded and installed",
+    "ar": "تم تحميل الخريطة وتثبيتها"
+  },
+  "haritaManifestError": {
+    "tr": "Harita listesi alınamadı. Yalnızca cihazda kurulu haritalar gösteriliyor.",
+    "en": "Could not load the map list. Showing only maps installed on this device.",
+    "ar": "تعذر تحميل قائمة الخرائط. تُعرض الخرائط المثبّتة على الجهاز فقط."
+  },
+  "haritaEmpty": { "tr": "Henüz harita paketi yok.", "en": "No map packs yet.", "ar": "لا توجد حزم خرائط بعد." },
+  "haritaErrNetwork": {
+    "tr": "İndirme sırasında bağlantı hatası oluştu.",
+    "en": "A connection error occurred during the download.",
+    "ar": "حدث خطأ في الاتصال أثناء التحميل."
+  },
+  "haritaErrChecksum": {
+    "tr": "İndirilen dosya doğrulanamadı. Lütfen tekrar deneyin.",
+    "en": "The downloaded file could not be verified. Please try again.",
+    "ar": "تعذر التحقق من الملف الذي تم تحميله. يرجى المحاولة مجددًا."
+  },
+  "haritaErrUnsafe": {
+    "tr": "Harita paketi geçersiz, kurulmadı.",
+    "en": "The map pack is invalid and was not installed.",
+    "ar": "حزمة الخريطة غير صالحة ولم يتم تثبيتها."
+  },
+  "haritaErrDisk": {
+    "tr": "Cihazda yeterli alan yok veya dosya yazılamadı.",
+    "en": "Not enough space on the device or the file could not be written.",
+    "ar": "لا توجد مساحة كافية على الجهاز أو تعذرت كتابة الملف."
+  },
+  "haritaAttribution": {
+    "tr": "© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.",
+    "en": "© OpenStreetMap contributors. Map data is available under the ODbL license.",
+    "ar": "© مساهمو OpenStreetMap. بيانات الخريطة متاحة بموجب رخصة ODbL."
+  }
+}

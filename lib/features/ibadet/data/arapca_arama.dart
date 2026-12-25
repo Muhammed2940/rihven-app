@@ -18,7 +18,8 @@ String arapcaNormal(String s, {bool ustElifiYaz = false}) {
     if ((r >= 0x064B && r <= 0x065F) || // harekeler
         (r >= 0x06D6 && r <= 0x06ED) || // Uthmani durak/tecvid işaretleri, küçük vav/ye
         r == 0x0640 || // tatweel
-        r == 0x0610 || (r >= 0x0611 && r <= 0x061A)) {
+        r == 0x0610 ||
+        (r >= 0x0611 && r <= 0x061A)) {
       continue;
     }
     switch (r) {
@@ -41,9 +42,7 @@ String arapcaNormal(String s, {bool ustElifiYaz = false}) {
 
 /// Latin okunuş araması için sadeleştirme: "el-Mü'min" → "elmumin".
 String latinNormal(String s) {
-  const harita = {
-    'â': 'a', 'î': 'i', 'û': 'u', 'ü': 'u', 'ö': 'o', 'ı': 'i', 'İ': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g',
-  };
+  const harita = {'â': 'a', 'î': 'i', 'û': 'u', 'ü': 'u', 'ö': 'o', 'ı': 'i', 'İ': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g'};
   final k = s.toLowerCase();
   final b = StringBuffer();
   for (final ch in k.split('')) {
@@ -85,9 +84,9 @@ String kelimeAnahtari(String w) {
 }
 
 Set<String> _anahtarlar(String a, String b) => {
-      for (final w in '$a $b'.split(' '))
-        if (w.length >= 2) kelimeAnahtari(w),
-    };
+  for (final w in '$a $b'.split(' '))
+    if (w.length >= 2) kelimeAnahtari(w),
+};
 
 /// Dinleyerek bulunan olası ayet: [kapsama] sorgu kelimelerinin ayette bulunma oranı (0..1).
 /// Olasılık değildir; yalnız sıralama içindir.
@@ -165,11 +164,13 @@ class AyetArama {
       }
       final iyi = iki > tek + 0.15 ? iki : tek;
       if (iyi < esik || !goruldu.add(i)) continue;
-      sonuc.add(OlasiAyet(
-        AyetSonucu(d[i].sure, d[i].ayet, _metin!.ayahText(d[i].sure, d[i].ayet)),
-        iyi,
-        sonrakiyleBirlikte: iki > tek + 0.15,
-      ));
+      sonuc.add(
+        OlasiAyet(
+          AyetSonucu(d[i].sure, d[i].ayet, _metin!.ayahText(d[i].sure, d[i].ayet)),
+          iyi,
+          sonrakiyleBirlikte: iki > tek + 0.15,
+        ),
+      );
     }
     sonuc.sort((a, b) {
       final c = b.kapsama.compareTo(a.kapsama);
@@ -199,10 +200,10 @@ class AyetArama {
 }
 
 List<_Kayit> _dizinKur(List<(int, int, String)> girdiler) => [
-      for (final (s, a, t) in girdiler)
-        () {
-          final na = arapcaNormal(t);
-          final nb = arapcaNormal(t, ustElifiYaz: true);
-          return _Kayit(s, a, na, nb, _anahtarlar(na, nb));
-        }(),
-    ];
+  for (final (s, a, t) in girdiler)
+    () {
+      final na = arapcaNormal(t);
+      final nb = arapcaNormal(t, ustElifiYaz: true);
+      return _Kayit(s, a, na, nb, _anahtarlar(na, nb));
+    }(),
+];

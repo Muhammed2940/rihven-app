@@ -1477,6 +1477,620 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'Rıhven';
 
   @override
+  String get arkadasAccept => 'Onayla';
+
+  @override
+  String arkadasAcceptedNotif(String name) {
+    return '$name isteğinizi onayladı. Artık birbirinizi görebilirsiniz.';
+  }
+
+  @override
+  String get arkadasAddFriend => 'Arkadaş ekle';
+
+  @override
+  String get arkadasAddIntro =>
+      'Yanınızdaki kişi QR\'ınızı okutsun ya da siz onunkini okutun. İkiniz de onaylayınca konum paylaşımı başlar. QR 10 dakika geçerlidir ve bir kez kullanılır.';
+
+  @override
+  String get arkadasAlertDistance => 'Uzaklaşma uyarısı';
+
+  @override
+  String arkadasAlertFarBody(String name, int meters) {
+    return '$name şu an yaklaşık $meters m uzakta.';
+  }
+
+  @override
+  String arkadasAlertFarTitle(String name) {
+    return '$name uzaklaştı';
+  }
+
+  @override
+  String get arkadasAlertLost => 'Bağlantı kaybı uyarısı';
+
+  @override
+  String arkadasAlertLostBody(String name) {
+    return '10 dakikadır $name konumundan haber yok. Son bilinen konumu ekranda.';
+  }
+
+  @override
+  String get arkadasAlertLostSub =>
+      'Bir arkadaşınızdan 10 dakika konum gelmezse';
+
+  @override
+  String arkadasAlertLostTitle(String name) {
+    return '$name ile bağlantı koptu';
+  }
+
+  @override
+  String get arkadasAlertOff => 'Kapalı';
+
+  @override
+  String get arkadasAlertsNote =>
+      'Uyarılar yalnız elde güncel konum varken verilir; eski konumla uzaklaşma uyarısı verilmez.';
+
+  @override
+  String get arkadasAlertsTitle => 'Uyarılar';
+
+  @override
+  String get arkadasBleLimitedNote =>
+      'Bu telefon Bluetooth yayını yapamıyor: başkalarını bulur, ama başkaları onu ancak kendileri bağlanınca görür.';
+
+  @override
+  String get arkadasBleNoPermission => 'Bluetooth izni yok';
+
+  @override
+  String get arkadasBleNoPermissionNote =>
+      'Yakındaki cihazlar (Bluetooth) izni verilmedi. Ayarlardan izin verirseniz internetsiz takip çalışır.';
+
+  @override
+  String get arkadasBleOff => 'Bluetooth kapalı';
+
+  @override
+  String get arkadasBleOffNote => 'İnternetsiz takip için Bluetooth\'u açın.';
+
+  @override
+  String get arkadasBleUnsupported => 'Bluetooth desteklenmiyor';
+
+  @override
+  String get arkadasBleUnsupportedNote =>
+      'Bu cihazda Bluetooth LE yok. İnternet ve yerel ağ kullanılır.';
+
+  @override
+  String get arkadasCancel => 'Vazgeç';
+
+  @override
+  String get arkadasChipNoAccount => 'Hesap yok: yalnız çevrimdışı';
+
+  @override
+  String get arkadasChipOffline => 'Sunucu: bağlantı yok';
+
+  @override
+  String get arkadasChipOnline => 'Sunucu: bağlı';
+
+  @override
+  String get arkadasCodeLabel => 'Arkadaşlık kodu';
+
+  @override
+  String get arkadasCodeNeedsOnline =>
+      'Arkadaşlık kodu için internet ve oturum gerekir.';
+
+  @override
+  String get arkadasCodeOfflineNote =>
+      'Kodla ekleme internet ister. İnternet yoksa QR kullanın.';
+
+  @override
+  String get arkadasCompassNoGps =>
+      'Konumunuz bekleniyor. Açık havada GPS daha hızlı bulunur.';
+
+  @override
+  String get arkadasCompassNoSensor =>
+      'Bu telefonda pusula sensörü yok: ok kuzeye göre gösterilir.';
+
+  @override
+  String get arkadasCompassStale =>
+      'Bu konum canlı değil. Arkadaşınız o zamandan beri yer değiştirmiş olabilir.';
+
+  @override
+  String get arkadasCompassTip =>
+      'Telefonu düz tutun. Metal ve mıknatıslardan uzak durun; ok sapıyorsa telefonu 8 çizerek kalibre edin.';
+
+  @override
+  String get arkadasDurationAlways => 'Sürekli (ben kapatana kadar)';
+
+  @override
+  String get arkadasDurationEndOfDay => 'Gün sonuna kadar';
+
+  @override
+  String arkadasDurationHours(int hours) {
+    return '$hours saat';
+  }
+
+  @override
+  String get arkadasDurationTitle => 'Ne kadar süre paylaşılsın?';
+
+  @override
+  String get arkadasEmpty => 'Henüz arkadaş eklemediniz';
+
+  @override
+  String get arkadasEmptyBody =>
+      'Yanınızdaki kişiye QR\'ınızı okutun ya da onun QR\'ını okutun. İnternet gerekmez.';
+
+  @override
+  String get arkadasErrCode => 'Kod bulunamadı ya da süresi doldu.';
+
+  @override
+  String get arkadasErrExists => 'Bu kişi zaten arkadaşınız.';
+
+  @override
+  String get arkadasErrExpired =>
+      'QR\'ın süresi dolmuş. Arkadaşınızdan yenisini isteyin.';
+
+  @override
+  String get arkadasErrInvalid => 'Geçersiz QR ya da kod.';
+
+  @override
+  String get arkadasErrSelf => 'Kendi QR\'ınızı okuttunuz.';
+
+  @override
+  String get arkadasError => 'İşlem tamamlanamadı. Tekrar deneyin.';
+
+  @override
+  String arkadasFingerprint(String code) {
+    return 'Güvenlik kodu: $code';
+  }
+
+  @override
+  String get arkadasFriendsTitle => 'Arkadaşlarım';
+
+  @override
+  String get arkadasGroupAll => 'Tümü';
+
+  @override
+  String get arkadasGroupDelete => 'Grubu sil';
+
+  @override
+  String get arkadasGroupHint =>
+      'Örn. Aile, Oda arkadaşları. Gruplar yalnız bu telefonda tutulur.';
+
+  @override
+  String arkadasGroupMembers(int count) {
+    return '$count kişi';
+  }
+
+  @override
+  String get arkadasGroupNew => 'Yeni grup';
+
+  @override
+  String arkadasGroupsFor(String name) {
+    return '$name hangi gruplarda?';
+  }
+
+  @override
+  String get arkadasGroupsTitle => 'Aile ve arkadaş grupları';
+
+  @override
+  String get arkadasHotspotBadQr => 'Bu bir Wi-Fi QR\'ı değil.';
+
+  @override
+  String get arkadasHotspotClose => 'Hotspot\'u kapat';
+
+  @override
+  String get arkadasHotspotFailed =>
+      'Hotspot açılamadı. Wi-Fi\'ı kapatıp tekrar deneyin.';
+
+  @override
+  String get arkadasHotspotIos =>
+      'iPhone uygulama içinden hotspot açamaz. Ayarlar > Kişisel Erişim Noktası\'ndan açabilir ya da başkasının hotspot\'una katılabilirsiniz.';
+
+  @override
+  String get arkadasHotspotJoin => 'Hotspot QR\'ı okut ve katıl';
+
+  @override
+  String arkadasHotspotJoinManual(String ssid, String password) {
+    return 'Ayarlar > Wi-Fi\'dan $ssid ağına bağlanın. Şifre: $password';
+  }
+
+  @override
+  String arkadasHotspotJoined(String ssid) {
+    return '$ssid ağına bağlandınız.';
+  }
+
+  @override
+  String get arkadasHotspotLocationOff => 'Hotspot için konum servisini açın.';
+
+  @override
+  String get arkadasHotspotNote =>
+      'Hotspot\'a bağlıyken bu telefonun interneti o ağdan geçer; ağda internet yoksa sunucu bağlantısı kesilir, Bluetooth ve yerel ağ çalışmaya devam eder.';
+
+  @override
+  String get arkadasHotspotOpen => 'Hotspot aç';
+
+  @override
+  String get arkadasHotspotPermission =>
+      'Hotspot için konum / yakındaki cihazlar izni gerekli.';
+
+  @override
+  String get arkadasHotspotScanHint =>
+      'Hotspot\'u açan telefondaki Wi-Fi QR\'ını okutun';
+
+  @override
+  String get arkadasIntro =>
+      'Rehberden ve kafileden bağımsız olarak eklediğiniz kişilerle konumunuzu karşılıklı paylaşırsınız. İnternet varsa sunucu üzerinden, yoksa Bluetooth ve aynı Wi-Fi ağı üzerinden çalışır. Konumlar şifreli gider.';
+
+  @override
+  String get arkadasIosNote =>
+      'iPhone\'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone\'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.';
+
+  @override
+  String get arkadasLanBody =>
+      'Aynı Wi-Fi ağındaki telefonlar internet olmadan konum paylaşır: otel Wi-Fi\'ı, rehberin ya da bir arkadaşın hotspot\'u. Bluetooth\'tan daha uzak mesafede çalışır.';
+
+  @override
+  String get arkadasLanOff => 'Yerel ağ: kapalı';
+
+  @override
+  String arkadasLanPeers(int count) {
+    return 'Yerel ağ: $count telefon';
+  }
+
+  @override
+  String get arkadasLanTitle => 'Yerel ağ (hotspot)';
+
+  @override
+  String get arkadasLimitAndroid =>
+      'Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.';
+
+  @override
+  String get arkadasLimitBattery =>
+      'Hareket etmediğinizde tarama ve gönderim seyrekleşir; pil daha az harcanır.';
+
+  @override
+  String get arkadasLimitIos =>
+      'iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.';
+
+  @override
+  String get arkadasLimitPrivacy =>
+      'Konumlar uçtan uca şifrelidir (AES-256-GCM); sunucu dahil kimse okuyamaz. Geçmiş konum saklanmaz.';
+
+  @override
+  String get arkadasLimitRange =>
+      'Bluetooth menzili açık alanda 50-100 m, kalabalıkta 20-40 m\'dir. Yerel ağ Wi-Fi kapsamı kadar çalışır.';
+
+  @override
+  String get arkadasLimitRelay =>
+      'Kafile aktarma: uygulamayı kullanan yakındaki telefonlar şifreli konumları birbirine iletir; böylece menzil dışındaki arkadaşın son konumu da gelebilir. Aktaranlar konumu okuyamaz.';
+
+  @override
+  String get arkadasLimitsTitle => 'Bilmeniz gerekenler';
+
+  @override
+  String get arkadasLinkInternet => 'İnternet bağlı: canlı takip';
+
+  @override
+  String get arkadasLinkNone =>
+      'Bağlantı yok: son bilinen konumlar gösteriliyor';
+
+  @override
+  String get arkadasLinkOffline =>
+      'İnternet yok: Bluetooth ve yerel ağ ile çalışıyor';
+
+  @override
+  String get arkadasLinkStopped => 'Takip kapalı';
+
+  @override
+  String get arkadasLive => 'Canlı';
+
+  @override
+  String get arkadasLocationDenied =>
+      'Konum izni verilmedi, paylaşım açılamadı.';
+
+  @override
+  String get arkadasMakeCode => 'Kod oluştur';
+
+  @override
+  String get arkadasMapHint =>
+      'Gri işaretler eski konumdur. Buluşma noktası için haritaya uzun basın.';
+
+  @override
+  String get arkadasMapsOpen => 'Mekke ve Medine haritalarını indir';
+
+  @override
+  String get arkadasMapsSub => 'İnternet yokken de harita açılır';
+
+  @override
+  String get arkadasMapsTitle => 'Çevrimdışı haritalar';
+
+  @override
+  String get arkadasMeetingClear => 'Kaldır';
+
+  @override
+  String get arkadasMeetingDuration => 'Ne kadar geçerli?';
+
+  @override
+  String arkadasMeetingFrom(String name) {
+    return '$name belirledi';
+  }
+
+  @override
+  String get arkadasMeetingHereSub =>
+      'Şu anki konumunuz buluşma noktası olur. Haritada uzun basarak başka yer seçebilirsiniz.';
+
+  @override
+  String get arkadasMeetingLabel => 'Yer adı';
+
+  @override
+  String get arkadasMeetingLabelHint => 'Örn. Kral Fahd kapısı';
+
+  @override
+  String get arkadasMeetingMapSub =>
+      'Haritada seçtiğiniz yer buluşma noktası olur.';
+
+  @override
+  String get arkadasMeetingMine => 'Sizin belirlediğiniz';
+
+  @override
+  String get arkadasMeetingNoFriends => 'Önce bir arkadaş ekleyin.';
+
+  @override
+  String get arkadasMeetingNoPos =>
+      'Konumunuz henüz bulunamadı. Haritada uzun basarak yer seçin.';
+
+  @override
+  String arkadasMeetingNotifTitle(String name) {
+    return '$name buluşma noktası belirledi';
+  }
+
+  @override
+  String get arkadasMeetingSend => 'Gönder';
+
+  @override
+  String get arkadasMeetingSent => 'Buluşma noktası gönderildi.';
+
+  @override
+  String get arkadasMeetingSet => 'Buluşma noktası';
+
+  @override
+  String get arkadasMeetingTitle => 'Buluşma noktası';
+
+  @override
+  String get arkadasMeetingTo => 'Kimlere gönderilsin?';
+
+  @override
+  String arkadasMeetingUntil(String time) {
+    return '$time saatine kadar';
+  }
+
+  @override
+  String get arkadasMenuAlertsOff => 'Uyarıları kapat';
+
+  @override
+  String get arkadasMenuAlertsOn => 'Uyarıları aç';
+
+  @override
+  String get arkadasMenuCompass => 'Pusula ile bul';
+
+  @override
+  String get arkadasMenuGroups => 'Gruplar';
+
+  @override
+  String get arkadasMenuMap => 'Haritada göster';
+
+  @override
+  String get arkadasMenuRemove => 'Arkadaşlıktan çıkar';
+
+  @override
+  String get arkadasMenuRename => 'Yeniden adlandır';
+
+  @override
+  String get arkadasMyCode => 'Uzaktaki biri için kod';
+
+  @override
+  String get arkadasMyCodeSub =>
+      '8 karakterlik kodu telefonla ya da mesajla verin. 10 dakika geçerli, tek kullanımlık. Karşı taraf girince size onay isteği gelir.';
+
+  @override
+  String get arkadasMyQr => 'Benim QR\'ım';
+
+  @override
+  String get arkadasNoLocation => 'Konum yok';
+
+  @override
+  String get arkadasNoLocationSub =>
+      'Henüz konum gelmedi. Paylaşımı kapalı olabilir.';
+
+  @override
+  String get arkadasNotifText => 'Konumunuz arkadaşlarınızla paylaşılıyor';
+
+  @override
+  String get arkadasNotifTitle => 'Arkadaş Takibi açık';
+
+  @override
+  String get arkadasPausedByThem => 'Paylaşımı durdurdu';
+
+  @override
+  String arkadasPeers(int count) {
+    return 'Bluetooth: $count yakın telefon';
+  }
+
+  @override
+  String get arkadasPending => 'Onay bekliyor';
+
+  @override
+  String get arkadasPendingSub => 'Karşı taraf onaylayınca konumu görünür.';
+
+  @override
+  String get arkadasQrNote =>
+      'İnternet gerekmez. Yalnız güvendiğiniz kişiye gösterin.';
+
+  @override
+  String get arkadasQrRenew => 'Yeni QR';
+
+  @override
+  String arkadasQrValid(String time) {
+    return 'Geçerlilik: $time';
+  }
+
+  @override
+  String get arkadasQuickSub =>
+      'İnternetsiz de: arkadaşlarınızla birbirinizi bulun';
+
+  @override
+  String get arkadasRecent => 'Son bilinen';
+
+  @override
+  String get arkadasReject => 'Reddet';
+
+  @override
+  String get arkadasRemoveBody =>
+      'Birbirinizin konumunu artık göremezsiniz. Güvenlik için konum anahtarınız yenilenir; diğer arkadaşlarınız etkilenmez.';
+
+  @override
+  String arkadasRemoveTitle(String name) {
+    return '$name çıkarılsın mı?';
+  }
+
+  @override
+  String get arkadasReqBody =>
+      'Onaylarsanız birbirinizin konumunu görürsünüz. Onaylamazsanız hiçbir konum paylaşılmaz.';
+
+  @override
+  String arkadasReqNotifBody(String name) {
+    return '$name konum paylaşmak istiyor. Onaylamak için Arkadaş Takibi\'ni açın.';
+  }
+
+  @override
+  String get arkadasReqNotifTitle => 'Arkadaşlık isteği';
+
+  @override
+  String arkadasReqTitle(String name) {
+    return '$name sizi eklemek istiyor';
+  }
+
+  @override
+  String get arkadasReqVerifying =>
+      'İstek doğrulanıyor… Kişinin anahtarı gelince onaylayabilirsiniz.';
+
+  @override
+  String get arkadasRequestSent =>
+      'İstek gönderildi. Arkadaşınız onaylayınca birbirinizi göreceksiniz.';
+
+  @override
+  String get arkadasRequestsTitle => 'Arkadaşlık istekleri';
+
+  @override
+  String get arkadasSave => 'Kaydet';
+
+  @override
+  String get arkadasScanButton => 'Arkadaşın QR\'ını okut';
+
+  @override
+  String get arkadasScanHint =>
+      'Arkadaşınızın ekranındaki QR\'ı çerçeveye getirin';
+
+  @override
+  String get arkadasScanTitle => 'QR okut ya da kod gir';
+
+  @override
+  String get arkadasSettings => 'Ayarlar';
+
+  @override
+  String get arkadasShareOff => 'Paylaşım kapalı';
+
+  @override
+  String get arkadasShareOffSub =>
+      'Ne gönderilir ne alınır. Açtığınızda internet yoksa da Bluetooth ile çalışır.';
+
+  @override
+  String get arkadasShareOn => 'Konumum paylaşılıyor';
+
+  @override
+  String get arkadasShareOnSub =>
+      'Sürekli paylaşım. Arkadaşlarınız sizi görür.';
+
+  @override
+  String get arkadasSharePause => 'Duraklat';
+
+  @override
+  String get arkadasSharePaused => 'Paylaşım duraklatıldı';
+
+  @override
+  String get arkadasSharePausedSub =>
+      'Konumunuz gönderilmiyor. Arkadaşlarınızın konumunu görmeye devam edersiniz.';
+
+  @override
+  String get arkadasShareStart => 'Paylaşımı aç';
+
+  @override
+  String get arkadasShareStop => 'Kapat';
+
+  @override
+  String arkadasShareUntil(String time) {
+    return 'Geçici paylaşım: $time saatine kadar';
+  }
+
+  @override
+  String get arkadasSosListen => 'Yakındaki yardım çağrılarını al ve aktar';
+
+  @override
+  String get arkadasSosListenSub =>
+      'Paylaşım kapalıyken de Bluetooth ve yerel ağ açık kalır: arkadaşınızın ya da kafilenizin internetsiz SOS çağrısı size ulaşır ve sizin telefonunuz onu iletir. Pil kullanımı artar.';
+
+  @override
+  String get arkadasSourceBluetooth => 'Bluetooth';
+
+  @override
+  String get arkadasSourceInternet => 'İnternet';
+
+  @override
+  String get arkadasSourceLan => 'Yerel ağ';
+
+  @override
+  String arkadasSourceRelay(int hops) {
+    return 'Kafile aktarma ×$hops';
+  }
+
+  @override
+  String get arkadasStale => 'Eski konum';
+
+  @override
+  String get arkadasTabList => 'Liste';
+
+  @override
+  String get arkadasTabMap => 'Harita';
+
+  @override
+  String get arkadasTempEnded =>
+      'Geçici konum paylaşımınız sona erdi ve duraklatıldı.';
+
+  @override
+  String get arkadasTitle => 'Arkadaş Takibi';
+
+  @override
+  String arkadasUpdated(String time) {
+    return 'Güncelleme: $time';
+  }
+
+  @override
+  String get arkadasVeryClose => 'Çok yakın';
+
+  @override
+  String get arkadasWipe => 'Tüm arkadaşlık verisini sil';
+
+  @override
+  String get arkadasWipeBody =>
+      'Tüm arkadaşlarınız çıkarılır, anahtarlarınız ve son konumlar bu telefondan silinir.';
+
+  @override
+  String get arkadasWipeTitle => 'Her şey silinsin mi?';
+
+  @override
+  String get arkadasWiped => 'Arkadaşlık verisi silindi.';
+
+  @override
+  String get arkadasWipedOffline =>
+      'Bu telefondaki veri silindi. İnternet olmadığı için arkadaşlarınıza ayrılma bildirimi gidemedi.';
+
+  @override
   String get authAccountIsAdmin => 'Bu hesap yönetici hesabıdır.';
 
   @override
@@ -1697,6 +2311,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authApiMismatch => 'Yeni değerler birbiriyle aynı değil.';
+
+  @override
+  String get authApiMustChangePassword =>
+      'Güvenliğiniz için size verilen şifreyi şimdi değiştirin.';
+
+  @override
+  String get authApiMustChangePin =>
+      'Güvenliğiniz için size verilen PIN\'i şimdi değiştirin.';
 
   @override
   String get authApiNewPassword => 'Yeni şifre';
@@ -1996,6 +2618,164 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ayetAraTitle => 'Ayet Ara';
 
   @override
+  String get ayetDuvarApplied => 'Duvar kâğıdı güncellendi';
+
+  @override
+  String get ayetDuvarApplyFailed =>
+      'Duvar kâğıdı ayarlanamadı. Telefonun buna izin vermiyor olabilir.';
+
+  @override
+  String get ayetDuvarApplyNow => 'Şimdi uygula';
+
+  @override
+  String get ayetDuvarBadgeOff => 'KAPALI';
+
+  @override
+  String get ayetDuvarBadgeOn => 'AÇIK';
+
+  @override
+  String get ayetDuvarBrand => 'RIHVEN · VAKİT AYETLERİ';
+
+  @override
+  String get ayetDuvarChange => 'Değiştir';
+
+  @override
+  String get ayetDuvarChoose => 'Konum seç';
+
+  @override
+  String get ayetDuvarEnable => 'Vakit ayetlerini aç';
+
+  @override
+  String get ayetDuvarEnableSub =>
+      'Duvar kâğıdın vakit girince kendiliğinden değişir';
+
+  @override
+  String get ayetDuvarIntro =>
+      'Her namaz vakti girdiğinde ana ekranına ve kilit ekranına o vakte uygun bir ayet ve görsel yerleşir. Uygulama kapalıyken de çalışır.';
+
+  @override
+  String get ayetDuvarIosNote =>
+      'iPhone\'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android\'de çalışır.';
+
+  @override
+  String get ayetDuvarLocation => 'Vakitler';
+
+  @override
+  String get ayetDuvarLocationNone => 'Önce vakitler için konum seç';
+
+  @override
+  String get ayetDuvarNotifBody =>
+      'Yeni ayetler hazırlansın diye Rıhven\'i bir kez aç.';
+
+  @override
+  String get ayetDuvarNotifTitle => 'Vakit ayetleri bitmek üzere';
+
+  @override
+  String get ayetDuvarNow => 'Şu an';
+
+  @override
+  String get ayetDuvarOff =>
+      'Vakit ayetleri kapatıldı. Duvar kâğıdın şimdiki haliyle kalır.';
+
+  @override
+  String get ayetDuvarOn => 'Vakit ayetleri açıldı';
+
+  @override
+  String get ayetDuvarPermBattery => 'Pil kısıtlaması';
+
+  @override
+  String get ayetDuvarPermBatterySub =>
+      'Bazı telefonlar arka plandaki işleri durdurur. Listede Rıhven\'i bulup \"Kısıtlama yok\" seç.';
+
+  @override
+  String get ayetDuvarPermExact => 'Alarm ve hatırlatıcı izni';
+
+  @override
+  String get ayetDuvarPermExactSub =>
+      'Vakit girdiği dakika değişmesi için. Kapalıysa birkaç dakika gecikebilir.';
+
+  @override
+  String get ayetDuvarPermGrant => 'İzin ver';
+
+  @override
+  String get ayetDuvarPermGranted => 'Açık';
+
+  @override
+  String get ayetDuvarPermOpen => 'Ayarları aç';
+
+  @override
+  String get ayetDuvarPermTitle => 'Tam vaktinde değişsin';
+
+  @override
+  String get ayetDuvarPreparing => 'Ayetler hazırlanıyor…';
+
+  @override
+  String get ayetDuvarPreview => 'Sıradaki duvar kâğıdın';
+
+  @override
+  String get ayetDuvarShortcutSub => 'Her vakitte ekranında yeni bir ayet';
+
+  @override
+  String get ayetDuvarSlotAksam => 'Akşam vakti';
+
+  @override
+  String get ayetDuvarSlotIkindi => 'İkindi vakti';
+
+  @override
+  String get ayetDuvarSlotImsak => 'Sabah vakti';
+
+  @override
+  String get ayetDuvarSlotOgle => 'Öğle vakti';
+
+  @override
+  String get ayetDuvarSlotYatsi => 'Yatsı vakti';
+
+  @override
+  String get ayetDuvarSource =>
+      'Meal: Diyanet İşleri Başkanlığı. Arapça metin ve meal quran.com\'dan alınmıştır.';
+
+  @override
+  String get ayetDuvarStyle => 'Görsel';
+
+  @override
+  String get ayetDuvarStyleMix => 'Karışık';
+
+  @override
+  String get ayetDuvarStyleMixSub => 'Gökyüzü ve fotoğraflar sırayla';
+
+  @override
+  String get ayetDuvarStylePhoto => 'Harem fotoğrafları';
+
+  @override
+  String get ayetDuvarStylePhotoSub =>
+      'Mescid-i Haram, Mescid-i Nebevî, Kuba, Hira…';
+
+  @override
+  String get ayetDuvarStyleSky => 'Vakte uygun gökyüzü';
+
+  @override
+  String get ayetDuvarStyleSkySub =>
+      'Sabahta tan yeri, akşamda gün batımı, yatsıda hilal';
+
+  @override
+  String get ayetDuvarTarget => 'Nerede görünsün?';
+
+  @override
+  String get ayetDuvarTargetBoth => 'İkisi de';
+
+  @override
+  String get ayetDuvarTargetHome => 'Ana ekran';
+
+  @override
+  String get ayetDuvarTargetLock => 'Kilit ekranı';
+
+  @override
+  String get ayetDuvarTitle => 'Vakit Ayetleri';
+
+  @override
+  String get ayetDuvarUpcoming => 'Sıradaki vakitler';
+
+  @override
   String get bireyselAccountBadge => 'Bireysel hesap';
 
   @override
@@ -2134,6 +2914,224 @@ class AppLocalizationsTr extends AppLocalizations {
   String bireyselSignedInAsApple(String email) {
     return 'Apple hesabı: $email';
   }
+
+  @override
+  String get camiApprove => 'Onayla ve yayınla';
+
+  @override
+  String get camiArchitect => 'Mimar';
+
+  @override
+  String camiAway(String d) {
+    return '$d';
+  }
+
+  @override
+  String get camiBuilt => 'Yapım';
+
+  @override
+  String get camiCall => 'Ara';
+
+  @override
+  String get camiCapacity => 'Kapasite';
+
+  @override
+  String camiCapacityValue(String v) {
+    return '$v kişi';
+  }
+
+  @override
+  String get camiClosest => 'En yakın cami';
+
+  @override
+  String get camiDenomination => 'Mezhep';
+
+  @override
+  String get camiDirections => 'Yol tarifi';
+
+  @override
+  String get camiEditInfo => 'Bilgileri düzenle';
+
+  @override
+  String get camiFeatAblution => 'Abdesthane / WC';
+
+  @override
+  String get camiFeatAc => 'Klima / ısıtma';
+
+  @override
+  String get camiFeatAccessible => 'Engelli erişimi';
+
+  @override
+  String get camiFeatFuneral => 'Gasilhane / cenaze';
+
+  @override
+  String get camiFeatKids => 'Çocuk alanı';
+
+  @override
+  String get camiFeatLibrary => 'Kütüphane';
+
+  @override
+  String get camiFeatParking => 'Otopark';
+
+  @override
+  String get camiFeatQuranCourse => 'Kur\'an kursu';
+
+  @override
+  String get camiFeatWomen => 'Kadınlar bölümü';
+
+  @override
+  String get camiFeatYouth => 'Gençlik merkezi';
+
+  @override
+  String get camiFeatures => 'Cami Özellikleri';
+
+  @override
+  String get camiFoundation => 'Vakıf / Dernek';
+
+  @override
+  String get camiFoundationName => 'Vakıf / dernek adı';
+
+  @override
+  String get camiGo => 'Yol tarifi';
+
+  @override
+  String get camiHistory => 'Tarihçe';
+
+  @override
+  String get camiIbanCopied => 'IBAN kopyalandı';
+
+  @override
+  String get camiInfoPublished => 'Cami bilgileri yayınlandı';
+
+  @override
+  String get camiLibraryReading => 'Kütüphane / okuma salonu';
+
+  @override
+  String get camiLoadError =>
+      'Camiler yüklenemedi. İnternet bağlantınızı kontrol edin.';
+
+  @override
+  String get camiLoginRequired => 'Bilgi eklemek için giriş yapın.';
+
+  @override
+  String get camiNearby => 'Çevredeki İmkanlar';
+
+  @override
+  String get camiNearbyFoundations => 'Yakındaki vakıf ve dernekler';
+
+  @override
+  String get camiNearestTitle => 'En Yakın Cami';
+
+  @override
+  String get camiNoFeatureInfo =>
+      'Bu cami için henüz özellik bilgisi girilmemiş. Biliyorsanız aşağıdan ekleyebilirsiniz.';
+
+  @override
+  String get camiNoFoundationInfo => 'Vakıf veya dernek bilgisi girilmemiş.';
+
+  @override
+  String get camiNoNearbyRecord => 'Yakında kayıtlı bir yer bulunamadı.';
+
+  @override
+  String get camiNoneFound => 'Yakınlarda kayıtlı cami bulunamadı.';
+
+  @override
+  String get camiNotes => 'Ek Bilgiler';
+
+  @override
+  String get camiNotesHint => 'Cuma vaazı, cemaat, ulaşım vb.';
+
+  @override
+  String get camiOpenAppSettings => 'Uygulama ayarlarını aç';
+
+  @override
+  String get camiOpenLocationSettings => 'Konum ayarlarını aç';
+
+  @override
+  String get camiOperator => 'Yöneten kurum';
+
+  @override
+  String camiParkCapacity(int n) {
+    return '$n araç';
+  }
+
+  @override
+  String get camiParkFree => 'Ücretsiz';
+
+  @override
+  String get camiParkMulti => 'Katlı';
+
+  @override
+  String get camiParkPaid => 'Ücretli';
+
+  @override
+  String get camiParkPrivate => 'Özel';
+
+  @override
+  String get camiParkUnderground => 'Kapalı';
+
+  @override
+  String camiPendingSuggestions(int n) {
+    return 'Bekleyen öneriler ($n)';
+  }
+
+  @override
+  String get camiPhone => 'Telefon';
+
+  @override
+  String get camiPublish => 'Yayınla';
+
+  @override
+  String get camiReadMore => 'Devamını oku';
+
+  @override
+  String get camiReject => 'Reddet';
+
+  @override
+  String get camiSaveError => 'Kaydedilemedi, tekrar deneyin.';
+
+  @override
+  String get camiSearching => 'Çevrenizdeki camiler aranıyor…';
+
+  @override
+  String get camiSendSuggestion => 'Öneri gönder';
+
+  @override
+  String get camiShare => 'Paylaş';
+
+  @override
+  String get camiShortcutSub => 'Konumunuza göre';
+
+  @override
+  String get camiSourceNote =>
+      'Veriler: OpenStreetMap katkıcıları, Vikipedi ve Rihven kullanıcıları. Eksik veya yanlış bilgiyi düzeltebilirsiniz.';
+
+  @override
+  String get camiSuggestInfo => 'Bilgi ekle / düzelt';
+
+  @override
+  String get camiSuggestNote =>
+      'Gönderdiğiniz bilgiler yönetici onayından sonra yayınlanır.';
+
+  @override
+  String get camiSuggestionSent => 'Öneriniz gönderildi, teşekkürler!';
+
+  @override
+  String get camiToilets => 'Umumi tuvalet';
+
+  @override
+  String get camiUnnamed => 'Cami / Mescit';
+
+  @override
+  String camiWalkMinutes(int dk) {
+    return '$dk dk yürüme';
+  }
+
+  @override
+  String get camiWater => 'Çeşme / içme suyu';
+
+  @override
+  String get camiWebsite => 'Web sitesi';
 
   @override
   String get canliBadge => 'CANLI';
@@ -3988,6 +4986,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ccPkgGone => 'Kullanıcı paketi iptal etmiş; liste yenilendi.';
 
   @override
+  String get ccPkgGrant => 'Paket ata';
+
+  @override
+  String ccPkgGrantBody(String name) {
+    return '$name için seçilen paket ödeme alınmadan hemen açılır (test ve elle atama). Mevcut paketin yerine geçer.';
+  }
+
+  @override
+  String ccPkgGrantDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get ccPkgGrantDuration => 'Süre';
+
+  @override
+  String get ccPkgGrantOk =>
+      'Paket atandı. Kullanıcı uygulamayı yeniden açınca özellikler açılır.';
+
+  @override
+  String get ccPkgGrantOnlyIndividual =>
+      'Paket yalnız Google/Apple ile kaydolan bireysel hesaplara atanır. Acente hacıları özellikleri acenteden alır.';
+
+  @override
+  String get ccPkgGrantPackage => 'Paket';
+
+  @override
+  String get ccPkgGrantTitle => 'Paket ata';
+
+  @override
   String get ccPkgHotel => 'Otel (isteğe bağlı)';
 
   @override
@@ -4887,10 +5915,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coreNavHome => 'Ana Sayfa';
 
   @override
-  String get coreNavInfo => 'Bilgi';
+  String get coreNavInfo => 'Keşfet';
 
   @override
-  String get coreNavPrayers => 'Dualar';
+  String get coreNavPrayers => 'İbadet';
 
   @override
   String get coreNavProfile => 'Profil';
@@ -5206,6 +6234,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get cuzdanCoupons => 'Kuponlar';
+
+  @override
   String cuzdanDaysAgo(int days) {
     return '$days gün önce';
   }
@@ -5236,6 +6267,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cuzdanGross => 'Tutar';
 
   @override
+  String cuzdanHello(String name) {
+    return 'Merhaba, $name';
+  }
+
+  @override
   String get cuzdanHideBalance => 'Bakiyeyi gizle';
 
   @override
@@ -5249,6 +6285,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get cuzdanHowRecord =>
       'Uygulama ödeme almaz; yalnızca alışverişinizi kaydeder.';
+
+  @override
+  String get cuzdanHowShort => 'Nasıl?';
 
   @override
   String get cuzdanHowTitle => 'Puan nasıl çalışır?';
@@ -5273,6 +6312,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cuzdanMethodPoints => 'Puan';
 
   @override
+  String get cuzdanMonthEarned => 'Kazanılan puan';
+
+  @override
+  String get cuzdanMonthSpentPts => 'Puanla ödenen';
+
+  @override
+  String get cuzdanMonthTotal => 'Toplam harcama';
+
+  @override
   String get cuzdanMyCoupons => 'Kuponlarım';
 
   @override
@@ -5280,6 +6328,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cuzdanMyQr => 'QR\'ım';
+
+  @override
+  String get cuzdanNoCoupons => 'Şu an kullanılabilir kuponun yok.';
 
   @override
   String get cuzdanNoFilterMatch => 'Bu filtreye uygun işlem yok.';
@@ -5437,6 +6488,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cuzdanSuccessTitle => 'Alışveriş kaydedildi';
+
+  @override
+  String get cuzdanThisMonth => 'Bu ay';
 
   @override
   String get cuzdanTitle => 'Harcamalarım ve Puanlarım';
@@ -5851,6 +6905,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get esmaDetailMissing => 'Bu ismin ayrıntılı açıklaması hazırlanıyor.';
+
+  @override
   String get esmaDraftNote =>
       'Bu içerik din hizmetleri editörünün onayını bekliyor. Okunuş ve anlamlar kısa açıklamadır.';
 
@@ -5866,7 +6923,20 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get esmaHikmet => 'Hikmeti ve bize dersi';
+
+  @override
+  String get esmaInQuran => 'Kur\'an\'da';
+
+  @override
   String get esmaListen => 'Dinle';
+
+  @override
+  String get esmaMana => 'Manası';
+
+  @override
+  String get esmaMenkibeNote =>
+      'Menkıbe: büyüklerimizden nakledilen ibretli hikâyedir; hadis veya ayet değildir.';
 
   @override
   String get esmaNoVoice =>
@@ -5874,6 +6944,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get esmaSearchHint => 'İsim, okunuş ya da anlam ara';
+
+  @override
+  String get esmaSourceNote =>
+      'Başlıca kaynaklar: Gazzâlî, el-Maksadü\'l-esnâ; TDV İslâm Ansiklopedisi. Sıra: Tirmizî, Daavât 82.';
+
+  @override
+  String get esmaStoryHadis => 'Hadis';
+
+  @override
+  String get esmaStoryKissa => 'Kur\'an kıssası';
+
+  @override
+  String get esmaStoryMenkibe => 'Menkıbe';
+
+  @override
+  String get esmaStorySiyer => 'Siyer';
 
   @override
   String get esmaTitle => 'Esmaül Hüsna';
@@ -5889,6 +6975,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get esmaVoiceTitle => 'Ses seç';
+
+  @override
+  String get esmaZikir => 'Zikri şerifi';
+
+  @override
+  String esmaZikirLine(String ad, int sayi) {
+    return 'Yâ $ad · $sayi defa';
+  }
+
+  @override
+  String get esmaZikirNote =>
+      'Sayı, ismin ebced değeridir; büyüklerimizin geleneğidir, dinî bir zorunluluk değildir.';
 
   @override
   String get esnafAllTransactions => 'Tüm işlemler';
@@ -6386,6 +7484,111 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guestSupport => 'Teknik destek';
+
+  @override
+  String get haritaAttribution =>
+      '© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.';
+
+  @override
+  String get haritaCancel => 'İptal';
+
+  @override
+  String get haritaDelete => 'Sil';
+
+  @override
+  String haritaDeleteBody(String name) {
+    return '$name haritası cihazdan silinecek. İstediğiniz zaman tekrar indirebilirsiniz.';
+  }
+
+  @override
+  String get haritaDeleteTitle => 'Harita silinsin mi?';
+
+  @override
+  String get haritaDeleted => 'Harita silindi';
+
+  @override
+  String get haritaDownload => 'İndir';
+
+  @override
+  String get haritaEmpty => 'Henüz harita paketi yok.';
+
+  @override
+  String get haritaErrChecksum =>
+      'İndirilen dosya doğrulanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get haritaErrDisk => 'Cihazda yeterli alan yok veya dosya yazılamadı.';
+
+  @override
+  String get haritaErrNetwork => 'İndirme sırasında bağlantı hatası oluştu.';
+
+  @override
+  String get haritaErrUnsafe => 'Harita paketi geçersiz, kurulmadı.';
+
+  @override
+  String get haritaInstalledOk => 'Harita indirildi ve kuruldu';
+
+  @override
+  String get haritaIntro =>
+      'Haritalar internet yokken de açılsın diye önceden indirilir. Dosyalar büyük olduğundan Wi-Fi ile indirmeniz önerilir.';
+
+  @override
+  String get haritaManifestError =>
+      'Harita listesi alınamadı. Yalnızca cihazda kurulu haritalar gösteriliyor.';
+
+  @override
+  String get haritaQuickSub => 'Mekke ve Medine haritalarını önceden indir';
+
+  @override
+  String get haritaRetry => 'Tekrar dene';
+
+  @override
+  String haritaSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String haritaStatusDownloading(int percent) {
+    return 'İndiriliyor %$percent';
+  }
+
+  @override
+  String get haritaStatusInstalled => 'Kurulu';
+
+  @override
+  String get haritaStatusInstalling => 'Kuruluyor...';
+
+  @override
+  String get haritaStatusNone => 'İndirilmedi';
+
+  @override
+  String get haritaStatusUpdate => 'Güncelleme var';
+
+  @override
+  String get haritaTitle => 'Çevrimdışı Haritalar';
+
+  @override
+  String haritaTotalUsed(String size) {
+    return 'Kullanılan alan: $size';
+  }
+
+  @override
+  String get haritaUpdate => 'Güncelle';
+
+  @override
+  String haritaVersionBoth(int installed, int latest) {
+    return 'Kurulu sürüm: $installed · Güncel sürüm: $latest';
+  }
+
+  @override
+  String haritaVersionInstalledOnly(int installed) {
+    return 'Kurulu sürüm: $installed';
+  }
+
+  @override
+  String haritaVersionLatest(int latest) {
+    return 'Sürüm: $latest';
+  }
 
   @override
   String get hatimBlock => 'Bu kişiyi engelle';
@@ -7430,7 +8633,67 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get ibadetEnterIhram => 'İhrama Girme';
+
+  @override
+  String get ibadetEnterIhramSub => 'Aşama aşama, konuma göre';
+
+  @override
+  String get ibadetIhramRulesSub => 'İhramlıyken yapılmayanlar';
+
+  @override
   String get ibadetSection => 'İbadet';
+
+  @override
+  String get ibadetTabTitle => 'İbadet';
+
+  @override
+  String get ibadetUmrahGuideSection => 'Umre İbadeti';
+
+  @override
+  String get ilmihalMeaning => 'ANLAMI';
+
+  @override
+  String get ilmihalMezhepIntro =>
+      'Mezhepler, Kur\'an ve sünneti anlamada ortaya çıkan ilmî yorum ekolleridir. Dördü de Ehl-i sünnettir; inanç esaslarında birdir, ayrıntıdaki farklar rahmettir. Herkes kendi mezhebine göre amel eder.';
+
+  @override
+  String get ilmihalMezhepIntroTab => 'Mezhepler';
+
+  @override
+  String get ilmihalMezhepSub =>
+      'Hanefî, Mâlikî, Şâfiî ve Hanbelî görüşleri yan yana';
+
+  @override
+  String get ilmihalMezhepTitle => '4 Mezhep Fıkhı';
+
+  @override
+  String get ilmihalNamazIntro =>
+      'Namaza hazırlıktan selam vermeye kadar adım adım. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.';
+
+  @override
+  String get ilmihalNamazSub => 'Abdest, gusül, namazın kılınışı ve duaları';
+
+  @override
+  String get ilmihalNamazTitle => 'Namaz Rehberi';
+
+  @override
+  String get ilmihalNext => 'Sonraki konu';
+
+  @override
+  String get ilmihalPrev => 'Önceki';
+
+  @override
+  String get ilmihalReading => 'OKUNUŞU';
+
+  @override
+  String get ilmihalSection => 'Namaz ve İlmihal';
+
+  @override
+  String get ilmihalShafiiNote => 'Şâfiî mezhebinde';
+
+  @override
+  String get ilmihalTurkishOnly => 'Bu bölümün içeriği şimdilik Türkçedir.';
 
   @override
   String get infoAudioGuideLocked => 'Sesli rehber abonelere özel';
@@ -7957,6 +9220,42 @@ class AppLocalizationsTr extends AppLocalizations {
   String get katilimWithdraw => 'Talebi geri çek';
 
   @override
+  String get kesfetContactGuideSub => 'Rehberine ulaş';
+
+  @override
+  String get kesfetHotelsSub => 'Harem çevresi';
+
+  @override
+  String get kesfetNeedListSub => 'Bavul kontrol listesi';
+
+  @override
+  String get kesfetNew => 'YENİ';
+
+  @override
+  String get kesfetPedometerSub => 'Günlük adımların';
+
+  @override
+  String get kesfetPlacesSub => 'Tarihî ve kutsal mekânlar';
+
+  @override
+  String get kesfetSectionHaremeyn => 'Mekke ve Medine';
+
+  @override
+  String get kesfetSectionHelp => 'Yardım ve Destek';
+
+  @override
+  String get kesfetSectionTrip => 'Yolculuk';
+
+  @override
+  String get kesfetTechSupportSub => 'Sorun bildir';
+
+  @override
+  String get kesfetTitle => 'Keşfet';
+
+  @override
+  String get kesfetTravelGuideSub => 'Hazırlık ve ipuçları';
+
+  @override
   String get kibleArMode => 'AR Modu';
 
   @override
@@ -8149,6 +9448,347 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get konusmaTitle => 'Sesli konuşma';
+
+  @override
+  String get kutuphaneAbout => 'Kitap hakkında';
+
+  @override
+  String kutuphaneChapterCount(int n) {
+    return '$n bab';
+  }
+
+  @override
+  String kutuphaneChapterNo(int n) {
+    return '$n. Bab';
+  }
+
+  @override
+  String get kutuphaneChapters => 'Bablar';
+
+  @override
+  String get kutuphaneComplete => 'Tamamı';
+
+  @override
+  String get kutuphaneCopied => 'Hadis panoya kopyalandı';
+
+  @override
+  String get kutuphaneCopy => 'Kopyala';
+
+  @override
+  String get kutuphaneExplanation => 'Açıklama';
+
+  @override
+  String get kutuphaneFontSize => 'Yazı boyutu';
+
+  @override
+  String kutuphaneHadithCount(int n) {
+    return '$n hadis';
+  }
+
+  @override
+  String kutuphaneHadithNo(int n) {
+    return '$n. Hadis';
+  }
+
+  @override
+  String get kutuphaneHadiths => 'Hadisler';
+
+  @override
+  String get kutuphaneHeader => 'Klasik eserler rafı';
+
+  @override
+  String get kutuphaneLarger => 'Yazıyı büyüt';
+
+  @override
+  String get kutuphaneLoadError => 'Kitap açılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get kutuphaneNarration => 'Rivayet';
+
+  @override
+  String get kutuphaneNarrator => 'Ravi';
+
+  @override
+  String get kutuphaneNext => 'Sonraki';
+
+  @override
+  String get kutuphaneNote =>
+      'Yalnız telif hakkı bulunmayan klasik eserler; Arapça asılları ve Rıhven tercümesiyle.';
+
+  @override
+  String kutuphanePosition(int i, int n) {
+    return '$i / $n';
+  }
+
+  @override
+  String get kutuphanePrev => 'Önceki';
+
+  @override
+  String get kutuphaneRetry => 'Tekrar dene';
+
+  @override
+  String get kutuphaneSelections => 'Seçmeler';
+
+  @override
+  String get kutuphaneShare => 'Paylaş';
+
+  @override
+  String get kutuphaneShareFooter => 'Rıhven Kütüphane';
+
+  @override
+  String get kutuphaneSmaller => 'Yazıyı küçült';
+
+  @override
+  String get kutuphaneSource => 'Kaynak';
+
+  @override
+  String get kutuphaneSourceNote => 'Metin ve tercüme notu';
+
+  @override
+  String get kutuphaneSub =>
+      'Klasik hadis kitapları, Arapça asılları ve tercümesiyle';
+
+  @override
+  String get kutuphaneTitle => 'Kütüphane';
+
+  @override
+  String get kutuphaneTranslation => 'Tercüme';
+
+  @override
+  String get kutuphaneTurkishOnly => 'Tercümeler şimdilik yalnız Türkçedir.';
+
+  @override
+  String get kutuphaneVerses => 'Babın başındaki ayet';
+
+  @override
+  String get mesajAccept => 'Kabul et';
+
+  @override
+  String get mesajActionFailed =>
+      'İşlem yapılamadı. İnternet bağlantını kontrol et.';
+
+  @override
+  String get mesajAddFriend => 'Kodla arkadaş ekle';
+
+  @override
+  String get mesajAlreadyFriends => 'Bu kişiyle zaten arkadaşsın.';
+
+  @override
+  String get mesajCancel => 'İptal et';
+
+  @override
+  String get mesajCodeFailed =>
+      'Kod alınamadı. İnternet bağlantını kontrol et.';
+
+  @override
+  String get mesajCodeInput => 'Arkadaşının kodu (8 karakter)';
+
+  @override
+  String get mesajCodeNotFound =>
+      'Bu koda ait kimse bulunamadı. Kodu kontrol et.';
+
+  @override
+  String get mesajCopied => 'Kod kopyalandı.';
+
+  @override
+  String get mesajCopy => 'Kopyala';
+
+  @override
+  String get mesajDelete => 'Mesajı sil';
+
+  @override
+  String get mesajDeleteFailed => 'Mesaj silinemedi.';
+
+  @override
+  String get mesajDirect => 'Birebir sohbetler';
+
+  @override
+  String get mesajEmpty => 'Henüz mesaj yok. Selam ver!';
+
+  @override
+  String get mesajFind => 'Kişiyi bul';
+
+  @override
+  String mesajFriendRequestBody(String ad) {
+    return '$ad seni arkadaş olarak eklemek istiyor.';
+  }
+
+  @override
+  String get mesajFriendRequestTitle => 'Arkadaşlık isteği';
+
+  @override
+  String get mesajFriends => 'Arkadaşlarım';
+
+  @override
+  String get mesajGiveUp => 'Vazgeç';
+
+  @override
+  String get mesajGroupEmpty => 'Grupta henüz mesaj yok. İlk selamı sen ver!';
+
+  @override
+  String get mesajGroupName => 'Acente Grubu';
+
+  @override
+  String get mesajGroupSub => 'Acentendeki herkesle tek yerde konuş';
+
+  @override
+  String get mesajHint => 'Mesaj yaz';
+
+  @override
+  String get mesajIncoming => 'Gelen istekler';
+
+  @override
+  String get mesajLoadError =>
+      'Mesajlar yüklenemedi. İnternet bağlantını kontrol et.';
+
+  @override
+  String get mesajLocationDenied => 'Konum izni verilmedi.';
+
+  @override
+  String get mesajLocationFailed => 'Konum alınamadı.';
+
+  @override
+  String get mesajLocationText => 'Konumum';
+
+  @override
+  String get mesajMyCode => 'Arkadaş kodum';
+
+  @override
+  String get mesajMyCodeHint =>
+      'Bu kodu verdiğin kişi sana arkadaşlık isteği gönderebilir.';
+
+  @override
+  String get mesajNameMissing => 'Önce profiline adını yazman gerekiyor.';
+
+  @override
+  String get mesajNew => 'Yeni sohbet';
+
+  @override
+  String get mesajNewCode => 'Yeni kod al';
+
+  @override
+  String get mesajNewCodeConfirm =>
+      'Eski kodun artık çalışmaz. Mevcut arkadaşların silinmez.';
+
+  @override
+  String get mesajNoAgency =>
+      'Mesajlaşma, bir acenteye bağlı umreciler ve acente ekibi içindir.';
+
+  @override
+  String get mesajNoContacts =>
+      'Listede kimse yok. Diğer umrecilere grupta adlarına dokunarak yazabilirsin.';
+
+  @override
+  String get mesajNoDirect =>
+      'Henüz birebir sohbetin yok. Gruptaki bir mesaja basılı tutup \"Özel yanıtla\" diyebilir ya da yeni sohbet başlatabilirsin.';
+
+  @override
+  String get mesajNoFriends =>
+      'Henüz arkadaşın yok. Kodunu paylaş ya da arkadaşının kodunu ekle.';
+
+  @override
+  String get mesajNotFriends =>
+      'Bu kişi arkadaş listende değil. Yeni mesaj gönderilemez.';
+
+  @override
+  String get mesajNowFriends => 'Artık arkadaşsınız.';
+
+  @override
+  String get mesajOpenFailed => 'Sohbet açılamadı.';
+
+  @override
+  String get mesajOpenMap => 'Haritada aç';
+
+  @override
+  String get mesajOutgoing => 'Gönderdiğim istekler';
+
+  @override
+  String get mesajOwnCode => 'Bu senin kendi kodun.';
+
+  @override
+  String get mesajPickPerson => 'Kime yazmak istersin?';
+
+  @override
+  String get mesajReject => 'Reddet';
+
+  @override
+  String get mesajRemoveFriend => 'Arkadaşlıktan çıkar';
+
+  @override
+  String mesajRemoveFriendConfirm(String ad) {
+    return '$ad arkadaş listenden çıkarılsın mı? Birbirinize yeni mesaj yazamazsınız.';
+  }
+
+  @override
+  String get mesajReplyPrivately => 'Özel yanıtla';
+
+  @override
+  String get mesajRequestAlready => 'Bu kişiye zaten istek gönderdin.';
+
+  @override
+  String get mesajRequestSent => 'Arkadaşlık isteği gönderildi.';
+
+  @override
+  String get mesajRetry => 'Tekrar dene';
+
+  @override
+  String get mesajRoleAgency => 'Acente yetkilisi';
+
+  @override
+  String get mesajRoleGuide => 'Rehber';
+
+  @override
+  String get mesajRolePilgrim => 'Umreci';
+
+  @override
+  String get mesajSearch => 'Ara';
+
+  @override
+  String get mesajSeen => 'Görüldü';
+
+  @override
+  String get mesajSendFailed => 'Mesaj gönderilemedi.';
+
+  @override
+  String get mesajSendRequest => 'İstek gönder';
+
+  @override
+  String get mesajSent => 'Gönderildi';
+
+  @override
+  String get mesajShare => 'Paylaş';
+
+  @override
+  String get mesajShareLocation => 'Konum paylaş';
+
+  @override
+  String mesajShareText(String kod) {
+    return 'Rıhven\'de beni arkadaş olarak ekle. Arkadaş kodum: $kod';
+  }
+
+  @override
+  String get mesajStartHint => 'Sohbeti başlat';
+
+  @override
+  String get mesajTabAgency => 'Acente';
+
+  @override
+  String get mesajTabFriends => 'Arkadaşlar';
+
+  @override
+  String get mesajTitle => 'Mesajlar';
+
+  @override
+  String get mesajToday => 'Bugün';
+
+  @override
+  String get mesajWaiting => 'Yanıt bekleniyor';
+
+  @override
+  String get mesajYesterday => 'Dün';
+
+  @override
+  String get mesajYou => 'Sen';
 
   @override
   String get odemeRowPackage => 'Paket';
@@ -8557,6 +10197,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get platformUpdateTitle => 'Güncelleme gerekli';
 
   @override
+  String get profilRolePilgrimHajj => 'Hacı';
+
+  @override
+  String get profilRolePilgrimUmrah => 'Umreci';
+
+  @override
+  String get profilSectionSettings => 'Ayarlar';
+
+  @override
+  String get profilSectionShortcuts => 'Kısayollar';
+
+  @override
+  String get profilWalletTitle => 'Harcamalarım ve Puanlarım';
+
+  @override
   String get quranAddBookmark => 'Yer işareti ekle';
 
   @override
@@ -8886,6 +10541,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rolesSupport => 'Destek';
+
+  @override
+  String get sahabeBorn => 'Doğum';
+
+  @override
+  String sahabeCount(int count) {
+    return '$count sahabe';
+  }
+
+  @override
+  String get sahabeDied => 'Vefat';
+
+  @override
+  String get sahabeGrave => 'Kabri';
+
+  @override
+  String get sahabeHadisNote =>
+      'Rivayet sayıları Bakî b. Mahled\'in Müsned\'ine göre yaklaşık sayılardır; tekrarlanan rivayetleri de içerir.';
+
+  @override
+  String get sahabeHadiths => 'Rivayet Ettiği Hadisler';
+
+  @override
+  String get sahabeIntro =>
+      'Sahabe, Peygamberimizi mü\'min olarak görüp mü\'min olarak vefat eden kimsedir. Burada her sahabenin hayatı, öne çıkan ahlakı, Peygamberimizle yaşadığı hatıralar ve kaynakları yer alır.';
+
+  @override
+  String get sahabeKesfetSub =>
+      'Dört Halife, erkek ve kadın sahabeler, hadis râvileri';
+
+  @override
+  String get sahabeKesfetTitle => 'Sahabeler';
+
+  @override
+  String get sahabeLife => 'Hayatı';
+
+  @override
+  String get sahabeMemories => 'Peygamberimizle Hatıraları';
+
+  @override
+  String sahabeNarrations(int count) {
+    return '≈ $count hadis';
+  }
+
+  @override
+  String get sahabeNoResult => 'Aramanıza uygun sahabe bulunamadı.';
+
+  @override
+  String get sahabeSearchHint => 'Sahabe ara (ör. Bilâl, Hatice)';
+
+  @override
+  String get sahabeSectionErkek => 'Erkek Sahabeler';
+
+  @override
+  String get sahabeSectionErkekSub =>
+      'Hz. Hamza\'dan Ebû Eyyûb el-Ensârî\'ye, İslam\'ın yiğitleri';
+
+  @override
+  String get sahabeSectionHadis => 'Hadis Rivayet Eden Sahabeler';
+
+  @override
+  String get sahabeSectionHadisSub =>
+      'En çok hadis rivayet edenler (müksirûn) ve rivayet ettikleri hadisler';
+
+  @override
+  String get sahabeSectionHulefa => 'Dört Büyük Sahabe';
+
+  @override
+  String get sahabeSectionHulefaSub =>
+      'Hulefâ-yi Râşidîn: Hz. Ebû Bekir, Hz. Ömer, Hz. Osman, Hz. Ali';
+
+  @override
+  String get sahabeSectionKadin => 'Kadın Sahabeler';
+
+  @override
+  String get sahabeSectionKadinSub =>
+      'Hz. Hatice, Hz. Âişe, Hz. Fâtıma ve hanım sahabiler';
+
+  @override
+  String get sahabeSources => 'Kaynaklar';
+
+  @override
+  String get sahabeSubtitle =>
+      'Peygamber Efendimizin (s.a.s.) güzide ashabı: hayatları, ahlakları ve onunla yaşadıkları';
+
+  @override
+  String get sahabeTitle => 'Sahabeler';
+
+  @override
+  String get sahabeTraits => 'Dikkat Ettikleri ve Ahlakı';
 
   @override
   String get sayacCardSubtitle => 'Şavtları dokunarak sayın';
@@ -9478,6 +11223,156 @@ class AppLocalizationsTr extends AppLocalizations {
   String get simWhatToDo => 'Ne yapılır?';
 
   @override
+  String get siyerBackToMap => 'Haritaya dön';
+
+  @override
+  String get siyerCardSub =>
+      'Peygamberimizin hayatı: sesli ve görsel bir yolculuk';
+
+  @override
+  String get siyerComplete => 'Tamamladım';
+
+  @override
+  String get siyerCompleted => 'Durak tamamlandı';
+
+  @override
+  String get siyerContinue => 'DEVAM';
+
+  @override
+  String get siyerEndTitle => 'Yolun sonunda bir salavat';
+
+  @override
+  String get siyerFinishTitle => 'Yolculuğu tamamladın';
+
+  @override
+  String get siyerLanguage => 'Anlatım dili';
+
+  @override
+  String get siyerLesson => 'Bu duraktan';
+
+  @override
+  String get siyerListen => 'Sesli anlatımı dinle';
+
+  @override
+  String get siyerListening => 'Dinleniyor…';
+
+  @override
+  String get siyerNext => 'Sonraki durak';
+
+  @override
+  String siyerProgress(int done, int total) {
+    return '$done / $total durak';
+  }
+
+  @override
+  String get siyerReset => 'İlerlemeyi sıfırla';
+
+  @override
+  String get siyerRestart => 'Baştan';
+
+  @override
+  String get siyerSalavat => 'Allah\'ım, Muhammed\'e ve âline salât eyle.';
+
+  @override
+  String get siyerSource =>
+      'Kaynaklar: İbn Hişâm, es-Sîre; Diyanet İşleri Başkanlığı, Hz. Muhammed\'in Hayatı; TDV İslâm Ansiklopedisi. Ayet mealleri: Diyanet İşleri Başkanlığı (quran.com). Peygamberimiz ve sahâbîler tasvir edilmemiştir; görseller mekânlara aittir.';
+
+  @override
+  String get siyerStart => 'BAŞLA';
+
+  @override
+  String siyerStation(int n, int total) {
+    return 'Durak $n / $total';
+  }
+
+  @override
+  String get siyerSubtitle => 'Peygamber Efendimizin hayatı, durak durak';
+
+  @override
+  String get siyerTitle => 'Siyer Atlası';
+
+  @override
+  String get siyerVerse => 'Kur\'an\'dan';
+
+  @override
+  String get siyerVoiceDevice => 'Cihazın Türkçe sesiyle okunuyor';
+
+  @override
+  String get siyerVoiceRecorded => 'Seslendirme';
+
+  @override
+  String get siyerVoiceUnavailable => 'Bu cihazda Türkçe ses yok';
+
+  @override
+  String get sozAyet => 'Ayet';
+
+  @override
+  String get sozBgColors => 'Renkler';
+
+  @override
+  String get sozBgPhotos => 'Fotoğraflar';
+
+  @override
+  String get sozBgScenes => 'Manzaralar';
+
+  @override
+  String get sozCardSub => 'Ayet, hadis ve güzel sözleri kart olarak paylaş';
+
+  @override
+  String get sozEsma => 'Esma';
+
+  @override
+  String get sozHadis => 'Hadis';
+
+  @override
+  String get sozLabelAyet => 'AYET-İ KERİME';
+
+  @override
+  String get sozLabelEsma => 'ESMÂÜ\'L-HÜSNÂ';
+
+  @override
+  String get sozLabelHadis => 'HADİS-İ ŞERİF';
+
+  @override
+  String get sozLabelSoz => 'GÜZEL SÖZ';
+
+  @override
+  String get sozMealOffline => 'Meal için bir kez internet bağlantısı gerekir.';
+
+  @override
+  String get sozPickAdd => 'Karta koy';
+
+  @override
+  String get sozPickFrom => 'Başlangıç ayeti';
+
+  @override
+  String get sozPickSurah => 'Sure';
+
+  @override
+  String get sozPickTo => 'Bitiş ayeti';
+
+  @override
+  String get sozPickVerse => 'Sure ve ayet seç';
+
+  @override
+  String get sozPost => 'Gönderi';
+
+  @override
+  String get sozShare => 'Kartı Paylaş';
+
+  @override
+  String get sozShareFailed => 'Kart paylaşılamadı.';
+
+  @override
+  String get sozSoz => 'Güzel Söz';
+
+  @override
+  String get sozStory => 'Hikâye';
+
+  @override
+  String get sozTitle => 'Paylaşım Kartları';
+
+  @override
   String get telsizAllAgency => 'Tüm acente';
 
   @override
@@ -9947,6 +11842,87 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tercumanTitle => 'İnternetsiz Tercüman';
+
+  @override
+  String get vakitCardChoose => 'Konum seç';
+
+  @override
+  String get vakitCardEmptyBody =>
+      'Türkiye\'deki il ve ilçenizi seçin, ezan vakitleri burada görünsün.';
+
+  @override
+  String get vakitCardEmptyTitle => 'Şehrinizin vakitleri';
+
+  @override
+  String get vakitChange => 'Konumu değiştir';
+
+  @override
+  String get vakitDate => 'Tarih';
+
+  @override
+  String get vakitDistrictNote =>
+      'Diyanet, merkez ilçeleri il adıyla tek vakitte birleştirir. İlçeniz listede yoksa il adını seçin.';
+
+  @override
+  String vakitDistrictsOf(String il) {
+    return '$il İlçeleri';
+  }
+
+  @override
+  String get vakitErrAbroad =>
+      'Türkiye dışındasınız; listeden bir il seçebilirsiniz.';
+
+  @override
+  String get vakitErrNoFix => 'Konum alınamadı. Açık alanda tekrar deneyin.';
+
+  @override
+  String get vakitErrNotFound =>
+      'Bulunduğunuz il/ilçe eşleştirilemedi, lütfen listeden seçin.';
+
+  @override
+  String get vakitErrPermission => 'Konum izni verilmedi.';
+
+  @override
+  String get vakitErrServiceOff => 'Konum servisi kapalı. Açıp tekrar deneyin.';
+
+  @override
+  String get vakitFinding => 'Konum aranıyor…';
+
+  @override
+  String get vakitLoadError =>
+      'Vakitler yüklenemedi. İnternet bağlantınızı kontrol edin.';
+
+  @override
+  String get vakitRetry => 'Yenile';
+
+  @override
+  String vakitSaved(String yer) {
+    return '$yer için vakitler ayarlandı';
+  }
+
+  @override
+  String get vakitSearchDistrict => 'İlçe ara';
+
+  @override
+  String get vakitSearchProvince => 'İl ara';
+
+  @override
+  String get vakitSelectTitle => 'Konum Seç';
+
+  @override
+  String get vakitShortcutSub => 'İl ve ilçenize göre';
+
+  @override
+  String get vakitSource => 'Kaynak: Diyanet İşleri Başkanlığı';
+
+  @override
+  String get vakitTitle => 'Namaz Vakitleri';
+
+  @override
+  String get vakitUseMyLocation => 'Konumumu kullan';
+
+  @override
+  String get vakitUseMyLocationSub => 'GPS ile il ve ilçenizi otomatik bulur';
 
   @override
   String get weatherClear => 'Açık';

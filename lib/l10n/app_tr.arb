@@ -928,6 +928,345 @@
   "aileViewsEmpty": "Henüz kimse bakmadı",
   "aileViewsTitle": "Kim baktı",
   "appTitle": "Rıhven",
+  "arkadasAccept": "Onayla",
+  "arkadasAcceptedNotif": "{name} isteğinizi onayladı. Artık birbirinizi görebilirsiniz.",
+  "@arkadasAcceptedNotif": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasAddFriend": "Arkadaş ekle",
+  "arkadasAddIntro": "Yanınızdaki kişi QR'ınızı okutsun ya da siz onunkini okutun. İkiniz de onaylayınca konum paylaşımı başlar. QR 10 dakika geçerlidir ve bir kez kullanılır.",
+  "arkadasAlertDistance": "Uzaklaşma uyarısı",
+  "arkadasAlertFarBody": "{name} şu an yaklaşık {meters} m uzakta.",
+  "@arkadasAlertFarBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasAlertFarTitle": "{name} uzaklaştı",
+  "@arkadasAlertFarTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasAlertLost": "Bağlantı kaybı uyarısı",
+  "arkadasAlertLostBody": "10 dakikadır {name} konumundan haber yok. Son bilinen konumu ekranda.",
+  "@arkadasAlertLostBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasAlertLostSub": "Bir arkadaşınızdan 10 dakika konum gelmezse",
+  "arkadasAlertLostTitle": "{name} ile bağlantı koptu",
+  "@arkadasAlertLostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasAlertOff": "Kapalı",
+  "arkadasAlertsNote": "Uyarılar yalnız elde güncel konum varken verilir; eski konumla uzaklaşma uyarısı verilmez.",
+  "arkadasAlertsTitle": "Uyarılar",
+  "arkadasBleLimitedNote": "Bu telefon Bluetooth yayını yapamıyor: başkalarını bulur, ama başkaları onu ancak kendileri bağlanınca görür.",
+  "arkadasBleNoPermission": "Bluetooth izni yok",
+  "arkadasBleNoPermissionNote": "Yakındaki cihazlar (Bluetooth) izni verilmedi. Ayarlardan izin verirseniz internetsiz takip çalışır.",
+  "arkadasBleOff": "Bluetooth kapalı",
+  "arkadasBleOffNote": "İnternetsiz takip için Bluetooth'u açın.",
+  "arkadasBleUnsupported": "Bluetooth desteklenmiyor",
+  "arkadasBleUnsupportedNote": "Bu cihazda Bluetooth LE yok. İnternet ve yerel ağ kullanılır.",
+  "arkadasCancel": "Vazgeç",
+  "arkadasChipNoAccount": "Hesap yok: yalnız çevrimdışı",
+  "arkadasChipOffline": "Sunucu: bağlantı yok",
+  "arkadasChipOnline": "Sunucu: bağlı",
+  "arkadasCodeLabel": "Arkadaşlık kodu",
+  "arkadasCodeNeedsOnline": "Arkadaşlık kodu için internet ve oturum gerekir.",
+  "arkadasCodeOfflineNote": "Kodla ekleme internet ister. İnternet yoksa QR kullanın.",
+  "arkadasCompassNoGps": "Konumunuz bekleniyor. Açık havada GPS daha hızlı bulunur.",
+  "arkadasCompassNoSensor": "Bu telefonda pusula sensörü yok: ok kuzeye göre gösterilir.",
+  "arkadasCompassStale": "Bu konum canlı değil. Arkadaşınız o zamandan beri yer değiştirmiş olabilir.",
+  "arkadasCompassTip": "Telefonu düz tutun. Metal ve mıknatıslardan uzak durun; ok sapıyorsa telefonu 8 çizerek kalibre edin.",
+  "arkadasDurationAlways": "Sürekli (ben kapatana kadar)",
+  "arkadasDurationEndOfDay": "Gün sonuna kadar",
+  "arkadasDurationHours": "{hours} saat",
+  "@arkadasDurationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasDurationTitle": "Ne kadar süre paylaşılsın?",
+  "arkadasEmpty": "Henüz arkadaş eklemediniz",
+  "arkadasEmptyBody": "Yanınızdaki kişiye QR'ınızı okutun ya da onun QR'ını okutun. İnternet gerekmez.",
+  "arkadasErrCode": "Kod bulunamadı ya da süresi doldu.",
+  "arkadasErrExists": "Bu kişi zaten arkadaşınız.",
+  "arkadasErrExpired": "QR'ın süresi dolmuş. Arkadaşınızdan yenisini isteyin.",
+  "arkadasErrInvalid": "Geçersiz QR ya da kod.",
+  "arkadasErrSelf": "Kendi QR'ınızı okuttunuz.",
+  "arkadasError": "İşlem tamamlanamadı. Tekrar deneyin.",
+  "arkadasFingerprint": "Güvenlik kodu: {code}",
+  "@arkadasFingerprint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasFriendsTitle": "Arkadaşlarım",
+  "arkadasGroupAll": "Tümü",
+  "arkadasGroupDelete": "Grubu sil",
+  "arkadasGroupHint": "Örn. Aile, Oda arkadaşları. Gruplar yalnız bu telefonda tutulur.",
+  "arkadasGroupMembers": "{count} kişi",
+  "@arkadasGroupMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasGroupNew": "Yeni grup",
+  "arkadasGroupsFor": "{name} hangi gruplarda?",
+  "@arkadasGroupsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasGroupsTitle": "Aile ve arkadaş grupları",
+  "arkadasHotspotBadQr": "Bu bir Wi-Fi QR'ı değil.",
+  "arkadasHotspotClose": "Hotspot'u kapat",
+  "arkadasHotspotFailed": "Hotspot açılamadı. Wi-Fi'ı kapatıp tekrar deneyin.",
+  "arkadasHotspotIos": "iPhone uygulama içinden hotspot açamaz. Ayarlar > Kişisel Erişim Noktası'ndan açabilir ya da başkasının hotspot'una katılabilirsiniz.",
+  "arkadasHotspotJoin": "Hotspot QR'ı okut ve katıl",
+  "arkadasHotspotJoinManual": "Ayarlar > Wi-Fi'dan {ssid} ağına bağlanın. Şifre: {password}",
+  "@arkadasHotspotJoinManual": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasHotspotJoined": "{ssid} ağına bağlandınız.",
+  "@arkadasHotspotJoined": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasHotspotLocationOff": "Hotspot için konum servisini açın.",
+  "arkadasHotspotNote": "Hotspot'a bağlıyken bu telefonun interneti o ağdan geçer; ağda internet yoksa sunucu bağlantısı kesilir, Bluetooth ve yerel ağ çalışmaya devam eder.",
+  "arkadasHotspotOpen": "Hotspot aç",
+  "arkadasHotspotPermission": "Hotspot için konum / yakındaki cihazlar izni gerekli.",
+  "arkadasHotspotScanHint": "Hotspot'u açan telefondaki Wi-Fi QR'ını okutun",
+  "arkadasIntro": "Rehberden ve kafileden bağımsız olarak eklediğiniz kişilerle konumunuzu karşılıklı paylaşırsınız. İnternet varsa sunucu üzerinden, yoksa Bluetooth ve aynı Wi-Fi ağı üzerinden çalışır. Konumlar şifreli gider.",
+  "arkadasIosNote": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.",
+  "arkadasLanBody": "Aynı Wi-Fi ağındaki telefonlar internet olmadan konum paylaşır: otel Wi-Fi'ı, rehberin ya da bir arkadaşın hotspot'u. Bluetooth'tan daha uzak mesafede çalışır.",
+  "arkadasLanOff": "Yerel ağ: kapalı",
+  "arkadasLanPeers": "Yerel ağ: {count} telefon",
+  "@arkadasLanPeers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasLanTitle": "Yerel ağ (hotspot)",
+  "arkadasLimitAndroid": "Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
+  "arkadasLimitBattery": "Hareket etmediğinizde tarama ve gönderim seyrekleşir; pil daha az harcanır.",
+  "arkadasLimitIos": "iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.",
+  "arkadasLimitPrivacy": "Konumlar uçtan uca şifrelidir (AES-256-GCM); sunucu dahil kimse okuyamaz. Geçmiş konum saklanmaz.",
+  "arkadasLimitRange": "Bluetooth menzili açık alanda 50-100 m, kalabalıkta 20-40 m'dir. Yerel ağ Wi-Fi kapsamı kadar çalışır.",
+  "arkadasLimitRelay": "Kafile aktarma: uygulamayı kullanan yakındaki telefonlar şifreli konumları birbirine iletir; böylece menzil dışındaki arkadaşın son konumu da gelebilir. Aktaranlar konumu okuyamaz.",
+  "arkadasLimitsTitle": "Bilmeniz gerekenler",
+  "arkadasLinkInternet": "İnternet bağlı: canlı takip",
+  "arkadasLinkNone": "Bağlantı yok: son bilinen konumlar gösteriliyor",
+  "arkadasLinkOffline": "İnternet yok: Bluetooth ve yerel ağ ile çalışıyor",
+  "arkadasLinkStopped": "Takip kapalı",
+  "arkadasLive": "Canlı",
+  "arkadasLocationDenied": "Konum izni verilmedi, paylaşım açılamadı.",
+  "arkadasMakeCode": "Kod oluştur",
+  "arkadasMapHint": "Gri işaretler eski konumdur. Buluşma noktası için haritaya uzun basın.",
+  "arkadasMapsOpen": "Mekke ve Medine haritalarını indir",
+  "arkadasMapsSub": "İnternet yokken de harita açılır",
+  "arkadasMapsTitle": "Çevrimdışı haritalar",
+  "arkadasMeetingClear": "Kaldır",
+  "arkadasMeetingDuration": "Ne kadar geçerli?",
+  "arkadasMeetingFrom": "{name} belirledi",
+  "@arkadasMeetingFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasMeetingHereSub": "Şu anki konumunuz buluşma noktası olur. Haritada uzun basarak başka yer seçebilirsiniz.",
+  "arkadasMeetingLabel": "Yer adı",
+  "arkadasMeetingLabelHint": "Örn. Kral Fahd kapısı",
+  "arkadasMeetingMapSub": "Haritada seçtiğiniz yer buluşma noktası olur.",
+  "arkadasMeetingMine": "Sizin belirlediğiniz",
+  "arkadasMeetingNoFriends": "Önce bir arkadaş ekleyin.",
+  "arkadasMeetingNoPos": "Konumunuz henüz bulunamadı. Haritada uzun basarak yer seçin.",
+  "arkadasMeetingNotifTitle": "{name} buluşma noktası belirledi",
+  "@arkadasMeetingNotifTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasMeetingSend": "Gönder",
+  "arkadasMeetingSent": "Buluşma noktası gönderildi.",
+  "arkadasMeetingSet": "Buluşma noktası",
+  "arkadasMeetingTitle": "Buluşma noktası",
+  "arkadasMeetingTo": "Kimlere gönderilsin?",
+  "arkadasMeetingUntil": "{time} saatine kadar",
+  "@arkadasMeetingUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasMenuAlertsOff": "Uyarıları kapat",
+  "arkadasMenuAlertsOn": "Uyarıları aç",
+  "arkadasMenuCompass": "Pusula ile bul",
+  "arkadasMenuGroups": "Gruplar",
+  "arkadasMenuMap": "Haritada göster",
+  "arkadasMenuRemove": "Arkadaşlıktan çıkar",
+  "arkadasMenuRename": "Yeniden adlandır",
+  "arkadasMyCode": "Uzaktaki biri için kod",
+  "arkadasMyCodeSub": "8 karakterlik kodu telefonla ya da mesajla verin. 10 dakika geçerli, tek kullanımlık. Karşı taraf girince size onay isteği gelir.",
+  "arkadasMyQr": "Benim QR'ım",
+  "arkadasNoLocation": "Konum yok",
+  "arkadasNoLocationSub": "Henüz konum gelmedi. Paylaşımı kapalı olabilir.",
+  "arkadasNotifText": "Konumunuz arkadaşlarınızla paylaşılıyor",
+  "arkadasNotifTitle": "Arkadaş Takibi açık",
+  "arkadasPausedByThem": "Paylaşımı durdurdu",
+  "arkadasPeers": "Bluetooth: {count} yakın telefon",
+  "@arkadasPeers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasPending": "Onay bekliyor",
+  "arkadasPendingSub": "Karşı taraf onaylayınca konumu görünür.",
+  "arkadasQrNote": "İnternet gerekmez. Yalnız güvendiğiniz kişiye gösterin.",
+  "arkadasQrRenew": "Yeni QR",
+  "arkadasQrValid": "Geçerlilik: {time}",
+  "@arkadasQrValid": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasQuickSub": "İnternetsiz de: arkadaşlarınızla birbirinizi bulun",
+  "arkadasRecent": "Son bilinen",
+  "arkadasReject": "Reddet",
+  "arkadasRemoveBody": "Birbirinizin konumunu artık göremezsiniz. Güvenlik için konum anahtarınız yenilenir; diğer arkadaşlarınız etkilenmez.",
+  "arkadasRemoveTitle": "{name} çıkarılsın mı?",
+  "@arkadasRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasReqBody": "Onaylarsanız birbirinizin konumunu görürsünüz. Onaylamazsanız hiçbir konum paylaşılmaz.",
+  "arkadasReqNotifBody": "{name} konum paylaşmak istiyor. Onaylamak için Arkadaş Takibi'ni açın.",
+  "@arkadasReqNotifBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasReqNotifTitle": "Arkadaşlık isteği",
+  "arkadasReqTitle": "{name} sizi eklemek istiyor",
+  "@arkadasReqTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasReqVerifying": "İstek doğrulanıyor… Kişinin anahtarı gelince onaylayabilirsiniz.",
+  "arkadasRequestSent": "İstek gönderildi. Arkadaşınız onaylayınca birbirinizi göreceksiniz.",
+  "arkadasRequestsTitle": "Arkadaşlık istekleri",
+  "arkadasSave": "Kaydet",
+  "arkadasScanButton": "Arkadaşın QR'ını okut",
+  "arkadasScanHint": "Arkadaşınızın ekranındaki QR'ı çerçeveye getirin",
+  "arkadasScanTitle": "QR okut ya da kod gir",
+  "arkadasSettings": "Ayarlar",
+  "arkadasShareOff": "Paylaşım kapalı",
+  "arkadasShareOffSub": "Ne gönderilir ne alınır. Açtığınızda internet yoksa da Bluetooth ile çalışır.",
+  "arkadasShareOn": "Konumum paylaşılıyor",
+  "arkadasShareOnSub": "Sürekli paylaşım. Arkadaşlarınız sizi görür.",
+  "arkadasSharePause": "Duraklat",
+  "arkadasSharePaused": "Paylaşım duraklatıldı",
+  "arkadasSharePausedSub": "Konumunuz gönderilmiyor. Arkadaşlarınızın konumunu görmeye devam edersiniz.",
+  "arkadasShareStart": "Paylaşımı aç",
+  "arkadasShareStop": "Kapat",
+  "arkadasShareUntil": "Geçici paylaşım: {time} saatine kadar",
+  "@arkadasShareUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasSosListen": "Yakındaki yardım çağrılarını al ve aktar",
+  "arkadasSosListenSub": "Paylaşım kapalıyken de Bluetooth ve yerel ağ açık kalır: arkadaşınızın ya da kafilenizin internetsiz SOS çağrısı size ulaşır ve sizin telefonunuz onu iletir. Pil kullanımı artar.",
+  "arkadasSourceBluetooth": "Bluetooth",
+  "arkadasSourceInternet": "İnternet",
+  "arkadasSourceLan": "Yerel ağ",
+  "arkadasSourceRelay": "Kafile aktarma ×{hops}",
+  "@arkadasSourceRelay": {
+    "placeholders": {
+      "hops": {
+        "type": "int"
+      }
+    }
+  },
+  "arkadasStale": "Eski konum",
+  "arkadasTabList": "Liste",
+  "arkadasTabMap": "Harita",
+  "arkadasTempEnded": "Geçici konum paylaşımınız sona erdi ve duraklatıldı.",
+  "arkadasTitle": "Arkadaş Takibi",
+  "arkadasUpdated": "Güncelleme: {time}",
+  "@arkadasUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arkadasVeryClose": "Çok yakın",
+  "arkadasWipe": "Tüm arkadaşlık verisini sil",
+  "arkadasWipeBody": "Tüm arkadaşlarınız çıkarılır, anahtarlarınız ve son konumlar bu telefondan silinir.",
+  "arkadasWipeTitle": "Her şey silinsin mi?",
+  "arkadasWiped": "Arkadaşlık verisi silindi.",
+  "arkadasWipedOffline": "Bu telefondaki veri silindi. İnternet olmadığı için arkadaşlarınıza ayrılma bildirimi gidemedi.",
   "authAccountIsAdmin": "Bu hesap yönetici hesabıdır.",
   "authAccountIsGuest": "Bu hesap misafir hesabıdır.",
   "authAdmin": "Yönetici",
@@ -1036,6 +1375,8 @@
   "authApiMigrateTitle": "Hesapları yeni girişe taşı",
   "authApiMigrateWarnings": "Uyarılar",
   "authApiMismatch": "Yeni değerler birbiriyle aynı değil.",
+  "authApiMustChangePassword": "Güvenliğiniz için size verilen şifreyi şimdi değiştirin.",
+  "authApiMustChangePin": "Güvenliğiniz için size verilen PIN'i şimdi değiştirin.",
   "authApiNewPassword": "Yeni şifre",
   "authApiNewPin": "Yeni PIN",
   "authApiNotConnected": "Sunucu henüz bağlı değil.",
@@ -1155,6 +1496,55 @@
   "ayetAraIntro": "Ayetin içinden birkaç kelimeyi Arapça yazın; hareke koymanız gerekmez. Arama internetsiz çalışır, sonuca dokununca mushafta o ayet açılır.",
   "ayetAraSource": "Metin: Tanzil Quran Text (Uthmani), CC BY 3.0 — tanzil.net. Metin değiştirilmeden gösterilir.",
   "ayetAraTitle": "Ayet Ara",
+  "ayetDuvarApplied": "Duvar kâğıdı güncellendi",
+  "ayetDuvarApplyFailed": "Duvar kâğıdı ayarlanamadı. Telefonun buna izin vermiyor olabilir.",
+  "ayetDuvarApplyNow": "Şimdi uygula",
+  "ayetDuvarBadgeOff": "KAPALI",
+  "ayetDuvarBadgeOn": "AÇIK",
+  "ayetDuvarBrand": "RIHVEN · VAKİT AYETLERİ",
+  "ayetDuvarChange": "Değiştir",
+  "ayetDuvarChoose": "Konum seç",
+  "ayetDuvarEnable": "Vakit ayetlerini aç",
+  "ayetDuvarEnableSub": "Duvar kâğıdın vakit girince kendiliğinden değişir",
+  "ayetDuvarIntro": "Her namaz vakti girdiğinde ana ekranına ve kilit ekranına o vakte uygun bir ayet ve görsel yerleşir. Uygulama kapalıyken de çalışır.",
+  "ayetDuvarIosNote": "iPhone'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android'de çalışır.",
+  "ayetDuvarLocation": "Vakitler",
+  "ayetDuvarLocationNone": "Önce vakitler için konum seç",
+  "ayetDuvarNotifBody": "Yeni ayetler hazırlansın diye Rıhven'i bir kez aç.",
+  "ayetDuvarNotifTitle": "Vakit ayetleri bitmek üzere",
+  "ayetDuvarNow": "Şu an",
+  "ayetDuvarOff": "Vakit ayetleri kapatıldı. Duvar kâğıdın şimdiki haliyle kalır.",
+  "ayetDuvarOn": "Vakit ayetleri açıldı",
+  "ayetDuvarPermBattery": "Pil kısıtlaması",
+  "ayetDuvarPermBatterySub": "Bazı telefonlar arka plandaki işleri durdurur. Listede Rıhven'i bulup \"Kısıtlama yok\" seç.",
+  "ayetDuvarPermExact": "Alarm ve hatırlatıcı izni",
+  "ayetDuvarPermExactSub": "Vakit girdiği dakika değişmesi için. Kapalıysa birkaç dakika gecikebilir.",
+  "ayetDuvarPermGrant": "İzin ver",
+  "ayetDuvarPermGranted": "Açık",
+  "ayetDuvarPermOpen": "Ayarları aç",
+  "ayetDuvarPermTitle": "Tam vaktinde değişsin",
+  "ayetDuvarPreparing": "Ayetler hazırlanıyor…",
+  "ayetDuvarPreview": "Sıradaki duvar kâğıdın",
+  "ayetDuvarShortcutSub": "Her vakitte ekranında yeni bir ayet",
+  "ayetDuvarSlotAksam": "Akşam vakti",
+  "ayetDuvarSlotIkindi": "İkindi vakti",
+  "ayetDuvarSlotImsak": "Sabah vakti",
+  "ayetDuvarSlotOgle": "Öğle vakti",
+  "ayetDuvarSlotYatsi": "Yatsı vakti",
+  "ayetDuvarSource": "Meal: Diyanet İşleri Başkanlığı. Arapça metin ve meal quran.com'dan alınmıştır.",
+  "ayetDuvarStyle": "Görsel",
+  "ayetDuvarStyleMix": "Karışık",
+  "ayetDuvarStyleMixSub": "Gökyüzü ve fotoğraflar sırayla",
+  "ayetDuvarStylePhoto": "Harem fotoğrafları",
+  "ayetDuvarStylePhotoSub": "Mescid-i Haram, Mescid-i Nebevî, Kuba, Hira…",
+  "ayetDuvarStyleSky": "Vakte uygun gökyüzü",
+  "ayetDuvarStyleSkySub": "Sabahta tan yeri, akşamda gün batımı, yatsıda hilal",
+  "ayetDuvarTarget": "Nerede görünsün?",
+  "ayetDuvarTargetBoth": "İkisi de",
+  "ayetDuvarTargetHome": "Ana ekran",
+  "ayetDuvarTargetLock": "Kilit ekranı",
+  "ayetDuvarTitle": "Vakit Ayetleri",
+  "ayetDuvarUpcoming": "Sıradaki vakitler",
   "bireyselAccountBadge": "Bireysel hesap",
   "bireyselAgencyOnlyBody": "Bu özellik anlaşmalı acentelerle seyahat eden hacılara sunulur.",
   "bireyselAgencyOnlyTitle": "Acente hacılarına özel",
@@ -1208,6 +1598,109 @@
       }
     }
   },
+  "camiApprove": "Onayla ve yayınla",
+  "camiArchitect": "Mimar",
+  "camiAway": "{d}",
+  "@camiAway": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "camiBuilt": "Yapım",
+  "camiCall": "Ara",
+  "camiCapacity": "Kapasite",
+  "camiCapacityValue": "{v} kişi",
+  "@camiCapacityValue": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "camiClosest": "En yakın cami",
+  "camiDenomination": "Mezhep",
+  "camiDirections": "Yol tarifi",
+  "camiEditInfo": "Bilgileri düzenle",
+  "camiFeatAblution": "Abdesthane / WC",
+  "camiFeatAc": "Klima / ısıtma",
+  "camiFeatAccessible": "Engelli erişimi",
+  "camiFeatFuneral": "Gasilhane / cenaze",
+  "camiFeatKids": "Çocuk alanı",
+  "camiFeatLibrary": "Kütüphane",
+  "camiFeatParking": "Otopark",
+  "camiFeatQuranCourse": "Kur'an kursu",
+  "camiFeatWomen": "Kadınlar bölümü",
+  "camiFeatYouth": "Gençlik merkezi",
+  "camiFeatures": "Cami Özellikleri",
+  "camiFoundation": "Vakıf / Dernek",
+  "camiFoundationName": "Vakıf / dernek adı",
+  "camiGo": "Yol tarifi",
+  "camiHistory": "Tarihçe",
+  "camiIbanCopied": "IBAN kopyalandı",
+  "camiInfoPublished": "Cami bilgileri yayınlandı",
+  "camiLibraryReading": "Kütüphane / okuma salonu",
+  "camiLoadError": "Camiler yüklenemedi. İnternet bağlantınızı kontrol edin.",
+  "camiLoginRequired": "Bilgi eklemek için giriş yapın.",
+  "camiNearby": "Çevredeki İmkanlar",
+  "camiNearbyFoundations": "Yakındaki vakıf ve dernekler",
+  "camiNearestTitle": "En Yakın Cami",
+  "camiNoFeatureInfo": "Bu cami için henüz özellik bilgisi girilmemiş. Biliyorsanız aşağıdan ekleyebilirsiniz.",
+  "camiNoFoundationInfo": "Vakıf veya dernek bilgisi girilmemiş.",
+  "camiNoNearbyRecord": "Yakında kayıtlı bir yer bulunamadı.",
+  "camiNoneFound": "Yakınlarda kayıtlı cami bulunamadı.",
+  "camiNotes": "Ek Bilgiler",
+  "camiNotesHint": "Cuma vaazı, cemaat, ulaşım vb.",
+  "camiOpenAppSettings": "Uygulama ayarlarını aç",
+  "camiOpenLocationSettings": "Konum ayarlarını aç",
+  "camiOperator": "Yöneten kurum",
+  "camiParkCapacity": "{n} araç",
+  "@camiParkCapacity": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "camiParkFree": "Ücretsiz",
+  "camiParkMulti": "Katlı",
+  "camiParkPaid": "Ücretli",
+  "camiParkPrivate": "Özel",
+  "camiParkUnderground": "Kapalı",
+  "camiPendingSuggestions": "Bekleyen öneriler ({n})",
+  "@camiPendingSuggestions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "camiPhone": "Telefon",
+  "camiPublish": "Yayınla",
+  "camiReadMore": "Devamını oku",
+  "camiReject": "Reddet",
+  "camiSaveError": "Kaydedilemedi, tekrar deneyin.",
+  "camiSearching": "Çevrenizdeki camiler aranıyor…",
+  "camiSendSuggestion": "Öneri gönder",
+  "camiShare": "Paylaş",
+  "camiShortcutSub": "Konumunuza göre",
+  "camiSourceNote": "Veriler: OpenStreetMap katkıcıları, Vikipedi ve Rihven kullanıcıları. Eksik veya yanlış bilgiyi düzeltebilirsiniz.",
+  "camiSuggestInfo": "Bilgi ekle / düzelt",
+  "camiSuggestNote": "Gönderdiğiniz bilgiler yönetici onayından sonra yayınlanır.",
+  "camiSuggestionSent": "Öneriniz gönderildi, teşekkürler!",
+  "camiToilets": "Umumi tuvalet",
+  "camiUnnamed": "Cami / Mescit",
+  "camiWalkMinutes": "{dk} dk yürüme",
+  "@camiWalkMinutes": {
+    "placeholders": {
+      "dk": {
+        "type": "int"
+      }
+    }
+  },
+  "camiWater": "Çeşme / içme suyu",
+  "camiWebsite": "Web sitesi",
   "canliBadge": "CANLI",
   "canliCardSubtitle": "Mekke ve Medine'den 24 saat canlı yayın",
   "canliChannelMecca": "KSA Qur'an TV — resmî kanal",
@@ -2190,6 +2683,28 @@
   "ccPkgFilterBireysel": "Bireysel",
   "ccPkgFullActiveNote": "Full Umre Paketiniz sürüyor; değişiklik için bizimle iletişime geçin.",
   "ccPkgGone": "Kullanıcı paketi iptal etmiş; liste yenilendi.",
+  "ccPkgGrant": "Paket ata",
+  "ccPkgGrantBody": "{name} için seçilen paket ödeme alınmadan hemen açılır (test ve elle atama). Mevcut paketin yerine geçer.",
+  "@ccPkgGrantBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ccPkgGrantDays": "{count} gün",
+  "@ccPkgGrantDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ccPkgGrantDuration": "Süre",
+  "ccPkgGrantOk": "Paket atandı. Kullanıcı uygulamayı yeniden açınca özellikler açılır.",
+  "ccPkgGrantOnlyIndividual": "Paket yalnız Google/Apple ile kaydolan bireysel hesaplara atanır. Acente hacıları özellikleri acenteden alır.",
+  "ccPkgGrantPackage": "Paket",
+  "ccPkgGrantTitle": "Paket ata",
   "ccPkgHotel": "Otel (isteğe bağlı)",
   "ccPkgKpiActive": "Aktif",
   "ccPkgKpiExpired": "Süresi dolmuş",
@@ -2712,8 +3227,8 @@
   },
   "coreNavCalendar": "Takvim",
   "coreNavHome": "Ana Sayfa",
-  "coreNavInfo": "Bilgi",
-  "coreNavPrayers": "Dualar",
+  "coreNavInfo": "Keşfet",
+  "coreNavPrayers": "İbadet",
   "coreNavProfile": "Profil",
   "coreNotNow": "Şimdi Değil",
   "coreOsmContributors": "OpenStreetMap katkıcıları",
@@ -2919,6 +3434,7 @@
       }
     }
   },
+  "cuzdanCoupons": "Kuponlar",
   "cuzdanDaysAgo": "{days} gün önce",
   "@cuzdanDaysAgo": {
     "placeholders": {
@@ -2935,10 +3451,19 @@
   "cuzdanGiftPoints": "Hediye puan",
   "cuzdanGoShops": "Anlaşmalı Dükkanlar",
   "cuzdanGross": "Tutar",
+  "cuzdanHello": "Merhaba, {name}",
+  "@cuzdanHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "cuzdanHideBalance": "Bakiyeyi gizle",
   "cuzdanHowEarn": "Anlaşmalı dükkanlarda harcadığınız her 1 SAR için 1 puan kazanırsınız.",
   "cuzdanHowPay": "Puanla ödediğinizde dükkanın indirimi yine uygulanır.",
   "cuzdanHowRecord": "Uygulama ödeme almaz; yalnızca alışverişinizi kaydeder.",
+  "cuzdanHowShort": "Nasıl?",
   "cuzdanHowTitle": "Puan nasıl çalışır?",
   "cuzdanHowValue": "100 puan = 5 SAR değerindedir.",
   "cuzdanLoadError": "Harcamalar yüklenemedi. İnternet bağlantınızı kontrol edin.",
@@ -2946,9 +3471,13 @@
   "cuzdanMethodCard": "Kredi kartı",
   "cuzdanMethodCash": "Nakit",
   "cuzdanMethodPoints": "Puan",
+  "cuzdanMonthEarned": "Kazanılan puan",
+  "cuzdanMonthSpentPts": "Puanla ödenen",
+  "cuzdanMonthTotal": "Toplam harcama",
   "cuzdanMyCoupons": "Kuponlarım",
   "cuzdanMyPurchases": "Harcamalarım",
   "cuzdanMyQr": "QR'ım",
+  "cuzdanNoCoupons": "Şu an kullanılabilir kuponun yok.",
   "cuzdanNoFilterMatch": "Bu filtreye uygun işlem yok.",
   "cuzdanNoShops": "Anlaşmalı dükkân bulunamadı.",
   "cuzdanNotifEarned": "{shop}: {amount} SAR ödendi, {points} puan kazandınız.",
@@ -3069,6 +3598,7 @@
   "cuzdanShops": "Dükkanlar",
   "cuzdanShowBalance": "Bakiyeyi göster",
   "cuzdanSuccessTitle": "Alışveriş kaydedildi",
+  "cuzdanThisMonth": "Bu ay",
   "cuzdanTitle": "Harcamalarım ve Puanlarım",
   "cuzdanToday": "Bugün",
   "cuzdanTotalDiscount": "Kazanılan indirim",
@@ -3367,6 +3897,7 @@
       }
     }
   },
+  "esmaDetailMissing": "Bu ismin ayrıntılı açıklaması hazırlanıyor.",
   "esmaDraftNote": "Bu içerik din hizmetleri editörünün onayını bekliyor. Okunuş ve anlamlar kısa açıklamadır.",
   "esmaEmpty": "Eşleşen isim yok.",
   "esmaFavorite": "Favori",
@@ -3378,9 +3909,18 @@
       }
     }
   },
+  "esmaHikmet": "Hikmeti ve bize dersi",
+  "esmaInQuran": "Kur'an'da",
   "esmaListen": "Dinle",
+  "esmaMana": "Manası",
+  "esmaMenkibeNote": "Menkıbe: büyüklerimizden nakledilen ibretli hikâyedir; hadis veya ayet değildir.",
   "esmaNoVoice": "Bu cihazda bu dil için ses paketi yok. Telefon ayarlarında \"Metin okuma\" bölümünden eklenebilir.",
   "esmaSearchHint": "İsim, okunuş ya da anlam ara",
+  "esmaSourceNote": "Başlıca kaynaklar: Gazzâlî, el-Maksadü'l-esnâ; TDV İslâm Ansiklopedisi. Sıra: Tirmizî, Daavât 82.",
+  "esmaStoryHadis": "Hadis",
+  "esmaStoryKissa": "Kur'an kıssası",
+  "esmaStoryMenkibe": "Menkıbe",
+  "esmaStorySiyer": "Siyer",
   "esmaTitle": "Esmaül Hüsna",
   "esmaVoiceHint": "Telefonunuzdaki seslerden birini dinleyip seçin. Seçiminiz hatırlanır.",
   "esmaVoiceN": "Ses {n}",
@@ -3392,6 +3932,19 @@
     }
   },
   "esmaVoiceTitle": "Ses seç",
+  "esmaZikir": "Zikri şerifi",
+  "esmaZikirLine": "Yâ {ad} · {sayi} defa",
+  "@esmaZikirLine": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      },
+      "sayi": {
+        "type": "int"
+      }
+    }
+  },
+  "esmaZikirNote": "Sayı, ismin ebced değeridir; büyüklerimizin geleneğidir, dinî bir zorunluluk değildir.",
   "esnafAllTransactions": "Tüm işlemler",
   "esnafAmountInvalid": "Geçerli bir tutar girin.",
   "esnafAmountLabel": "Tutar (SAR)",
@@ -3669,6 +4222,87 @@
   "guestProfileBody": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.",
   "guestProfileTitle": "Hoş geldiniz",
   "guestSupport": "Teknik destek",
+  "haritaAttribution": "© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.",
+  "haritaCancel": "İptal",
+  "haritaDelete": "Sil",
+  "haritaDeleteBody": "{name} haritası cihazdan silinecek. İstediğiniz zaman tekrar indirebilirsiniz.",
+  "@haritaDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haritaDeleteTitle": "Harita silinsin mi?",
+  "haritaDeleted": "Harita silindi",
+  "haritaDownload": "İndir",
+  "haritaEmpty": "Henüz harita paketi yok.",
+  "haritaErrChecksum": "İndirilen dosya doğrulanamadı. Lütfen tekrar deneyin.",
+  "haritaErrDisk": "Cihazda yeterli alan yok veya dosya yazılamadı.",
+  "haritaErrNetwork": "İndirme sırasında bağlantı hatası oluştu.",
+  "haritaErrUnsafe": "Harita paketi geçersiz, kurulmadı.",
+  "haritaInstalledOk": "Harita indirildi ve kuruldu",
+  "haritaIntro": "Haritalar internet yokken de açılsın diye önceden indirilir. Dosyalar büyük olduğundan Wi-Fi ile indirmeniz önerilir.",
+  "haritaManifestError": "Harita listesi alınamadı. Yalnızca cihazda kurulu haritalar gösteriliyor.",
+  "haritaQuickSub": "Mekke ve Medine haritalarını önceden indir",
+  "haritaRetry": "Tekrar dene",
+  "haritaSize": "{mb} MB",
+  "@haritaSize": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "haritaStatusDownloading": "İndiriliyor %{percent}",
+  "@haritaStatusDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "haritaStatusInstalled": "Kurulu",
+  "haritaStatusInstalling": "Kuruluyor...",
+  "haritaStatusNone": "İndirilmedi",
+  "haritaStatusUpdate": "Güncelleme var",
+  "haritaTitle": "Çevrimdışı Haritalar",
+  "haritaTotalUsed": "Kullanılan alan: {size}",
+  "@haritaTotalUsed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "haritaUpdate": "Güncelle",
+  "haritaVersionBoth": "Kurulu sürüm: {installed} · Güncel sürüm: {latest}",
+  "@haritaVersionBoth": {
+    "placeholders": {
+      "installed": {
+        "type": "int"
+      },
+      "latest": {
+        "type": "int"
+      }
+    }
+  },
+  "haritaVersionInstalledOnly": "Kurulu sürüm: {installed}",
+  "@haritaVersionInstalledOnly": {
+    "placeholders": {
+      "installed": {
+        "type": "int"
+      }
+    }
+  },
+  "haritaVersionLatest": "Sürüm: {latest}",
+  "@haritaVersionLatest": {
+    "placeholders": {
+      "latest": {
+        "type": "int"
+      }
+    }
+  },
   "hatimBlock": "Bu kişiyi engelle",
   "hatimBlockConfirm": "{name} adlı kişinin grupları artık size gösterilmeyecek. Devam edilsin mi?",
   "@hatimBlockConfirm": {
@@ -4314,7 +4948,26 @@
       }
     }
   },
+  "ibadetEnterIhram": "İhrama Girme",
+  "ibadetEnterIhramSub": "Aşama aşama, konuma göre",
+  "ibadetIhramRulesSub": "İhramlıyken yapılmayanlar",
   "ibadetSection": "İbadet",
+  "ibadetTabTitle": "İbadet",
+  "ibadetUmrahGuideSection": "Umre İbadeti",
+  "ilmihalMeaning": "ANLAMI",
+  "ilmihalMezhepIntro": "Mezhepler, Kur'an ve sünneti anlamada ortaya çıkan ilmî yorum ekolleridir. Dördü de Ehl-i sünnettir; inanç esaslarında birdir, ayrıntıdaki farklar rahmettir. Herkes kendi mezhebine göre amel eder.",
+  "ilmihalMezhepIntroTab": "Mezhepler",
+  "ilmihalMezhepSub": "Hanefî, Mâlikî, Şâfiî ve Hanbelî görüşleri yan yana",
+  "ilmihalMezhepTitle": "4 Mezhep Fıkhı",
+  "ilmihalNamazIntro": "Namaza hazırlıktan selam vermeye kadar adım adım. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.",
+  "ilmihalNamazSub": "Abdest, gusül, namazın kılınışı ve duaları",
+  "ilmihalNamazTitle": "Namaz Rehberi",
+  "ilmihalNext": "Sonraki konu",
+  "ilmihalPrev": "Önceki",
+  "ilmihalReading": "OKUNUŞU",
+  "ilmihalSection": "Namaz ve İlmihal",
+  "ilmihalShafiiNote": "Şâfiî mezhebinde",
+  "ilmihalTurkishOnly": "Bu bölümün içeriği şimdilik Türkçedir.",
   "infoAudioGuideLocked": "Sesli rehber abonelere özel",
   "infoAudioGuideLockedBody": "Bu yerin anlatımını dinlemek için Umre ya da Aile paketi alın.",
   "infoBadgeSoon": "Yakında",
@@ -4578,6 +5231,18 @@
   "katilimSent": "Talebiniz acentenize iletildi.",
   "katilimTapHint": "Ayrıntılar için kişiye dokunun.",
   "katilimWithdraw": "Talebi geri çek",
+  "kesfetContactGuideSub": "Rehberine ulaş",
+  "kesfetHotelsSub": "Harem çevresi",
+  "kesfetNeedListSub": "Bavul kontrol listesi",
+  "kesfetNew": "YENİ",
+  "kesfetPedometerSub": "Günlük adımların",
+  "kesfetPlacesSub": "Tarihî ve kutsal mekânlar",
+  "kesfetSectionHaremeyn": "Mekke ve Medine",
+  "kesfetSectionHelp": "Yardım ve Destek",
+  "kesfetSectionTrip": "Yolculuk",
+  "kesfetTechSupportSub": "Sorun bildir",
+  "kesfetTitle": "Keşfet",
+  "kesfetTravelGuideSub": "Hazırlık ve ipuçları",
   "kibleArMode": "AR Modu",
   "kibleArSoon": "AR modu yakında eklenecek",
   "kibleCalibrate": "Kalibre Et",
@@ -4671,6 +5336,169 @@
   "konusmaListening": "Dinleniyor…",
   "konusmaTapToSpeak": "Bas ve konuş",
   "konusmaTitle": "Sesli konuşma",
+  "kutuphaneAbout": "Kitap hakkında",
+  "kutuphaneChapterCount": "{n} bab",
+  "@kutuphaneChapterCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kutuphaneChapterNo": "{n}. Bab",
+  "@kutuphaneChapterNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kutuphaneChapters": "Bablar",
+  "kutuphaneComplete": "Tamamı",
+  "kutuphaneCopied": "Hadis panoya kopyalandı",
+  "kutuphaneCopy": "Kopyala",
+  "kutuphaneExplanation": "Açıklama",
+  "kutuphaneFontSize": "Yazı boyutu",
+  "kutuphaneHadithCount": "{n} hadis",
+  "@kutuphaneHadithCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kutuphaneHadithNo": "{n}. Hadis",
+  "@kutuphaneHadithNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kutuphaneHadiths": "Hadisler",
+  "kutuphaneHeader": "Klasik eserler rafı",
+  "kutuphaneLarger": "Yazıyı büyüt",
+  "kutuphaneLoadError": "Kitap açılamadı. Lütfen tekrar deneyin.",
+  "kutuphaneNarration": "Rivayet",
+  "kutuphaneNarrator": "Ravi",
+  "kutuphaneNext": "Sonraki",
+  "kutuphaneNote": "Yalnız telif hakkı bulunmayan klasik eserler; Arapça asılları ve Rıhven tercümesiyle.",
+  "kutuphanePosition": "{i} / {n}",
+  "@kutuphanePosition": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kutuphanePrev": "Önceki",
+  "kutuphaneRetry": "Tekrar dene",
+  "kutuphaneSelections": "Seçmeler",
+  "kutuphaneShare": "Paylaş",
+  "kutuphaneShareFooter": "Rıhven Kütüphane",
+  "kutuphaneSmaller": "Yazıyı küçült",
+  "kutuphaneSource": "Kaynak",
+  "kutuphaneSourceNote": "Metin ve tercüme notu",
+  "kutuphaneSub": "Klasik hadis kitapları, Arapça asılları ve tercümesiyle",
+  "kutuphaneTitle": "Kütüphane",
+  "kutuphaneTranslation": "Tercüme",
+  "kutuphaneTurkishOnly": "Tercümeler şimdilik yalnız Türkçedir.",
+  "kutuphaneVerses": "Babın başındaki ayet",
+  "mesajAccept": "Kabul et",
+  "mesajActionFailed": "İşlem yapılamadı. İnternet bağlantını kontrol et.",
+  "mesajAddFriend": "Kodla arkadaş ekle",
+  "mesajAlreadyFriends": "Bu kişiyle zaten arkadaşsın.",
+  "mesajCancel": "İptal et",
+  "mesajCodeFailed": "Kod alınamadı. İnternet bağlantını kontrol et.",
+  "mesajCodeInput": "Arkadaşının kodu (8 karakter)",
+  "mesajCodeNotFound": "Bu koda ait kimse bulunamadı. Kodu kontrol et.",
+  "mesajCopied": "Kod kopyalandı.",
+  "mesajCopy": "Kopyala",
+  "mesajDelete": "Mesajı sil",
+  "mesajDeleteFailed": "Mesaj silinemedi.",
+  "mesajDirect": "Birebir sohbetler",
+  "mesajEmpty": "Henüz mesaj yok. Selam ver!",
+  "mesajFind": "Kişiyi bul",
+  "mesajFriendRequestBody": "{ad} seni arkadaş olarak eklemek istiyor.",
+  "@mesajFriendRequestBody": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      }
+    }
+  },
+  "mesajFriendRequestTitle": "Arkadaşlık isteği",
+  "mesajFriends": "Arkadaşlarım",
+  "mesajGiveUp": "Vazgeç",
+  "mesajGroupEmpty": "Grupta henüz mesaj yok. İlk selamı sen ver!",
+  "mesajGroupName": "Acente Grubu",
+  "mesajGroupSub": "Acentendeki herkesle tek yerde konuş",
+  "mesajHint": "Mesaj yaz",
+  "mesajIncoming": "Gelen istekler",
+  "mesajLoadError": "Mesajlar yüklenemedi. İnternet bağlantını kontrol et.",
+  "mesajLocationDenied": "Konum izni verilmedi.",
+  "mesajLocationFailed": "Konum alınamadı.",
+  "mesajLocationText": "Konumum",
+  "mesajMyCode": "Arkadaş kodum",
+  "mesajMyCodeHint": "Bu kodu verdiğin kişi sana arkadaşlık isteği gönderebilir.",
+  "mesajNameMissing": "Önce profiline adını yazman gerekiyor.",
+  "mesajNew": "Yeni sohbet",
+  "mesajNewCode": "Yeni kod al",
+  "mesajNewCodeConfirm": "Eski kodun artık çalışmaz. Mevcut arkadaşların silinmez.",
+  "mesajNoAgency": "Mesajlaşma, bir acenteye bağlı umreciler ve acente ekibi içindir.",
+  "mesajNoContacts": "Listede kimse yok. Diğer umrecilere grupta adlarına dokunarak yazabilirsin.",
+  "mesajNoDirect": "Henüz birebir sohbetin yok. Gruptaki bir mesaja basılı tutup \"Özel yanıtla\" diyebilir ya da yeni sohbet başlatabilirsin.",
+  "mesajNoFriends": "Henüz arkadaşın yok. Kodunu paylaş ya da arkadaşının kodunu ekle.",
+  "mesajNotFriends": "Bu kişi arkadaş listende değil. Yeni mesaj gönderilemez.",
+  "mesajNowFriends": "Artık arkadaşsınız.",
+  "mesajOpenFailed": "Sohbet açılamadı.",
+  "mesajOpenMap": "Haritada aç",
+  "mesajOutgoing": "Gönderdiğim istekler",
+  "mesajOwnCode": "Bu senin kendi kodun.",
+  "mesajPickPerson": "Kime yazmak istersin?",
+  "mesajReject": "Reddet",
+  "mesajRemoveFriend": "Arkadaşlıktan çıkar",
+  "mesajRemoveFriendConfirm": "{ad} arkadaş listenden çıkarılsın mı? Birbirinize yeni mesaj yazamazsınız.",
+  "@mesajRemoveFriendConfirm": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      }
+    }
+  },
+  "mesajReplyPrivately": "Özel yanıtla",
+  "mesajRequestAlready": "Bu kişiye zaten istek gönderdin.",
+  "mesajRequestSent": "Arkadaşlık isteği gönderildi.",
+  "mesajRetry": "Tekrar dene",
+  "mesajRoleAgency": "Acente yetkilisi",
+  "mesajRoleGuide": "Rehber",
+  "mesajRolePilgrim": "Umreci",
+  "mesajSearch": "Ara",
+  "mesajSeen": "Görüldü",
+  "mesajSendFailed": "Mesaj gönderilemedi.",
+  "mesajSendRequest": "İstek gönder",
+  "mesajSent": "Gönderildi",
+  "mesajShare": "Paylaş",
+  "mesajShareLocation": "Konum paylaş",
+  "mesajShareText": "Rıhven'de beni arkadaş olarak ekle. Arkadaş kodum: {kod}",
+  "@mesajShareText": {
+    "placeholders": {
+      "kod": {
+        "type": "String"
+      }
+    }
+  },
+  "mesajStartHint": "Sohbeti başlat",
+  "mesajTabAgency": "Acente",
+  "mesajTabFriends": "Arkadaşlar",
+  "mesajTitle": "Mesajlar",
+  "mesajToday": "Bugün",
+  "mesajWaiting": "Yanıt bekleniyor",
+  "mesajYesterday": "Dün",
+  "mesajYou": "Sen",
   "odemeRowPackage": "Paket",
   "odemeRowPeriod": "Süre",
   "odemeRowTotal": "Toplam",
@@ -4808,6 +5636,11 @@
   "platformUpdateButton": "Güncelle",
   "platformUpdateOpenFailed": "Bağlantı açılamadı.",
   "platformUpdateTitle": "Güncelleme gerekli",
+  "profilRolePilgrimHajj": "Hacı",
+  "profilRolePilgrimUmrah": "Umreci",
+  "profilSectionSettings": "Ayarlar",
+  "profilSectionShortcuts": "Kısayollar",
+  "profilWalletTitle": "Harcamalarım ve Puanlarım",
   "quranAddBookmark": "Yer işareti ekle",
   "quranAgoDays": "{count} gün önce",
   "@quranAgoDays": {
@@ -5051,6 +5884,46 @@
   "rolesStaff": "Yetkililer",
   "rolesSuperAdmin": "Süper Admin",
   "rolesSupport": "Destek",
+  "sahabeBorn": "Doğum",
+  "sahabeCount": "{count} sahabe",
+  "@sahabeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sahabeDied": "Vefat",
+  "sahabeGrave": "Kabri",
+  "sahabeHadisNote": "Rivayet sayıları Bakî b. Mahled'in Müsned'ine göre yaklaşık sayılardır; tekrarlanan rivayetleri de içerir.",
+  "sahabeHadiths": "Rivayet Ettiği Hadisler",
+  "sahabeIntro": "Sahabe, Peygamberimizi mü'min olarak görüp mü'min olarak vefat eden kimsedir. Burada her sahabenin hayatı, öne çıkan ahlakı, Peygamberimizle yaşadığı hatıralar ve kaynakları yer alır.",
+  "sahabeKesfetSub": "Dört Halife, erkek ve kadın sahabeler, hadis râvileri",
+  "sahabeKesfetTitle": "Sahabeler",
+  "sahabeLife": "Hayatı",
+  "sahabeMemories": "Peygamberimizle Hatıraları",
+  "sahabeNarrations": "≈ {count} hadis",
+  "@sahabeNarrations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sahabeNoResult": "Aramanıza uygun sahabe bulunamadı.",
+  "sahabeSearchHint": "Sahabe ara (ör. Bilâl, Hatice)",
+  "sahabeSectionErkek": "Erkek Sahabeler",
+  "sahabeSectionErkekSub": "Hz. Hamza'dan Ebû Eyyûb el-Ensârî'ye, İslam'ın yiğitleri",
+  "sahabeSectionHadis": "Hadis Rivayet Eden Sahabeler",
+  "sahabeSectionHadisSub": "En çok hadis rivayet edenler (müksirûn) ve rivayet ettikleri hadisler",
+  "sahabeSectionHulefa": "Dört Büyük Sahabe",
+  "sahabeSectionHulefaSub": "Hulefâ-yi Râşidîn: Hz. Ebû Bekir, Hz. Ömer, Hz. Osman, Hz. Ali",
+  "sahabeSectionKadin": "Kadın Sahabeler",
+  "sahabeSectionKadinSub": "Hz. Hatice, Hz. Âişe, Hz. Fâtıma ve hanım sahabiler",
+  "sahabeSources": "Kaynaklar",
+  "sahabeSubtitle": "Peygamber Efendimizin (s.a.s.) güzide ashabı: hayatları, ahlakları ve onunla yaşadıkları",
+  "sahabeTitle": "Sahabeler",
+  "sahabeTraits": "Dikkat Ettikleri ve Ahlakı",
   "sayacCardSubtitle": "Şavtları dokunarak sayın",
   "sayacDone": "7 şavt tamamlandı",
   "sayacMerveSafa": "Merve → Safa",
@@ -5392,6 +6265,74 @@
   "simTawafSource": "Kaynak: Diyanet İşleri Başkanlığı hac ve umre yayınları; Bakara 2/201.",
   "simThingsToNote": "Dikkat edilecekler",
   "simWhatToDo": "Ne yapılır?",
+  "siyerBackToMap": "Haritaya dön",
+  "siyerCardSub": "Peygamberimizin hayatı: sesli ve görsel bir yolculuk",
+  "siyerComplete": "Tamamladım",
+  "siyerCompleted": "Durak tamamlandı",
+  "siyerContinue": "DEVAM",
+  "siyerEndTitle": "Yolun sonunda bir salavat",
+  "siyerFinishTitle": "Yolculuğu tamamladın",
+  "siyerLanguage": "Anlatım dili",
+  "siyerLesson": "Bu duraktan",
+  "siyerListen": "Sesli anlatımı dinle",
+  "siyerListening": "Dinleniyor…",
+  "siyerNext": "Sonraki durak",
+  "siyerProgress": "{done} / {total} durak",
+  "@siyerProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "siyerReset": "İlerlemeyi sıfırla",
+  "siyerRestart": "Baştan",
+  "siyerSalavat": "Allah'ım, Muhammed'e ve âline salât eyle.",
+  "siyerSource": "Kaynaklar: İbn Hişâm, es-Sîre; Diyanet İşleri Başkanlığı, Hz. Muhammed'in Hayatı; TDV İslâm Ansiklopedisi. Ayet mealleri: Diyanet İşleri Başkanlığı (quran.com). Peygamberimiz ve sahâbîler tasvir edilmemiştir; görseller mekânlara aittir.",
+  "siyerStart": "BAŞLA",
+  "siyerStation": "Durak {n} / {total}",
+  "@siyerStation": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "siyerSubtitle": "Peygamber Efendimizin hayatı, durak durak",
+  "siyerTitle": "Siyer Atlası",
+  "siyerVerse": "Kur'an'dan",
+  "siyerVoiceDevice": "Cihazın Türkçe sesiyle okunuyor",
+  "siyerVoiceRecorded": "Seslendirme",
+  "siyerVoiceUnavailable": "Bu cihazda Türkçe ses yok",
+  "sozAyet": "Ayet",
+  "sozBgColors": "Renkler",
+  "sozBgPhotos": "Fotoğraflar",
+  "sozBgScenes": "Manzaralar",
+  "sozCardSub": "Ayet, hadis ve güzel sözleri kart olarak paylaş",
+  "sozEsma": "Esma",
+  "sozHadis": "Hadis",
+  "sozLabelAyet": "AYET-İ KERİME",
+  "sozLabelEsma": "ESMÂÜ'L-HÜSNÂ",
+  "sozLabelHadis": "HADİS-İ ŞERİF",
+  "sozLabelSoz": "GÜZEL SÖZ",
+  "sozMealOffline": "Meal için bir kez internet bağlantısı gerekir.",
+  "sozPickAdd": "Karta koy",
+  "sozPickFrom": "Başlangıç ayeti",
+  "sozPickSurah": "Sure",
+  "sozPickTo": "Bitiş ayeti",
+  "sozPickVerse": "Sure ve ayet seç",
+  "sozPost": "Gönderi",
+  "sozShare": "Kartı Paylaş",
+  "sozShareFailed": "Kart paylaşılamadı.",
+  "sozSoz": "Güzel Söz",
+  "sozStory": "Hikâye",
+  "sozTitle": "Paylaşım Kartları",
   "telsizAllAgency": "Tüm acente",
   "telsizBroadcastGroup": "Yayın yapılacak grup",
   "telsizCancelRequest": "İsteği Geri Al",
@@ -5594,6 +6535,44 @@
   "tercumanResultHint": "Çeviri burada görünecek",
   "tercumanSpeak": "Konuşarak yaz",
   "tercumanTitle": "İnternetsiz Tercüman",
+  "vakitCardChoose": "Konum seç",
+  "vakitCardEmptyBody": "Türkiye'deki il ve ilçenizi seçin, ezan vakitleri burada görünsün.",
+  "vakitCardEmptyTitle": "Şehrinizin vakitleri",
+  "vakitChange": "Konumu değiştir",
+  "vakitDate": "Tarih",
+  "vakitDistrictNote": "Diyanet, merkez ilçeleri il adıyla tek vakitte birleştirir. İlçeniz listede yoksa il adını seçin.",
+  "vakitDistrictsOf": "{il} İlçeleri",
+  "@vakitDistrictsOf": {
+    "placeholders": {
+      "il": {
+        "type": "String"
+      }
+    }
+  },
+  "vakitErrAbroad": "Türkiye dışındasınız; listeden bir il seçebilirsiniz.",
+  "vakitErrNoFix": "Konum alınamadı. Açık alanda tekrar deneyin.",
+  "vakitErrNotFound": "Bulunduğunuz il/ilçe eşleştirilemedi, lütfen listeden seçin.",
+  "vakitErrPermission": "Konum izni verilmedi.",
+  "vakitErrServiceOff": "Konum servisi kapalı. Açıp tekrar deneyin.",
+  "vakitFinding": "Konum aranıyor…",
+  "vakitLoadError": "Vakitler yüklenemedi. İnternet bağlantınızı kontrol edin.",
+  "vakitRetry": "Yenile",
+  "vakitSaved": "{yer} için vakitler ayarlandı",
+  "@vakitSaved": {
+    "placeholders": {
+      "yer": {
+        "type": "String"
+      }
+    }
+  },
+  "vakitSearchDistrict": "İlçe ara",
+  "vakitSearchProvince": "İl ara",
+  "vakitSelectTitle": "Konum Seç",
+  "vakitShortcutSub": "İl ve ilçenize göre",
+  "vakitSource": "Kaynak: Diyanet İşleri Başkanlığı",
+  "vakitTitle": "Namaz Vakitleri",
+  "vakitUseMyLocation": "Konumumu kullan",
+  "vakitUseMyLocationSub": "GPS ile il ve ilçenizi otomatik bulur",
   "weatherClear": "Açık",
   "weatherCloudy": "Bulutlu",
   "weatherColdTip": "Geceler serin geçiyor: yanınıza ince bir hırka ya da şal alın.",

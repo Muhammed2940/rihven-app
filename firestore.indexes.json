@@ -223,6 +223,20 @@
           "order": "DESCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "sohbetler",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "uyeler",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "tur",
+          "order": "ASCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": []

@@ -48,6 +48,16 @@ class SosLocation {
     }
   }
 
+  /// Son bilinen konum (yaşına bakılmaz). Yeni ölçüm alınamazsa "son bilinen konum,
+  /// zamanı ve doğruluğu" göstermek için.
+  static Future<Position?> lastKnownAny() async {
+    try {
+      return await Geolocator.getLastKnownPosition();
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<Position?> _freshLastKnown() async {
     try {
       final p = await Geolocator.getLastKnownPosition();

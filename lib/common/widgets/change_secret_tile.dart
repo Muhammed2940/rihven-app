@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/backend/api_client.dart';
 import '../../core/config/auth_api_config.dart';
+import '../../core/providers/app_state_provider.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/global_snackbar.dart';
+import '../../features/auth/data/api_auth_service.dart';
 import '../../features/auth/providers/login_provider.dart';
 import '../../core/utils/auth_utils.dart';
 import '../services/auth_api_service.dart';
@@ -97,7 +100,8 @@ class _ChangeSecretDialogState extends State<_ChangeSecretDialog> {
     final e = _validateFormat(v);
     if (e != null) return e;
     if (v == _old.text) return context.l10n.authApiSameAsOld;
-    if (authFirebaseIdMode && isWeakPassword(v!, loginId: _ownLoginId())) return context.l10n.authFbErrWeakPassword;
+    final fbMode = authFirebaseIdMode && !ApiAuthService.enabled;
+    if (fbMode && isWeakPassword(v!, loginId: _ownLoginId())) return context.l10n.authFbErrWeakPassword;
     return null;
   }
 
@@ -106,12 +110,20 @@ class _ChangeSecretDialogState extends State<_ChangeSecretDialog> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _saving = true);
     try {
-      final relogged = authApiEnabled
+      final relogged = ApiAuthService.enabled
+          ? await ApiAuthService.changeSecret(
+              _old.text,
+              _new.text,
+              loginId: context.read<AppStateProvider>().currentUser?.loginId,
+            )
+          : authApiEnabled
           ? await AuthApiService.changeSecret(_old.text, _new.text)
           : await FirebaseIdAuthService.changePassword(_old.text, _new.text, loginId: _ownLoginId());
       if (relogged) GlobalSnackbar.showSuccess(widget.pin ? l10n.authApiPinChanged : l10n.authApiPasswordChanged);
       if (mounted) Navigator.pop(context, !relogged);
     } on AuthApiException catch (e) {
+      GlobalSnackbar.showError(e.message);
+    } on ApiException catch (e) {
       GlobalSnackbar.showError(e.message);
     } catch (e) {
       debugPrint('changeSecret: $e');

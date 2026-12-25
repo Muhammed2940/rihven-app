@@ -1,22 +1,19 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
+import '../data/content_repository.dart';
 import '../models/cuma_bilgisi.dart';
 
-/// `content/cuma` okuma/yazma. Okuma: oturum açmış herkes; yazma: süper admin.
+/// `content/cuma` okuma/yazma ([ContentRepository]: Firebase ya da API). Okuma: oturum açmış
+/// herkes; yazma: süper admin.
 class CumaService {
   CumaService._();
 
-  static DocumentReference<Map<String, dynamic>> get _doc =>
-      FirebaseFirestore.instance.collection('content').doc('cuma');
+  static const _path = 'cuma';
 
   /// Canlı bilgi. Okunamazsa (girişsiz kullanım, ağ yok) boş bilgi döner.
-  static Stream<CumaBilgisi> izle() => _doc
-      .snapshots()
-      .map((s) => CumaBilgisi.fromMap(s.data()))
+  static Stream<CumaBilgisi> izle() => ContentRepository.instance
+      .watch(_path)
+      .map(CumaBilgisi.fromMap)
       .handleError((Object _) {});
 
-  static Future<void> kaydet(CumaSehir sehir, CumaSehirBilgisi bilgi) => _doc.set({
-        sehir.name: bilgi.toMap(),
-        'updated_at': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
+  static Future<void> kaydet(CumaSehir sehir, CumaSehirBilgisi bilgi) =>
+      ContentRepository.instance.merge(_path, {sehir.name: bilgi.toMap()});
 }

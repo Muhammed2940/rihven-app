@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +8,7 @@ import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../shops/models/shop_model.dart';
+import '../../shops/providers/shop_service.dart';
 import '../../shops/screens/qr_scanner_screen.dart';
 import '../data/esnaf_service.dart';
 import '../esnaf_config.dart';
@@ -29,7 +29,7 @@ class MerchantHomeScreen extends StatefulWidget {
 
 class _MerchantHomeScreenState extends State<MerchantHomeScreen> {
   String? _shopId;
-  Stream<DocumentSnapshot<Map<String, dynamic>>>? _shopStream;
+  Stream<ShopModel?>? _shopStream;
   Stream<List<ShopTransaction>>? _todayStream;
   DateTime _day = _startOfToday();
 
@@ -44,7 +44,7 @@ class _MerchantHomeScreenState extends State<MerchantHomeScreen> {
     if (_shopId == shopId && _day == today && _shopStream != null) return;
     _shopId = shopId;
     _day = today;
-    _shopStream = FirebaseFirestore.instance.collection('shops').doc(shopId).snapshots();
+    _shopStream = ShopService.instance.watchShop(shopId);
     _todayStream = EsnafService.instance.shopTransactions(shopId, from: today, limit: 500);
   }
 
@@ -103,7 +103,7 @@ class _MerchantHomeScreenState extends State<MerchantHomeScreen> {
     if (shopId.isEmpty) return _scaffold(null, _notFound());
     _ensureStreams(shopId);
 
-    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+    return StreamBuilder<ShopModel?>(
       stream: _shopStream,
       builder: (context, snap) {
         if (snap.hasError) {
@@ -122,10 +122,11 @@ class _MerchantHomeScreenState extends State<MerchantHomeScreen> {
             ),
           );
         }
-        if (!snap.hasData) return _scaffold(null, const Center(child: CircularProgressIndicator()));
-        final doc = snap.data!;
-        if (!doc.exists) return _scaffold(null, _notFound());
-        final shop = ShopModel.fromFirestore(doc);
+        if (snap.connectionState == ConnectionState.waiting && !snap.hasData) {
+          return _scaffold(null, const Center(child: CircularProgressIndicator()));
+        }
+        final shop = snap.data;
+        if (shop == null) return _scaffold(null, _notFound());
         return _scaffold(shop, _body(shop));
       },
     );

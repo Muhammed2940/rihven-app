@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../core/providers/locale_provider.dart';
-import 'firestore_service.dart';
 
 /// Kullanıcı Google penceresini kapattı / vazgeçti. Ekranda mesaj gösterilmez.
 class GoogleAuthCancelled implements Exception {
@@ -98,9 +97,9 @@ class GoogleAuthService {
   static Future<void>? _init;
 
   static Future<void> _ensureInit() => _init ??= GoogleSignIn.instance.initialize().catchError((Object e) {
-        _init = null; // bir sonraki denemede yeniden başlatılsın
-        throw e;
-      });
+    _init = null; // bir sonraki denemede yeniden başlatılsın
+    throw e;
+  });
 
   /// Google hesabı seçtirir ve Firebase'e giriş yapar.
   /// Vazgeçilirse [GoogleAuthCancelled], diğer hatalarda [GoogleAuthException] fırlatır.
@@ -187,7 +186,8 @@ class GoogleAuthService {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null && await isSocialSession(user)) {
       try {
-        final doc = await FirestoreService.instance.usersCollection
+        final doc = await FirebaseFirestore.instance
+            .collection('users')
             .doc(user.uid)
             .get(const GetOptions(source: Source.server))
             .timeout(const Duration(seconds: 10));
@@ -210,7 +210,12 @@ class GoogleAuthService {
     }
   }
 
-  static Future<AuthCredential> _googleCredential() async {
+  static Future<AuthCredential> _googleCredential() async =>
+      GoogleAuthProvider.credential(idToken: (await googleIdToken()).idToken);
+
+  /// Google hesabı seçtirir ve kimlik jetonunu döner (Firebase'e giriş YAPMAZ). API modunda
+  /// `POST /v1/auth/google` bu jetonla çağrılır. Hatalar [signIn] ile aynı.
+  static Future<({String idToken, String? email, String? displayName})> googleIdToken() async {
     try {
       await _ensureInit();
       if (!GoogleSignIn.instance.supportsAuthenticate()) {
@@ -221,7 +226,7 @@ class GoogleAuthService {
       if (idToken == null || idToken.isEmpty) {
         throw GoogleAuthException('no-id-token', l10n.bireyselErrUnavailable);
       }
-      return GoogleAuthProvider.credential(idToken: idToken);
+      return (idToken: idToken, email: account.email, displayName: account.displayName);
     } on GoogleSignInException catch (e) {
       debugPrint('Google girişi: ${e.code} ${e.description}');
       switch (e.code) {

@@ -16,9 +16,12 @@ import 'kayitli_zikirlerim.dart';
 /// [devamZikir] verilirse o zikrin sayısından devam edilir ve kaydedince
 /// aynı kayıt güncellenir.
 class ZikirCek extends StatefulWidget {
-  const ZikirCek({super.key, this.devamZikir});
+  const ZikirCek({super.key, this.devamZikir, this.hedef});
 
   final ModelZikirlerim? devamZikir;
+
+  /// Verilirse sayaç sıfırdan bu hedefle açılır (ör. Esma'nın ebced sayısı).
+  final int? hedef;
 
   @override
   State<ZikirCek> createState() => _ZikirCekState();
@@ -38,9 +41,12 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
   ];
 
   final TextEditingController _controller = TextEditingController();
-  late final AnimationController _pulse =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 120), lowerBound: 0.94, upperBound: 1)
-        ..value = 1;
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 120),
+    lowerBound: 0.94,
+    upperBound: 1,
+  )..value = 1;
 
   int _sayi = 0;
   int _hedef = 33;
@@ -72,6 +78,10 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
       final renk = prefs.getInt('renk');
       if (renk != null) _tema = Color(renk);
       _sayi = _aktifZikir?.zikirSayisi ?? (prefs.getInt('kaydedilenZikir') ?? 0);
+      if (widget.hedef != null) {
+        _hedef = widget.hedef!;
+        _sayi = 0;
+      }
       _yuklendi = true;
     });
     if (_aktifZikir != null) {
@@ -237,10 +247,12 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
     Fluttertoast.showToast(msg: l10n.dualarZikirSaved);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(context.l10n.dualarZikirSavedCount(ad, _sayi)),
-        action: SnackBarAction(label: context.l10n.dualarViewList, onPressed: _listeyeGit),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.dualarZikirSavedCount(ad, _sayi)),
+          action: SnackBarAction(label: context.l10n.dualarViewList, onPressed: _listeyeGit),
+        ),
+      );
   }
 
   Future<void> _listeyeGit() async {
@@ -284,7 +296,10 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
                   decoration: BoxDecoration(
                     color: c,
                     shape: BoxShape.circle,
-                    border: Border.all(color: c.toARGB32() == _tema.toARGB32() ? Colors.black87 : Colors.white, width: 3),
+                    border: Border.all(
+                      color: c.toARGB32() == _tema.toARGB32() ? Colors.black87 : Colors.white,
+                      width: 3,
+                    ),
                   ),
                 ),
               ),
@@ -308,11 +323,7 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
         backgroundColor: _tema,
         systemOverlayStyle: SystemUiOverlayStyle.light,
         actions: [
-          IconButton(
-            tooltip: l.dualarSavedZikirs,
-            icon: const Icon(Icons.bookmarks_outlined),
-            onPressed: _listeyeGit,
-          ),
+          IconButton(tooltip: l.dualarSavedZikirs, icon: const Icon(Icons.bookmarks_outlined), onPressed: _listeyeGit),
           PopupMenuButton<String>(
             onSelected: (v) {
               switch (v) {
@@ -371,8 +382,11 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
                       Icon(Icons.bookmark, size: 18, color: _tema),
                       const SizedBox(width: 6),
                       Flexible(
-                        child: Text(_aktifZikir!.zikirAdi,
-                            overflow: TextOverflow.ellipsis, style: TextStyle(color: _tema, fontWeight: FontWeight.w600)),
+                        child: Text(
+                          _aktifZikir!.zikirAdi,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: _tema, fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ],
                   ),
@@ -427,7 +441,10 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
                                         ),
                                       ),
                                     ),
-                                    Text(l.dualarTap, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 14)),
+                                    Text(
+                                      l.dualarTap,
+                                      style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -451,8 +468,11 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
                 children: [
                   _aksiyon(Icons.remove_rounded, l.dualarUndo, _geriAl),
                   _aksiyon(Icons.restart_alt_rounded, l.dualarReset, sifirla),
-                  _aksiyon(_titreme ? Icons.vibration : Icons.mobile_off_outlined,
-                      _titreme ? l.dualarVibration : l.dualarSilent, titremeAcKapa),
+                  _aksiyon(
+                    _titreme ? Icons.vibration : Icons.mobile_off_outlined,
+                    _titreme ? l.dualarVibration : l.dualarSilent,
+                    titremeAcKapa,
+                  ),
                   _aksiyon(Icons.save_alt_rounded, l.commonSave, zikirlerimeKaydetDialog),
                 ],
               ),
@@ -499,7 +519,10 @@ class _ZikirCekState extends State<ZikirCek> with SingleTickerProviderStateMixin
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            child: Padding(padding: const EdgeInsets.all(14), child: Icon(icon, color: _tema)),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Icon(icon, color: _tema),
+            ),
           ),
         ),
         const SizedBox(height: 6),

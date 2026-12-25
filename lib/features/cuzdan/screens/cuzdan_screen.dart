@@ -109,18 +109,16 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
     }
     _subs.clear();
     if (user == null || uid == null) return;
-    _subs.add(EsnafService.instance.guestAdjustments(uid).listen(
-          (v) {
-            if (mounted) setState(() => _adjustments = v);
-          },
-          onError: (Object e) => debugPrint('Cüzdan: puan hareketleri okunamadı: $e'),
-        ));
-    _subs.add(EsnafService.instance.guestReviews(uid).listen(
-          (v) {
-            if (mounted) setState(() => _reviews = v);
-          },
-          onError: (Object e) => debugPrint('Cüzdan: değerlendirmeler okunamadı: $e'),
-        ));
+    _subs.add(
+      EsnafService.instance.guestAdjustments(uid).listen((v) {
+        if (mounted) setState(() => _adjustments = v);
+      }, onError: (Object e) => debugPrint('Cüzdan: puan hareketleri okunamadı: $e')),
+    );
+    _subs.add(
+      EsnafService.instance.guestReviews(uid).listen((v) {
+        if (mounted) setState(() => _reviews = v);
+      }, onError: (Object e) => debugPrint('Cüzdan: değerlendirmeler okunamadı: $e')),
+    );
     _loadShops(user);
     _loadCoupons(user);
   }
@@ -191,18 +189,26 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
                 shrinkWrap: true,
                 padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
                 children: [
-                  Text(t.cuzdanPickShopTitle,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text)),
+                  Text(
+                    t.cuzdanPickShopTitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text),
+                  ),
                   const SizedBox(height: 4),
-                  Text(t.cuzdanPickShopHint,
-                      textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
+                  Text(
+                    t.cuzdanPickShopHint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                  ),
                   const SizedBox(height: 12),
                   if (shops.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 24),
-                      child: Text(t.cuzdanNoShops,
-                          textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                      child: Text(
+                        t.cuzdanNoShops,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppColors.textMuted),
+                      ),
                     ),
                   for (final s in shops)
                     ListTile(
@@ -231,10 +237,9 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
   }
 
   Future<void> _pushCode(ShopModel shop) async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      fullscreenDialog: true,
-      builder: (_) => ShopCodeScreen(shop: shop),
-    ));
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => ShopCodeScreen(shop: shop)));
   }
 
   // ------------------------------------------------------------ alt sayfalar
@@ -253,9 +258,11 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t.cuzdanCouponDetails,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text)),
+              Text(
+                t.cuzdanCouponDetails,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text),
+              ),
               const SizedBox(height: 14),
               CouponTicket(coupon: c, shopName: c.forAllShops ? null : _shops[c.shopId]?.name),
               if (c.description.isNotEmpty) ...[
@@ -272,8 +279,10 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
                     const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(t.cuzdanCouponHowTo,
-                          style: const TextStyle(fontSize: 13, color: AppColors.text, height: 1.35)),
+                      child: Text(
+                        t.cuzdanCouponHowTo,
+                        style: const TextStyle(fontSize: 13, color: AppColors.text, height: 1.35),
+                      ),
                     ),
                   ],
                 ),
@@ -302,26 +311,26 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
   void _showHowItWorks() {
     final t = context.l10n;
     Widget line(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: const BoxDecoration(color: AppColors.mint, shape: BoxShape.circle),
-                child: Icon(icon, size: 18, color: AppColors.emerald600),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(text, style: const TextStyle(fontSize: 14, color: AppColors.text, height: 1.4)),
-                ),
-              ),
-            ],
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: const BoxDecoration(color: AppColors.mint, shape: BoxShape.circle),
+            child: Icon(icon, size: 18, color: AppColors.emerald600),
           ),
-        );
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(text, style: const TextStyle(fontSize: 14, color: AppColors.text, height: 1.4)),
+            ),
+          ),
+        ],
+      ),
+    );
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -334,9 +343,11 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t.cuzdanHowTitle,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text)),
+              Text(
+                t.cuzdanHowTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.text),
+              ),
               const SizedBox(height: 16),
               line(Icons.add_circle_outline_rounded, t.cuzdanHowEarn),
               line(Icons.swap_horiz_rounded, t.cuzdanHowValue),
@@ -373,11 +384,13 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
       backgroundColor: WalletStyle.background,
       appBar: AppBar(
         title: Text(t.cuzdanTitle),
-        backgroundColor: WalletStyle.background,
+        backgroundColor: AppColors.emerald900,
+        // Temadaki yuvarlak alt köşe kalksın: app bar alttaki bakiye alanıyla tek parça görünsün.
+        shape: const RoundedRectangleBorder(),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: AppColors.text,
+        foregroundColor: Colors.white,
       ),
       body: _stream == null
           ? EmptyStateWidget(icon: Icons.person_off_outlined, message: t.homeUserNotFound)
@@ -393,21 +406,21 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
   }
 
   Widget _error() => ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          const SizedBox(height: 60),
-          EmptyStateWidget(icon: Icons.wifi_off_rounded, message: context.l10n.cuzdanLoadError),
-          const SizedBox(height: 12),
-          Center(
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-              onPressed: () => setState(_subscribe),
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(context.l10n.cuzdanRetry),
-            ),
-          ),
-        ],
-      );
+    padding: const EdgeInsets.all(24),
+    children: [
+      const SizedBox(height: 60),
+      EmptyStateWidget(icon: Icons.wifi_off_rounded, message: context.l10n.cuzdanLoadError),
+      const SizedBox(height: 12),
+      Center(
+        child: FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+          onPressed: () => setState(_subscribe),
+          icon: const Icon(Icons.refresh_rounded),
+          label: Text(context.l10n.cuzdanRetry),
+        ),
+      ),
+    ],
+  );
 
   static Widget _pad(Widget child) => Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: child);
 
@@ -432,21 +445,47 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
     }).toList();
 
     // Kart numarasının son 4 hanesi: TC, yoksa uid.
-    final tc = user?.userTc.trim() ?? '';
-    final idSource = tc.isNotEmpty ? tc : (user?.id ?? '');
-    final last4 = idSource.length >= 4 ? idSource.substring(idSource.length - 4) : idSource.padLeft(4, '0');
+    // TC yoksa uid'den kararlı 4 rakam üretilir (kart numarası harf içermesin).
+    final tc = (user?.userTc ?? '').replaceAll(RegExp(r'\D'), '');
+    final last4 = tc.length >= 4
+        ? tc.substring(tc.length - 4)
+        : ((user?.id ?? '').codeUnits.fold<int>(7, (a, c) => (a * 31 + c) % 10000)).toString().padLeft(4, '0');
+
+    // Bu ayın özeti (iptaller hariç).
+    final simdi = DateTime.now();
+    final buAy = all.where(
+      (x) =>
+          !x.isCancelled && x.createdAt != null && x.createdAt!.year == simdi.year && x.createdAt!.month == simdi.month,
+    );
+    final ayKazanc =
+        buAy.fold<int>(0, (a, x) => a + x.pointsEarned) +
+        adj
+            .where((a) => a.createdAt?.year == simdi.year && a.createdAt?.month == simdi.month && a.points > 0)
+            .fold<int>(0, (a, x) => a + x.points);
+    final ayHarcanan = buAy.fold<int>(0, (a, x) => a + x.pointsSpent);
+    final ayToplam = buAy.fold<double>(0, (a, x) => a + x.amountNet);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(0, 8, 0, 32),
+      padding: const EdgeInsets.fromLTRB(0, 0, 0, 32),
       children: [
-        _pad(WalletBalanceCard(
+        WalletBankHeader(
+          holderName: user?.userName ?? '',
           points: points,
           hidden: _hidden,
           onToggleHidden: _toggleHidden,
           onQr: _openQr,
           onShops: () => Navigator.of(context).pushNamed('/dukkanlar'),
-        )),
-        const SizedBox(height: 18),
+          onCoupons: () {
+            final c = _coupons ?? const <Coupon>[];
+            if (c.isEmpty) {
+              GlobalSnackbar.showInfo(t.cuzdanNoCoupons);
+            } else {
+              _showCoupon(c.first);
+            }
+          },
+          onHow: _showHowItWorks,
+        ),
+        const SizedBox(height: 22),
         WalletCardCarousel(
           loyaltyCard: LoyaltyCard(
             holderName: user?.userName.trim() ?? '',
@@ -458,23 +497,9 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
             for (final c in _coupons ?? const <Coupon>[]) CouponMiniCard(coupon: c, onTap: () => _showCoupon(c)),
           ],
         ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12, top: 2),
-            child: TextButton.icon(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.emerald600,
-                visualDensity: VisualDensity.compact,
-                textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-              ),
-              onPressed: _showHowItWorks,
-              icon: const Icon(Icons.help_outline_rounded, size: 18),
-              label: Text(t.cuzdanHowTitle),
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 22),
+        _pad(WalletMonthSummary(earned: ayKazanc, spent: ayHarcanan, total: ayToplam)),
+        const SizedBox(height: 22),
         if (entries.isEmpty)
           _pad(_empty())
         else ...[
@@ -482,17 +507,22 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
             _pad(SpendingAnalysisCard(transactions: all, shops: _shops)),
             const SizedBox(height: 18),
           ],
-          _pad(WalletSegmented(
-            labels: [t.cuzdanFilterAll, t.cuzdanFilterEarned, t.cuzdanFilterSpent],
-            selected: _filter.index,
-            onChanged: (i) => setState(() => _filter = _Filter.values[i]),
-          )),
+          _pad(
+            WalletSegmented(
+              labels: [t.cuzdanFilterAll, t.cuzdanFilterEarned, t.cuzdanFilterSpent],
+              selected: _filter.index,
+              onChanged: (i) => setState(() => _filter = _Filter.values[i]),
+            ),
+          ),
           const SizedBox(height: 12),
           if (list.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
-              child: Text(t.cuzdanNoFilterMatch,
-                  textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+              child: Text(
+                t.cuzdanNoFilterMatch,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.textMuted),
+              ),
             )
           else
             _pad(WalletHistoryList(entries: list, shops: _shops, onTap: _openEntry)),
@@ -502,31 +532,33 @@ class _CuzdanScreenState extends State<CuzdanScreen> {
   }
 
   Widget _empty() => Container(
-        padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-        decoration: WalletStyle.card(),
-        child: Column(
-          children: [
-            Container(
-              width: 76,
-              height: 76,
-              decoration: const BoxDecoration(color: AppColors.mint, shape: BoxShape.circle),
-              child: const Icon(Icons.storefront_outlined, size: 38, color: AppColors.emerald600),
-            ),
-            const SizedBox(height: 14),
-            Text(context.l10n.cuzdanEmpty,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14.5, color: AppColors.textMuted, height: 1.4)),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.emerald700,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-              onPressed: () => Navigator.of(context).pushNamed('/dukkanlar'),
-              icon: const Icon(Icons.storefront_rounded),
-              label: Text(context.l10n.cuzdanGoShops),
-            ),
-          ],
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+    decoration: WalletStyle.card(),
+    child: Column(
+      children: [
+        Container(
+          width: 76,
+          height: 76,
+          decoration: const BoxDecoration(color: AppColors.mint, shape: BoxShape.circle),
+          child: const Icon(Icons.storefront_outlined, size: 38, color: AppColors.emerald600),
         ),
-      );
+        const SizedBox(height: 14),
+        Text(
+          context.l10n.cuzdanEmpty,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 14.5, color: AppColors.textMuted, height: 1.4),
+        ),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.emerald700,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          onPressed: () => Navigator.of(context).pushNamed('/dukkanlar'),
+          icon: const Icon(Icons.storefront_rounded),
+          label: Text(context.l10n.cuzdanGoShops),
+        ),
+      ],
+    ),
+  );
 }

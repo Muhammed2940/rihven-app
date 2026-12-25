@@ -1,0 +1,117 @@
+{
+ "sozTitle": {
+  "tr": "Paylaşım Kartları",
+  "en": "Share Cards",
+  "ar": "بطاقات المشاركة"
+ },
+ "sozCardSub": {
+  "tr": "Ayet, hadis ve güzel sözleri kart olarak paylaş",
+  "en": "Share verses, hadiths and wise words as cards",
+  "ar": "شارك الآيات والأحاديث والحكم كبطاقات"
+ },
+ "sozAyet": {
+  "tr": "Ayet",
+  "en": "Verse",
+  "ar": "آية"
+ },
+ "sozHadis": {
+  "tr": "Hadis",
+  "en": "Hadith",
+  "ar": "حديث"
+ },
+ "sozSoz": {
+  "tr": "Güzel Söz",
+  "en": "Wisdom",
+  "ar": "حكمة"
+ },
+ "sozLabelAyet": {
+  "tr": "AYET-İ KERİME",
+  "en": "QUR'AN",
+  "ar": "آية كريمة"
+ },
+ "sozLabelHadis": {
+  "tr": "HADİS-İ ŞERİF",
+  "en": "HADITH",
+  "ar": "حديث شريف"
+ },
+ "sozLabelSoz": {
+  "tr": "GÜZEL SÖZ",
+  "en": "WISE WORDS",
+  "ar": "حكمة"
+ },
+ "sozPost": {
+  "tr": "Gönderi",
+  "en": "Post",
+  "ar": "منشور"
+ },
+ "sozStory": {
+  "tr": "Hikâye",
+  "en": "Story",
+  "ar": "قصة"
+ },
+ "sozShare": {
+  "tr": "Kartı Paylaş",
+  "en": "Share Card",
+  "ar": "شارك البطاقة"
+ },
+ "sozShareFailed": {
+  "tr": "Kart paylaşılamadı.",
+  "en": "Couldn't share the card.",
+  "ar": "تعذّرت مشاركة البطاقة."
+ },
+ "sozEsma": {
+  "tr": "Esma",
+  "en": "Names",
+  "ar": "الأسماء"
+ },
+ "sozLabelEsma": {
+  "tr": "ESMÂÜ'L-HÜSNÂ",
+  "en": "THE BEAUTIFUL NAMES",
+  "ar": "الأسماء الحسنى"
+ },
+ "sozBgColors": {
+  "tr": "Renkler",
+  "en": "Colours",
+  "ar": "الألوان"
+ },
+ "sozBgScenes": {
+  "tr": "Manzaralar",
+  "en": "Scenes",
+  "ar": "مناظر"
+ },
+ "sozBgPhotos": {
+  "tr": "Fotoğraflar",
+  "en": "Photos",
+  "ar": "صور"
+ },
+ "sozPickVerse": {
+  "tr": "Sure ve ayet seç",
+  "en": "Choose surah and verse",
+  "ar": "اختر السورة والآية"
+ },
+ "sozPickSurah": {
+  "tr": "Sure",
+  "en": "Surah",
+  "ar": "السورة"
+ },
+ "sozPickFrom": {
+  "tr": "Başlangıç ayeti",
+  "en": "From verse",
+  "ar": "من الآية"
+ },
+ "sozPickTo": {
+  "tr": "Bitiş ayeti",
+  "en": "To verse",
+  "ar": "إلى الآية"
+ },
+ "sozPickAdd": {
+  "tr": "Karta koy",
+  "en": "Put on card",
+  "ar": "ضعها على البطاقة"
+ },
+ "sozMealOffline": {
+  "tr": "Meal için bir kez internet bağlantısı gerekir.",
+  "en": "An internet connection is needed once for the translation.",
+  "ar": "يلزم الاتصال بالإنترنت مرة واحدة لجلب الترجمة."
+ }
+}

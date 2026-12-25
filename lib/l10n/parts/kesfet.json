@@ -1,0 +1,87 @@
+{
+ "kesfetTitle": {
+  "tr": "Keşfet",
+  "en": "Explore",
+  "ar": "استكشف"
+ },
+ "kesfetNew": {
+  "tr": "YENİ",
+  "en": "NEW",
+  "ar": "جديد"
+ },
+ "kesfetSectionHaremeyn": {
+  "tr": "Mekke ve Medine",
+  "en": "Makkah and Madinah",
+  "ar": "مكة والمدينة"
+ },
+ "kesfetSectionTrip": {
+  "tr": "Yolculuk",
+  "en": "Journey",
+  "ar": "الرحلة"
+ },
+ "kesfetSectionHelp": {
+  "tr": "Yardım ve Destek",
+  "en": "Help and Support",
+  "ar": "المساعدة والدعم"
+ },
+ "kesfetPlacesSub": {
+  "tr": "Tarihî ve kutsal mekânlar",
+  "en": "Historic and holy sites",
+  "ar": "الأماكن التاريخية والمقدسة"
+ },
+ "kesfetHotelsSub": {
+  "tr": "Harem çevresi",
+  "en": "Around the Haram",
+  "ar": "حول الحرم"
+ },
+ "kesfetTravelGuideSub": {
+  "tr": "Hazırlık ve ipuçları",
+  "en": "Preparation and tips",
+  "ar": "التحضير والنصائح"
+ },
+ "kesfetNeedListSub": {
+  "tr": "Bavul kontrol listesi",
+  "en": "Packing checklist",
+  "ar": "قائمة الأمتعة"
+ },
+ "kesfetPedometerSub": {
+  "tr": "Günlük adımların",
+  "en": "Your daily steps",
+  "ar": "خطواتك اليومية"
+ },
+ "kesfetContactGuideSub": {
+  "tr": "Rehberine ulaş",
+  "en": "Reach your guide",
+  "ar": "تواصل مع مرشدك"
+ },
+ "kesfetTechSupportSub": {
+  "tr": "Sorun bildir",
+  "en": "Report a problem",
+  "ar": "أبلغ عن مشكلة"
+ },
+ "ibadetTabTitle": {
+  "tr": "İbadet",
+  "en": "Worship",
+  "ar": "العبادة"
+ },
+ "ibadetUmrahGuideSection": {
+  "tr": "Umre İbadeti",
+  "en": "Umrah Rites",
+  "ar": "مناسك العمرة"
+ },
+ "ibadetEnterIhram": {
+  "tr": "İhrama Girme",
+  "en": "Entering Ihram",
+  "ar": "الإحرام"
+ },
+ "ibadetEnterIhramSub": {
+  "tr": "Aşama aşama, konuma göre",
+  "en": "Step by step, location aware",
+  "ar": "خطوة بخطوة حسب موقعك"
+ },
+ "ibadetIhramRulesSub": {
+  "tr": "İhramlıyken yapılmayanlar",
+  "en": "What to avoid in ihram",
+  "ar": "محظورات الإحرام"
+ }
+}

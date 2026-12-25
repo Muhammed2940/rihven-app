@@ -19,6 +19,17 @@ class SosLaunch {
     return _open(Uri.parse('sms:$to?body=${Uri.encodeComponent(body)}'));
   }
 
+  /// Birden çok alıcıya SMS (kullanıcı SMS uygulamasında gönder'e kendisi basar).
+  static Future<void> smsMany(List<String> phones, String body) {
+    final to = phones.map(_clean).where((p) => p.isNotEmpty).toList();
+    if (to.length <= 1) return sms(to.isEmpty ? null : to.first, body);
+    final enc = Uri.encodeComponent(body);
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return _open(Uri.parse('sms:/open?addresses=${to.join(',')}&body=$enc'));
+    }
+    return _open(Uri.parse('sms:${to.join(',')}?body=$enc'));
+  }
+
   /// WhatsApp sohbeti (Türkiye numarası varsayılır: 0xxx → 90xxx, 10 hane → 90 + numara).
   static Future<void> whatsapp(String phone) {
     var digits = phone.replaceAll(RegExp(r'[^0-9]'), '');

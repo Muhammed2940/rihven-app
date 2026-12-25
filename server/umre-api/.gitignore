@@ -1,0 +1,8 @@
+# umre-api yerel/gizli dosyalar (kök .gitignore'a ek)
+private/config.php
+private/jwt/
+private/*.local.*
+private/cache/
+private/ratelimit/
+private/uploads/
+private/service-account*.json

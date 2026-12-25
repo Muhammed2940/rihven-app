@@ -4,7 +4,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 
+import '../../../core/backend/backend_config.dart';
 import '../../auth/models/user_model.dart';
+import 'api_acente_katilim_service.dart';
 
 /// Acenteye katılım talebi (`agency_link_requests/{uid}`). Acente admininin onay ekranında
 /// gördüğü kısa profil bilgileri talep açılırken kullanıcının kendi belgesinden kopyalanır.
@@ -87,9 +89,18 @@ class KatilimKodu {
 /// 3. Acente admini onaylar: `users/{uid}.agency_id` + talep silinir (tek yazım) ve RTDB
 ///    `roles/{uid}` (konum paylaşımı) yazılır. Sefer/otel/oda ataması her zamanki gibi yapılır.
 /// Kurallar: firestore.rules (agency_codes, agency_link_requests, linkApproveOk, unlinkOk).
+///
+/// API modunda (`BACKEND_API_FEATURES` içinde `agencies`) [ApiAcenteKatilimService] kullanılır
+/// (API_SOZLESME §7.3); ekranlar aynı [instance]'ı çağırır.
 class AcenteKatilimService {
   AcenteKatilimService._();
-  static final instance = AcenteKatilimService._();
+
+  /// Alt sınıflar (API uygulaması) için.
+  AcenteKatilimService.base();
+
+  static final AcenteKatilimService instance = BackendConfig.usesApi(BackendFeature.agencies)
+      ? ApiAcenteKatilimService()
+      : AcenteKatilimService._();
 
   FirebaseFirestore get _db => FirebaseFirestore.instance;
   CollectionReference<Map<String, dynamic>> get _codes => _db.collection('agency_codes');

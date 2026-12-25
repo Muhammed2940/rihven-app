@@ -1,0 +1,132 @@
+{
+  "vakitTitle": {
+    "tr": "Namaz Vakitleri",
+    "en": "Prayer Times",
+    "ar": "مواقيت الصلاة"
+  },
+  "vakitShortcutSub": {
+    "tr": "İl ve ilçenize göre",
+    "en": "By your city and district",
+    "ar": "حسب مدينتك ومنطقتك"
+  },
+  "vakitSelectTitle": {
+    "tr": "Konum Seç",
+    "en": "Choose Location",
+    "ar": "اختر الموقع"
+  },
+  "vakitDistrictsOf": {
+    "tr": "{il} İlçeleri",
+    "en": "Districts of {il}",
+    "ar": "مناطق {il}",
+    "placeholders": {
+      "il": {
+        "type": "String"
+      }
+    }
+  },
+  "vakitUseMyLocation": {
+    "tr": "Konumumu kullan",
+    "en": "Use my location",
+    "ar": "استخدم موقعي"
+  },
+  "vakitUseMyLocationSub": {
+    "tr": "GPS ile il ve ilçenizi otomatik bulur",
+    "en": "Finds your city and district by GPS",
+    "ar": "يحدد مدينتك ومنطقتك عبر GPS"
+  },
+  "vakitFinding": {
+    "tr": "Konum aranıyor…",
+    "en": "Finding location…",
+    "ar": "جارٍ تحديد الموقع…"
+  },
+  "vakitSearchProvince": {
+    "tr": "İl ara",
+    "en": "Search city",
+    "ar": "ابحث عن مدينة"
+  },
+  "vakitSearchDistrict": {
+    "tr": "İlçe ara",
+    "en": "Search district",
+    "ar": "ابحث عن منطقة"
+  },
+  "vakitDistrictNote": {
+    "tr": "Diyanet, merkez ilçeleri il adıyla tek vakitte birleştirir. İlçeniz listede yoksa il adını seçin.",
+    "en": "Diyanet groups central districts under the city name. If your district is not listed, choose the city name.",
+    "ar": "تجمع رئاسة الشؤون الدينية المناطق المركزية تحت اسم المدينة. إن لم تجد منطقتك فاختر اسم المدينة."
+  },
+  "vakitSaved": {
+    "tr": "{yer} için vakitler ayarlandı",
+    "en": "Prayer times set for {yer}",
+    "ar": "تم ضبط المواقيت لـ {yer}",
+    "placeholders": {
+      "yer": {
+        "type": "String"
+      }
+    }
+  },
+  "vakitLoadError": {
+    "tr": "Vakitler yüklenemedi. İnternet bağlantınızı kontrol edin.",
+    "en": "Could not load prayer times. Check your internet connection.",
+    "ar": "تعذر تحميل المواقيت. تحقق من اتصال الإنترنت."
+  },
+  "vakitRetry": {
+    "tr": "Yenile",
+    "en": "Refresh",
+    "ar": "تحديث"
+  },
+  "vakitErrServiceOff": {
+    "tr": "Konum servisi kapalı. Açıp tekrar deneyin.",
+    "en": "Location service is off. Turn it on and try again.",
+    "ar": "خدمة الموقع متوقفة. شغّلها وحاول مجددًا."
+  },
+  "vakitErrPermission": {
+    "tr": "Konum izni verilmedi.",
+    "en": "Location permission was not granted.",
+    "ar": "لم يتم منح إذن الموقع."
+  },
+  "vakitErrNoFix": {
+    "tr": "Konum alınamadı. Açık alanda tekrar deneyin.",
+    "en": "Could not get your location. Try again outdoors.",
+    "ar": "تعذر تحديد موقعك. حاول مجددًا في مكان مفتوح."
+  },
+  "vakitErrNotFound": {
+    "tr": "Bulunduğunuz il/ilçe eşleştirilemedi, lütfen listeden seçin.",
+    "en": "Your city/district could not be matched, please choose from the list.",
+    "ar": "تعذرت مطابقة مدينتك، يرجى الاختيار من القائمة."
+  },
+  "vakitErrAbroad": {
+    "tr": "Türkiye dışındasınız; listeden bir il seçebilirsiniz.",
+    "en": "You are outside Türkiye; you can choose a city from the list.",
+    "ar": "أنت خارج تركيا؛ يمكنك اختيار مدينة من القائمة."
+  },
+  "vakitChange": {
+    "tr": "Konumu değiştir",
+    "en": "Change location",
+    "ar": "تغيير الموقع"
+  },
+  "vakitSource": {
+    "tr": "Kaynak: Diyanet İşleri Başkanlığı",
+    "en": "Source: Presidency of Religious Affairs (Diyanet)",
+    "ar": "المصدر: رئاسة الشؤون الدينية التركية"
+  },
+  "vakitDate": {
+    "tr": "Tarih",
+    "en": "Date",
+    "ar": "التاريخ"
+  },
+  "vakitCardEmptyTitle": {
+    "tr": "Şehrinizin vakitleri",
+    "en": "Your city's prayer times",
+    "ar": "مواقيت مدينتك"
+  },
+  "vakitCardEmptyBody": {
+    "tr": "Türkiye'deki il ve ilçenizi seçin, ezan vakitleri burada görünsün.",
+    "en": "Choose your city and district in Türkiye to see prayer times here.",
+    "ar": "اختر مدينتك ومنطقتك في تركيا لتظهر المواقيت هنا."
+  },
+  "vakitCardChoose": {
+    "tr": "Konum seç",
+    "en": "Choose location",
+    "ar": "اختر الموقع"
+  }
+}

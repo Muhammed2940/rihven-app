@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.support_agent_rounded, color: AppColors.primary, size: 36),
         title: Text(t.authApiForgotTitle, textAlign: TextAlign.center),
-        content: Text(authApiEnabled ? t.authApiForgotBody : t.authFbForgotBody, style: const TextStyle(height: 1.4)),
+        content: Text(AuthApiService.pinAuth ? t.authApiForgotBody : t.authFbForgotBody, style: const TextStyle(height: 1.4)),
         actions: [
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
@@ -126,10 +126,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     final login = context.read<LoginProvider>();
     final ok = await login.handleAppleLogin(appState: context.read<AppStateProvider>());
     if (ok || !mounted) return;
-    final pending = login.pendingGoogleUser;
+    final pending = login.pendingRegistration;
     if (pending == null) return;
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => KayitTamamlaScreen(googleUser: pending)),
+      MaterialPageRoute<void>(builder: (_) => KayitTamamlaScreen(pending: pending)),
     );
   }
 
@@ -138,10 +138,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     final login = context.read<LoginProvider>();
     final ok = await login.handleGoogleLogin(appState: context.read<AppStateProvider>());
     if (ok || !mounted) return;
-    final pending = login.pendingGoogleUser;
+    final pending = login.pendingRegistration;
     if (pending == null) return;
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => KayitTamamlaScreen(googleUser: pending)),
+      MaterialPageRoute<void>(builder: (_) => KayitTamamlaScreen(pending: pending)),
     );
   }
 
@@ -395,7 +395,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                           child: TextButton(
                             onPressed: _showForgot,
                             child: Text(
-                              authApiEnabled ? l.authApiForgot : l.authFbForgot,
+                              AuthApiService.pinAuth ? l.authApiForgot : l.authFbForgot,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

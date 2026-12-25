@@ -184,12 +184,19 @@ class HotspotService {
   }
 
   /// Rehber işaretini dinlerken (Android): bazı telefonlar Wi-Fi'da yayın paketini kilitsiz atar.
-  Future<void> multicastLock(bool on) async {
+  /// Kilit tektir (yerelde sayaçsız); telsiz ve Arkadaş Takibi aynı anda kullanabilsin diye
+  /// sahip başına tutulur: son sahip bırakınca kilit kalkar.
+  Future<void> multicastLock(bool on, {String owner = 'telsiz'}) async {
     if (!isSupported) return;
+    on ? _mcOwners.add(owner) : _mcOwners.remove(owner);
+    final want = _mcOwners.isNotEmpty;
+    if (!on && want) return; // başka sahip hâlâ kullanıyor
     try {
-      await _ch.invokeMethod('multicastLock', {'on': on});
+      await _ch.invokeMethod('multicastLock', {'on': want});
     } catch (_) {}
   }
+
+  final Set<String> _mcOwners = {};
 
   Future<void> leaveWifi() async {
     if (!isSupported) return;

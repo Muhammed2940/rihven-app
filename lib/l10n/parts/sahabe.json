@@ -1,0 +1,142 @@
+{
+ "sahabeTitle": {
+  "tr": "Sahabeler",
+  "en": "The Companions",
+  "ar": "الصحابة"
+ },
+ "sahabeSubtitle": {
+  "tr": "Peygamber Efendimizin (s.a.s.) güzide ashabı: hayatları, ahlakları ve onunla yaşadıkları",
+  "en": "The noble Companions of the Prophet (pbuh): their lives, character and memories with him",
+  "ar": "صحابة النبي ﷺ الكرام: سيرهم وأخلاقهم وما عاشوه معه"
+ },
+ "sahabeIntro": {
+  "tr": "Sahabe, Peygamberimizi mü'min olarak görüp mü'min olarak vefat eden kimsedir. Burada her sahabenin hayatı, öne çıkan ahlakı, Peygamberimizle yaşadığı hatıralar ve kaynakları yer alır.",
+  "en": "A Companion is one who met the Prophet as a believer and died as a believer. Each entry covers their life, character, memories with the Prophet and sources.",
+  "ar": "الصحابي من لقي النبي ﷺ مؤمنًا به ومات على الإسلام. يعرض هذا القسم سيرة كل صحابي وأخلاقه وذكرياته مع النبي ﷺ ومصادرها."
+ },
+ "sahabeSectionHulefa": {
+  "tr": "Dört Büyük Sahabe",
+  "en": "The Four Caliphs",
+  "ar": "الخلفاء الراشدون"
+ },
+ "sahabeSectionHulefaSub": {
+  "tr": "Hulefâ-yi Râşidîn: Hz. Ebû Bekir, Hz. Ömer, Hz. Osman, Hz. Ali",
+  "en": "The Rightly Guided Caliphs: Abu Bakr, Umar, Uthman, Ali",
+  "ar": "أبو بكر وعمر وعثمان وعلي رضي الله عنهم"
+ },
+ "sahabeSectionErkek": {
+  "tr": "Erkek Sahabeler",
+  "en": "Male Companions",
+  "ar": "الصحابة من الرجال"
+ },
+ "sahabeSectionErkekSub": {
+  "tr": "Hz. Hamza'dan Ebû Eyyûb el-Ensârî'ye, İslam'ın yiğitleri",
+  "en": "From Hamza to Abu Ayyub al-Ansari",
+  "ar": "من حمزة إلى أبي أيوب الأنصاري"
+ },
+ "sahabeSectionKadin": {
+  "tr": "Kadın Sahabeler",
+  "en": "Female Companions",
+  "ar": "الصحابيات"
+ },
+ "sahabeSectionKadinSub": {
+  "tr": "Hz. Hatice, Hz. Âişe, Hz. Fâtıma ve hanım sahabiler",
+  "en": "Khadija, Aisha, Fatima and the women Companions",
+  "ar": "خديجة وعائشة وفاطمة والصحابيات"
+ },
+ "sahabeSectionHadis": {
+  "tr": "Hadis Rivayet Eden Sahabeler",
+  "en": "Hadith Narrators",
+  "ar": "رواة الحديث من الصحابة"
+ },
+ "sahabeSectionHadisSub": {
+  "tr": "En çok hadis rivayet edenler (müksirûn) ve rivayet ettikleri hadisler",
+  "en": "The most prolific narrators and the hadiths they reported",
+  "ar": "المكثرون من الرواية وأحاديث مما رووه"
+ },
+ "sahabeHadisNote": {
+  "tr": "Rivayet sayıları Bakî b. Mahled'in Müsned'ine göre yaklaşık sayılardır; tekrarlanan rivayetleri de içerir.",
+  "en": "Narration counts are approximate, according to the Musnad of Baqi ibn Makhlad, and include repeated reports.",
+  "ar": "أعداد المرويات تقريبية بحسب مسند بقي بن مخلد، وتشمل المكرر."
+ },
+ "sahabeCount": {
+  "tr": "{count} sahabe",
+  "en": "{count} Companions",
+  "ar": "{count} صحابي",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sahabeNarrations": {
+  "tr": "≈ {count} hadis",
+  "en": "≈ {count} hadiths",
+  "ar": "≈ {count} حديث",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sahabeSearchHint": {
+  "tr": "Sahabe ara (ör. Bilâl, Hatice)",
+  "en": "Search Companions (e.g. Bilal, Khadija)",
+  "ar": "ابحث عن صحابي"
+ },
+ "sahabeNoResult": {
+  "tr": "Aramanıza uygun sahabe bulunamadı.",
+  "en": "No Companion matches your search.",
+  "ar": "لا توجد نتائج مطابقة."
+ },
+ "sahabeBorn": {
+  "tr": "Doğum",
+  "en": "Born",
+  "ar": "الولادة"
+ },
+ "sahabeDied": {
+  "tr": "Vefat",
+  "en": "Died",
+  "ar": "الوفاة"
+ },
+ "sahabeGrave": {
+  "tr": "Kabri",
+  "en": "Resting place",
+  "ar": "القبر"
+ },
+ "sahabeLife": {
+  "tr": "Hayatı",
+  "en": "Life",
+  "ar": "سيرته"
+ },
+ "sahabeTraits": {
+  "tr": "Dikkat Ettikleri ve Ahlakı",
+  "en": "Character and Virtues",
+  "ar": "أخلاقه وما اعتنى به"
+ },
+ "sahabeMemories": {
+  "tr": "Peygamberimizle Hatıraları",
+  "en": "Memories with the Prophet",
+  "ar": "ذكرياته مع النبي ﷺ"
+ },
+ "sahabeHadiths": {
+  "tr": "Rivayet Ettiği Hadisler",
+  "en": "Hadiths Narrated",
+  "ar": "أحاديث مما رواه"
+ },
+ "sahabeSources": {
+  "tr": "Kaynaklar",
+  "en": "Sources",
+  "ar": "المصادر"
+ },
+ "sahabeKesfetTitle": {
+  "tr": "Sahabeler",
+  "en": "The Companions",
+  "ar": "الصحابة"
+ },
+ "sahabeKesfetSub": {
+  "tr": "Dört Halife, erkek ve kadın sahabeler, hadis râvileri",
+  "en": "The four caliphs, male and female Companions, hadith narrators",
+  "ar": "الخلفاء الأربعة والصحابة والصحابيات ورواة الحديث"
+ }
+}

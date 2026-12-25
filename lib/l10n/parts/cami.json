@@ -1,0 +1,367 @@
+{
+ "camiNearestTitle": {
+  "tr": "En Yakın Cami",
+  "en": "Nearest Mosque",
+  "ar": "أقرب مسجد"
+ },
+ "camiShortcutSub": {
+  "tr": "Konumunuza göre",
+  "en": "Based on your location",
+  "ar": "حسب موقعك"
+ },
+ "camiSearching": {
+  "tr": "Çevrenizdeki camiler aranıyor…",
+  "en": "Searching for mosques around you…",
+  "ar": "جارٍ البحث عن المساجد القريبة…"
+ },
+ "camiOpenLocationSettings": {
+  "tr": "Konum ayarlarını aç",
+  "en": "Open location settings",
+  "ar": "فتح إعدادات الموقع"
+ },
+ "camiOpenAppSettings": {
+  "tr": "Uygulama ayarlarını aç",
+  "en": "Open app settings",
+  "ar": "فتح إعدادات التطبيق"
+ },
+ "camiLoadError": {
+  "tr": "Camiler yüklenemedi. İnternet bağlantınızı kontrol edin.",
+  "en": "Could not load mosques. Check your internet connection.",
+  "ar": "تعذر تحميل المساجد. تحقق من اتصال الإنترنت."
+ },
+ "camiNoneFound": {
+  "tr": "Yakınlarda kayıtlı cami bulunamadı.",
+  "en": "No mosques found nearby.",
+  "ar": "لم يتم العثور على مساجد قريبة."
+ },
+ "camiUnnamed": {
+  "tr": "Cami / Mescit",
+  "en": "Mosque / Masjid",
+  "ar": "مسجد"
+ },
+ "camiShare": {
+  "tr": "Paylaş",
+  "en": "Share",
+  "ar": "مشاركة"
+ },
+ "camiDirections": {
+  "tr": "Yol tarifi",
+  "en": "Directions",
+  "ar": "الاتجاهات"
+ },
+ "camiCall": {
+  "tr": "Ara",
+  "en": "Call",
+  "ar": "اتصال"
+ },
+ "camiWebsite": {
+  "tr": "Web sitesi",
+  "en": "Website",
+  "ar": "الموقع الإلكتروني"
+ },
+ "camiHistory": {
+  "tr": "Tarihçe",
+  "en": "History",
+  "ar": "نبذة تاريخية"
+ },
+ "camiReadMore": {
+  "tr": "Devamını oku",
+  "en": "Read more",
+  "ar": "اقرأ المزيد"
+ },
+ "camiFeatures": {
+  "tr": "Cami Özellikleri",
+  "en": "Mosque Features",
+  "ar": "مرافق المسجد"
+ },
+ "camiFoundation": {
+  "tr": "Vakıf / Dernek",
+  "en": "Foundation / Association",
+  "ar": "الوقف / الجمعية"
+ },
+ "camiNearby": {
+  "tr": "Çevredeki İmkanlar",
+  "en": "Nearby Facilities",
+  "ar": "المرافق القريبة"
+ },
+ "camiNotes": {
+  "tr": "Ek Bilgiler",
+  "en": "Additional Info",
+  "ar": "معلومات إضافية"
+ },
+ "camiNotesHint": {
+  "tr": "Cuma vaazı, cemaat, ulaşım vb.",
+  "en": "Friday sermon, congregation, transport etc.",
+  "ar": "خطبة الجمعة، الجماعة، المواصلات…"
+ },
+ "camiFeatWomen": {
+  "tr": "Kadınlar bölümü",
+  "en": "Women's section",
+  "ar": "مصلى النساء"
+ },
+ "camiFeatAblution": {
+  "tr": "Abdesthane / WC",
+  "en": "Ablution / WC",
+  "ar": "الوضوء / دورات المياه"
+ },
+ "camiFeatAccessible": {
+  "tr": "Engelli erişimi",
+  "en": "Wheelchair access",
+  "ar": "وصول ذوي الإعاقة"
+ },
+ "camiFeatParking": {
+  "tr": "Otopark",
+  "en": "Parking",
+  "ar": "موقف سيارات"
+ },
+ "camiFeatQuranCourse": {
+  "tr": "Kur'an kursu",
+  "en": "Quran course",
+  "ar": "دورة القرآن"
+ },
+ "camiFeatYouth": {
+  "tr": "Gençlik merkezi",
+  "en": "Youth center",
+  "ar": "مركز الشباب"
+ },
+ "camiFeatLibrary": {
+  "tr": "Kütüphane",
+  "en": "Library",
+  "ar": "مكتبة"
+ },
+ "camiFeatKids": {
+  "tr": "Çocuk alanı",
+  "en": "Children's area",
+  "ar": "ركن الأطفال"
+ },
+ "camiFeatAc": {
+  "tr": "Klima / ısıtma",
+  "en": "Air conditioning / heating",
+  "ar": "تكييف / تدفئة"
+ },
+ "camiFeatFuneral": {
+  "tr": "Gasilhane / cenaze",
+  "en": "Funeral washing room",
+  "ar": "مغسلة الموتى"
+ },
+ "camiLibraryReading": {
+  "tr": "Kütüphane / okuma salonu",
+  "en": "Library / reading room",
+  "ar": "مكتبة / قاعة مطالعة"
+ },
+ "camiToilets": {
+  "tr": "Umumi tuvalet",
+  "en": "Public toilets",
+  "ar": "دورات مياه عامة"
+ },
+ "camiWater": {
+  "tr": "Çeşme / içme suyu",
+  "en": "Fountain / drinking water",
+  "ar": "نافورة / مياه شرب"
+ },
+ "camiCapacity": {
+  "tr": "Kapasite",
+  "en": "Capacity",
+  "ar": "السعة"
+ },
+ "camiCapacityValue": {
+  "tr": "{v} kişi",
+  "en": "{v} people",
+  "ar": "{v} شخص",
+  "placeholders": {
+   "v": {
+    "type": "String"
+   }
+  }
+ },
+ "camiBuilt": {
+  "tr": "Yapım",
+  "en": "Built",
+  "ar": "سنة البناء"
+ },
+ "camiArchitect": {
+  "tr": "Mimar",
+  "en": "Architect",
+  "ar": "المعماري"
+ },
+ "camiDenomination": {
+  "tr": "Mezhep",
+  "en": "Denomination",
+  "ar": "المذهب"
+ },
+ "camiNoFeatureInfo": {
+  "tr": "Bu cami için henüz özellik bilgisi girilmemiş. Biliyorsanız aşağıdan ekleyebilirsiniz.",
+  "en": "No feature info yet for this mosque. If you know, you can add it below.",
+  "ar": "لا توجد معلومات بعد عن هذا المسجد. يمكنك إضافتها أدناه."
+ },
+ "camiFoundationName": {
+  "tr": "Vakıf / dernek adı",
+  "en": "Foundation / association name",
+  "ar": "اسم الوقف / الجمعية"
+ },
+ "camiOperator": {
+  "tr": "Yöneten kurum",
+  "en": "Operated by",
+  "ar": "الجهة المشرفة"
+ },
+ "camiPhone": {
+  "tr": "Telefon",
+  "en": "Phone",
+  "ar": "الهاتف"
+ },
+ "camiIbanCopied": {
+  "tr": "IBAN kopyalandı",
+  "en": "IBAN copied",
+  "ar": "تم نسخ رقم الآيبان"
+ },
+ "camiNoFoundationInfo": {
+  "tr": "Vakıf veya dernek bilgisi girilmemiş.",
+  "en": "No foundation or association info yet.",
+  "ar": "لا توجد معلومات عن وقف أو جمعية."
+ },
+ "camiNearbyFoundations": {
+  "tr": "Yakındaki vakıf ve dernekler",
+  "en": "Nearby foundations and associations",
+  "ar": "أوقاف وجمعيات قريبة"
+ },
+ "camiAway": {
+  "tr": "{d}",
+  "en": "{d}",
+  "ar": "{d}",
+  "placeholders": {
+   "d": {
+    "type": "String"
+   }
+  }
+ },
+ "camiNoNearbyRecord": {
+  "tr": "Yakında kayıtlı bir yer bulunamadı.",
+  "en": "No place recorded nearby.",
+  "ar": "لا يوجد مكان مسجل قريب."
+ },
+ "camiEditInfo": {
+  "tr": "Bilgileri düzenle",
+  "en": "Edit info",
+  "ar": "تعديل المعلومات"
+ },
+ "camiSuggestInfo": {
+  "tr": "Bilgi ekle / düzelt",
+  "en": "Add / correct info",
+  "ar": "إضافة / تصحيح معلومات"
+ },
+ "camiSuggestNote": {
+  "tr": "Gönderdiğiniz bilgiler yönetici onayından sonra yayınlanır.",
+  "en": "Your info is published after admin approval.",
+  "ar": "تُنشر معلوماتك بعد موافقة المشرف."
+ },
+ "camiPublish": {
+  "tr": "Yayınla",
+  "en": "Publish",
+  "ar": "نشر"
+ },
+ "camiSendSuggestion": {
+  "tr": "Öneri gönder",
+  "en": "Send suggestion",
+  "ar": "إرسال اقتراح"
+ },
+ "camiLoginRequired": {
+  "tr": "Bilgi eklemek için giriş yapın.",
+  "en": "Sign in to add info.",
+  "ar": "سجّل الدخول لإضافة معلومات."
+ },
+ "camiInfoPublished": {
+  "tr": "Cami bilgileri yayınlandı",
+  "en": "Mosque info published",
+  "ar": "تم نشر معلومات المسجد"
+ },
+ "camiSuggestionSent": {
+  "tr": "Öneriniz gönderildi, teşekkürler!",
+  "en": "Your suggestion was sent, thank you!",
+  "ar": "تم إرسال اقتراحك، شكرًا!"
+ },
+ "camiSaveError": {
+  "tr": "Kaydedilemedi, tekrar deneyin.",
+  "en": "Could not save, try again.",
+  "ar": "تعذر الحفظ، حاول مجددًا."
+ },
+ "camiPendingSuggestions": {
+  "tr": "Bekleyen öneriler ({n})",
+  "en": "Pending suggestions ({n})",
+  "ar": "اقتراحات معلقة ({n})",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "camiApprove": {
+  "tr": "Onayla ve yayınla",
+  "en": "Approve & publish",
+  "ar": "موافقة ونشر"
+ },
+ "camiReject": {
+  "tr": "Reddet",
+  "en": "Reject",
+  "ar": "رفض"
+ },
+ "camiSourceNote": {
+  "tr": "Veriler: OpenStreetMap katkıcıları, Vikipedi ve Rihven kullanıcıları. Eksik veya yanlış bilgiyi düzeltebilirsiniz.",
+  "en": "Data: OpenStreetMap contributors, Wikipedia and Rihven users. You can correct missing or wrong info.",
+  "ar": "البيانات: مساهمو OpenStreetMap وويكيبيديا ومستخدمو Rihven. يمكنك تصحيح المعلومات."
+ },
+ "camiParkFree": {
+  "tr": "Ücretsiz",
+  "en": "Free",
+  "ar": "مجاني"
+ },
+ "camiParkPaid": {
+  "tr": "Ücretli",
+  "en": "Paid",
+  "ar": "مدفوع"
+ },
+ "camiParkMulti": {
+  "tr": "Katlı",
+  "en": "Multi-storey",
+  "ar": "متعدد الطوابق"
+ },
+ "camiParkUnderground": {
+  "tr": "Kapalı",
+  "en": "Underground",
+  "ar": "تحت الأرض"
+ },
+ "camiParkPrivate": {
+  "tr": "Özel",
+  "en": "Private",
+  "ar": "خاص"
+ },
+ "camiParkCapacity": {
+  "tr": "{n} araç",
+  "en": "{n} cars",
+  "ar": "{n} سيارة",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "camiClosest": {
+  "tr": "En yakın cami",
+  "en": "Closest mosque",
+  "ar": "أقرب مسجد"
+ },
+ "camiGo": {
+  "tr": "Yol tarifi",
+  "en": "Directions",
+  "ar": "الاتجاهات"
+ },
+ "camiWalkMinutes": {
+  "tr": "{dk} dk yürüme",
+  "en": "{dk} min walk",
+  "ar": "{dk} د مشياً",
+  "placeholders": {
+   "dk": {
+    "type": "int"
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "kitaplar": [
+  {
+   "id": "nevevi_kirk_hadis",
+   "dosya": "nevevi_kirk_hadis.json",
+   "ad": "Kırk Hadis",
+   "arapcaAd": "الأربعون النووية",
+   "muellif": "İmam Nevevî",
+   "vefat": "ö. 676/1277",
+   "renk": "petrol",
+   "numarali": true,
+   "secme": false,
+   "ozet": "Dinin temel esaslarını özetleyen 42 hadis",
+   "tanitim": "Ebû Zekeriyyâ Yahyâ b. Şeref en-Nevevî (ö. 676/1277), Şam'da yaşamış büyük Şâfiî fakihi ve hadis âlimidir. el-Erbaûn (Kırk Hadis), dinin temel esaslarını özetleyen hadislerden oluşan kısa bir derlemedir. Nevevî kırk hadis toplamayı amaçlamış, eser kırk iki hadisle tamamlanmıştır. Asırlardır ezberlenen, şerh edilen ve hadis öğretiminde ilk okutulan kitaplardandır.",
+   "kaynakNotu": "Arapça metin, Nevevî'nin el-Erbaûn'udur (sunnah.com metni; Vikikaynak nüshasıyla tek tek karşılaştırıldı). Nevevî'nin kendi tahrîci (“Buhârî ve Müslim rivayet etti” gibi) Kaynak satırında Türkçe verilmiş, yanına hadis numaraları eklenmiştir: Buhârî (Fethu'l-Bârî), Müslim (M. Fuâd Abdülbâkî), Tirmizî, Ebû Dâvûd ve İbn Mâce'nin yaygın numaraları. Numaralar, hadis metni bu kitaplardaki metinle eşleştirilerek doğrulanmıştır. Tercüme ve açıklamalar Rıhven'e aittir; tercümeye eklenen açıklayıcı ifadeler köşeli parantez [ ] içindedir."
+  },
+  {
+   "id": "riyazus_salihin",
+   "dosya": "riyazus_salihin.json",
+   "ad": "Riyâzü's-Sâlihîn",
+   "arapcaAd": "رياض الصالحين",
+   "muellif": "İmam Nevevî",
+   "vefat": "ö. 676/1277",
+   "renk": "zumrut",
+   "numarali": true,
+   "secme": true,
+   "ozet": "Sâlihlerin bahçeleri: ahlak ve ibadet babları (seçmeler)",
+   "tanitim": "Riyâzü's-Sâlihîn (Sâlihlerin Bahçeleri), İmam Nevevî'nin (ö. 676/1277) ahlak, ibadet ve günlük hayatla ilgili hadisleri bablar hâlinde topladığı eseridir. Her babın başında konuyla ilgili ayetler, ardından hadisler yer alır. İslâm dünyasında en çok okunan hadis kitaplarındandır. Burada bazı bablardan seçmeler verilmiştir.",
+   "kaynakNotu": "Arapça metin, Riyâzü's-Sâlihîn'dir (sunnah.com metni; Vikikaynak nüshasıyla tek tek karşılaştırıldı). Bab ve hadis numaraları yaygın baskı numaralandırmasına göredir. Nevevî'nin “müttefekun aleyh” (Buhârî ve Müslim'in birlikte rivayet ettiği) gibi tahrîcleri korunmuş, yanına Buhârî ve Müslim numaraları eklenmiştir. Hadislerin başındaki “birinci, ikinci” gibi sıra ifadeleri çıkarılmıştır. Ayetlerin Arapçası Rıhven'deki Kur'an metninden alınmıştır. Tercüme Rıhven'e aittir; açıklayıcı ifadeler köşeli parantez [ ] içindedir."
+  },
+  {
+   "id": "semail",
+   "dosya": "semail.json",
+   "ad": "Şemâil-i Şerîf",
+   "arapcaAd": "الشمائل المحمدية",
+   "muellif": "İmam Tirmizî",
+   "vefat": "ö. 279/892",
+   "renk": "bordo",
+   "numarali": false,
+   "secme": true,
+   "ozet": "Peygamberimizin (s.a.v.) görünüşü, ahlakı ve yaşayışı (seçmeler)",
+   "tanitim": "Ebû Îsâ Muhammed b. Îsâ et-Tirmizî (ö. 279/892), Kütüb-i Sitte'den el-Câmi'in müellifi olan büyük hadis âlimidir. eş-Şemâilü'l-Muhammediyye, Peygamberimizin (s.a.v.) görünüşünü, ahlakını ve günlük yaşayışını anlatan rivayetleri bablar hâlinde toplayan en meşhur eserdir. Burada bazı bablardan seçmeler verilmiştir.",
+   "kaynakNotu": "Arapça metin, eş-Şemâilü'l-Muhammediyye'dir (sunnah.com metni). Senetler kısaltılmış, yalnız sahâbî ravi belirtilmiştir. Rivayet numaraları baskılar arasında farklılık gösterdiği için verilmemiştir. Her rivayetin metni Buhârî, Müslim veya Tirmizî'nin el-Câmi'indeki karşılığıyla eşleştirilerek doğrulanmış ve bu yerler Kaynak satırında gösterilmiştir. Tercüme Rıhven'e aittir; açıklayıcı ifadeler köşeli parantez [ ] içindedir."
+  }
+ ]
+}

@@ -12,7 +12,7 @@ import '../../admin/models/trip_model.dart';
 /// - Sefer başlamadıysa: gün/saat/dakika/saniye geri sayımı (saniyede bir).
 /// - Sefer sürüyorsa: dairesel ilerleme, kalan gün.
 /// - Sefer bittiyse: "Allah teâlâ kabul eylesin!".
-/// Altta otel ve oda bilgisi (varsa).
+/// Altta otel ve oda bilgisi (varsa; program bitince gösterilmez).
 class ModernCountdownCard extends StatefulWidget {
   final String city;
   final TripModel? trip;
@@ -113,19 +113,19 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: colors, begin: Alignment.topLeft, end: Alignment.bottomRight),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         // Yumuşak gölge: kaydırıcı sınırında kesilip kenarlarda koyu leke bırakmasın.
         boxShadow: [BoxShadow(color: colors.first.withValues(alpha: 0.16), blurRadius: 10, offset: const Offset(0, 4))],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         child: Stack(
           children: [
             // Dekoratif daireler
             PositionedDirectional(end: -40, top: -40, child: _circle(150, 0.08)),
             PositionedDirectional(end: 40, bottom: -60, child: _circle(120, 0.06)),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+              padding: const EdgeInsets.fromLTRB(14, 11, 14, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -161,9 +161,9 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
     return Row(
       children: [
         Container(
-          width: 46,
-          height: 46,
-          padding: const EdgeInsets.all(6),
+          width: 38,
+          height: 38,
+          padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
             color: Colors.white,
             shape: BoxShape.circle,
@@ -181,7 +181,7 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(widget.isMekke ? l.commonMecca : l.commonMedina,
-                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold, height: 1.1)),
+                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold, height: 1.1)),
               if (trip != null && (trip.startDate != null || trip.endDate != null))
                 Text(
                   _range(trip.startDate, trip.endDate),
@@ -239,8 +239,8 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
         return Row(
           children: [
             SizedBox(
-              width: 62,
-              height: 62,
+              width: 52,
+              height: 52,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -267,7 +267,7 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text('$left',
-                          style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.bold, height: 1)),
+                          style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold, height: 1)),
                       const SizedBox(width: 6),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 3),
@@ -287,6 +287,8 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
   }
 
   Widget _footer() {
+    // Program tamamlanınca otel ve oda artık geçerli değil.
+    if (_phase == _Phase.done) return const SizedBox.shrink();
     final hotel = widget.hotelName?.trim() ?? '';
     final room = widget.roomNumber?.trim() ?? '';
     if (hotel.isEmpty && room.isEmpty) return const SizedBox.shrink();
@@ -322,13 +324,13 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
 
   Widget _message(IconData icon, String text, {bool big = false}) => Row(
         children: [
-          Icon(icon, color: Colors.white, size: big ? 30 : 22),
+          Icon(icon, color: Colors.white, size: big ? 26 : 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(text,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: big ? 20 : 15,
+                  fontSize: big ? 17 : 14,
                   fontWeight: big ? FontWeight.bold : FontWeight.w500,
                   height: 1.25,
                 )),
@@ -337,8 +339,8 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
       );
 
   Widget _colon() => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Text(':', style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 22, fontWeight: FontWeight.bold)),
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Text(':', style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 18, fontWeight: FontWeight.bold)),
       );
 
   Widget _timeBox(int value, String label, {bool wide = false}) {
@@ -348,7 +350,7 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
         children: [
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 3),
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.white,
@@ -361,7 +363,7 @@ class _ModernCountdownCardState extends State<ModernCountdownCard> {
                 value.toString().padLeft(2, '0'),
                 style: TextStyle(
                   color: widget.isMekke ? AppColors.primaryDark : AppColors.emerald700,
-                  fontSize: 24,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

@@ -1,0 +1,501 @@
+{
+ "sahabeler": [
+  {
+   "id": "hamza",
+   "ad": "Hamza",
+   "ar": "حمزة بن عبد المطلب",
+   "unvan": "Esedullah (Allah'ın arslanı)",
+   "kisa": "Peygamberimizin amcası ve süt kardeşi; Uhud'da şehit düşen cesur yiğit.",
+   "dogum": "Mekke, yaklaşık 568",
+   "vefat": "Uhud, Şevval 3 H (Mart 625)",
+   "kabir": "Uhud Şehitliği, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Abdülmuttalib'in oğlu, Peygamberimizin (s.a.s.) amcasıdır. Peygamberimizle hemen hemen yaşıttır; ikisi de Ebû Leheb'in câriyesi Süveybe tarafından emzirildiği için aynı zamanda süt kardeşidirler. Güçlü yapısı, avcılığı ve gözü pekliğiyle tanınırdı."},
+    {"t": "p", "m": "Nübüvvetin altıncı yılı civarında bir gün avdan dönerken Ebû Cehil'in Safâ yakınında Peygamberimize ağır sözler söylediğini öğrendi. Öfkeyle Kâbe'ye gidip yayıyla Ebû Cehil'in başına vurdu ve \"Ben de onun dinindeyim\" dedi. Bu olaydan sonra İslam'a gönülden bağlandı (İbn Hişâm, es-Sîre). Onun Müslüman olması, Mekke'de zayıf durumda olan Müslümanlara güç verdi."},
+    {"t": "p", "m": "Medine'ye hicret etti. Peygamberimizin gönderdiği ilk seriyyelerden birinin komutanıydı. Bedir'de savaş başlamadan önce teke tek vuruşmaya çıkan üç Müslümandan biri oldu ve büyük kahramanlık gösterdi."},
+    {"t": "p", "m": "Uhud savaşında, kendisini öldürmesi karşılığında azat vaat edilen Vahşî adlı bir kölenin attığı mızrakla şehit edildi. Peygamberimiz amcasının şehadetine çok üzüldü. Uhud dağının eteğine, diğer şehitlerle birlikte defnedildi. Şehitlerin efendisi (Seyyidü'ş-şühedâ) diye anılması bu konudaki rivayetlere dayanır (Hâkim, el-Müstedrek)."},
+    {"t": "not", "m": "Medine ziyaretinde Uhud Şehitliği'ne gidilir; Hz. Hamza ve Uhud şehitlerine selam verilip dua edilir."}
+   ],
+   "dikkat": [
+    "Haksızlığa karşı durmak ve mazlumu korumak.",
+    "Bir kez inandığı yolda sonuna kadar kararlı olmak.",
+    "Allah yolunda canını esirgemeyen cesaret."
+   ],
+   "anilar": [
+    {"baslik": "Süt kardeşinin kızı", "metin": "Peygamberimize Hz. Hamza'nın kızıyla evlenmesi teklif edildiğinde \"O bana helal olmaz; o benim süt kardeşimin kızıdır\" buyurdu.", "kaynak": "Buhârî 5100; Müslim 1447"},
+    {"baslik": "Vahşî'nin Müslüman olması", "metin": "Yıllar sonra Vahşî Müslüman olup Peygamberimizin huzuruna geldi. Peygamberimiz Hz. Hamza'nın nasıl şehit edildiğini dinledi, onu affetti; fakat \"Yüzünü benden uzak tutabilir misin?\" buyurdu. Amcasının acısı onda hep tazeydi.", "kaynak": "Buhârî 4072"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Hamza\" maddesi"]
+  },
+  {
+   "id": "abbas",
+   "ad": "Abbas",
+   "ar": "العباس بن عبد المطلب",
+   "unvan": "Ebü'l-Fadl",
+   "kisa": "Peygamberimizin amcası; Mekke'de hacılara su dağıtma görevini yürüten, sesi gür sahabe.",
+   "dogum": "Mekke, yaklaşık 567",
+   "vefat": "Medine, 32 H (653)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Abdülmuttalib'in oğlu, Peygamberimizin amcasıdır; ondan iki üç yaş büyüktür. Mekke'de hacılara su ve Zemzem dağıtma (sikâye) görevi ondaydı. Varlıklı bir tüccardı."},
+    {"t": "p", "m": "Akabe'de Medineliler Peygamberimize biat ederken, henüz Müslümanlığını açıklamamış olmasına rağmen yeğeninin yanında bulundu ve Medinelilere verdikleri sözün ağırlığını hatırlattı (İbn Hişâm, es-Sîre). Bedir'de Kureyş ordusunda bulunmak zorunda kaldı, esir düştü ve fidye vererek serbest bırakıldı."},
+    {"t": "p", "m": "Mekke'nin fethinden kısa süre önce ailesiyle hicret etmek üzere yola çıktı ve yolda Peygamberimizin ordusuyla karşılaştı; böylece Müslümanlığı herkesçe bilinir oldu. Huneyn savaşında Müslümanlar dağıldığı an Peygamberimizin yanından ayrılmadı; gür sesiyle sahabeleri çağırıp toparlanmalarını sağladı. Peygamberimiz ona büyük saygı gösterirdi. Oğlu Abdullah b. Abbas, ümmetin en büyük âlimlerinden biridir."},
+    {"t": "p", "m": "Hz. Osman'ın hilafeti sırasında, 32 H yılında Medine'de vefat etti ve Bakî'ye defnedildi."}
+   ],
+   "dikkat": [
+    "Akrabasını korumak ve gözetmek.",
+    "Cömertlik ve hacılara hizmet.",
+    "Zor anda Peygamberimizin yanından ayrılmamak."
+   ],
+   "anilar": [
+    {"baslik": "Huneyn'de gür ses", "metin": "Huneyn'de Müslümanlar ani bir baskınla dağılınca Peygamberimiz Hz. Abbas'a \"Semüre ağacı altında biat edenleri çağır\" buyurdu. Hz. Abbas yüksek sesle seslenince sahabeler \"Buyur, buyur!\" diyerek geri döndü.", "kaynak": "Müslim 1775"},
+    {"baslik": "Amca, baba yerindedir", "metin": "Peygamberimiz Hz. Abbas'ı kastederek \"Bilmez misin ki kişinin amcası babası gibidir\" buyurdu.", "kaynak": "Müslim 983"},
+    {"baslik": "Yağmur duası", "metin": "Hz. Ömer kıtlık yılında yağmur duasına çıktığında \"Allahım, önceden Peygamberimizi vesile ederdik, sen de yağmur verirdin. Şimdi Peygamberimizin amcasını vesile ediyoruz\" dedi; Hz. Abbas dua etti ve yağmur yağdı.", "kaynak": "Buhârî 1010"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Abbas b. Abdülmuttalib\" maddesi"]
+  },
+  {
+   "id": "bilal",
+   "ad": "Bilâl-i Habeşî",
+   "ar": "بلال بن رباح",
+   "unvan": "Müezzinü'r-Resûl (Peygamberimizin müezzini)",
+   "kisa": "İşkence altında \"Ehad, Ehad\" diyen, İslam'ın ilk müezzini.",
+   "dogum": "Mekke (Habeş asıllı); yılı kesin bilinmiyor",
+   "vefat": "Dımaşk, yaklaşık 20 H (641)",
+   "kabir": "Dımaşk (Şam), Bâbüssagīr Kabristanı",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Babası Rebâh, annesi Hamâme'dir; Habeş asıllıdır. Mekke'de Ümeyye b. Halef'in kölesiyken Müslüman oldu. Efendisi onu öğle sıcağında kızgın kumlara yatırıp göğsüne büyük bir kaya koydurur, dininden dönmesini isterdi. Bilâl ise yalnızca \"Ehad, Ehad (Allah birdir)\" derdi (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Hz. Ebû Bekir onu satın alıp azat etti. Hz. Ömer bu yüzden \"Ebû Bekir efendimizdir; efendimizi (Bilâl'i) azat etti\" derdi (Buhârî 3754)."},
+    {"t": "p", "m": "Medine'de ezan meşru kılınınca Peygamberimiz, rüyasında ezanı gören Abdullah b. Zeyd'e \"Bunu Bilâl'e öğret, onun sesi seninkinden daha gürdür\" buyurdu (Ebû Dâvûd 499). Böylece Bilâl İslam'ın ilk müezzini oldu. Bütün savaşlara katıldı. Mekke'nin fethinde Peygamberimizin emriyle Kâbe'nin üzerine çıkıp ezan okudu (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Peygamberimizin vefatından sonra Şam'a gitti, orada cihada katıldı ve yaklaşık 20 H yılında Dımaşk'ta vefat etti (vefat yılı hakkında farklı rivayetler vardır)."}
+   ],
+   "dikkat": [
+    "İşkence altında bile tevhid inancından taviz vermemek.",
+    "Abdestli bulunmak ve abdestin ardından namaz kılmak.",
+    "Renk ve soy farkı gözetmeyen İslam kardeşliğinin canlı örneği olmak."
+   ],
+   "anilar": [
+    {"baslik": "Cennetteki ayak sesleri", "metin": "Peygamberimiz bir sabah \"Ey Bilâl! İslam'da yaptığın ve sevabını en çok umduğun ameli söyle; çünkü cennette önümde ayak seslerini duydum\" buyurdu. Bilâl \"Gece ya da gündüz ne zaman abdest alsam, o abdestle Allah'ın nasip ettiği kadar namaz kıldım\" dedi.", "kaynak": "Buhârî 1149; Müslim 2458"},
+    {"baslik": "Kâbe'nin üzerinde ezan", "metin": "Mekke fethedildiği gün, bir zamanlar işkence gördüğü şehirde Peygamberimizin emriyle Kâbe'nin üzerine çıktı ve ezan okudu.", "kaynak": "İbn Hişâm, es-Sîre"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Bilâl-i Habeşî\" maddesi"]
+  },
+  {
+   "id": "musab",
+   "ad": "Mus'ab b. Umeyr",
+   "ar": "مصعب بن عمير",
+   "unvan": "İslam'ın ilk muallimi",
+   "kisa": "Mekke'nin en şık genciyken her şeyini bırakan, Medine'ye ilk öğretmen olarak gönderilen sahabe.",
+   "dogum": "Mekke; yılı kesin bilinmiyor",
+   "vefat": "Uhud, Şevval 3 H (Mart 625)",
+   "kabir": "Uhud Şehitliği, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Abdüddâroğulları kolundandır. Varlıklı ailesinin çok sevdiği, güzel giyinen, güzel kokular sürünen bir gençti. Dârülerkam'da Müslüman oldu. Ailesi bunu öğrenince onu evde hapsetti. Fırsat bulunca Habeşistan'a hicret etti; döndüğünde eski zenginliğinden eser kalmamıştı (İbn Sa'd, et-Tabakât)."},
+    {"t": "p", "m": "Birinci Akabe biatından sonra Peygamberimiz onu Medinelilere Kur'an ve din öğretmek için gönderdi. Berâ b. Âzib \"Bize ilk gelen Mus'ab b. Umeyr ve İbn Ümmi Mektûm'du; insanlara Kur'an okutuyorlardı\" der (Buhârî 3925). Es'ad b. Zürâre'nin evinde kaldı; Üseyd b. Hudayr ve Sa'd b. Muâz gibi önderler onun yumuşak ve hikmetli davetiyle Müslüman oldu (İbn Hişâm, es-Sîre). Ertesi yıl yetmişi aşkın Medineliyle ikinci Akabe biatına geldi."},
+    {"t": "p", "m": "Bedir ve Uhud'da Müslümanların sancağını taşıdı. Uhud'da sancağı bırakmadan şehit düştü."}
+   ],
+   "dikkat": [
+    "Dünyalık rahatı Allah rızası için seve seve bırakmak.",
+    "Davette yumuşaklık ve sabır: önce dinlemek, sonra güzelce anlatmak.",
+    "Verilen görevde sonuna kadar sebat."
+   ],
+   "anilar": [
+    {"baslik": "Kefeni yetmeyen şehit", "metin": "Habbâb b. Eret anlatır: Mus'ab Uhud'da şehit düştü ve geriye bir hırkadan başka bir şey bırakmadı. Başını örttüğümüzde ayakları, ayaklarını örttüğümüzde başı açılıyordu. Peygamberimiz başını örtmemizi, ayaklarının üzerine de izhir otu koymamızı emretti.", "kaynak": "Buhârî 1276; Müslim 940"},
+    {"baslik": "Abdurrahman b. Avf'ın gözyaşı", "metin": "Abdurrahman b. Avf oruçlu olduğu bir gün önüne iftar yemeği konunca Mus'ab'ı hatırlayıp \"O benden hayırlıydı; kefenine bile yetecek bir şey bulunamadı. Bize ise dünyalık bolca verildi; iyiliklerimizin karşılığının peşin verilmiş olmasından korkuyorum\" dedi ve ağladı.", "kaynak": "Buhârî 1274"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Mus'ab b. Umeyr\" maddesi"]
+  },
+  {
+   "id": "ebuubeyde",
+   "ad": "Ebû Ubeyde b. Cerrâh",
+   "ar": "أبو عبيدة بن الجراح",
+   "unvan": "Emînü'l-ümme (Ümmetin emini)",
+   "kisa": "Peygamberimizin \"Bu ümmetin emini\" dediği, Şam fetihlerinin başkomutanı.",
+   "dogum": "Mekke, yaklaşık 583",
+   "vefat": "Amvâs vebası, 18 H (639)",
+   "kabir": "Ürdün vadisi (Gor bölgesi), Ürdün",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Âmir b. Abdullah'tır; Kureyş'in Fihr kolundandır. Hz. Ebû Bekir'in davetiyle ilk Müslümanlar arasına katıldı. Cennetle müjdelenen on sahabeden (aşere-i mübeşşere) biridir."},
+    {"t": "p", "m": "Bütün savaşlara katıldı. Uhud'da Peygamberimizin yüzüne batan miğfer halkalarını dişleriyle çekip çıkarırken ön dişlerinin düştüğü nakledilir (İbn Sa'd, et-Tabakât). Necranlılar kendilerine güvenilir birini göndermesini isteyince Peygamberimiz onu gönderdi."},
+    {"t": "p", "m": "Hz. Ebû Bekir ve Hz. Ömer dönemlerinde Şam (Suriye) cephesinde bulundu; Hz. Ömer onu Şam ordularının başkomutanı yaptı. Dımaşk ve Humus onun komutasında fethedildi."},
+    {"t": "p", "m": "Hz. Ömer Şam'a gelirken bölgede veba çıktığını öğrenip geri dönmeye karar verdi. Ebû Ubeyde \"Allah'ın kaderinden mi kaçıyorsun?\" deyince Hz. Ömer \"Evet, Allah'ın kaderinden yine Allah'ın kaderine kaçıyoruz\" cevabını verdi (Buhârî 5729; Müslim 2219). Ebû Ubeyde askerinin başında kaldı ve 18 H yılındaki Amvâs vebasında vefat etti."}
+   ],
+   "dikkat": [
+    "Emanete riayet: güvenilirlik onun adıyla anılır.",
+    "Makam sahibiyken de sade ve alçak gönüllü yaşamak.",
+    "Sorumluluğu bırakıp kaçmamak, askeriyle aynı kaderi paylaşmak."
+   ],
+   "anilar": [
+    {"baslik": "Ümmetin emini", "metin": "Peygamberimiz \"Her ümmetin bir emini vardır; bu ümmetin emini de Ebû Ubeyde b. Cerrâh'tır\" buyurdu.", "kaynak": "Buhârî 3744; Müslim 2419"},
+    {"baslik": "Necranlılara gerçek bir emin", "metin": "Necranlılar güvenilir bir kişi istediğinde Peygamberimiz \"Size gerçekten güvenilir bir adam göndereceğim\" buyurdu. Sahabeler bu övgüye nail olmayı umarken Peygamberimiz Ebû Ubeyde'yi seçti.", "kaynak": "Buhârî 4380; Müslim 2420"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ebû Ubeyde b. Cerrâh\" maddesi"]
+  },
+  {
+   "id": "abdurrahman",
+   "ad": "Abdurrahman b. Avf",
+   "ar": "عبد الرحمن بن عوف",
+   "unvan": "Cömert tüccar sahabe",
+   "kisa": "Kardeşinin malını kabul etmeyip \"Bana çarşının yolunu gösterin\" diyen, cennetle müjdelenen on sahabeden biri.",
+   "dogum": "Mekke, yaklaşık 580",
+   "vefat": "Medine, 32 H (652)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Zühreoğulları kolundandır; bu kol Peygamberimizin annesi Âmine'nin ailesidir. İslam'dan önceki adı Abdüamr iken Peygamberimiz ona Abdurrahman adını verdi (İbn Sa'd, et-Tabakât). Hz. Ebû Bekir'in davetiyle ilk Müslümanlar arasına katıldı; hem Habeşistan'a hem Medine'ye hicret etti."},
+    {"t": "p", "m": "Medine'de Peygamberimiz onu Ensar'dan Sa'd b. Rebî' ile kardeş yaptı. Sa'd ona malının yarısını vermeyi teklif edince \"Allah malını ve aileni sana mübarek kılsın; bana çarşının yolunu göster\" dedi. Ticaretle kısa sürede zengin oldu (Buhârî 2048)."},
+    {"t": "p", "m": "Bedir, Uhud ve diğer savaşlara katıldı; Uhud'da pek çok yara aldığı nakledilir. Servetini Allah yolunda bol bol harcar, Peygamberimizin vefatından sonra onun hanımlarının ihtiyaçlarıyla ilgilenirdi. Hz. Ömer'in belirlediği şûrâda kendisini adaylıktan çekip seçimi yürüttü ve Hz. Osman'a biat edildi (Buhârî 7207). 32 H yılında Medine'de vefat etti."}
+   ],
+   "dikkat": [
+    "Kimseye yük olmamak, alın teriyle kazanmak.",
+    "Helal kazancı Allah yolunda cömertçe harcamak.",
+    "Zenginken de ahiret kaygısını taşımak ve tevazuyu korumak."
+   ],
+   "anilar": [
+    {"baslik": "Bir koyunla da olsa", "metin": "Evlendiğini öğrenen Peygamberimiz ona mehrini sordu, ardından \"Bir koyunla da olsa düğün yemeği (velîme) ver\" buyurdu.", "kaynak": "Buhârî 2048; Müslim 1427"},
+    {"baslik": "Peygamberimizin arkasında kıldığı imam", "metin": "Tebük seferinde Peygamberimiz abdest için geride kalmıştı; sahabeler sabah namazını Abdurrahman b. Avf'ın imamlığında kılmaya başladı. Peygamberimiz yetişip onun arkasında bir rekât kıldı ve sonra \"İyi yaptınız\" buyurdu.", "kaynak": "Müslim 274"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Abdurrahman b. Avf\" maddesi"]
+  },
+  {
+   "id": "sad_ebivakkas",
+   "ad": "Sa'd b. Ebî Vakkās",
+   "ar": "سعد بن أبي وقاص",
+   "unvan": "Allah yolunda ilk ok atan",
+   "kisa": "Genç yaşta Müslüman olan, Kādisiye zaferinin komutanı, cennetle müjdelenen on sahabeden biri.",
+   "dogum": "Mekke, yaklaşık 595",
+   "vefat": "Akīk (Medine yakını), yaklaşık 55 H (675)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Zühreoğulları kolundandır; Peygamberimizin annesi tarafından akrabasıdır. On yedi yaşlarında, ilk Müslümanlar arasında İslam'a girdi (İbn Sa'd, et-Tabakât). Annesi, dininden dönmedikçe yemeyip içmeyeceğine yemin etti; Sa'd ise annesine saygısını korudu ama imanından vazgeçmedi."},
+    {"t": "p", "m": "Allah yolunda ilk ok atan Müslümandır (Buhârî 3728; Müslim 2966). Bütün savaşlara katıldı ve usta okçuluğuyla tanındı. Peygamberimizin onun duasının kabulü için dua ettiği nakledilir (Tirmizî, Menâkıb)."},
+    {"t": "p", "m": "Hz. Ömer döneminde Irak ordusunun komutanı oldu; Kādisiye zaferi ve Medâin'in fethi onun komutasında gerçekleşti. Kûfe şehrini kurdu. Sonraki fitne yıllarında kenara çekilip Medine yakınındaki Akīk'te yaşadı. Cennetle müjdelenen on sahabenin en son vefat edenidir."}
+   ],
+   "dikkat": [
+    "Anne babaya saygı, fakat Allah'a isyanda kimseye itaat etmemek.",
+    "Duası makbul bir kul olmak için helal lokmaya ve ihlasa özen.",
+    "Fitneden uzak durmak."
+   ],
+   "anilar": [
+    {"baslik": "Anneye iyilik, imanda sebat", "metin": "Annesinin yemini üzerine \"Biz insana anne babasına iyilik etmesini emrettik; fakat onlar seni bilmediğin bir şeyi bana ortak koşman için zorlarlarsa onlara itaat etme\" mealindeki âyet indi (Ankebût 29/8; Lokmân 31/15).", "kaynak": "Müslim 1748"},
+    {"baslik": "Anam babam sana feda olsun", "metin": "Uhud'da Peygamberimiz ok atması için ona okları uzatırken \"At ey Sa'd, anam babam sana feda olsun!\" buyurdu.", "kaynak": "Buhârî 4055; Müslim 2412"},
+    {"baslik": "Üçte bir de çoktur", "metin": "Ağır hastalandığında Peygamberimiz onu ziyaret etti. Malının tamamını, sonra yarısını vasiyet etmek istedi. Peygamberimiz \"Üçte bir; üçte bir de çoktur. Mirasçılarını zengin bırakman, onları insanlara el açar hâlde bırakmandan daha hayırlıdır. Allah rızasını gözeterek yaptığın her harcamaya, hatta eşinin ağzına koyduğun lokmaya bile sevap verilir\" buyurdu.", "kaynak": "Buhârî 1295; Müslim 1628"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Sa'd b. Ebû Vakkās\" maddesi"]
+  },
+  {
+   "id": "zubeyr",
+   "ad": "Zübeyr b. Avvâm",
+   "ar": "الزبير بن العوام",
+   "unvan": "Havâriyyü'r-Resûl (Peygamberimizin havârisi)",
+   "kisa": "Peygamberimizin halasının oğlu; \"Benim havârim Zübeyr'dir\" müjdesine erişen yiğit.",
+   "dogum": "Mekke, yaklaşık 594",
+   "vefat": "Basra yakınları, 36 H (656)",
+   "kabir": "Zübeyr kasabası, Basra (Irak)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Babası Avvâm, Hz. Hatice'nin kardeşidir; annesi Safiyye ise Peygamberimizin halasıdır. Çok genç yaşta Müslüman oldu; amcasının onu dininden döndürmek için eziyet ettiği nakledilir. Hem Habeşistan'a hem Medine'ye hicret etti."},
+    {"t": "p", "m": "Hz. Ebû Bekir'in kızı Esmâ ile evlendi. Oğulları Abdullah, hicretten sonra Muhâcirler arasında doğan ilk çocuktur (Buhârî 3909). Bütün savaşlara katıldı; cesareti ve binicilikteki ustalığıyla tanındı. Cennetle müjdelenen on sahabeden biridir."},
+    {"t": "p", "m": "Hz. Ömer döneminde Yermük'te ve Mısır'ın fethinde bulundu. 36 H yılındaki üzücü olaylar sırasında savaştan çekilip ayrıldığı, dönüş yolunda şehit edildiği nakledilir. Bu döneme ait olaylarda bütün sahabeleri hürmetle anmak esastır."}
+   ],
+   "dikkat": [
+    "Tehlikeli görevlere ilk gönüllü olmak.",
+    "Peygamberimize yardım ve sadakat.",
+    "Cömertlik ve sözünde durmak."
+   ],
+   "anilar": [
+    {"baslik": "Benim havârim", "metin": "Hendek günü Peygamberimiz \"Bana düşmanın haberini kim getirir?\" diye sordu; Zübeyr \"Ben\" dedi. Peygamberimiz soruyu tekrarladıkça yine o öne çıktı. Bunun üzerine \"Her peygamberin bir havârisi vardır; benim havârim de Zübeyr'dir\" buyurdu.", "kaynak": "Buhârî 2846; Müslim 2415"},
+    {"baslik": "Anam babam sana feda olsun", "metin": "Zübeyr bir görevden döndüğünde Peygamberimiz ona \"Anam babam sana feda olsun\" diyerek iltifat etti.", "kaynak": "Buhârî 3720; Müslim 2416"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Zübeyr b. Avvâm\" maddesi"]
+  },
+  {
+   "id": "talha",
+   "ad": "Talha b. Ubeydullah",
+   "ar": "طلحة بن عبيد الله",
+   "unvan": "Talhatü'l-hayr (Hayır sahibi Talha)",
+   "kisa": "Uhud'da Peygamberimizi bedeniyle koruyan, cennetle müjdelenen on sahabeden biri.",
+   "dogum": "Mekke, yaklaşık 596",
+   "vefat": "Basra yakınları, 36 H (656)",
+   "kabir": "Basra (Irak)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Teymoğulları kolundandır; Hz. Ebû Bekir'in akrabasıdır. Onun davetiyle ilk Müslümanlar arasına katıldı. Medine'ye hicret etti. Bedir sırasında Peygamberimizin verdiği bir keşif göreviyle Medine dışında olduğu için savaşa yetişemedi; Peygamberimiz ona da ganimetten pay ayırdı (İbn Sa'd, et-Tabakât)."},
+    {"t": "p", "m": "Uhud'da Müslümanların dağıldığı en zor anda Peygamberimizin yanından ayrılmadı; ona yönelen darbeleri eliyle karşıladı ve bedeninde pek çok yara aldı. Kays b. Ebî Hâzim \"Talha'nın, Peygamberimizi koruduğu elini çolak gördüm\" der (Buhârî 3724)."},
+    {"t": "p", "m": "Cömertliği dillere destandı; bu yüzden Talhatü'l-hayr ve Talhatü'l-feyyâz (cömert Talha) diye anıldı. 36 H yılındaki üzücü olaylar sırasında Basra yakınlarında şehit oldu. Bu döneme ait olaylarda bütün sahabeleri hürmetle anmak esastır."}
+   ],
+   "dikkat": [
+    "Peygamberimizi canından aziz bilmek.",
+    "Malını ihtiyaç sahipleriyle bölüşen cömertlik.",
+    "Zor anda sebat ve fedakârlık."
+   ],
+   "anilar": [
+    {"baslik": "Yürüyen şehit", "metin": "Peygamberimiz \"Yeryüzünde yürüyen bir şehide bakmak isteyen, Talha b. Ubeydullah'a baksın\" buyurdu.", "kaynak": "Tirmizî, Menâkıb; İbn Mâce, Mukaddime"},
+    {"baslik": "Uhud'daki kalkan", "metin": "Uhud'da Peygamberimizi korurken aldığı yaralar sebebiyle eli ömür boyu çolak kaldı. Hz. Ebû Bekir Uhud'u andığında o günün büyük ölçüde Talha'nın günü olduğunu söylerdi.", "kaynak": "Buhârî 3724; İbn Sa'd, et-Tabakât"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Talha b. Ubeydullah\" maddesi"]
+  },
+  {
+   "id": "selman",
+   "ad": "Selmân-ı Fârisî",
+   "ar": "سلمان الفارسي",
+   "unvan": "Hakikat yolcusu",
+   "kisa": "İran'dan Medine'ye uzanan uzun bir arayışın sonunda Peygamberimizi bulan sahabe.",
+   "dogum": "İran (İsfahan civarı); yılı bilinmiyor",
+   "vefat": "Medâin, yaklaşık 35–36 H (656)",
+   "kabir": "Medâin (Selmân-ı Pâk), Irak",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "İsfahan civarında Mecûsî bir ailede doğdu. Kendi anlattığına göre gençliğinde Hıristiyanlarla tanıştı ve gerçeği aramak için evinden ayrıldı. Şam, Musul, Nusaybin ve Ammûriye'de sırasıyla din adamlarına hizmet etti. Son hocası ona, Arap topraklarında hurmalıklı bir yere hicret edecek bir peygamberin geleceğini; onun sadaka yemeyip hediye kabul edeceğini ve iki omzu arasında nübüvvet mührü bulunacağını söyledi (Ahmed b. Hanbel, el-Müsned; İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Arabistan'a götürmeleri için yol arkadaşı olduğu tüccarlar onu köle olarak sattı; böylece Medine'ye geldi. Peygamberimiz Medine'ye hicret edince bu alametleri bizzat gördü ve Müslüman oldu. Kölelik yüzünden Bedir ve Uhud'a katılamadı. Peygamberimizin tavsiyesi ve sahabelerin yardımıyla hürriyetine kavuştu."},
+    {"t": "p", "m": "Hendek savaşında Medine'nin etrafına hendek kazılması fikrini onun verdiği meşhurdur (İbn Sa'd, et-Tabakât). Hz. Ömer döneminde Medâin valisi oldu; maaşını dağıtır, hasır örerek geçimini sağlardı. Hz. Osman'ın hilafetinin sonlarında Medâin'de vefat etti."}
+   ],
+   "dikkat": [
+    "Hakikati bulmak için yorulmadan, sabırla aramak.",
+    "İbadet ile hayatın hakları arasında denge.",
+    "Makamda bile sade yaşamak ve kendi el emeğiyle geçinmek."
+   ],
+   "anilar": [
+    {"baslik": "İman Süreyya'da olsa", "metin": "Cuma sûresi indiğinde sahabeler \"Henüz onlara katılmamış başkaları\" âyetinin kimleri kastettiğini sordu. Peygamberimiz elini Selmân'ın üzerine koyarak \"İman Süreyya yıldızında olsa bile bunlardan bazı kimseler onu elde ederdi\" buyurdu.", "kaynak": "Buhârî 4897; Müslim 2546"},
+    {"baslik": "Her hak sahibine hakkını ver", "metin": "Peygamberimiz onu Ebü'd-Derdâ ile kardeş yapmıştı. Ebü'd-Derdâ'nın kendini ibadete verip ailesini ihmal ettiğini görünce ona \"Rabbinin senin üzerinde hakkı var, nefsinin de, ailenin de üzerinde hakkı var; her hak sahibine hakkını ver\" dedi. Peygamberimiz bunu duyunca \"Selmân doğru söylemiş\" buyurdu.", "kaynak": "Buhârî 1968"}
+   ],
+   "kaynaklar": ["Ahmed b. Hanbel, el-Müsned (Selmân'ın kendi anlatımı)", "İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Selmân-ı Fârisî\" maddesi"]
+  },
+  {
+   "id": "ebuzer",
+   "ad": "Ebû Zer el-Gıfârî",
+   "ar": "أبو ذر الغفاري",
+   "unvan": "Doğru sözlü zâhid",
+   "kisa": "İslam'ı Kâbe'nin yanında haykırarak ilan eden, dünyaya gönül bağlamayan sahabe.",
+   "dogum": "Gıfâr yurdu (Mekke–Medine arası); yılı bilinmiyor",
+   "vefat": "Rebeze, 32 H (652)",
+   "kabir": "Rebeze (Medine'nin doğusu)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Cündüb b. Cünâde'dir; Gıfâr kabilesindendir. İslam'dan önce de putlara tapmadığı, Allah için namaz kıldığı kendisinden nakledilir (Müslim 2473). Mekke'de bir peygamberin çıktığını duyunca önce kardeşi Üneys'i gönderdi, sonra kendisi geldi. Hz. Ali'nin yardımıyla Peygamberimizle görüşüp Müslüman oldu."},
+    {"t": "p", "m": "Peygamberimiz ona kabilesine dönmesini söylediği hâlde o, Mescid-i Harâm'a gidip yüksek sesle kelime-i şehadet getirdi. Müşrikler onu bayılıncaya kadar dövdü; Hz. Abbas, Gıfâr'ın Kureyş'in ticaret yolu üzerinde olduğunu hatırlatarak onu kurtardı (Buhârî 3861; Müslim 2474). Kabilesine dönüp onları İslam'a çağırdı; Gıfârlıların önemli bir kısmı onun vesilesiyle Müslüman oldu."},
+    {"t": "p", "m": "Hendek'ten sonra Medine'ye yerleşti. Peygamberimizin vefatından sonra Şam'a gitti. Mal biriktirme konusundaki sert görüşleri yüzünden orada görüş ayrılığı yaşandı; Medine'ye çağrıldı ve kendi isteğiyle Rebeze'ye yerleşti (Buhârî 1406). 32 H yılında orada vefat etti."}
+   ],
+   "dikkat": [
+    "Hakkı açıkça söylemek, doğruluktan ayrılmamak.",
+    "Dünyaya gönül bağlamamak; ihtiyaçtan fazlasını paylaşmak.",
+    "Komşuyu gözetmek."
+   ],
+   "anilar": [
+    {"baslik": "Sen zayıfsın", "metin": "Ebû Zer kendisine bir görev verilmesini isteyince Peygamberimiz omzuna dokunarak \"Ey Ebû Zer! Sen zayıfsın. Bu görev bir emanettir ve hakkını vererek alan ve üzerindeki sorumluluğu yerine getirenler dışında kıyamet günü pişmanlık ve rezilliktir\" buyurdu.", "kaynak": "Müslim 1825"},
+    {"baslik": "Çorbanın suyunu çoğalt", "metin": "Peygamberimiz ona \"Ey Ebû Zer! Çorba pişirdiğinde suyunu çok koy ve komşularını gözet\" buyurdu.", "kaynak": "Müslim 2625"}
+   ],
+   "hadisler": [
+    {"metin": "Kudsî hadis: \"Ey kullarım! Ben zulmü kendime haram kıldım, sizin aranızda da haram kıldım; öyleyse birbirinize zulmetmeyin.\"", "kaynak": "Müslim 2577"},
+    {"metin": "\"Nerede olursan ol Allah'tan kork. Kötülüğün ardından bir iyilik yap ki onu silsin. İnsanlara güzel ahlakla davran.\"", "kaynak": "Tirmizî, Birr"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ebû Zer el-Gıfârî\" maddesi"]
+  },
+  {
+   "id": "muaz",
+   "ad": "Muâz b. Cebel",
+   "ar": "معاذ بن جبل",
+   "unvan": "Helal ve haramı en iyi bilen",
+   "kisa": "Genç yaşında Kur'an ve fıkıh öğretmeni olarak Yemen'e gönderilen Ensar'dan âlim sahabe.",
+   "dogum": "Medine (Yesrib), yaklaşık 603",
+   "vefat": "Amvâs vebası, 18 H (639)",
+   "kabir": "Ürdün vadisi, Ürdün",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Medine'nin Hazrec kabilesindendir. Mus'ab b. Umeyr'in Medine'deki davetiyle genç yaşta Müslüman oldu ve ikinci Akabe biatına katıldı. Bedir başta olmak üzere bütün savaşlarda bulundu."},
+    {"t": "p", "m": "Kur'an'ı ezberleyen ve öğreten önde gelen sahabelerdendir. Peygamberimiz Kur'an'ın öğrenilmesi tavsiye edilen dört kişi arasında onu da saymıştır (Buhârî 3758). Hicretin 9 ya da 10. yılında Peygamberimiz onu Yemen'e muallim ve vali olarak gönderdi. Onu ve Ebû Mûsâ el-Eş'arî'yi uğurlarken \"Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin; uyumlu olun\" buyurdu (Buhârî 3038; Müslim 1733)."},
+    {"t": "p", "m": "Peygamberimizin vefatından sonra Medine'ye döndü; Hz. Ömer döneminde Şam'a gidip halka dinlerini öğretti. Ebû Ubeyde b. Cerrâh'ın vefatından sonra onun yerine geçti; kısa süre sonra aynı veba salgınında genç yaşta vefat etti."}
+   ],
+   "dikkat": [
+    "İlmi öğrenmek ve öğretmek.",
+    "Dinî tebliğde kolaylaştırmak, önce temel olandan başlamak.",
+    "Allah'ı anmak, O'na şükretmek ve ibadeti güzel yapmak için dua etmek."
+   ],
+   "anilar": [
+    {"baslik": "Seni seviyorum", "metin": "Peygamberimiz Muâz'ın elini tutup \"Ey Muâz! Vallahi ben seni seviyorum\" buyurdu ve her namazın sonunda şu duayı bırakmamasını tavsiye etti: \"Allahümme einnî alâ zikrike ve şükrike ve husni ibâdetik (Allahım, seni anmak, sana şükretmek ve sana güzelce ibadet etmek için bana yardım et).\"", "kaynak": "Ebû Dâvûd, Vitr; Nesâî, Sehv"},
+    {"baslik": "Allah'ın kulları üzerindeki hakkı", "metin": "Bir yolculukta Peygamberimizin terkisindeyken Peygamberimiz \"Allah'ın kulları üzerindeki hakkı, O'na ibadet etmeleri ve hiçbir şeyi O'na ortak koşmamalarıdır; kulların Allah üzerindeki hakkı ise O'na ortak koşmayanlara azap etmemesidir\" buyurdu.", "kaynak": "Buhârî 2856; Müslim 30"},
+    {"baslik": "Yemen yolunda öğüt", "metin": "Peygamberimiz onu Yemen'e gönderirken önce tevhide, sonra namaza, sonra zekâta davet etmesini öğütledi ve \"Mazlumun bedduasından sakın; çünkü onunla Allah arasında perde yoktur\" buyurdu.", "kaynak": "Buhârî 1496; Müslim 19"}
+   ],
+   "kaynaklar": ["İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Muâz b. Cebel\" maddesi"]
+  },
+  {
+   "id": "ammar",
+   "ad": "Ammâr b. Yâsir",
+   "ar": "عمار بن ياسر",
+   "unvan": "et-Tayyibü'l-mutayyeb (Temiz ve temizlenmiş)",
+   "kisa": "Annesi ve babası İslam uğrunda can veren, ailesiyle birlikte ağır işkencelere sabreden sahabe.",
+   "dogum": "Mekke, yaklaşık 567",
+   "vefat": "Sıffîn, 37 H (657)",
+   "kabir": "Rakka civarı (Suriye)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Babası Yâsir Yemen'den gelip Mekke'ye yerleşmiş, Mahzûmoğullarının himayesine girmişti; annesi Sümeyye'dir. Aile ilk Müslümanlar arasındaydı. Kimsesiz oldukları için Mahzûmoğulları onlara çok ağır işkenceler yaptı. Peygamberimiz yanlarından geçerken \"Sabredin ey Yâsir ailesi! Sizin varacağınız yer cennettir\" buyurduğu nakledilir (İbn Hişâm, es-Sîre; Hâkim, el-Müstedrek). Annesi Sümeyye İslam'ın ilk şehidi oldu; babası Yâsir de işkenceler sonrası vefat etti."},
+    {"t": "p", "m": "Ammâr dayanılmaz işkence altında müşriklerin istediği bazı sözleri söylemek zorunda kaldı ve ağlayarak Peygamberimize geldi. Peygamberimiz \"Kalbini nasıl buluyorsun?\" diye sorunca \"İmanla dolu\" dedi. Tefsir kaynakları, \"Kalbi imanla dolu olduğu hâlde zorlanan hariç\" mealindeki âyetin (Nahl 16/106) bu olay üzerine indiğini nakleder (Taberî, Câmiu'l-beyân)."},
+    {"t": "p", "m": "Medine'ye hicret etti; Mescid-i Nebevî'nin inşasında herkes birer kerpiç taşırken o ikişer taşıdı (Buhârî 447). Bütün savaşlara katıldı. Hz. Ömer döneminde Kûfe valiliği yaptı. 37 H yılında Sıffîn'de, Hz. Ali'nin yanında bulunduğu sırada, doksan yaşlarındayken şehit oldu."}
+   ],
+   "dikkat": [
+    "Zorluklar karşısında sabır ve imanı korumak.",
+    "Peygamberimize ve Müslümanlara hizmette gayret.",
+    "Hakkı tavizsizce savunmak."
+   ],
+   "anilar": [
+    {"baslik": "Temiz ve temizlenmiş", "metin": "Ammâr içeri girmek için izin istediğinde Peygamberimiz \"Ona izin verin; hoş geldi, temiz ve temizlenmiş olan\" buyurdu.", "kaynak": "Tirmizî, Menâkıb; İbn Mâce, Mukaddime"},
+    {"baslik": "İmanla dolu", "metin": "Peygamberimiz \"Ammâr tepeden tırnağa imanla doldurulmuştur\" buyurdu.", "kaynak": "Nesâî, Îmân"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Ammâr b. Yâsir\" maddesi"]
+  },
+  {
+   "id": "halid",
+   "ad": "Hâlid b. Velîd",
+   "ar": "خالد بن الوليد",
+   "unvan": "Seyfullah (Allah'ın kılıcı)",
+   "kisa": "Mûte'de orduyu kurtaran, Peygamberimizin \"Allah'ın kılıçlarından bir kılıç\" dediği komutan.",
+   "dogum": "Mekke; yılı kesin bilinmiyor",
+   "vefat": "Humus, 21 H (642)",
+   "kabir": "Humus (Suriye), Hâlid b. Velîd Camii",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kureyş'in Mahzûmoğulları kolundandır; babası Velîd b. Mugîre'dir. Kureyş'in en usta süvari komutanlarındandı. Uhud'da müşrik süvarilerinin başındaydı; okçuların tepeyi terk etmesi üzerine Müslümanları arkadan kuşattı."},
+    {"t": "p", "m": "Hudeybiye antlaşmasından sonra, 8 H yılının başlarında Amr b. Âs ve Osman b. Talha ile birlikte Medine'ye gelip Müslüman oldu (İbn Hişâm, es-Sîre). Aynı yıl Mûte savaşında ordunun üç komutanı peş peşe şehit olunca sancağı aldı ve sayıca çok üstün düşman karşısında orduyu kurtardı. Mekke'nin fethinde ve Huneyn'de bulundu."},
+    {"t": "p", "m": "Hz. Ebû Bekir döneminde dinden dönenlere karşı mücadelede ve Irak'ta büyük başarılar kazandı; ardından Suriye'ye geçti, Yermük zaferinde önemli rol oynadı. Hz. Ömer onu başkomutanlıktan alıp Ebû Ubeyde'nin emrine verdi; o da görevine aynı bağlılıkla devam etti. Rivayete göre Hz. Ömer, insanların zaferi Allah'tan değil Hâlid'den bilmesinden endişe etmişti. 21 H yılında Humus'ta yatağında vefat etti."}
+   ],
+   "dikkat": [
+    "Hakkı anlayınca eski bağlılıkları bırakıp hemen yönelmek.",
+    "Görevden alındığında bile itaat ve sadakati sürdürmek.",
+    "Cesaret, azim ve komutanlıkta zekâ."
+   ],
+   "anilar": [
+    {"baslik": "Allah'ın kılıçlarından bir kılıç", "metin": "Mûte'den haber gelmeden önce Peygamberimiz Medine'de gözleri yaşlı hâlde komutanların şehadetini haber verdi ve \"Sonunda sancağı Allah'ın kılıçlarından bir kılıç aldı ve Allah onlara zafer nasip etti\" buyurdu.", "kaynak": "Buhârî 4262"},
+    {"baslik": "Dokuz kılıç", "metin": "Hâlid \"Mûte günü elimde dokuz kılıç kırıldı; elimde yalnızca Yemen işi geniş bir kılıç kaldı\" demiştir.", "kaynak": "Buhârî 4265"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Hâlid b. Velîd\" maddesi"]
+  },
+  {
+   "id": "ebueyyub",
+   "ad": "Ebû Eyyûb el-Ensârî",
+   "ar": "أبو أيوب الأنصاري",
+   "unvan": "Mihmândâr-ı Nebî (Peygamberimizin ev sahibi)",
+   "kisa": "Hicrette Peygamberimizi evinde misafir eden, İstanbul surları önünde vefat edip Eyüp'te yatan sahabe.",
+   "dogum": "Medine (Yesrib); yılı bilinmiyor",
+   "vefat": "İstanbul kuşatması sırasında, yaklaşık 52 H (672)",
+   "kabir": "Eyüp, İstanbul (Eyüp Sultan Camii yanında)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Asıl adı Hâlid b. Zeyd'dir; Medine'nin Hazrec kabilesinin Neccâroğulları kolundandır. İkinci Akabe biatında bulundu."},
+    {"t": "p", "m": "Peygamberimiz Kubâ'dan Medine'ye geldiğinde herkes onu evinde ağırlamak istiyor, devesinin yularına sarılıyordu. Peygamberimiz \"Bırakın onu, o emrolunmuştur\" buyurdu; deve Ebû Eyyûb'un evinin yakınına çöktü (İbn Hişâm, es-Sîre). Mescid-i Nebevî ve odaları yapılıncaya kadar Peygamberimiz yaklaşık yedi ay onun evinde misafir kaldı (İbn Sa'd, et-Tabakât)."},
+    {"t": "p", "m": "Bedir, Uhud, Hendek ve sonraki bütün savaşlara katıldı. Peygamberimizin vefatından sonra da ömrü boyunca cihada çıkmayı sürdürdü."},
+    {"t": "baslik", "m": "İstanbul ve Eyüp Sultan"},
+    {"t": "p", "m": "İleri yaşına rağmen Emevîler döneminde İstanbul'u kuşatan orduya katıldı. Orada hastalandı; vefat ederse düşman topraklarında ilerlenebilen en uzak yere defnedilmesini vasiyet etti ve surların yakınına defnedildi (İbn Sa'd, et-Tabakât). Kuşatmanın ve vefatının yılı hakkında farklı rivayetler vardır."},
+    {"t": "p", "m": "1453'teki fethin ardından kabrinin Akşemseddin tarafından tespit edildiği nakledilir. Fatih Sultan Mehmed buraya türbe ve cami yaptırdı. Eyüp Sultan, o günden beri İstanbul'un ve Türk Müslümanlarının en çok ziyaret ettiği mekânlardan biridir."}
+   ],
+   "dikkat": [
+    "Misafirperverlik ve Peygamberimize derin edep.",
+    "Mü'min kardeşleri hakkında hüsnüzan.",
+    "Ömrünün sonuna kadar Allah yolunda gayret."
+   ],
+   "anilar": [
+    {"baslik": "Alt kat, üst kat", "metin": "Peygamberimiz evin alt katında, Ebû Eyyûb ve eşi üst katta kalıyordu. Bir gece Peygamberimizin başı üzerinde yürümüş olmaktan rahatsız olup köşeye çekildiler. Ertesi gün ısrar edip Peygamberimizi üst kata aldılar. Ona yemek gönderir, yemek geri gelince Peygamberimizin parmaklarının değdiği yerden yerlerdi.", "kaynak": "Müslim 2053"},
+    {"baslik": "Âişe senden hayırlıdır", "metin": "Hz. Âişe'ye iftira edildiğinde eşi Ümmü Eyyûb'a \"Sen böyle bir şey yapar mıydın?\" diye sordu. \"Hayır\" deyince \"Âişe senden daha hayırlıdır\" dedi. Bu tavır, \"Mü'min erkekler ve kadınlar kendi vicdanlarıyla iyi zanda bulunmalı değil miydi?\" mealindeki âyetin (Nûr 24/12) övdüğü tutumdur.", "kaynak": "İbn Hişâm, es-Sîre"},
+    {"baslik": "Kendinizi tehlikeye atmayın", "metin": "Konstantiniyye önünde bir Müslüman düşman safına dalınca bazıları \"Kendini tehlikeye attı\" dedi. Ebû Eyyûb bu âyetin (Bakara 2/195) Ensar hakkında indiğini; mallarının başında kalıp cihadı bırakmayı düşündüklerinde uyarı olarak geldiğini anlattı.", "kaynak": "Ebû Dâvûd, Cihâd; Tirmizî, Tefsîr"}
+   ],
+   "hadisler": [
+    {"metin": "\"Kim Ramazan orucunu tutar, ardından Şevval ayından altı gün oruç tutarsa bütün yılı oruçlu geçirmiş gibi olur.\"", "kaynak": "Müslim 1164"},
+    {"metin": "\"Bir Müslümanın, kardeşine üç günden fazla küsmesi helal değildir. Karşılaştıklarında biri yüzünü bir yana, öteki öbür yana çevirir. Onların hayırlısı önce selam verendir.\"", "kaynak": "Buhârî 6077; Müslim 2560"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Ebû Eyyûb el-Ensârî\" ve \"Eyüp Sultan Külliyesi\" maddeleri"]
+  },
+  {
+   "id": "zeyd",
+   "ad": "Zeyd b. Hârise",
+   "ar": "زيد بن حارثة",
+   "unvan": "Hıbbü Resûlillah (Peygamberimizin sevgilisi)",
+   "kisa": "Babasının yanına dönmek yerine Peygamberimizi seçen, Kur'an'da adı geçen tek sahabe.",
+   "dogum": "Kelb kabilesi yurdu; yılı kesin bilinmiyor",
+   "vefat": "Mûte, Cemâziyelevvel 8 H (629)",
+   "kabir": "Mezar köyü, Mûte yakını (Ürdün)",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Kelb kabilesindendir. Küçükken bir baskında esir düştü ve köle olarak satıldı. Hakîm b. Hizâm onu halası Hz. Hatice için satın aldı; Hz. Hatice de evliliklerinden sonra Zeyd'i Peygamberimize hediye etti."},
+    {"t": "p", "m": "Yıllar sonra babası ve amcası onu bulup fidye ile geri almak istedi. Peygamberimiz seçimi Zeyd'e bıraktı; Zeyd ailesine dönmek yerine Peygamberimizin yanında kalmayı tercih etti. Bunun üzerine Peygamberimiz onu azat edip evlat edindiğini Kâbe'nin yanında ilan etti; Zeyd \"Zeyd b. Muhammed\" diye anılır oldu (İbn Hişâm, es-Sîre; İbn Sa'd, et-Tabakât)."},
+    {"t": "p", "m": "İlk Müslümanlardandır. Peygamberimizin dadısı Ümmü Eymen ile evlendi; Üsâme b. Zeyd bu evlilikten doğdu. Peygamberimizin Tâif yolculuğunda yanındaydı. Pek çok seriyyede komutanlık yaptı. 8 H yılında Mûte savaşına giden ordunun başkomutanı oldu ve sancağı elinde şehit düştü."},
+    {"t": "not", "m": "Kur'an-ı Kerim'de adı açıkça geçen tek sahabe Zeyd b. Hârise'dir (Ahzâb 33/37)."}
+   ],
+   "dikkat": [
+    "Peygamberimize olan sevgiyi her şeyin önünde tutmak.",
+    "Vefa ve sadakat.",
+    "Verilen görevi canı pahasına yerine getirmek."
+   ],
+   "anilar": [
+    {"baslik": "Babalarının adıyla çağırın", "metin": "Evlatlıkların kendi babalarına nispet edilmesini emreden âyet (Ahzâb 33/5) inince sahabeler onu yeniden Zeyd b. Hârise diye çağırmaya başladı.", "kaynak": "Buhârî 4782; Müslim 2425"},
+    {"baslik": "Mûte'nin komutanı", "metin": "Peygamberimiz Mûte ordusunu gönderirken \"Zeyd şehit olursa Ca'fer, Ca'fer şehit olursa Abdullah b. Revâha komutan olsun\" buyurdu.", "kaynak": "Buhârî 4261"},
+    {"baslik": "Komutanlığa layıktı", "metin": "Peygamberimiz oğlu Üsâme'nin komutanlığına itiraz edenlere \"Daha önce babasının komutanlığına da itiraz etmiştiniz. Vallahi o komutanlığa layıktı ve bana insanların en sevimlilerindendi\" buyurdu.", "kaynak": "Buhârî 3730; Müslim 2426"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Zeyd b. Hârise\" maddesi"]
+  },
+  {
+   "id": "sad_muaz",
+   "ad": "Sa'd b. Muâz",
+   "ar": "سعد بن معاذ",
+   "unvan": "Evs kabilesinin önderi",
+   "kisa": "Vefatında Rahmân'ın arşının titrediği Ensar'ın büyük önderi.",
+   "dogum": "Medine (Yesrib), yaklaşık 590",
+   "vefat": "Medine, 5 H (627)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "bolumler": ["erkek"],
+   "hayat": [
+    {"t": "p", "m": "Medine'nin Evs kabilesinin Abdüleşheloğulları kolunun reisiydi. Mus'ab b. Umeyr Medine'de İslam'ı anlatırken, onu bölgeden çıkarmak niyetiyle yanına gitti; dinledikten sonra Müslüman oldu. Kabilesine dönüp \"Allah'a ve Resulüne iman edinceye kadar sizinle konuşmam bana haramdır\" deyince o akşam kabilesinin tamamı Müslüman oldu (İbn Hişâm, es-Sîre)."},
+    {"t": "p", "m": "Bedir öncesinde Peygamberimiz Ensar'ın görüşünü sorduğunda, İbn İshak'ın rivayetine göre Ensar adına o söz alıp \"Bizi denize götürsen seninle birlikte dalarız\" diyerek tam bir bağlılık bildirdi (İbn Hişâm, es-Sîre; Müslim'deki bir rivayette benzer sözler Sa'd b. Ubâde'ye nispet edilir). Uhud'da da Peygamberimizin yanında sebat etti."},
+    {"t": "p", "m": "Hendek savaşında kolundan okla ağır yaralandı. Peygamberimiz onu yakından ziyaret edebilmek için Mescid-i Nebevî'de bir çadıra yerleştirdi; bu, yaralıları tedavi eden Rufeyde'nin çadırıydı (İbn Hişâm, es-Sîre). Benî Kurayza meselesinde hakem oldu. Kısa süre sonra yarası açıldı ve 5 H yılında, otuz yedi yaşlarında vefat etti."}
+   ],
+   "dikkat": [
+    "Hakkı anlayınca hiç beklemeden kabul etmek.",
+    "Toplumunu hayra yönlendiren önderlik.",
+    "Hüküm verirken akrabalık ve dostluk gözetmeden adil olmak."
+   ],
+   "anilar": [
+    {"baslik": "Efendinize ayağa kalkın", "metin": "Yaralı hâlde hakemlik için getirildiğinde Peygamberimiz Ensar'a \"Efendinize ayağa kalkın\" buyurdu.", "kaynak": "Buhârî 3043; Müslim 1768"},
+    {"baslik": "Arş titredi", "metin": "Peygamberimiz \"Sa'd b. Muâz'ın ölümü sebebiyle Rahmân'ın arşı titredi\" buyurdu.", "kaynak": "Buhârî 3803; Müslim 2466"},
+    {"baslik": "Cennetteki mendilleri", "metin": "Peygamberimize ipek bir elbise hediye edildi; sahabeler yumuşaklığına hayran kaldı. Peygamberimiz \"Sa'd b. Muâz'ın cennetteki mendilleri bundan daha güzeldir\" buyurdu.", "kaynak": "Buhârî 3802; Müslim 2468"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "TDV İslâm Ansiklopedisi, \"Sa'd b. Muâz\" maddesi"]
+  },
+  {
+   "id": "ibnmesud",
+   "ad": "Abdullah b. Mes'ûd",
+   "ar": "عبد الله بن مسعود",
+   "unvan": "Sâhibü's-sivâk ve'n-na'leyn (Peygamberimizin misvak ve ayakkabısını taşıyan)",
+   "kisa": "Kur'an'ı Peygamberimizin ağzından alan, Kûfe'de yetiştirdiği talebelerle Hanefî fıkhının temelini atan âlim sahabe.",
+   "dogum": "Mekke; yılı kesin bilinmiyor",
+   "vefat": "Medine, 32 H (652–653)",
+   "kabir": "Cennetü'l-Bakî, Medine",
+   "rivayet": 848,
+   "bolumler": ["erkek", "hadis"],
+   "hayat": [
+    {"t": "p", "m": "Hüzeyl kabilesindendir; künyesi Ebû Abdurrahman'dır. Gençken Ukbe b. Ebî Muayt'ın koyunlarını güderken Peygamberimiz ve Hz. Ebû Bekir yanına uğradı. Peygamberimiz süt vermeyen bir koyunun memesini sıvazladı ve süt geldi. Abdullah \"Bana bu sözden (Kur'an'dan) öğret\" dedi ve Müslüman oldu (Ahmed b. Hanbel, el-Müsned)."},
+    {"t": "p", "m": "Peygamberimizden sonra Kâbe'nin yanında Kur'an'ı açıktan okuyan ilk Müslüman olduğu nakledilir; Rahmân sûresini okuduğu için müşrikler onu dövdü (İbn Hişâm, es-Sîre). Hem Habeşistan'a hem Medine'ye hicret etti. Bedir ve sonraki savaşlara katıldı. Peygamberimizin hizmetinde bulunur, onun misvakını ve ayakkabılarını taşırdı (Buhârî 3742). Kur'an'dan yetmiş küsur sûreyi doğrudan Peygamberimizin ağzından öğrendiğini söylerdi (Buhârî 5000)."},
+    {"t": "p", "m": "Hz. Ömer onu Kûfe'ye öğretmen ve hazine sorumlusu olarak gönderdi. Kûfe'de yetiştirdiği talebeler (Alkame, Esved ve diğerleri) yoluyla onun ilmi İbrâhim en-Nehaî ve Hammâd üzerinden İmam Ebû Hanîfe'ye ulaştı; bu yüzden Hanefî fıkhının en önemli sahabe kaynaklarından sayılır. 32 H yılında Medine'de vefat etti."}
+   ],
+   "dikkat": [
+    "Kur'an'ı doğru öğrenmek, anlamak ve öğretmek.",
+    "Peygamberimize hizmeti şeref bilmek.",
+    "Hadis nakletmede titizlik: rivayet ederken \"ya da buna benzer\" diyerek dikkat ettiği nakledilir."
+   ],
+   "anilar": [
+    {"baslik": "Bana Kur'an oku", "metin": "Peygamberimiz ona \"Bana Kur'an oku\" buyurdu. \"Kur'an sana indirilmişken ben mi sana okuyayım?\" deyince \"Başkasından dinlemeyi severim\" buyurdu. Nisâ sûresini okumaya başladı; \"Her ümmetten bir şahit getirdiğimiz ve seni de bunlara şahit olarak getirdiğimiz zaman nice olacak?\" âyetine (Nisâ 4/41) gelince Peygamberimiz \"Yeter\" buyurdu. Baktığında gözlerinden yaşlar akıyordu.", "kaynak": "Buhârî 5050; Müslim 800"},
+    {"baslik": "Kur'an'ı dört kişiden alın", "metin": "Peygamberimiz \"Kur'an'ı dört kişiden alın: Abdullah b. Mes'ûd, Ebû Huzeyfe'nin azatlısı Sâlim, Übey b. Ka'b ve Muâz b. Cebel\" buyurdu ve önce onun adını andı.", "kaynak": "Buhârî 3758; Müslim 2464"},
+    {"baslik": "İnce bacaklar", "metin": "Bir gün misvak koparmak için ağaca çıktığında rüzgâr açılan ince bacaklarını gösterince bazıları güldü. Peygamberimiz \"Onun bu iki bacağı mizanda Uhud dağından daha ağırdır\" buyurdu.", "kaynak": "Ahmed b. Hanbel, el-Müsned"}
+   ],
+   "hadisler": [
+    {"metin": "\"Doğruluk iyiliğe, iyilik de cennete götürür. Kişi doğruyu söyleye söyleye Allah katında sıddîk diye yazılır. Yalan kötülüğe, kötülük de cehenneme götürür.\"", "kaynak": "Buhârî 6094; Müslim 2607"},
+    {"metin": "Peygamberimize \"Allah'a en sevimli amel hangisidir?\" diye sordum. \"Vaktinde kılınan namaz\" buyurdu. \"Sonra hangisi?\" dedim. \"Anne babaya iyilik\" buyurdu. \"Sonra hangisi?\" dedim. \"Allah yolunda cihad\" buyurdu.", "kaynak": "Buhârî 527; Müslim 85"}
+   ],
+   "kaynaklar": ["İbn Hişâm, es-Sîretü'n-nebeviyye", "İbn Sa'd, et-Tabakâtü'l-kübrâ", "İbn Abdilber, el-İstîâb", "İbn Hacer, el-İsâbe", "Zehebî, Siyeru a'lâmi'n-nübelâ", "TDV İslâm Ansiklopedisi, \"Abdullah b. Mes'ûd\" maddesi"]
+  }
+ ]
+}

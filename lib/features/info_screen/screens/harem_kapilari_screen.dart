@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../data/harem_kapilari_data.dart';
 import '../data/l10n_text.dart';
 import '../widgets/info_widgets.dart';
+import '../widgets/kapak_widgets.dart';
 
 /// Mescid-i Haram ve Mescid-i Nebevî kapıları: üstte harita, altta aranabilir liste.
 /// Haritadaki işarete dokununca ilgili kapı kartı açılır ve listede görünür hale gelir.
@@ -27,41 +28,10 @@ class _HaremKapilariScreenState extends State<HaremKapilariScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(KapiMetin.baslik.of(context)),
-          // Koyu başlık çubuğunda okunur "hap" sekmeler (gezilecek_yerler_screen ile aynı stil).
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(58),
-            child: Container(
-              margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: TabBar(
-                dividerColor: Colors.transparent,
-                indicatorSize: TabBarIndicatorSize.tab,
-                indicator: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-                labelColor: AppColors.emerald800,
-                unselectedLabelColor: Colors.white,
-                labelStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
-                unselectedLabelStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600),
-                labelPadding: EdgeInsets.zero,
-                tabs: [
-                  for (final (m, ad) in [
-                    (KapiMescid.haram, KapiMetin.tabHaram),
-                    (KapiMescid.nebevi, KapiMetin.tabNebevi),
-                  ])
-                    Tab(
-                      height: 40,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text('${ad.of(context)} (${kapilarOf(m).length})'),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
+          bottom: hapSekmeler([
+            for (final (m, ad) in [(KapiMescid.haram, KapiMetin.tabHaram), (KapiMescid.nebevi, KapiMetin.tabNebevi)])
+              '${ad.of(context)} (${kapilarOf(m).length})',
+          ]),
         ),
         body: const TabBarView(
           // Harita kaydırması sekme değiştirmesin.
@@ -86,8 +56,7 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
   final _map = MapController();
   final _ara = TextEditingController();
   final _scroll = ScrollController();
-  late final List<HaremKapisi> _tumu = [...kapilarOf(widget.mescid)]
-    ..sort((a, b) => a.siraNo.compareTo(b.siraNo));
+  late final List<HaremKapisi> _tumu = [...kapilarOf(widget.mescid)]..sort((a, b) => a.siraNo.compareTo(b.siraNo));
   late final Map<String, GlobalKey> _keys = {for (final k in _tumu) k.id: GlobalKey()};
   String _q = '';
   String? _acik;
@@ -99,9 +68,9 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
   LatLng get _merkez => _haram ? kKapiKabe : kKapiRavza;
 
   CameraFit get _hepsi => CameraFit.coordinates(
-        coordinates: [_merkez, for (final k in _tumu) k.point],
-        padding: const EdgeInsets.fromLTRB(36, 44, 36, 36),
-      );
+    coordinates: [_merkez, for (final k in _tumu) k.point],
+    padding: const EdgeInsets.fromLTRB(36, 44, 36, 36),
+  );
 
   @override
   void dispose() {
@@ -166,7 +135,12 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = _keys[k.id]?.currentContext;
       if (c != null && c.mounted) {
-        Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 350), curve: Curves.easeOut, alignment: 0.05);
+        Scrollable.ensureVisible(
+          c,
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOut,
+          alignment: 0.05,
+        );
       }
     });
   }
@@ -189,7 +163,9 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
                     mapController: _map,
                     options: MapOptions(
                       initialCameraFit: _hepsi,
-                      interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
+                      interactionOptions: const InteractionOptions(
+                        flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                      ),
                     ),
                     children: [
                       OsmMap.tileLayer(),
@@ -263,6 +239,22 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                MescitAfisi(
+                  yerId: _haram ? 'mescid_i_haram' : 'mescid_i_nebevi',
+                  baslik: (_haram ? KapiMetin.tabHaram : KapiMetin.tabNebevi).of(context),
+                  arapca: _haram ? 'المسجد الحرام' : 'المسجد النبوي',
+                  rozetler: [
+                    CamRozet(
+                      icon: Icons.door_front_door_rounded,
+                      text: KapiMetin.kapiSayisi.of(context).replaceAll('{n}', '${_tumu.length}'),
+                    ),
+                    if (_haram)
+                      CamRozet(
+                        icon: Icons.star_rounded,
+                        text: KapiMetin.anaKapiSayisi.of(context).replaceAll('{n}', '${kAnaKapilar.length}'),
+                      ),
+                  ],
+                ),
                 InfoNote(KapiMetin.not.of(context), icon: Icons.info_outline_rounded),
                 const SizedBox(height: 4),
                 InfoSectionLabel(
@@ -295,22 +287,16 @@ class _MescitSekmesiState extends State<_MescitSekmesi> with AutomaticKeepAliveC
   }
 
   Marker _isaret(HaremKapisi k) => placeMarker(
-        point: k.point,
-        label: k.no ?? k.ad.of(context),
-        icon: Icons.door_front_door_rounded,
-        selected: k.id == _acik,
-        onTap: () => _isaretSecildi(k),
-      );
+    point: k.point,
+    label: k.no ?? k.ad.of(context),
+    icon: Icons.door_front_door_rounded,
+    selected: k.id == _acik,
+    onTap: () => _isaretSecildi(k),
+  );
 }
 
 class _KapiKart extends StatelessWidget {
-  const _KapiKart({
-    super.key,
-    required this.kapi,
-    required this.acik,
-    required this.onTap,
-    required this.onShowOnMap,
-  });
+  const _KapiKart({super.key, required this.kapi, required this.acik, required this.onTap, required this.onShowOnMap});
 
   final HaremKapisi kapi;
   final bool acik;
@@ -320,13 +306,18 @@ class _KapiKart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final k = kapi;
+    final ana = kAnaKapilar.contains(k.id);
+    final dil = Localizations.localeOf(context).languageCode;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: acik ? AppColors.primary : AppColors.surface, width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: acik ? AppColors.primary : (ana ? AppColors.goldLight : AppColors.surface),
+          width: 1.5,
+        ),
         boxShadow: kInfoCardShadow,
       ),
       clipBehavior: Clip.antiAlias,
@@ -341,20 +332,77 @@ class _KapiKart extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
                 child: Row(
                   children: [
-                    _NoRozet(k.no),
-                    const SizedBox(width: 12),
+                    KemerRozet(no: k.no, vurgu: ana),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (ana) ...[
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppColors.goldSoft,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.star_rounded, size: 12, color: AppColors.goldDark),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    KapiMetin.anaKapi.of(context),
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.goldDark,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                          ],
                           Text(
                             k.ad.of(context),
-                            style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text),
+                            style: const TextStyle(
+                              fontSize: 16.5,
+                              height: 1.25,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.text,
+                            ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            k.yakin.of(context),
-                            style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                          if (dil != 'ar')
+                            Directionality(
+                              textDirection: TextDirection.rtl,
+                              child: Text(
+                                k.arapca,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontFamily: 'Amiri',
+                                  fontSize: 15,
+                                  height: 1.45,
+                                  color: AppColors.goldDark,
+                                ),
+                              ),
+                            ),
+                          const SizedBox(height: 3),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Padding(
+                                padding: EdgeInsets.only(top: 2),
+                                child: Icon(Icons.place_outlined, size: 14, color: AppColors.textMuted),
+                              ),
+                              const SizedBox(width: 3),
+                              Expanded(
+                                child: Text(
+                                  k.yakin.of(context),
+                                  style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textMuted),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -362,7 +410,19 @@ class _KapiKart extends StatelessWidget {
                     AnimatedRotation(
                       turns: acik ? 0.5 : 0,
                       duration: const Duration(milliseconds: 200),
-                      child: Icon(Icons.expand_more_rounded, color: acik ? AppColors.primary : AppColors.textMuted),
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: acik ? AppColors.primary : AppColors.primaryLight,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.expand_more_rounded,
+                          color: acik ? Colors.white : AppColors.primary,
+                          size: 22,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -382,25 +442,21 @@ class _KapiKart extends StatelessWidget {
 
   Widget _ayrinti(BuildContext context) {
     final k = kapi;
-    final dil = Localizations.localeOf(context).languageCode;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Divider(height: 1),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (k.no == null) InfoChip(KapiMetin.numarasiz.of(context), icon: Icons.signpost_rounded),
-              if (dil != 'ar')
-                InfoChip('${KapiMetin.arapcaAd.of(context)}: ${k.arapca}', strong: true),
-            ],
+          Container(
+            height: 2,
+            width: 44,
+            decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(2)),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
+          if (k.no == null) ...[
+            InfoChip(KapiMetin.numarasiz.of(context), icon: Icons.signpost_rounded),
+            const SizedBox(height: 12),
+          ],
           _Bolum(baslik: KapiMetin.anlam, icon: Icons.translate_rounded, metin: k.anlam),
           _Bolum(baslik: KapiMetin.konum, icon: Icons.place_rounded, metin: k.konum),
           if (k.tarih != null) _Bolum(baslik: KapiMetin.tarih, icon: Icons.history_edu_rounded, metin: k.tarih!),
@@ -412,37 +468,6 @@ class _KapiKart extends StatelessWidget {
           PlaceActions(point: k.point, onShowOnMap: onShowOnMap),
         ],
       ),
-    );
-  }
-}
-
-/// Kart başındaki numara rozeti. Numara yoksa kapı ikonu.
-class _NoRozet extends StatelessWidget {
-  const _NoRozet(this.no);
-
-  final String? no;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minWidth: 46),
-      height: 46,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.accent, width: 2),
-      ),
-      child: no == null
-          ? const Icon(Icons.door_front_door_rounded, color: Colors.white, size: 22)
-          : FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                no!,
-                style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800),
-              ),
-            ),
     );
   }
 }
@@ -464,16 +489,21 @@ class _Bolum extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: AppColors.primary),
-              const SizedBox(width: 6),
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(8)),
+                child: Icon(icon, size: 15, color: AppColors.primary),
+              ),
+              const SizedBox(width: 8),
               Text(
                 baslik.of(context),
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.primary),
+                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: AppColors.primary),
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(metin.of(context), style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.text)),
+          const SizedBox(height: 6),
+          Text(metin.of(context), style: const TextStyle(fontSize: 14.5, height: 1.6, color: kOkumaRengi)),
         ],
       ),
     );

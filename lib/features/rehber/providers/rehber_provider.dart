@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../common/services/notification_topic_service.dart';
 import '../../admin/models/hotel_model.dart';
 import '../../admin/models/room_model.dart';
@@ -8,6 +7,9 @@ import '../../admin/models/trip_model.dart';
 import '../../auth/models/user_model.dart';
 import '../data/rehber_scope.dart';
 import '../rehber_strings.dart';
+import '../../admin/data/hotel_repository.dart';
+import '../../admin/data/room_repository.dart';
+import '../../admin/data/trip_repository.dart';
 
 /// Rehber panelinin verisi: atandığı seferler, otelleri, odaları ve hacıları.
 ///
@@ -19,8 +21,6 @@ class RehberProvider extends ChangeNotifier {
   /// Tek örnek: rehber ekranları `ChangeNotifierProvider.value` ile bunu kullanır
   /// (main.dart'a sağlayıcı eklemeden).
   static final RehberProvider instance = RehberProvider._();
-
-  final FirestoreService _fs = FirestoreService.instance;
 
   UserModel? _user;
   List<TripModel> trips = [];
@@ -76,23 +76,20 @@ class RehberProvider extends ChangeNotifier {
     try {
       final ids = await RehberScope.tripIds(user.id, a);
       final loadedTrips =
-          (await Future.wait(ids.map((id) => _safe(() => _fs.getTripById(id))))).whereType<TripModel>().toList()
+          (await Future.wait(ids.map((id) => _safe(() => TripRepository.instance.getTripById(id))))).whereType<TripModel>().toList()
             ..sort((x, y) => (x.startDate ?? DateTime(2100)).compareTo(y.startDate ?? DateTime(2100)));
 
       // Hacılar: her seferin Mekke ve Medine ataması + kişi bazlı atananlar.
       final byId = <String, UserModel>{};
       for (final t in ids) {
-        for (final city in const ['mekke', 'medine']) {
-          final snap = await _safe(() => RehberScope.tripGuestsQuery(city, t, a).get());
-          for (final d in snap?.docs ?? const []) {
-            byId[d.id] = UserModel.fromFirestore(d);
-          }
+        for (final g in await _safe(() => RehberScope.tripGuests(t, a)) ?? const <UserModel>[]) {
+          byId[g.id] = g;
         }
       }
-      final direct = await _safe(() => RehberScope.directGuestsQuery(user.id, a).get());
-      directGuestIds = {for (final d in direct?.docs ?? const []) d.id};
-      for (final d in direct?.docs ?? const []) {
-        byId[d.id] = UserModel.fromFirestore(d);
+      final direct = await _safe(() => RehberScope.directGuests(user.id, a)) ?? const <UserModel>[];
+      directGuestIds = {for (final g in direct) g.id};
+      for (final g in direct) {
+        byId[g.id] = g;
       }
       final loadedGuests = byId.values.where((u) => u.userType == UserType.misafir).toList()
         ..sort((x, y) => x.userName.toLowerCase().compareTo(y.userName.toLowerCase()));
@@ -100,7 +97,7 @@ class RehberProvider extends ChangeNotifier {
       // Oteller: seferin otelleri + hacıların atandığı (sefere bağlanmamış) oteller.
       final hotelMap = <String, HotelModel>{};
       for (final t in ids) {
-        for (final h in await _safe(() => _fs.getHotelsByTrip(a, t)) ?? const <HotelModel>[]) {
+        for (final h in await _safe(() => HotelRepository.instance.getHotelsByTrip(a, t)) ?? const <HotelModel>[]) {
           hotelMap[h.id] = h;
         }
       }
@@ -108,14 +105,14 @@ class RehberProvider extends ChangeNotifier {
         for (final g in loadedGuests) ...[g.mekkeOtelId, g.medineOtelId],
       }.whereType<String>().where((id) => id.isNotEmpty && !hotelMap.containsKey(id));
       for (final id in guestHotelIds) {
-        final h = await _safe(() => _fs.getHotelById(id));
+        final h = await _safe(() => HotelRepository.instance.getHotelById(id));
         if (h != null) hotelMap[h.id] = h;
       }
 
       // Odalar: otellerin odaları + hacıların atandığı (listede olmayan) odalar.
       final roomMap = <String, RoomModel>{};
       for (final h in hotelMap.keys) {
-        for (final r in await _safe(() => _fs.getRoomsByHotel(a, h)) ?? const <RoomModel>[]) {
+        for (final r in await _safe(() => RoomRepository.instance.getRoomsByHotel(a, h)) ?? const <RoomModel>[]) {
           roomMap[r.id] = r;
         }
       }
@@ -123,7 +120,7 @@ class RehberProvider extends ChangeNotifier {
         for (final g in loadedGuests) ...[g.mekkeOdaId, g.medineOdaId],
       }.whereType<String>().where((id) => id.isNotEmpty && !roomMap.containsKey(id));
       for (final id in guestRoomIds) {
-        final r = await _safe(() => _fs.getRoomById(id));
+        final r = await _safe(() => RoomRepository.instance.getRoomById(id));
         if (r != null) roomMap[r.id] = r;
       }
 

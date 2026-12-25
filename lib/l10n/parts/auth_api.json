@@ -516,5 +516,15 @@
     "tr": "Kullanıcı ID ve şifrenizi rehberiniz veya acenteniz verir. Unuttuysanız rehberinize veya acentenize başvurun.",
     "en": "Your guide or agency gives you your User ID and password. If you forgot them, please contact your guide or agency.",
     "ar": "يزوّدك مرشدك أو وكالتك بمعرّف المستخدم وكلمة المرور. إذا نسيتهما فيرجى التواصل مع مرشدك أو وكالتك."
+  },
+  "authApiMustChangePin": {
+    "tr": "Güvenliğiniz için size verilen PIN'i şimdi değiştirin.",
+    "en": "For your security, please change the PIN you were given now.",
+    "ar": "لأمانك، يرجى تغيير الرمز السري الذي أُعطي لك الآن."
+  },
+  "authApiMustChangePassword": {
+    "tr": "Güvenliğiniz için size verilen şifreyi şimdi değiştirin.",
+    "en": "For your security, please change the password you were given now.",
+    "ar": "لأمانك، يرجى تغيير كلمة المرور التي أُعطيت لك الآن."
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../admin/models/trip_model.dart';
+import '../../auth/data/api_auth_service.dart';
 
 /// Bireysel paket kimlikleri (docs/plan/BIREYSEL_PLAN.md).
 enum PaketId { ucretsiz, umre, aile, full }
@@ -84,52 +85,82 @@ class PersonalPlanProvider extends ChangeNotifier {
       FirebaseFirestore.instance.collection('entitlements').doc(uid);
 
   /// Sunucudaki hak yerel kopyanın önüne geçer (süresi dolmuş hak = ücretsiz).
-  /// Okunamazsa (çevrimdışı) son bilinen yerel durum kalır.
+  /// Okunamazsa (çevrimdışı) son bilinen yerel durum kalır. Kaynak: Firebase modunda
+  /// `entitlements/{uid}`, API modunda `GET /v1/me` yanıtındaki `entitlement`.
   Future<void> _syncFromServer(String uid) async {
     try {
-      final snap = await _entRef(uid).get(const GetOptions(source: Source.server));
+      final d = ApiAuthService.enabled ? await _apiEntitlement() : await _firestoreEntitlement(uid);
       if (_uid != uid) return;
-      final d = snap.data();
-      final until = d?['paid_until'];
-      final valid = d != null && until is Timestamp && until.toDate().isAfter(DateTime.now());
-      final paket = valid
-          ? PaketId.values.firstWhere((p) => p.name == d['paket'], orElse: () => PaketId.ucretsiz)
-          : PaketId.ucretsiz;
-      final approved = valid && d['status'] == 'active';
-      final newUntil = valid ? until.toDate() : null;
-      if (newUntil != _paidUntil) {
-        _paidUntil = newUntil;
-        await _save();
-      }
-      if (paket == PaketId.full && approved) {
-        // Full: tarih ve otel bilgisini yönetici girer (entitlements), kullanıcı değiştiremez.
-        CityPlan city(String p) {
-          final s = d['${p}_start'], e = d['${p}_end'];
-          return CityPlan(
-            start: s is Timestamp ? s.toDate() : null,
-            end: e is Timestamp ? e.toDate() : null,
-            hotel: (d['${p}_hotel'] as String?) ?? '',
-          );
-        }
-
-        _paket = paket;
-        _approved = true;
-        _mekke = city('mekke');
-        _medine = city('medine');
-        await _save();
-        return;
-      }
-      if (paket == _paket && approved == _approved) return;
-      _paket = paket;
-      _approved = approved;
-      if (paket == PaketId.ucretsiz || paket == PaketId.full && !approved) {
-        _mekke = const CityPlan();
-        _medine = const CityPlan();
-      }
-      await _save();
+      await _applyEntitlement(d);
     } catch (e) {
       debugPrint('Paket hakkı sunucudan okunamadı: $e');
     }
+  }
+
+  /// Firestore belgesi; tarihler DateTime'a çevrilir.
+  Future<Map<String, dynamic>?> _firestoreEntitlement(String uid) async {
+    final snap = await _entRef(uid).get(const GetOptions(source: Source.server));
+    final d = snap.data();
+    if (d == null) return null;
+    return {for (final e in d.entries) e.key: e.value is Timestamp ? (e.value as Timestamp).toDate() : e.value};
+  }
+
+  /// API: `me.entitlement` (`{paket, status, paid_until, active}`, ISO tarih) ya da null.
+  Future<Map<String, dynamic>?> _apiEntitlement() async =>
+      entitlementFromApi((await ApiAuthService.fetchMe()).entitlement);
+
+  /// API'nin `entitlement` nesnesini bu sağlayıcının biçimine çevirir (tarihler DateTime).
+  @visibleForTesting
+  static Map<String, dynamic>? entitlementFromApi(Map<String, dynamic>? e) {
+    if (e == null) return null;
+    return {
+      for (final x in e.entries)
+        x.key: (x.key == 'paid_until' || x.key.endsWith('_start') || x.key.endsWith('_end')) && x.value is String
+            ? DateTime.tryParse(x.value as String)
+            : x.value,
+    };
+  }
+
+  /// Sunucudaki hakkı uygular. [d]: `paket`, `status`, `paid_until` (DateTime) ve Full için
+  /// `mekke_start`/`mekke_end`/`mekke_hotel` (aynısı medine). null = hak yok.
+  Future<void> _applyEntitlement(Map<String, dynamic>? d) async {
+    final until = d?['paid_until'];
+    final valid = d != null && until is DateTime && until.isAfter(DateTime.now());
+    final paket = valid
+        ? PaketId.values.firstWhere((p) => p.name == d['paket'], orElse: () => PaketId.ucretsiz)
+        : PaketId.ucretsiz;
+    final approved = valid && d['status'] == 'active';
+    final newUntil = valid ? until : null;
+    if (newUntil != _paidUntil) {
+      _paidUntil = newUntil;
+      await _save();
+    }
+    if (paket == PaketId.full && approved) {
+      // Full: tarih ve otel bilgisini yönetici girer (entitlements), kullanıcı değiştiremez.
+      CityPlan city(String p) {
+        final s = d['${p}_start'], e = d['${p}_end'];
+        return CityPlan(
+          start: s is DateTime ? s : null,
+          end: e is DateTime ? e : null,
+          hotel: (d['${p}_hotel'] as String?) ?? '',
+        );
+      }
+
+      _paket = paket;
+      _approved = true;
+      _mekke = city('mekke');
+      _medine = city('medine');
+      await _save();
+      return;
+    }
+    if (paket == _paket && approved == _approved) return;
+    _paket = paket;
+    _approved = approved;
+    if (paket == PaketId.ucretsiz || paket == PaketId.full && !approved) {
+      _mekke = const CityPlan();
+      _medine = const CityPlan();
+    }
+    await _save();
   }
 
   /// Sunucudaki hakkı yeniden okur (satın alma doğrulandıktan sonra, "geri yükle").

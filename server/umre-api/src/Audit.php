@@ -11,7 +11,7 @@ namespace UmreApi;
  * İşlemden ÖNCE start() yazılır; yazılamazsa istisna yükselir ve işlem YAPILMAZ.
  * Sonuç finish() ile aynı kayda işlenir (en iyi çaba: yazılamazsa yalnız log).
  */
-final class Audit
+final class Audit implements AuditSink
 {
     public const ACTION_USER_CREATE = 'user_create';
     public const ACTION_SECRET_RESET = 'secret_reset';

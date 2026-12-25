@@ -25,9 +25,9 @@
     "ar": "الرئيسية"
   },
   "coreNavPrayers": {
-    "tr": "Dualar",
-    "en": "Prayers",
-    "ar": "الأدعية"
+    "tr": "İbadet",
+    "en": "Worship",
+    "ar": "العبادة"
   },
   "coreNavCalendar": {
     "tr": "Takvim",
@@ -35,9 +35,9 @@
     "ar": "التقويم"
   },
   "coreNavInfo": {
-    "tr": "Bilgi",
-    "en": "Info",
-    "ar": "معلومات"
+    "tr": "Keşfet",
+    "en": "Explore",
+    "ar": "استكشف"
   },
   "coreNavProfile": {
     "tr": "Profil",

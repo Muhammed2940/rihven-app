@@ -4,10 +4,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../common/services/auth_account_service.dart';
+import '../../../core/backend/backend_config.dart';
 import '../../auth/models/user_model.dart';
 import '../../control_center/audit/audit_labels.dart';
 import '../../control_center/shared/audit_log.dart';
 import '../../esnaf/esnaf_config.dart';
+import '../../shops/data/api_merchant_account.dart';
 import '../../shops/models/shop_model.dart';
 import '../../shops/providers/shop_service.dart';
 
@@ -31,7 +33,10 @@ class EsnafAccountService {
   EsnafAccountService._();
   static final instance = EsnafAccountService._();
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+
+  /// API modunda (dükkanlar PHP'de) hesabı sunucu açar; denetim kaydını sunucu yazar.
+  static bool get _api => BackendConfig.usesApi(BackendFeature.shops);
 
   static String generatePin() {
     final r = Random.secure();
@@ -83,6 +88,10 @@ class EsnafAccountService {
 
   /// Hesap açar. [pin] boşsa rastgele üretilir. Dükkanın mevcut kodu tercih edilir.
   Future<MerchantCredentials> create(ShopModel shop, {String? pin}) async {
+    if (_api) {
+      final r = await ApiMerchantAccount.instance.create(shop.id, pin: pin);
+      return MerchantCredentials(code: r.code, pin: r.pin, uid: r.uid);
+    }
     final p = (pin == null || pin.trim().isEmpty) ? generatePin() : pin.trim();
     final r = await _openAuth(shop.merchantCode, p);
     await _writeUser(r.uid, shop);
@@ -106,6 +115,10 @@ class EsnafAccountService {
   /// PIN sıfırlama: yeni kod ve hesap açılır, eski kullanıcı belgesi silinir.
   /// Eski Auth hesabı silinemez (Admin SDK yok) ama belgesiz olduğu için giriş yapamaz.
   Future<MerchantCredentials> resetPin(ShopModel shop, {String? pin}) async {
+    if (_api) {
+      final r = await ApiMerchantAccount.instance.resetPin(shop.id, pin: pin);
+      return MerchantCredentials(code: r.code, pin: r.pin, uid: r.uid);
+    }
     final old = shop.ownerUid;
     final p = (pin == null || pin.trim().isEmpty) ? generatePin() : pin.trim();
     final r = await _openAuth(ShopModel.generateMerchantCode(), p);
@@ -125,6 +138,7 @@ class EsnafAccountService {
   /// Hesabı kapatır: kullanıcı belgesi silinir, `owner_uid` null. Auth hesabı
   /// kalır ama belgesi olmadığı için giriş yapamaz.
   Future<void> close(ShopModel shop) async {
+    if (_api) return ApiMerchantAccount.instance.close(shop.id);
     final old = shop.ownerUid;
     if (old != null && old.isNotEmpty) await _removeUser(old);
     await ShopService.instance.setMerchantAccount(shop.id, ownerUid: null);

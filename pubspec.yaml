@@ -71,6 +71,11 @@ dependencies:
   webview_flutter_android: ^4.14.1
   speech_to_text: ^7.5.0
   google_mlkit_translation: ^1.0.3
+  bluetooth_low_energy: 6.2.1
+  cryptography: 2.7.0
+  flutter_secure_storage: ^11.2.0
+  archive: ^4.7.1
+  battery_plus: ^7.1.2
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +89,13 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/login/
+    - assets/images/gezi/
+    - assets/siyer/
+    - assets/ilmihal/
+    - assets/kutuphane/
+    - assets/sahabe/
+    - assets/esma/
+    - assets/siyer/ses/
     - assets/quran/
   fonts:
     # Kur'an metni (OFL 1.1, aliftype/amiri 1.003). Lisans: assets/fonts/amiri_quran/OFL.txt

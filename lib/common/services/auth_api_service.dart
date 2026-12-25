@@ -7,6 +7,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/backend/backend_config.dart';
 import '../../core/config/auth_api_config.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../features/auth/models/user_model.dart';
@@ -191,9 +192,14 @@ class AuthApiService {
 
   static const _timeout = Duration(seconds: 20);
 
-  /// PHP modunda misafir PIN kullanır (6 rakam); personel şifre (en az 8 karakter).
-  /// Firebase kimlik modunda (AUTH_API boş) herkes şifre kullanır (PIN yok).
-  static bool usesPin(String userType) => authApiEnabled && userType == UserType.misafir;
+  /// PIN/şifre ayrımı geçerli mi: eski PHP kimlik servisi (AUTH_API) ya da yeni API kimliği
+  /// (`BackendConfig`, `BACKEND=api` / `BACKEND_API_FEATURES=auth`). İkisi de kapalıysa Firebase
+  /// kimlik modudur.
+  static bool get pinAuth => authApiEnabled || BackendConfig.usesApi(BackendFeature.auth);
+
+  /// PHP/API modunda misafir PIN kullanır (6 rakam); personel şifre (en az 8 karakter).
+  /// Firebase kimlik modunda herkes şifre kullanır (PIN yok).
+  static bool usesPin(String userType) => pinAuth && userType == UserType.misafir;
 
   /// 7 haneli rakam ya da (ara Firebase modu, ör. personel) 2 büyük harf + 6 rakam: `SP294054`.
   static final RegExp loginIdPattern = RegExp(r'^(?:[1-9][0-9]{6}|[A-Z]{2}[0-9]{6})$');

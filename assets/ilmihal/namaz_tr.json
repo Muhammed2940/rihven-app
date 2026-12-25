@@ -1,0 +1,327 @@
+{
+ "_kaynak": "Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler ayrıca belirtilmiştir. Başvuru kaynakları: Diyanet İşleri Başkanlığı, İlmihal I (İman ve İbadetler); Mevsılî, el-İhtiyâr li-Ta'lîli'l-Muhtâr (Hanefî); Nevevî, Minhâcü't-Tâlibîn (Şâfiî). Özel durumlarda (hastalık, özür hâli vb.) bir din görevlisine danışınız. Diyanet Fetva Hattı: 190.",
+ "konular": [
+  {
+   "id": "namaz_nedir",
+   "baslik": "Namaz Nedir, Kimlere Farzdır?",
+   "alt": "Beş vakit, rekât sayıları",
+   "ikon": "namaz",
+   "bloklar": [
+    {"t": "p", "m": "Namaz, İslam'ın beş temel esasından biridir. Kur'an'da pek çok yerde emredilir: Namazı dosdoğru kılın, zekâtı verin ve rükû edenlerle birlikte rükû edin (Bakara 2/43). Peygamberimiz de İslam'ın beş esas üzerine kurulduğunu, bunlardan birinin namaz olduğunu bildirmiştir (Buhârî, Îmân 1; Müslim, Îmân 21)."},
+    {"t": "baslik", "m": "Kimlere farzdır?"},
+    {"t": "liste", "m": ["Müslüman olan,", "akıllı olan,", "ergenlik çağına (bulûğ) girmiş olan her erkek ve kadına günde beş vakit namaz farzdır.", "Hayız (âdet) ve nifas (lohusalık) hâlindeki kadın namaz kılmaz; bu günlerin namazları kaza da edilmez."]},
+    {"t": "not", "m": "Çocuklara yedi yaşından itibaren namaz öğretilir ve alıştırılır (Ebû Dâvûd, Salât 26)."},
+    {"t": "baslik", "m": "Beş vakit namazın rekâtları"},
+    {"t": "tablo", "basliklar": ["Vakit", "İlk sünnet", "Farz", "Son sünnet / Vitir"], "satirlar": [
+     ["Sabah", "2", "2", "—"],
+     ["Öğle", "4", "4", "2"],
+     ["İkindi", "4", "4", "—"],
+     ["Akşam", "—", "3", "2"],
+     ["Yatsı", "4", "4", "2 sünnet + 3 vitir"]
+    ]},
+    {"t": "not", "m": "Sabah ve öğlenin ilk sünnetleri ile öğle, akşam ve yatsının son sünnetleri müekked (Peygamberimizin devamlı kıldığı) sünnetlerdir. İkindi ve yatsının ilk sünnetleri gayr-i müekkeddir. Yatsıdan sonra kılınan vitir namazı Hanefî mezhebinde vaciptir."},
+    {"t": "safii", "m": "Şâfiî mezhebinde vitir namazı vacip değil, müekked sünnettir; en az bir, en çok on bir rekât kılınır. Müekked sünnetlerin sayısı da biraz farklıdır (örneğin öğleden önce iki rekât müekked kabul edilir)."},
+    {"t": "baslik", "m": "Namaz kılınmayan (kerahat) vakitler"},
+    {"t": "liste", "m": ["Güneş doğarken, doğduktan sonra yaklaşık 45-50 dakika geçinceye kadar,", "Güneş tam tepedeyken (öğle vaktinin girmesinden birkaç dakika önce),", "Güneş batarken (sararmasından batışına kadar)."]},
+    {"t": "not", "m": "Bu vakitlerde farz, vacip ve kaza namazı kılınmaz; cenaze namazı ve tilâvet secdesi de ertelenir. O günün ikindi namazı vaktinde kılınamadıysa, güneş batarken de kılınır."}
+   ]
+  },
+  {
+   "id": "sartlar",
+   "baslik": "Namazın Farzları (Şartlar ve Rükünler)",
+   "alt": "Namazın sahih olması için gerekenler",
+   "ikon": "liste",
+   "bloklar": [
+    {"t": "p", "m": "Namazın on iki farzı vardır. Bunlardan altısı namaza başlamadan önce yerine getirilir ve şart adını alır; altısı namazın içindedir ve rükün adını alır. Farzlardan biri eksik olursa namaz sahih olmaz."},
+    {"t": "baslik", "m": "Namazın şartları (dışındaki farzlar)"},
+    {"t": "adim", "m": [
+     "Hadesten tahâret: Abdestli olmak; gusül gerekiyorsa gusletmek, su yoksa teyemmüm etmek.",
+     "Necasetten tahâret: Bedenin, elbisenin ve namaz kılınacak yerin necasetten (pislikten) temiz olması.",
+     "Setr-i avret: Örtülmesi gereken yerleri örtmek. Erkekte göbek ile diz kapağı arası (diz dahil); kadında yüz, eller ve ayaklar dışında bütün beden.",
+     "İstikbâl-i kıble: Kıbleye, yani Kâbe yönüne dönmek.",
+     "Vakit: Namazı vaktinde kılmak; vakit girmeden kılınan namaz geçerli olmaz.",
+     "Niyet: Hangi namazı kıldığını kalben bilmek ve belirlemek."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde kadının ayakları da avret sayılır ve namazda örtülür. Niyet Şâfiî'de namazın rükünlerinden sayılır ve iftitah tekbiriyle birlikte yapılır."},
+    {"t": "baslik", "m": "Namazın rükünleri (içindeki farzlar)"},
+    {"t": "adim", "m": [
+     "İftitah tekbiri: Namaza 'Allâhü ekber' diyerek başlamak.",
+     "Kıyam: Gücü yetenin ayakta durması.",
+     "Kıraat: Ayakta Kur'an'dan bir miktar okumak (farz namazların iki rekâtında, vitir ve nafilelerin her rekâtında).",
+     "Rükû: Eller dizlere ulaşacak şekilde eğilmek.",
+     "Sücûd: Her rekâtta iki defa secde etmek.",
+     "Ka'de-i âhîre: Namazın sonunda Ettehiyyâtü okuyacak kadar oturmak."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde Fâtiha'yı okumak her rekâtta farzdır (rükündür). Rükünlerde bir süre hareketsiz durmak (tuma'nîne), son oturuşta teşehhüd, salavat ve ilk selam da farzdır."}
+   ]
+  },
+  {
+   "id": "abdest",
+   "baslik": "Abdest Nasıl Alınır?",
+   "alt": "Farzları, sünnetleri, adım adım alınışı",
+   "ikon": "abdest",
+   "bloklar": [
+    {"t": "p", "m": "Abdest, namaz kılmak, Kâbe'yi tavaf etmek ve Kur'an'a (Mushaf'a) dokunmak için gereken temizliktir. Kur'an'da şöyle buyrulur: Ey iman edenler! Namaza kalktığınızda yüzlerinizi, dirseklere kadar ellerinizi yıkayın; başlarınızı meshedin ve topuklara kadar ayaklarınızı yıkayın (Mâide 5/6)."},
+    {"t": "baslik", "m": "Abdestin farzları (Hanefî: dört)"},
+    {"t": "adim", "m": [
+     "Yüzü bir defa yıkamak: Saçların bittiği yerden çene altına, iki kulak yumuşağı arasına kadar.",
+     "Kolları dirseklerle birlikte bir defa yıkamak.",
+     "Başın dörtte birini ıslak elle meshetmek.",
+     "Ayakları topuklarla birlikte bir defa yıkamak."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde abdestin farzı altıdır: Yukarıdaki dörde ek olarak niyet (yüzü yıkamaya başlarken) ve tertip (bu sırayla yıkamak) de farzdır. Başın meshinde birkaç saç telinin meshi yeterlidir."},
+    {"t": "baslik", "m": "Adım adım abdest"},
+    {"t": "adim", "m": [
+     "Niyet edilir: 'Niyet ettim Allah rızası için abdest almaya.' Eûzü-Besmele çekilir.",
+     "Eller bileklere kadar üç kez yıkanır; parmak araları ovulur, yüzük varsa oynatılır.",
+     "Sağ avuçla ağza üç kez su alınıp çalkalanır (mazmaza).",
+     "Sağ avuçla burna üç kez su çekilir, sol elle temizlenir (istinşak).",
+     "Yüz, alından çene altına ve kulak yumuşaklarına kadar üç kez yıkanır.",
+     "Önce sağ kol, sonra sol kol dirseklerle birlikte üç kez yıkanır.",
+     "Eller ıslatılıp başın üzeri meshedilir (sünnete uygun olanı başın tamamını meshetmektir).",
+     "Şehadet parmaklarıyla kulakların içi, başparmaklarla arkası meshedilir.",
+     "Üç parmağın dış yüzüyle boyun meshedilir (Hanefî'de edeptir).",
+     "Önce sağ, sonra sol ayak topuklarla birlikte üç kez yıkanır; sol elin serçe parmağıyla ayak parmaklarının arası hilallenir.",
+     "Abdestten sonra kelime-i şehadet getirilir: Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh."
+    ]},
+    {"t": "baslik", "m": "Abdestin başlıca sünnetleri"},
+    {"t": "liste", "m": ["Niyet etmek ve Besmele ile başlamak,", "Elleri bileklere kadar yıkamak,", "Misvak kullanmak veya dişleri temizlemek,", "Ağza ve burna su vermek,", "Her uzvu üçer kez yıkamak,", "Başın tamamını ve kulakları meshetmek,", "Sıraya (tertip) ve ara vermeden yıkamaya (muvâlât) dikkat etmek,", "Sağdan başlamak, parmak aralarını hilallemek."]},
+    {"t": "baslik", "m": "Abdesti bozan şeyler (Hanefî)"},
+    {"t": "liste", "m": [
+     "Önden veya arkadan herhangi bir şeyin çıkması (idrar, dışkı, yel vb.),",
+     "Vücudun bir yerinden kan, irin veya sarı suyun çıkıp yayılması,",
+     "Ağız dolusu kusmak,",
+     "Tükürükte kanın tükürükten fazla veya eşit olması,",
+     "Bayılmak, sarhoş olmak, aklın gitmesi,",
+     "Uzanarak veya bir yere dayanarak, dayanak çekilince düşecek şekilde uyumak,",
+     "Rükûlu ve secdeli bir namazda kahkaha ile gülmek."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde kan, irin akması ve kusmak abdesti bozmaz; namazda kahkaha yalnız namazı bozar. Buna karşılık mahrem olmayan kadın ile erkeğin tenlerinin perdesiz değmesi ve avuç içiyle avret yerine dokunmak abdesti bozar."},
+    {"t": "baslik", "m": "Mest üzerine mesh"},
+    {"t": "p", "m": "Abdestli iken giyilen ve ayağı topuklarla birlikte örten mestlerin üzeri, abdest tazelenirken ıslak elle meshedilebilir. Süresi mukim için bir gün bir gece (24 saat), yolcu için üç gün üç gecedir (72 saat). Süre, mest giyildikten sonra abdestin ilk bozulduğu andan başlar. Mesh, ayağın üst kısmına el parmaklarının üç parmak genişliğinde çekilmesiyle yapılır."}
+   ]
+  },
+  {
+   "id": "gusul",
+   "baslik": "Gusül Abdesti",
+   "alt": "Ne zaman gerekir, nasıl alınır?",
+   "ikon": "gusul",
+   "bloklar": [
+    {"t": "p", "m": "Gusül, bütün bedenin yıkanmasıyla yapılan temizliktir. Cünüplük, hayız (âdet) ve nifas (lohusalık) hâllerinin sona ermesiyle gusül farz olur. Kur'an'da: Eğer cünüp iseniz, iyice temizlenin (Mâide 5/6) buyrulur."},
+    {"t": "baslik", "m": "Guslün farzları (Hanefî: üç)"},
+    {"t": "adim", "m": ["Ağza su vermek (mazmaza),", "Burna su vermek (istinşak),", "Bütün bedeni, kuru yer kalmayacak şekilde yıkamak."]},
+    {"t": "safii", "m": "Şâfiî mezhebinde guslün farzı ikidir: niyet ve bütün bedeni yıkamak. Ağza ve burna su vermek sünnettir."},
+    {"t": "baslik", "m": "Sünnete uygun gusül"},
+    {"t": "adim", "m": [
+     "Niyet edilir: 'Niyet ettim Allah rızası için gusletmeye.' Besmele çekilir.",
+     "Eller bileklere kadar yıkanır.",
+     "Avret yerleri ve bedende necaset varsa yıkanıp temizlenir.",
+     "Namaz abdesti gibi abdest alınır (yıkanılan yerde su birikiyorsa ayaklar sona bırakılır).",
+     "Önce başa üç kez, sonra sağ omza üç kez, ardından sol omza üç kez su dökülür; beden ovulur.",
+     "Göbek çukuru, kulak delikleri, küpe delikleri ve saç dipleri dahil kuru yer kalmamasına dikkat edilir."
+    ]},
+    {"t": "not", "m": "Kadınların örgülü saçlarında, su saç diplerine ulaşıyorsa örgüleri çözmek gerekmez. Diş dolgusu ve kaplama, guslün sahih olmasına engel değildir (Diyanet görüşü)."},
+    {"t": "baslik", "m": "Cünüp kişiye yasak olanlar"},
+    {"t": "liste", "m": ["Namaz kılmak,", "Kâbe'yi tavaf etmek,", "Mushaf'a dokunmak ve Kur'an okumak (dua niyetiyle okunan ayetler hariç),", "Camiye girmek."]}
+   ]
+  },
+  {
+   "id": "teyemmum",
+   "baslik": "Teyemmüm",
+   "alt": "Su bulunamadığında veya kullanılamadığında",
+   "ikon": "teyemmum",
+   "bloklar": [
+    {"t": "p", "m": "Su bulunamadığında veya hastalık gibi bir sebeple kullanılamadığında, abdest ve gusül yerine temiz toprakla yapılan temizliğe teyemmüm denir (Nisâ 4/43; Mâide 5/6)."},
+    {"t": "baslik", "m": "Ne zaman teyemmüm edilir?"},
+    {"t": "liste", "m": ["Su yaklaşık 2 km (bir mil) veya daha uzakta ise,", "Suyu kullanmak hastalığı artıracak veya iyileşmeyi geciktirecekse (doktor görüşü veya tecrübeyle),", "Su yalnız içmeye yetecek kadarsa veya suya ulaşmak tehlikeliyse."]},
+    {"t": "baslik", "m": "Teyemmümün farzları (Hanefî)"},
+    {"t": "adim", "m": ["Niyet etmek,", "İki darp: Elleri temiz toprağa vurup yüzü, tekrar vurup kolları dirseklerle meshetmek."]},
+    {"t": "baslik", "m": "Teyemmüm nasıl yapılır?"},
+    {"t": "adim", "m": [
+     "Niyet edilir: 'Niyet ettim Allah rızası için abdest (veya gusül) yerine teyemmüm etmeye.'",
+     "Avuç içleri temiz toprağa (veya toprak cinsinden bir yüzeye) vurulur, hafifçe silkelenir ve bütün yüz bir kez meshedilir.",
+     "Eller tekrar toprağa vurulup silkelenir; sol elle sağ kol, sağ elle sol kol dirseklerle birlikte meshedilir.",
+     "Yüzük varsa oynatılır, parmak araları hilallenir."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde teyemmüm yalnız toprakla yapılır (taş, kireç vb. olmaz) ve her farz namaz için ayrı teyemmüm gerekir. Hanefî'de abdesti bozan bir şey olmadıkça bir teyemmümle birden çok namaz kılınabilir."},
+    {"t": "not", "m": "Teyemmümü, abdesti bozan şeyler bozar. Su bulunduğunda veya kullanma imkânı doğduğunda teyemmüm de bozulur."}
+   ]
+  },
+  {
+   "id": "nasil_kilinir",
+   "baslik": "Namaz Nasıl Kılınır?",
+   "alt": "İki rekâtlı namaz, adım adım",
+   "ikon": "namaz",
+   "bloklar": [
+    {"t": "p", "m": "Aşağıda sabah namazının sünneti örnek alınarak iki rekâtlı bir namazın kılınışı anlatılmıştır. Bütün namazlar bu temel üzerine kılınır. Okunacak dualar 'Namaz Duaları' konusunda Arapçası, okunuşu ve anlamıyla yer alır."},
+    {"t": "baslik", "m": "Birinci rekât"},
+    {"t": "adim", "m": [
+     "Kıbleye dönülür, ayaklar arasında dört parmak kadar açıklık bırakılır. Niyet edilir: 'Niyet ettim Allah rızası için bugünkü sabah namazının sünnetini kılmaya.' (Niyet kalple yapılır; dille söylemek güzeldir.)",
+     "İftitah tekbiri: Erkekler ellerini başparmakları kulak yumuşaklarına değecek, kadınlar parmak uçları omuz hizasına gelecek şekilde kaldırıp 'Allâhü ekber' der.",
+     "Eller bağlanır: Erkekler sağ eli sol elin üzerine koyup göbeğin altında; kadınlar göğüslerinin üzerinde bağlar. Gözler secde yerine bakar.",
+     "Sübhâneke okunur, ardından Eûzü-Besmele çekilir.",
+     "Fâtiha okunur ve sonunda gizlice 'Âmîn' denir.",
+     "Bir sure veya en az üç kısa ayet okunur (zamm-ı sure).",
+     "'Allâhü ekber' diyerek rükûya varılır: Eller dizlere konur, sırt ve baş düz tutulur. Üç kez 'Sübhâne rabbiye'l-azîm' denir.",
+     "'Semiallâhü limen hamideh' diyerek doğrulunur; tam dikilince 'Rabbenâ leke'l-hamd' denir.",
+     "'Allâhü ekber' diyerek secdeye varılır: Önce dizler, sonra eller, sonra burun ve alın yere konur. Üç kez 'Sübhâne rabbiye'l-a'lâ' denir.",
+     "'Allâhü ekber' diyerek secdeden kalkıp oturulur (celse); bir tesbih miktarı beklenir.",
+     "'Allâhü ekber' diyerek ikinci kez secdeye varılır, üç kez 'Sübhâne rabbiye'l-a'lâ' denir."
+    ]},
+    {"t": "baslik", "m": "İkinci rekât"},
+    {"t": "adim", "m": [
+     "'Allâhü ekber' diyerek ayağa kalkılır, eller bağlanır.",
+     "Besmele çekilir, Fâtiha okunur, ardından bir sure veya üç kısa ayet okunur.",
+     "Birinci rekâttaki gibi rükû ve iki secde yapılır.",
+     "İkinci secdeden sonra oturulur (ka'de-i âhîre): Erkekler sol ayağını yere yayıp üzerine oturur, sağ ayağını parmakları kıbleye bakacak şekilde diker; kadınlar ayaklarını sağ taraftan çıkararak oturur. Eller dizlerin üzerinde durur.",
+     "Sırasıyla Ettehiyyâtü, Allâhümme salli, Allâhümme bârik ve Rabbenâ duaları okunur.",
+     "Önce sağa, sonra sola dönülerek 'Esselâmü aleyküm ve rahmetullâh' denir. Namaz tamamlanır."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde eller göğsün altında, göbeğin üstünde bağlanır; iftitahtan başka rükûya giderken ve rükûdan kalkarken de eller kaldırılır. Sesli namazlarda Besmele ve 'Âmîn' sesli söylenir. Sabah namazının farzının ikinci rekâtında rükûdan sonra kunut duası okunur. Son oturuşta sol ayak sağ taraftan çıkarılarak oturulur (teverrük)."},
+    {"t": "baslik", "m": "Dört rekâtlı namazlar"},
+    {"t": "liste", "m": [
+     "Farzlar (öğle, ikindi, yatsı): İkinci rekâtta oturulur ve yalnız Ettehiyyâtü okunup kalkılır. Üçüncü ve dördüncü rekâtlarda yalnız Fâtiha okunur, sure okunmaz. Dördüncü rekâttan sonra oturulup bütün dualar okunur ve selam verilir.",
+     "Öğlenin ilk sünneti (müekked): İlk oturuşta yalnız Ettehiyyâtü okunur. Üçüncü rekâta kalkınca Sübhâneke okunmaz; Besmele, Fâtiha ve sure okunur. Dördüncü rekât da Fâtiha ve sure ile kılınır.",
+     "İkindi ve yatsının ilk sünneti (gayr-i müekked): İlk oturuşta Ettehiyyâtü ile birlikte Allâhümme salli ve bârik de okunur. Üçüncü rekâta kalkınca Sübhâneke okunur; üçüncü ve dördüncü rekâtlarda Fâtiha ve sure okunur."
+    ]},
+    {"t": "baslik", "m": "Akşam namazının farzı (üç rekât)"},
+    {"t": "p", "m": "İlk iki rekât sabah namazı gibi kılınır; ikinci rekâtta oturulup yalnız Ettehiyyâtü okunur. Üçüncü rekâta kalkılır, yalnız Fâtiha okunur, rükû ve secdeler yapılır. Son oturuşta bütün dualar okunur ve selam verilir."},
+    {"t": "baslik", "m": "Vitir namazı (üç rekât, Hanefî)"},
+    {"t": "p", "m": "İlk iki rekât Fâtiha ve sure ile kılınır; ikinci rekâtta oturulup Ettehiyyâtü okunur. Üçüncü rekâtta Fâtiha ve sure okunduktan sonra eller kulak hizasına kaldırılıp 'Allâhü ekber' denir, eller yeniden bağlanır ve Kunut duaları okunur. Sonra rükû ve secdeler yapılır, son oturuşta dualar okunup selam verilir. Kunut dualarını bilmeyen, üç kez 'Rabbenâ âtinâ…' duasını veya 'Allâhümmağfirlî' okuyabilir."},
+    {"t": "baslik", "m": "Cemaatle namaz"},
+    {"t": "p", "m": "Cemaatle kılınan namaz, tek başına kılınandan yirmi yedi derece daha faziletlidir (Buhârî, Ezân 30; Müslim, Mesâcid 249). İmama uyan kişi niyetinde 'uydum hazır olan imama' der. Hanefî'de imamın arkasında Fâtiha ve sure okunmaz, susup dinlenir; Sübhâneke, tesbihler ve oturuştaki dualar okunur."}
+   ]
+  },
+  {
+   "id": "dualar",
+   "baslik": "Namaz Duaları",
+   "alt": "Arapçası, okunuşu ve anlamı",
+   "ikon": "dua",
+   "bloklar": [
+    {"t": "dua", "ad": "Sübhâneke", "ar": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ", "okunus": "Sübhânekellâhümme ve bi hamdik ve tebârekesmük ve teâlâ ceddük ve lâ ilâhe ğayruk.", "anlam": "Allah'ım! Seni her türlü eksiklikten uzak tutar ve överim. Senin adın mübarektir. Şanın yücedir. Senden başka ilah yoktur."},
+    {"t": "not", "m": "'Ve celle senâük' ifadesi namazlarda okunmaz; yalnız cenaze namazında okunur."},
+    {"t": "dua", "ad": "Eûzü - Besmele", "ar": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ", "okunus": "Eûzü billâhi mine'ş-şeytâni'r-racîm. Bismillâhi'r-rahmâni'r-rahîm.", "anlam": "Kovulmuş şeytandan Allah'a sığınırım. Rahmân ve Rahîm olan Allah'ın adıyla."},
+    {"t": "dua", "ad": "Fâtiha Sûresi", "ar": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ۝ اَلرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "okunus": "Elhamdü lillâhi rabbi'l-âlemîn. Er-rahmâni'r-rahîm. Mâliki yevmi'd-dîn. İyyâke na'büdü ve iyyâke neste'în. İhdina's-sırâta'l-müstakîm. Sırâta'llezîne en'amte aleyhim ğayri'l-mağdûbi aleyhim ve le'd-dâllîn.", "anlam": "Hamd, âlemlerin Rabbi Allah'a mahsustur. O Rahmân'dır, Rahîm'dir. Din gününün sahibidir. Yalnız sana ibadet eder, yalnız senden yardım dileriz. Bizi doğru yola ilet; nimet verdiklerinin yoluna; gazaba uğrayanların ve sapanların yoluna değil."},
+    {"t": "dua", "ad": "Rükû ve secde tesbihleri", "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ ۝ سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ ۝ سُبْحَانَ رَبِّيَ الْأَعْلٰى", "okunus": "Rükûda: Sübhâne rabbiye'l-azîm (3 kez). Doğrulurken: Semiallâhü limen hamideh. Dikilince: Rabbenâ leke'l-hamd. Secdede: Sübhâne rabbiye'l-a'lâ (3 kez).", "anlam": "Yüce Rabbimi tenzih ederim. Allah kendisine hamd edeni işitir. Rabbimiz, hamd sanadır. En yüce olan Rabbimi tenzih ederim."},
+    {"t": "dua", "ad": "Ettehiyyâtü", "ar": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "okunus": "Ettehiyyâtü lillâhi ve's-salevâtü ve't-tayyibât. Esselâmü aleyke eyyühe'n-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ıbâdillâhi's-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.", "anlam": "Bütün dualar, ibadetler ve güzel sözler Allah'adır. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim ve Allah'ın salih kulları üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."},
+    {"t": "dua", "ad": "Allâhümme Salli", "ar": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "okunus": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.", "anlam": "Allah'ım! İbrahim'e ve ailesine rahmet ettiğin gibi Muhammed'e ve ailesine de rahmet et. Şüphesiz sen övülmeye layıksın, şanı yücesin."},
+    {"t": "dua", "ad": "Allâhümme Bârik", "ar": "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "okunus": "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.", "anlam": "Allah'ım! İbrahim'e ve ailesine bereket verdiğin gibi Muhammed'e ve ailesine de bereket ver. Şüphesiz sen övülmeye layıksın, şanı yücesin."},
+    {"t": "dua", "ad": "Rabbenâ Duaları", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ۝ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "okunus": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhireti haseneten ve kınâ azâbe'n-nâr. Rabbenağfirlî ve li-vâlideyye ve li'l-mü'minîne yevme yekûmü'l-hisâb.", "anlam": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru (Bakara 2/201). Rabbimiz! Hesap gününde beni, anne babamı ve bütün müminleri bağışla (İbrâhîm 14/41)."},
+    {"t": "dua", "ad": "Selam", "ar": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ", "okunus": "Esselâmü aleyküm ve rahmetullâh.", "anlam": "Allah'ın selamı ve rahmeti üzerinize olsun."},
+    {"t": "dua", "ad": "Kunut Duaları (Vitir)", "ar": "اَللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ، وَنُؤْمِنُ بِكَ وَنَتُوبُ إِلَيْكَ، وَنَتَوَكَّلُ عَلَيْكَ، وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ ۝ اَللّٰهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ", "okunus": "Allâhümme innâ neste'înüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyk. Ve nüsnî aleyke'l-hayra küllehû, neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcürük. — Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd. Ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bi'l-küffâri mülhık.", "anlam": "Allah'ım! Senden yardım ister, bağışlanma diler ve razı olduğun yola iletmeni isteriz. Sana inanır, sana tövbe eder, sana güveniriz. Bütün hayırları sana yakıştırarak seni överiz; sana şükreder, nimetlerini inkâr etmeyiz. Sana karşı geleni bırakır, ondan uzaklaşırız. — Allah'ım! Yalnız sana ibadet eder, senin için namaz kılar ve secde ederiz. Sana koşar, sana yaklaştıracak işlere çalışırız. Rahmetini umar, azabından korkarız. Şüphesiz azabın kâfirlere ulaşacaktır."}
+   ]
+  },
+  {
+   "id": "vacipler",
+   "baslik": "Namazın Vacipleri ve Sünnetleri",
+   "alt": "Terk edilirse ne olur?",
+   "ikon": "liste",
+   "bloklar": [
+    {"t": "p", "m": "Hanefî mezhebinde vacip, farz kadar kesin olmamakla birlikte yapılması gereken şeydir. Namazın bir vacibi yanılarak terk edilir veya geciktirilirse sehiv secdesi yapılır; bilerek terk edilirse namazın yeniden kılınması (iadesi) gerekir."},
+    {"t": "baslik", "m": "Namazın vacipleri"},
+    {"t": "liste", "m": [
+     "Farz namazların ilk iki rekâtında; vitir, sünnet ve nafile namazların her rekâtında Fâtiha okumak,",
+     "Fâtiha'dan sonra bir sure veya en az üç kısa ayet okumak (zamm-ı sure),",
+     "Fâtiha'yı sureden önce okumak,",
+     "Secdede alınla birlikte burnu da yere koymak,",
+     "Rükû, secde ve kalkışlarda organlar yatışıncaya kadar beklemek (ta'dîl-i erkân),",
+     "Üç ve dört rekâtlı namazlarda ikinci rekâttan sonra oturmak (ka'de-i ûlâ),",
+     "Her iki oturuşta Ettehiyyâtü'yü okumak,",
+     "Namazın sonunda selam vermek,",
+     "Vitirde Kunut duasını okumak; bayram namazlarında ilave tekbirleri getirmek,",
+     "İmamın sabah, cuma, bayram, teravih, Ramazan'daki vitir ile akşam ve yatsının ilk iki rekâtında sesli; öğle ve ikindide gizli okuması,",
+     "İmama uyanın, imam okurken susup dinlemesi,",
+     "Secde ayeti okununca tilâvet secdesi yapmak."
+    ]},
+    {"t": "baslik", "m": "Namazın başlıca sünnetleri"},
+    {"t": "liste", "m": ["İftitah tekbirinde elleri kaldırmak,", "Elleri bağlamak,", "Sübhâneke'yi okumak,", "Eûzü-Besmele çekmek,", "Fâtiha'dan sonra gizlice 'Âmîn' demek,", "Rükû ve secdede tesbihleri üçer kez söylemek,", "Rükûdan kalkarken 'Semiallâhü limen hamideh, Rabbenâ leke'l-hamd' demek,", "Son oturuşta salavatları ve duaları okumak,", "Selamı sağa ve sola vermek."]},
+    {"t": "baslik", "m": "Sehiv (yanılma) secdesi"},
+    {"t": "adim", "m": [
+     "Son oturuşta yalnız Ettehiyyâtü okunur.",
+     "Yalnız sağ tarafa selam verilir.",
+     "'Allâhü ekber' diyerek iki secde yapılır.",
+     "Tekrar oturulur; Ettehiyyâtü, Allâhümme salli, bârik ve Rabbenâ duaları okunup iki tarafa selam verilir."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde sehiv secdesi selamdan önce, son oturuşta dualar okunduktan sonra yapılır; ardından selam verilir."},
+    {"t": "not", "m": "Bir farz terk edilirse sehiv secdesi yeterli olmaz; namaz yeniden kılınır. Örneğin bir rekâtta tek secde yapıldığı namaz içinde hatırlanırsa o secde yapılıp sehiv secdesiyle tamamlanır; namaz bittikten ve namaza aykırı bir şey yapıldıktan sonra hatırlanırsa namaz iade edilir."}
+   ]
+  },
+  {
+   "id": "bozanlar",
+   "baslik": "Namazı Bozan ve Mekruh Olan Şeyler",
+   "alt": "Müfsidât ve mekruhlar",
+   "ikon": "uyari",
+   "bloklar": [
+    {"t": "baslik", "m": "Namazı bozan şeyler (Hanefî)"},
+    {"t": "liste", "m": [
+     "Az veya çok, bilerek veya unutarak konuşmak,",
+     "Dışarıdan bakan kişinin namazda olmadığını düşüneceği kadar çok hareket etmek (amel-i kesîr),",
+     "Yemek ve içmek (dişler arasında kalan nohut tanesinden büyük bir şeyi yutmak dahil),",
+     "Göğsü kıbleden çevirmek,",
+     "Sesli gülmek (kahkaha abdesti de bozar),",
+     "Dünya ile ilgili bir sebeple ağlamak, inlemek, 'ah, of' demek,",
+     "Abdestin bozulması,",
+     "Örtülmesi gereken yerin bir rükün süresince açık kalması,",
+     "Bir farzın terk edilmesi,",
+     "Kur'an'ı anlamı bozacak şekilde yanlış okumak,",
+     "Namazda Mushaf'tan bakarak okumak."
+    ]},
+    {"t": "safii", "m": "Şâfiî mezhebinde unutarak veya namazda olduğunu bilmeden söylenen birkaç kısa kelime namazı bozmaz. Mushaf'tan bakarak okumak da namazı bozmaz."},
+    {"t": "baslik", "m": "Namazda mekruh olanlar"},
+    {"t": "liste", "m": [
+     "Elbiseyle, sakalla veya vücutla oynamak,",
+     "Gereksiz yere gözleri yummak, başı çevirip etrafa bakınmak,",
+     "Parmakları çıtlatmak, esnemek (mümkünse engellemek gerekir),",
+     "Kolları sıvalı veya bol elbiseyi toplayarak kılmak,",
+     "Tuvalet ihtiyacı sıkıştırırken namaza durmak,",
+     "Önünde yemek hazırken ve canı çekerken namaza durmak,",
+     "Secdede erkeğin kollarını yere yayması,",
+     "Bir rekâtta okunan sureyi bir sonraki rekâtta tekrarlamak (farzlarda)."
+    ]}
+   ]
+  },
+  {
+   "id": "yolculuk",
+   "baslik": "Yolculukta Namaz (Seferîlik)",
+   "alt": "Umre ve hac yolcuları için",
+   "ikon": "yolculuk",
+   "bloklar": [
+    {"t": "p", "m": "Allah, yolculukta kolaylık olsun diye namazların kısaltılmasına izin vermiştir (Nisâ 4/101). Hanefî mezhebine göre yaklaşık 90 km veya daha uzak bir yere, orada on beş günden az kalmak niyetiyle giden kişi seferîdir (yolcudur)."},
+    {"t": "baslik", "m": "Seferî nasıl kılar?"},
+    {"t": "liste", "m": [
+     "Dört rekâtlı farzlar (öğle, ikindi, yatsı) iki rekât kılınır. Hanefî'de bu kısaltma vaciptir; dört kılmak doğru değildir.",
+     "Sabah ve akşam farzları ile vitir değişmez.",
+     "Sünnetler, vakit ve imkân varsa kılınır; acele durumlarda terk edilebilir. Sabahın sünneti terk edilmemelidir.",
+     "Seferî kişi mukim imama uyarsa namazı imamla birlikte dört rekât olarak tamamlar.",
+     "Mukim imamın arkasında kılınan ve mukim cemaate imamlık eden seferî, iki rekâtta selam verir; cemaat kalkıp namazını tamamlar."
+    ]},
+    {"t": "baslik", "m": "Umrecilere not"},
+    {"t": "p", "m": "Mekke veya Medine'de on beş gün ya da daha fazla kalmaya niyet eden kişi orada mukim olur ve namazlarını tam kılar. On beş günden az kalan seferîdir. Mekke ile Medine arasında yapılan yolculuk da sefer mesafesidir. Harem'de imamın arkasında kılınan namazlar, imam mukim olduğu için tam (dört rekât) kılınır."},
+    {"t": "safii", "m": "Şâfiî mezhebinde sefer mesafesi yaklaşık 80-90 km, mukim olmak için kalma süresi giriş ve çıkış günleri hariç dört gündür. Kısaltmak ruhsattır; tam kılmak da caizdir. Yolculukta öğle ile ikindi, akşam ile yatsı birleştirilerek (cem) kılınabilir. Hanefî'de cem yalnız hacda Arafat ve Müzdelife'de yapılır."},
+    {"t": "baslik", "m": "Kaza namazı"},
+    {"t": "p", "m": "Vaktinde kılınamayan farz ve vitir namazlarının kazası gerekir. Kaza namazları kerahat vakitleri dışında her zaman kılınabilir. Niyet ederken hangi namazın kazası olduğu belirtilir: 'Niyet ettim Allah rızası için kılamadığım ilk öğle namazının farzını kaza etmeye.' Sünnetlerin kazası yoktur; yalnız sabah namazı aynı günün öğlesinden önce kaza edilirse sünnetiyle birlikte kılınır."}
+   ]
+  },
+  {
+   "id": "kadin",
+   "baslik": "Kadınlara Özel Hükümler",
+   "alt": "Namazda farklılıklar, özel hâller",
+   "ikon": "kadin",
+   "bloklar": [
+    {"t": "baslik", "m": "Namazda farklılıklar (Hanefî)"},
+    {"t": "liste", "m": [
+     "İftitah tekbirinde eller omuz hizasına kadar kaldırılır.",
+     "Eller göğüslerin üzerinde, sağ el sol elin üzerine konarak bağlanır.",
+     "Rükûda erkekler kadar eğilmez, parmaklar açılmadan dizlerin üzerine konur.",
+     "Secdede kollar yanlara yapıştırılır, karın uyluklara yakın tutulur.",
+     "Oturuşta ayaklar sağ taraftan dışarı çıkarılarak oturulur.",
+     "Cemaatle kılarken kadınlar erkeklerin arkasında saf tutar."
+    ]},
+    {"t": "baslik", "m": "Hayız ve nifas hâli"},
+    {"t": "p", "m": "Hayız (âdet) ve nifas (lohusalık) hâlinde namaz kılınmaz, oruç tutulmaz, Kâbe tavaf edilmez, Mushaf'a dokunulmaz. Bu günlerde kılınmayan namazlar kaza edilmez; tutulamayan Ramazan oruçları ise kaza edilir. Hanefî'ye göre hayız en az üç, en çok on gündür; nifasın en çok süresi kırk gündür."},
+    {"t": "safii", "m": "Şâfiî mezhebinde hayzın en azı bir gün bir gece, en çoğu on beş gün; nifasın en çoğu altmış gündür."},
+    {"t": "not", "m": "Umre sırasında âdet gören kadın, ihramlı olarak bekler; temizlendikten sonra gusledip tavafını yapar. Kafile programı nedeniyle beklemek mümkün değilse kafile rehberine ve bir din görevlisine danışılmalıdır."}
+   ]
+  }
+ ]
+}

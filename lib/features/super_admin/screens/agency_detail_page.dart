@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common/services/auth_api_service.dart';
-import '../../../common/services/firestore_service.dart';
 import '../../../common/widgets/auth_access_widgets.dart';
 import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -16,6 +15,11 @@ import '../../admin/providers/admin_provider.dart';
 import '../../admin/utils/admin_helpers.dart';
 import '../../admin/widgets/agency_card.dart';
 import '../../auth/models/user_model.dart';
+import '../../admin/data/agency_repository.dart';
+import '../../admin/data/currency_repository.dart';
+import '../../admin/data/hotel_repository.dart';
+import '../../admin/data/trip_repository.dart';
+import '../../auth/data/user_repository.dart';
 
 /// Genel adminler (süper admin, yönetici): acente detayı (sekmeler) + "Yönet" ile
 /// yönetici paneline geçiş. Acente düzenleme yalnız süper admin.
@@ -28,7 +32,6 @@ class AgencyDetailPage extends StatefulWidget {
 }
 
 class _AgencyDetailPageState extends State<AgencyDetailPage> {
-  final _service = FirestoreService.instance;
   AgencyModel? _agency;
   List<UserModel> _users = [];
   List<TripModel> _trips = [];
@@ -66,7 +69,7 @@ class _AgencyDetailPageState extends State<AgencyDetailPage> {
     // Destek yalnız acente ve kişileri okuyabilir (sefer/otel/döviz kuralları izin vermez).
     if (_readOnlyStaff) {
       try {
-        final r = await Future.wait([_service.getAgencyById(id), _service.getUsersByAgency(id)]);
+        final r = await Future.wait([AgencyRepository.instance.getAgencyById(id), UserRepository.instance.getUsersByAgency(id)]);
         if (!mounted) return;
         setState(() {
           _agency = (r[0] as AgencyModel?) ?? _agency;
@@ -86,11 +89,11 @@ class _AgencyDetailPageState extends State<AgencyDetailPage> {
     }
     try {
       final r = await Future.wait([
-        _service.getAgencyById(id),
-        _service.getUsersByAgency(id),
-        _service.getTripsByAgency(id),
-        _service.getHotelsByAgency(id),
-        _service.getCurrenciesByAgency(id, forceRefresh: true),
+        AgencyRepository.instance.getAgencyById(id),
+        UserRepository.instance.getUsersByAgency(id),
+        TripRepository.instance.getTripsByAgency(id),
+        HotelRepository.instance.getHotelsByAgency(id),
+        CurrencyRepository.instance.getCurrenciesByAgency(id, forceRefresh: true),
       ]);
       if (!mounted) return;
       setState(() {

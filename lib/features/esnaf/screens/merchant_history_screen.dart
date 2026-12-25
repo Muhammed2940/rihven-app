@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/backend/api_client.dart' show ApiException;
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
@@ -178,6 +179,10 @@ class _MerchantHistoryScreenState extends State<MerchantHistoryScreen> {
     try {
       await EsnafService.instance.cancelTransaction(t.id, reason).timeout(const Duration(seconds: 20));
       GlobalSnackbar.showSuccess(l.esnafCancelDone);
+    } on ApiException catch (e) {
+      // 24 saat geçtiyse sunucu 403 cancel_window_closed döner.
+      debugPrint('İptal edilemedi: ${e.code} ${e.message}');
+      GlobalSnackbar.showError(e.isForbidden ? l.esnafCancelDenied : l.esnafErrSave);
     } on FirebaseException catch (e) {
       debugPrint('İptal edilemedi: ${e.code} ${e.message}');
       GlobalSnackbar.showError(e.code == 'permission-denied' ? l.esnafCancelDenied : l.esnafErrSave);

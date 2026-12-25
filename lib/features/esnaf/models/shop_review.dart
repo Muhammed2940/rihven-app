@@ -27,10 +27,13 @@ class ShopReview {
     this.createdAt,
   });
 
-  factory ShopReview.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory ShopReview.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      ShopReview.fromMap(doc.id, doc.data() ?? const {});
+
+  /// Firestore belgesi ya da API (`/v1`, snake_case, tarih ISO-8601) yanıtı.
+  factory ShopReview.fromMap(String docId, Map<String, dynamic> d) {
     return ShopReview(
-      txId: doc.id,
+      txId: docId,
       shopId: toStr(d['shop_id']),
       guestUid: toStr(d['guest_uid']),
       guestAgencyId: toStr(d['guest_agency_id']),

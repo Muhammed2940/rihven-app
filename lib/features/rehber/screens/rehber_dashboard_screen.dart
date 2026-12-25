@@ -11,7 +11,9 @@ import '../../admin/widgets/stat_card.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../sos/data/sos_repository.dart';
 import '../../sos/models/sos_alert.dart';
+import '../../arkadas_takibi/providers/arkadas_takibi_provider.dart';
 import '../../sos/widgets/sos_alerts_card.dart';
+import '../../sos/widgets/sos_mesh_widgets.dart';
 import '../providers/rehber_provider.dart';
 import '../rehber_strings.dart';
 
@@ -141,6 +143,8 @@ class _RehberDashboardScreenState extends State<RehberDashboardScreen> {
                   ),
                   // SOS: yalnız kendi seferlerinin ve hacılarının aktif uyarıları (yoksa görünmez).
                   if (_sos != null && p.agencyId.isNotEmpty) SosAlertsCard(agencyId: p.agencyId, alerts: _sos),
+                  // İnternetsiz ağdan gelen (henüz sunucuya taşınmamış) çağrılar.
+                  MeshSosAlertsCard(mesh: context.read<ArkadasTakibiProvider>().sos),
                   if (p.error != null) ...[
                     const SizedBox(height: 8),
                     Text(p.error!, style: const TextStyle(color: AppColors.error)),

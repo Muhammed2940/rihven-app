@@ -93,14 +93,45 @@ final class Factory
         ];
     }
 
-    /** @param array<string,mixed> $cfg Config::withDefaults() çıktısı */
+    /**
+     * auth_mode='firebase': servis hesabı zorunlu (bugünkü davranış).
+     * auth_mode='pg': PostgreSQL zorunlu; servis hesabı VARSA Firebase parçaları da kurulur (Firestore'a
+     * bağlı eski uçlar ve isteğe bağlı köprü jetonu için), yoksa Firebase'siz çalışılır.
+     * @param array<string,mixed> $cfg Config::withDefaults() çıktısı
+     */
     public static function build(array $cfg, string $privateDir, string $remoteAddr): Api
     {
-        $p = self::parts($cfg, $privateDir, $remoteAddr);
         if (!is_string($cfg['uploads_dir'] ?? null) || $cfg['uploads_dir'] === '') {
             $cfg['uploads_dir'] = $privateDir . '/uploads';
         }
-        return new Api($cfg, $p['db'], $p['idp'], $p['verifier'], $p['minter'], $p['limiter'], $p['clock'], null, $p['cache'], $p['rtdb'], $p['http']);
+        $cfg['private_dir'] = $privateDir;
+        $pg = Db::fromConfig($cfg);
+        $pgMode = ($cfg['auth_mode'] ?? 'firebase') === 'pg';
+        if ($pgMode && $pg === null) {
+            throw new \RuntimeException('config.php: auth_mode=pg için db_dsn gerekli.');
+        }
+        if ($pgMode && !is_file(self::saFile($cfg, $privateDir)) && ($cfg['emulator'] ?? false) !== true) {
+            if (!Secrets::validPepper($cfg['pepper'] ?? null)) {
+                throw new \RuntimeException('config.php: pepper eksik ya da 32 bayttan kısa.');
+            }
+            $clock = new Clock();
+            $http = new CurlHttp();
+            $cache = new FileCache($privateDir . '/cache');
+            return new Api($cfg, null, null, null, null, self::limiter($cfg, $privateDir, $clock, $pg), $clock, null, $cache, null, $http, $pg);
+        }
+        $p = self::parts($cfg, $privateDir, $remoteAddr);
+        return new Api($cfg, $p['db'], $p['idp'], $p['verifier'], $p['minter'], self::limiter($cfg, $privateDir, $p['clock'], $pg, $p['limiter']),
+            $p['clock'], null, $p['cache'], $p['rtdb'], $p['http'], $pg);
+    }
+
+    /** Hız sınırı deposu: ratelimit_store = file | pg | auto (DB varsa pg). @param array<string,mixed> $cfg */
+    public static function limiter(array $cfg, string $privateDir, Clock $clock, ?Db $pg, ?RateLimiter $file = null): HitLimiter
+    {
+        $store = (string)($cfg['ratelimit_store'] ?? 'auto');
+        if ($pg !== null && ($store === 'pg' || $store === 'auto')) {
+            return new Auth\PgRateLimiter($pg, $clock);
+        }
+        return $file ?? new RateLimiter($privateDir . '/ratelimit', $clock, (int)$cfg['ratelimit_max_files']);
     }
 
     /**

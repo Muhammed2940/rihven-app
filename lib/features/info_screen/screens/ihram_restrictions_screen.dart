@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_theme.dart';
+import '../widgets/info_widgets.dart';
 import '../data/l10n_text.dart';
 
 /// İhram yasakları listesi (metinler orijinal uygulamadan).
@@ -85,7 +86,7 @@ class IhramRestrictionsScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
-              border: const BorderDirectional(start: BorderSide(color: AppColors.error, width: 4)),
+              border: BorderDirectional(start: BorderSide(color: AppColors.bordo.withValues(alpha: 0.55), width: 3)),
               boxShadow: const [BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3))],
             ),
             child: Padding(
@@ -96,18 +97,18 @@ class IhramRestrictionsScreen extends StatelessWidget {
                     width: 32,
                     height: 32,
                     decoration: BoxDecoration(
-                      color: AppColors.error.withValues(alpha: 0.1),
+                      color: AppColors.bordoSoft,
                       shape: BoxShape.circle,
                     ),
                     child: Center(
                       child: Text('${index + 1}',
-                          style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.bold)),
+                          style: const TextStyle(color: AppColors.bordo, fontWeight: FontWeight.bold)),
                     ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(_yasaklar[index].of(context),
-                        style: AppTextStyles.body.copyWith(fontSize: 15, height: 1.35)),
+                        style: AppTextStyles.body.copyWith(fontSize: 15, height: 1.55, color: kOkumaRengi)),
                   ),
                 ],
               ),
@@ -133,7 +134,7 @@ class IhramRestrictionsScreen extends StatelessWidget {
           Expanded(
             child: Text(
               context.l10n.infoIhramHeader,
-              style: const TextStyle(color: Colors.white, fontSize: 14.5, height: 1.4),
+              style: const TextStyle(color: Colors.white, fontSize: 14.5, height: 1.55),
             ),
           ),
         ],

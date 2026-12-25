@@ -1499,6 +1499,619 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'My Umrah Guide';
 
   @override
+  String get arkadasAccept => 'Accept';
+
+  @override
+  String arkadasAcceptedNotif(String name) {
+    return '$name accepted your request. You can now see each other.';
+  }
+
+  @override
+  String get arkadasAddFriend => 'Add friend';
+
+  @override
+  String get arkadasAddIntro =>
+      'Let the person next to you scan your QR, or scan theirs. Sharing starts when both approve. The QR is valid for 10 minutes and works once.';
+
+  @override
+  String get arkadasAlertDistance => 'Distance alert';
+
+  @override
+  String arkadasAlertFarBody(String name, int meters) {
+    return '$name is now about $meters m away.';
+  }
+
+  @override
+  String arkadasAlertFarTitle(String name) {
+    return '$name is far away';
+  }
+
+  @override
+  String get arkadasAlertLost => 'Lost contact alert';
+
+  @override
+  String arkadasAlertLostBody(String name) {
+    return 'No update from $name for 10 minutes. The last known location is on screen.';
+  }
+
+  @override
+  String get arkadasAlertLostSub =>
+      'When a friend sends no location for 10 minutes';
+
+  @override
+  String arkadasAlertLostTitle(String name) {
+    return 'Lost contact with $name';
+  }
+
+  @override
+  String get arkadasAlertOff => 'Off';
+
+  @override
+  String get arkadasAlertsNote =>
+      'Alerts are only based on fresh locations; no distance alert from old data.';
+
+  @override
+  String get arkadasAlertsTitle => 'Alerts';
+
+  @override
+  String get arkadasBleLimitedNote =>
+      'This phone cannot advertise over Bluetooth: it finds others, but others see it only when they connect.';
+
+  @override
+  String get arkadasBleNoPermission => 'No Bluetooth permission';
+
+  @override
+  String get arkadasBleNoPermissionNote =>
+      'Nearby devices (Bluetooth) permission was denied. Allow it in Settings for offline tracking.';
+
+  @override
+  String get arkadasBleOff => 'Bluetooth off';
+
+  @override
+  String get arkadasBleOffNote => 'Turn on Bluetooth for offline tracking.';
+
+  @override
+  String get arkadasBleUnsupported => 'Bluetooth unsupported';
+
+  @override
+  String get arkadasBleUnsupportedNote =>
+      'This device has no Bluetooth LE. Internet and local network are used.';
+
+  @override
+  String get arkadasCancel => 'Cancel';
+
+  @override
+  String get arkadasChipNoAccount => 'No account: offline only';
+
+  @override
+  String get arkadasChipOffline => 'Server: offline';
+
+  @override
+  String get arkadasChipOnline => 'Server: connected';
+
+  @override
+  String get arkadasCodeLabel => 'Friend code';
+
+  @override
+  String get arkadasCodeNeedsOnline =>
+      'A friend code needs internet and a signed-in account.';
+
+  @override
+  String get arkadasCodeOfflineNote =>
+      'Adding by code needs internet. Use QR when offline.';
+
+  @override
+  String get arkadasCompassNoGps =>
+      'Waiting for your location. GPS is faster outdoors.';
+
+  @override
+  String get arkadasCompassNoSensor =>
+      'This phone has no compass: the arrow is relative to north.';
+
+  @override
+  String get arkadasCompassStale =>
+      'This location is not live. Your friend may have moved since.';
+
+  @override
+  String get arkadasCompassTip =>
+      'Hold the phone flat, away from metal. If the arrow drifts, calibrate by drawing a figure 8.';
+
+  @override
+  String get arkadasDurationAlways => 'Until I turn it off';
+
+  @override
+  String get arkadasDurationEndOfDay => 'Until end of day';
+
+  @override
+  String arkadasDurationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get arkadasDurationTitle => 'How long to share?';
+
+  @override
+  String get arkadasEmpty => 'No friends yet';
+
+  @override
+  String get arkadasEmptyBody =>
+      'Let the person next to you scan your QR, or scan theirs. No internet needed.';
+
+  @override
+  String get arkadasErrCode => 'Code not found or expired.';
+
+  @override
+  String get arkadasErrExists => 'This person is already your friend.';
+
+  @override
+  String get arkadasErrExpired =>
+      'This QR has expired. Ask your friend for a new one.';
+
+  @override
+  String get arkadasErrInvalid => 'Invalid QR or code.';
+
+  @override
+  String get arkadasErrSelf => 'That is your own QR.';
+
+  @override
+  String get arkadasError =>
+      'The action could not be completed. Please try again.';
+
+  @override
+  String arkadasFingerprint(String code) {
+    return 'Security code: $code';
+  }
+
+  @override
+  String get arkadasFriendsTitle => 'My friends';
+
+  @override
+  String get arkadasGroupAll => 'All';
+
+  @override
+  String get arkadasGroupDelete => 'Delete group';
+
+  @override
+  String get arkadasGroupHint =>
+      'E.g. Family, Roommates. Groups are kept on this phone only.';
+
+  @override
+  String arkadasGroupMembers(int count) {
+    return '$count people';
+  }
+
+  @override
+  String get arkadasGroupNew => 'New group';
+
+  @override
+  String arkadasGroupsFor(String name) {
+    return 'Groups for $name';
+  }
+
+  @override
+  String get arkadasGroupsTitle => 'Family and friend groups';
+
+  @override
+  String get arkadasHotspotBadQr => 'This is not a Wi-Fi QR.';
+
+  @override
+  String get arkadasHotspotClose => 'Close hotspot';
+
+  @override
+  String get arkadasHotspotFailed =>
+      'Could not open the hotspot. Turn off Wi-Fi and try again.';
+
+  @override
+  String get arkadasHotspotIos =>
+      'iPhone cannot open a hotspot from an app. Use Settings > Personal Hotspot, or join someone else\'s.';
+
+  @override
+  String get arkadasHotspotJoin => 'Scan hotspot QR and join';
+
+  @override
+  String arkadasHotspotJoinManual(String ssid, String password) {
+    return 'Connect to $ssid in Settings > Wi-Fi. Password: $password';
+  }
+
+  @override
+  String arkadasHotspotJoined(String ssid) {
+    return 'Connected to $ssid.';
+  }
+
+  @override
+  String get arkadasHotspotLocationOff =>
+      'Turn on location services for the hotspot.';
+
+  @override
+  String get arkadasHotspotNote =>
+      'While on the hotspot, internet goes through that network; if it has none, the server link drops but Bluetooth and local network keep working.';
+
+  @override
+  String get arkadasHotspotOpen => 'Open hotspot';
+
+  @override
+  String get arkadasHotspotPermission =>
+      'Hotspot needs location / nearby devices permission.';
+
+  @override
+  String get arkadasHotspotScanHint => 'Scan the Wi-Fi QR on the hotspot phone';
+
+  @override
+  String get arkadasIntro =>
+      'Share your location with people you add, independently of your guide or group. Works over the internet, or via Bluetooth and the same Wi-Fi network when offline. Locations are encrypted.';
+
+  @override
+  String get arkadasIosNote =>
+      'On iPhone keep the app open for best results. In the background, Android phones may not see the iPhone over Bluetooth; internet and local network keep working.';
+
+  @override
+  String get arkadasLanBody =>
+      'Phones on the same Wi-Fi share locations without internet: hotel Wi-Fi, the guide\'s or a friend\'s hotspot. Longer range than Bluetooth.';
+
+  @override
+  String get arkadasLanOff => 'Local network: off';
+
+  @override
+  String arkadasLanPeers(int count) {
+    return 'Local network: $count';
+  }
+
+  @override
+  String get arkadasLanTitle => 'Local network (hotspot)';
+
+  @override
+  String get arkadasLimitAndroid =>
+      'Android: keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.';
+
+  @override
+  String get arkadasLimitBattery =>
+      'When you are still, scanning and sending slow down to save battery.';
+
+  @override
+  String get arkadasLimitIos =>
+      'iPhone: location continues in the background, but Bluetooth discoverability drops. Keep the app open for best results.';
+
+  @override
+  String get arkadasLimitPrivacy =>
+      'Locations are end-to-end encrypted (AES-256-GCM); nobody, including the server, can read them. No location history is kept.';
+
+  @override
+  String get arkadasLimitRange =>
+      'Bluetooth range is 50-100 m outdoors, 20-40 m in crowds. Local network works within Wi-Fi coverage.';
+
+  @override
+  String get arkadasLimitRelay =>
+      'Group relay: nearby phones with the app pass encrypted locations along, so a friend out of range can still reach you. Relayers cannot read locations.';
+
+  @override
+  String get arkadasLimitsTitle => 'Good to know';
+
+  @override
+  String get arkadasLinkInternet => 'Online: live tracking';
+
+  @override
+  String get arkadasLinkNone => 'No connection: showing last known locations';
+
+  @override
+  String get arkadasLinkOffline =>
+      'No internet: working via Bluetooth and local network';
+
+  @override
+  String get arkadasLinkStopped => 'Tracking is off';
+
+  @override
+  String get arkadasLive => 'Live';
+
+  @override
+  String get arkadasLocationDenied =>
+      'Location permission was not granted; sharing could not be turned on.';
+
+  @override
+  String get arkadasMakeCode => 'Create code';
+
+  @override
+  String get arkadasMapHint =>
+      'Grey markers are old locations. Long-press to set a meeting point.';
+
+  @override
+  String get arkadasMapsOpen => 'Download Makkah and Madinah maps';
+
+  @override
+  String get arkadasMapsSub => 'Maps open without internet';
+
+  @override
+  String get arkadasMapsTitle => 'Offline maps';
+
+  @override
+  String get arkadasMeetingClear => 'Remove';
+
+  @override
+  String get arkadasMeetingDuration => 'Valid for';
+
+  @override
+  String arkadasMeetingFrom(String name) {
+    return 'Set by $name';
+  }
+
+  @override
+  String get arkadasMeetingHereSub =>
+      'Your current location becomes the meeting point. Long-press the map to pick another place.';
+
+  @override
+  String get arkadasMeetingLabel => 'Place name';
+
+  @override
+  String get arkadasMeetingLabelHint => 'E.g. King Fahd Gate';
+
+  @override
+  String get arkadasMeetingMapSub =>
+      'The place you picked on the map becomes the meeting point.';
+
+  @override
+  String get arkadasMeetingMine => 'Set by you';
+
+  @override
+  String get arkadasMeetingNoFriends => 'Add a friend first.';
+
+  @override
+  String get arkadasMeetingNoPos =>
+      'Your location is not known yet. Long-press the map to pick a place.';
+
+  @override
+  String arkadasMeetingNotifTitle(String name) {
+    return '$name set a meeting point';
+  }
+
+  @override
+  String get arkadasMeetingSend => 'Send';
+
+  @override
+  String get arkadasMeetingSent => 'Meeting point sent.';
+
+  @override
+  String get arkadasMeetingSet => 'Meeting point';
+
+  @override
+  String get arkadasMeetingTitle => 'Meeting point';
+
+  @override
+  String get arkadasMeetingTo => 'Send to';
+
+  @override
+  String arkadasMeetingUntil(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get arkadasMenuAlertsOff => 'Turn off alerts';
+
+  @override
+  String get arkadasMenuAlertsOn => 'Turn on alerts';
+
+  @override
+  String get arkadasMenuCompass => 'Find with compass';
+
+  @override
+  String get arkadasMenuGroups => 'Groups';
+
+  @override
+  String get arkadasMenuMap => 'Show on map';
+
+  @override
+  String get arkadasMenuRemove => 'Remove friend';
+
+  @override
+  String get arkadasMenuRename => 'Rename';
+
+  @override
+  String get arkadasMyCode => 'Code for someone far away';
+
+  @override
+  String get arkadasMyCodeSub =>
+      'Give the 8-character code by phone or message. Valid 10 minutes, one use. You will get a request to approve.';
+
+  @override
+  String get arkadasMyQr => 'My QR';
+
+  @override
+  String get arkadasNoLocation => 'No location';
+
+  @override
+  String get arkadasNoLocationSub =>
+      'No location yet. Their sharing may be off.';
+
+  @override
+  String get arkadasNotifText =>
+      'Your location is being shared with your friends';
+
+  @override
+  String get arkadasNotifTitle => 'Friend Tracking is on';
+
+  @override
+  String get arkadasPausedByThem => 'Stopped sharing';
+
+  @override
+  String arkadasPeers(int count) {
+    return 'Bluetooth: $count nearby';
+  }
+
+  @override
+  String get arkadasPending => 'Awaiting approval';
+
+  @override
+  String get arkadasPendingSub => 'Location appears once they accept.';
+
+  @override
+  String get arkadasQrNote =>
+      'No internet needed. Show it only to people you trust.';
+
+  @override
+  String get arkadasQrRenew => 'New QR';
+
+  @override
+  String arkadasQrValid(String time) {
+    return 'Valid for $time';
+  }
+
+  @override
+  String get arkadasQuickSub => 'Find each other, even without internet';
+
+  @override
+  String get arkadasRecent => 'Last known';
+
+  @override
+  String get arkadasReject => 'Decline';
+
+  @override
+  String get arkadasRemoveBody =>
+      'You will no longer see each other. Your location key is renewed for security; other friends are not affected.';
+
+  @override
+  String arkadasRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get arkadasReqBody =>
+      'If you accept, you will see each other\'s location. Otherwise nothing is shared.';
+
+  @override
+  String arkadasReqNotifBody(String name) {
+    return '$name wants to share locations. Open Friend Tracking to accept.';
+  }
+
+  @override
+  String get arkadasReqNotifTitle => 'Friend request';
+
+  @override
+  String arkadasReqTitle(String name) {
+    return '$name wants to add you';
+  }
+
+  @override
+  String get arkadasReqVerifying =>
+      'Verifying the request… You can accept once their key arrives.';
+
+  @override
+  String get arkadasRequestSent =>
+      'Request sent. You will see each other once your friend accepts.';
+
+  @override
+  String get arkadasRequestsTitle => 'Friend requests';
+
+  @override
+  String get arkadasSave => 'Save';
+
+  @override
+  String get arkadasScanButton => 'Scan friend\'s QR';
+
+  @override
+  String get arkadasScanHint => 'Point at the QR on your friend\'s screen';
+
+  @override
+  String get arkadasScanTitle => 'Scan QR or enter code';
+
+  @override
+  String get arkadasSettings => 'Settings';
+
+  @override
+  String get arkadasShareOff => 'Sharing off';
+
+  @override
+  String get arkadasShareOffSub =>
+      'Nothing is sent or received. When on, it also works via Bluetooth without internet.';
+
+  @override
+  String get arkadasShareOn => 'Sharing my location';
+
+  @override
+  String get arkadasShareOnSub =>
+      'Continuous sharing. Your friends can see you.';
+
+  @override
+  String get arkadasSharePause => 'Pause';
+
+  @override
+  String get arkadasSharePaused => 'Sharing paused';
+
+  @override
+  String get arkadasSharePausedSub =>
+      'Your location is not sent. You still see your friends.';
+
+  @override
+  String get arkadasShareStart => 'Start sharing';
+
+  @override
+  String get arkadasShareStop => 'Turn off';
+
+  @override
+  String arkadasShareUntil(String time) {
+    return 'Temporary sharing until $time';
+  }
+
+  @override
+  String get arkadasSosListen => 'Receive and relay nearby SOS calls';
+
+  @override
+  String get arkadasSosListenSub =>
+      'Bluetooth and local network stay on even when sharing is off, so a friend\'s or group member\'s offline SOS reaches you and your phone passes it on. Uses more battery.';
+
+  @override
+  String get arkadasSourceBluetooth => 'Bluetooth';
+
+  @override
+  String get arkadasSourceInternet => 'Internet';
+
+  @override
+  String get arkadasSourceLan => 'Local network';
+
+  @override
+  String arkadasSourceRelay(int hops) {
+    return 'Relayed ×$hops';
+  }
+
+  @override
+  String get arkadasStale => 'Old location';
+
+  @override
+  String get arkadasTabList => 'List';
+
+  @override
+  String get arkadasTabMap => 'Map';
+
+  @override
+  String get arkadasTempEnded =>
+      'Your temporary location sharing ended and was paused.';
+
+  @override
+  String get arkadasTitle => 'Friend Tracking';
+
+  @override
+  String arkadasUpdated(String time) {
+    return 'Updated: $time';
+  }
+
+  @override
+  String get arkadasVeryClose => 'Very close';
+
+  @override
+  String get arkadasWipe => 'Delete all friend data';
+
+  @override
+  String get arkadasWipeBody =>
+      'All friends are removed; keys and last locations are deleted from this phone.';
+
+  @override
+  String get arkadasWipeTitle => 'Delete everything?';
+
+  @override
+  String get arkadasWiped => 'Friend data deleted.';
+
+  @override
+  String get arkadasWipedOffline =>
+      'Data deleted from this phone. Friends could not be notified because there is no internet.';
+
+  @override
   String get authAccountIsAdmin => 'This is a manager account.';
 
   @override
@@ -1719,6 +2332,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authApiMismatch => 'The new values do not match.';
+
+  @override
+  String get authApiMustChangePassword =>
+      'For your security, please change the password you were given now.';
+
+  @override
+  String get authApiMustChangePin =>
+      'For your security, please change the PIN you were given now.';
 
   @override
   String get authApiNewPassword => 'New password';
@@ -2017,6 +2638,166 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ayetAraTitle => 'Search Verses';
 
   @override
+  String get ayetDuvarApplied => 'Wallpaper updated';
+
+  @override
+  String get ayetDuvarApplyFailed =>
+      'Could not set the wallpaper. Your phone may not allow it.';
+
+  @override
+  String get ayetDuvarApplyNow => 'Apply now';
+
+  @override
+  String get ayetDuvarBadgeOff => 'OFF';
+
+  @override
+  String get ayetDuvarBadgeOn => 'ON';
+
+  @override
+  String get ayetDuvarBrand => 'RIHVEN · PRAYER-TIME VERSES';
+
+  @override
+  String get ayetDuvarChange => 'Change';
+
+  @override
+  String get ayetDuvarChoose => 'Choose location';
+
+  @override
+  String get ayetDuvarEnable => 'Turn on prayer-time verses';
+
+  @override
+  String get ayetDuvarEnableSub =>
+      'Your wallpaper changes by itself at each prayer time';
+
+  @override
+  String get ayetDuvarIntro =>
+      'When each prayer time begins, a verse suited to that time is placed on your home and lock screen with an image. It works even when the app is closed.';
+
+  @override
+  String get ayetDuvarIosNote =>
+      'On iPhone, apps cannot change the wallpaper. For now this feature works only on Android.';
+
+  @override
+  String get ayetDuvarLocation => 'Prayer times';
+
+  @override
+  String get ayetDuvarLocationNone =>
+      'First choose a location for prayer times';
+
+  @override
+  String get ayetDuvarNotifBody =>
+      'Open Rıhven once so new verses can be prepared.';
+
+  @override
+  String get ayetDuvarNotifTitle => 'Prayer-time verses running out';
+
+  @override
+  String get ayetDuvarNow => 'Now';
+
+  @override
+  String get ayetDuvarOff =>
+      'Prayer-time verses turned off. Your wallpaper stays as it is now.';
+
+  @override
+  String get ayetDuvarOn => 'Prayer-time verses turned on';
+
+  @override
+  String get ayetDuvarPermBattery => 'Battery restriction';
+
+  @override
+  String get ayetDuvarPermBatterySub =>
+      'Some phones stop background work. Find Rıhven in the list and choose \"Unrestricted\".';
+
+  @override
+  String get ayetDuvarPermExact => 'Alarms & reminders permission';
+
+  @override
+  String get ayetDuvarPermExactSub =>
+      'So it changes the minute the time begins. Without it, it may be a few minutes late.';
+
+  @override
+  String get ayetDuvarPermGrant => 'Allow';
+
+  @override
+  String get ayetDuvarPermGranted => 'On';
+
+  @override
+  String get ayetDuvarPermOpen => 'Open settings';
+
+  @override
+  String get ayetDuvarPermTitle => 'Change right on time';
+
+  @override
+  String get ayetDuvarPreparing => 'Preparing verses…';
+
+  @override
+  String get ayetDuvarPreview => 'Your next wallpaper';
+
+  @override
+  String get ayetDuvarShortcutSub =>
+      'A new verse on your screen every prayer time';
+
+  @override
+  String get ayetDuvarSlotAksam => 'Maghrib';
+
+  @override
+  String get ayetDuvarSlotIkindi => 'Asr';
+
+  @override
+  String get ayetDuvarSlotImsak => 'Fajr';
+
+  @override
+  String get ayetDuvarSlotOgle => 'Dhuhr';
+
+  @override
+  String get ayetDuvarSlotYatsi => 'Isha';
+
+  @override
+  String get ayetDuvarSource =>
+      'Translation: Saheeh International. Arabic text and translation from quran.com.';
+
+  @override
+  String get ayetDuvarStyle => 'Image';
+
+  @override
+  String get ayetDuvarStyleMix => 'Mixed';
+
+  @override
+  String get ayetDuvarStyleMixSub => 'Sky and photos in turn';
+
+  @override
+  String get ayetDuvarStylePhoto => 'Photos of the holy sites';
+
+  @override
+  String get ayetDuvarStylePhotoSub =>
+      'Masjid al-Haram, Masjid an-Nabawi, Quba, Hira…';
+
+  @override
+  String get ayetDuvarStyleSky => 'Sky of the hour';
+
+  @override
+  String get ayetDuvarStyleSkySub =>
+      'Dawn at Fajr, sunset at Maghrib, crescent at Isha';
+
+  @override
+  String get ayetDuvarTarget => 'Where should it appear?';
+
+  @override
+  String get ayetDuvarTargetBoth => 'Both';
+
+  @override
+  String get ayetDuvarTargetHome => 'Home screen';
+
+  @override
+  String get ayetDuvarTargetLock => 'Lock screen';
+
+  @override
+  String get ayetDuvarTitle => 'Prayer-Time Verses';
+
+  @override
+  String get ayetDuvarUpcoming => 'Upcoming prayer times';
+
+  @override
   String get bireyselAccountBadge => 'Individual account';
 
   @override
@@ -2157,6 +2938,223 @@ class AppLocalizationsEn extends AppLocalizations {
   String bireyselSignedInAsApple(String email) {
     return 'Apple account: $email';
   }
+
+  @override
+  String get camiApprove => 'Approve & publish';
+
+  @override
+  String get camiArchitect => 'Architect';
+
+  @override
+  String camiAway(String d) {
+    return '$d';
+  }
+
+  @override
+  String get camiBuilt => 'Built';
+
+  @override
+  String get camiCall => 'Call';
+
+  @override
+  String get camiCapacity => 'Capacity';
+
+  @override
+  String camiCapacityValue(String v) {
+    return '$v people';
+  }
+
+  @override
+  String get camiClosest => 'Closest mosque';
+
+  @override
+  String get camiDenomination => 'Denomination';
+
+  @override
+  String get camiDirections => 'Directions';
+
+  @override
+  String get camiEditInfo => 'Edit info';
+
+  @override
+  String get camiFeatAblution => 'Ablution / WC';
+
+  @override
+  String get camiFeatAc => 'Air conditioning / heating';
+
+  @override
+  String get camiFeatAccessible => 'Wheelchair access';
+
+  @override
+  String get camiFeatFuneral => 'Funeral washing room';
+
+  @override
+  String get camiFeatKids => 'Children\'s area';
+
+  @override
+  String get camiFeatLibrary => 'Library';
+
+  @override
+  String get camiFeatParking => 'Parking';
+
+  @override
+  String get camiFeatQuranCourse => 'Quran course';
+
+  @override
+  String get camiFeatWomen => 'Women\'s section';
+
+  @override
+  String get camiFeatYouth => 'Youth center';
+
+  @override
+  String get camiFeatures => 'Mosque Features';
+
+  @override
+  String get camiFoundation => 'Foundation / Association';
+
+  @override
+  String get camiFoundationName => 'Foundation / association name';
+
+  @override
+  String get camiGo => 'Directions';
+
+  @override
+  String get camiHistory => 'History';
+
+  @override
+  String get camiIbanCopied => 'IBAN copied';
+
+  @override
+  String get camiInfoPublished => 'Mosque info published';
+
+  @override
+  String get camiLibraryReading => 'Library / reading room';
+
+  @override
+  String get camiLoadError =>
+      'Could not load mosques. Check your internet connection.';
+
+  @override
+  String get camiLoginRequired => 'Sign in to add info.';
+
+  @override
+  String get camiNearby => 'Nearby Facilities';
+
+  @override
+  String get camiNearbyFoundations => 'Nearby foundations and associations';
+
+  @override
+  String get camiNearestTitle => 'Nearest Mosque';
+
+  @override
+  String get camiNoFeatureInfo =>
+      'No feature info yet for this mosque. If you know, you can add it below.';
+
+  @override
+  String get camiNoFoundationInfo => 'No foundation or association info yet.';
+
+  @override
+  String get camiNoNearbyRecord => 'No place recorded nearby.';
+
+  @override
+  String get camiNoneFound => 'No mosques found nearby.';
+
+  @override
+  String get camiNotes => 'Additional Info';
+
+  @override
+  String get camiNotesHint => 'Friday sermon, congregation, transport etc.';
+
+  @override
+  String get camiOpenAppSettings => 'Open app settings';
+
+  @override
+  String get camiOpenLocationSettings => 'Open location settings';
+
+  @override
+  String get camiOperator => 'Operated by';
+
+  @override
+  String camiParkCapacity(int n) {
+    return '$n cars';
+  }
+
+  @override
+  String get camiParkFree => 'Free';
+
+  @override
+  String get camiParkMulti => 'Multi-storey';
+
+  @override
+  String get camiParkPaid => 'Paid';
+
+  @override
+  String get camiParkPrivate => 'Private';
+
+  @override
+  String get camiParkUnderground => 'Underground';
+
+  @override
+  String camiPendingSuggestions(int n) {
+    return 'Pending suggestions ($n)';
+  }
+
+  @override
+  String get camiPhone => 'Phone';
+
+  @override
+  String get camiPublish => 'Publish';
+
+  @override
+  String get camiReadMore => 'Read more';
+
+  @override
+  String get camiReject => 'Reject';
+
+  @override
+  String get camiSaveError => 'Could not save, try again.';
+
+  @override
+  String get camiSearching => 'Searching for mosques around you…';
+
+  @override
+  String get camiSendSuggestion => 'Send suggestion';
+
+  @override
+  String get camiShare => 'Share';
+
+  @override
+  String get camiShortcutSub => 'Based on your location';
+
+  @override
+  String get camiSourceNote =>
+      'Data: OpenStreetMap contributors, Wikipedia and Rihven users. You can correct missing or wrong info.';
+
+  @override
+  String get camiSuggestInfo => 'Add / correct info';
+
+  @override
+  String get camiSuggestNote => 'Your info is published after admin approval.';
+
+  @override
+  String get camiSuggestionSent => 'Your suggestion was sent, thank you!';
+
+  @override
+  String get camiToilets => 'Public toilets';
+
+  @override
+  String get camiUnnamed => 'Mosque / Masjid';
+
+  @override
+  String camiWalkMinutes(int dk) {
+    return '$dk min walk';
+  }
+
+  @override
+  String get camiWater => 'Fountain / drinking water';
+
+  @override
+  String get camiWebsite => 'Website';
 
   @override
   String get canliBadge => 'LIVE';
@@ -4014,6 +5012,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ccPkgGone => 'The user cancelled the package; list refreshed.';
 
   @override
+  String get ccPkgGrant => 'Assign package';
+
+  @override
+  String ccPkgGrantBody(String name) {
+    return 'The selected package is activated for $name right away without payment (testing and manual assignment). It replaces the current package.';
+  }
+
+  @override
+  String ccPkgGrantDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get ccPkgGrantDuration => 'Duration';
+
+  @override
+  String get ccPkgGrantOk =>
+      'Package assigned. Features unlock when the user reopens the app.';
+
+  @override
+  String get ccPkgGrantOnlyIndividual =>
+      'Packages can only be assigned to individual Google/Apple accounts. Agency pilgrims get features from their agency.';
+
+  @override
+  String get ccPkgGrantPackage => 'Package';
+
+  @override
+  String get ccPkgGrantTitle => 'Assign package';
+
+  @override
   String get ccPkgHotel => 'Hotel (optional)';
 
   @override
@@ -4933,10 +5961,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coreNavHome => 'Home';
 
   @override
-  String get coreNavInfo => 'Info';
+  String get coreNavInfo => 'Explore';
 
   @override
-  String get coreNavPrayers => 'Prayers';
+  String get coreNavPrayers => 'Worship';
 
   @override
   String get coreNavProfile => 'Profile';
@@ -5253,6 +6281,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get cuzdanCoupons => 'Coupons';
+
+  @override
   String cuzdanDaysAgo(int days) {
     return '$days days ago';
   }
@@ -5283,6 +6314,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cuzdanGross => 'Amount';
 
   @override
+  String cuzdanHello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
   String get cuzdanHideBalance => 'Hide balance';
 
   @override
@@ -5296,6 +6332,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cuzdanHowRecord =>
       'The app does not take payments; it only records your purchase.';
+
+  @override
+  String get cuzdanHowShort => 'How?';
 
   @override
   String get cuzdanHowTitle => 'How do points work?';
@@ -5320,6 +6359,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cuzdanMethodPoints => 'Points';
 
   @override
+  String get cuzdanMonthEarned => 'Points earned';
+
+  @override
+  String get cuzdanMonthSpentPts => 'Paid with points';
+
+  @override
+  String get cuzdanMonthTotal => 'Total spent';
+
+  @override
   String get cuzdanMyCoupons => 'My Coupons';
 
   @override
@@ -5327,6 +6375,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cuzdanMyQr => 'My QR';
+
+  @override
+  String get cuzdanNoCoupons => 'You have no usable coupons right now.';
 
   @override
   String get cuzdanNoFilterMatch => 'No purchases match this filter.';
@@ -5484,6 +6535,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cuzdanSuccessTitle => 'Purchase recorded';
+
+  @override
+  String get cuzdanThisMonth => 'This month';
 
   @override
   String get cuzdanTitle => 'My Purchases and Points';
@@ -5899,6 +6953,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get esmaDetailMissing =>
+      'The detailed explanation of this name is being prepared.';
+
+  @override
   String get esmaDraftNote =>
       'This content is awaiting review by a religious-services editor. Transliterations and meanings are brief explanations.';
 
@@ -5914,7 +6972,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get esmaHikmet => 'Wisdom and lesson';
+
+  @override
+  String get esmaInQuran => 'In the Quran';
+
+  @override
   String get esmaListen => 'Listen';
+
+  @override
+  String get esmaMana => 'Meaning';
+
+  @override
+  String get esmaMenkibeNote =>
+      'An edifying anecdote narrated from scholars; not a hadith or verse.';
 
   @override
   String get esmaNoVoice =>
@@ -5922,6 +6993,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get esmaSearchHint => 'Search name, transliteration or meaning';
+
+  @override
+  String get esmaSourceNote =>
+      'Main sources: al-Ghazālī, al-Maqṣad al-asnā; TDV Encyclopaedia of Islam. Order: Tirmidhī, Daʿawāt 82.';
+
+  @override
+  String get esmaStoryHadis => 'Hadith';
+
+  @override
+  String get esmaStoryKissa => 'Quranic story';
+
+  @override
+  String get esmaStoryMenkibe => 'Anecdote';
+
+  @override
+  String get esmaStorySiyer => 'Sīra';
 
   @override
   String get esmaTitle => 'Asma ul-Husna';
@@ -5937,6 +7024,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get esmaVoiceTitle => 'Choose voice';
+
+  @override
+  String get esmaZikir => 'Dhikr';
+
+  @override
+  String esmaZikirLine(String ad, int sayi) {
+    return 'Yā $ad · $sayi times';
+  }
+
+  @override
+  String get esmaZikirNote =>
+      'The count is the name\'s abjad value: a tradition of scholars, not a religious obligation.';
 
   @override
   String get esnafAllTransactions => 'All transactions';
@@ -6436,6 +7535,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestSupport => 'Technical support';
+
+  @override
+  String get haritaAttribution =>
+      '© OpenStreetMap contributors. Map data is available under the ODbL license.';
+
+  @override
+  String get haritaCancel => 'Cancel';
+
+  @override
+  String get haritaDelete => 'Delete';
+
+  @override
+  String haritaDeleteBody(String name) {
+    return 'The $name map will be removed from this device. You can download it again any time.';
+  }
+
+  @override
+  String get haritaDeleteTitle => 'Delete this map?';
+
+  @override
+  String get haritaDeleted => 'Map deleted';
+
+  @override
+  String get haritaDownload => 'Download';
+
+  @override
+  String get haritaEmpty => 'No map packs yet.';
+
+  @override
+  String get haritaErrChecksum =>
+      'The downloaded file could not be verified. Please try again.';
+
+  @override
+  String get haritaErrDisk =>
+      'Not enough space on the device or the file could not be written.';
+
+  @override
+  String get haritaErrNetwork =>
+      'A connection error occurred during the download.';
+
+  @override
+  String get haritaErrUnsafe =>
+      'The map pack is invalid and was not installed.';
+
+  @override
+  String get haritaInstalledOk => 'Map downloaded and installed';
+
+  @override
+  String get haritaIntro =>
+      'Maps are downloaded in advance so they open even without internet. The files are large, so downloading over Wi-Fi is recommended.';
+
+  @override
+  String get haritaManifestError =>
+      'Could not load the map list. Showing only maps installed on this device.';
+
+  @override
+  String get haritaQuickSub => 'Download Makkah and Madinah maps in advance';
+
+  @override
+  String get haritaRetry => 'Retry';
+
+  @override
+  String haritaSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String haritaStatusDownloading(int percent) {
+    return 'Downloading $percent%';
+  }
+
+  @override
+  String get haritaStatusInstalled => 'Installed';
+
+  @override
+  String get haritaStatusInstalling => 'Installing...';
+
+  @override
+  String get haritaStatusNone => 'Not downloaded';
+
+  @override
+  String get haritaStatusUpdate => 'Update available';
+
+  @override
+  String get haritaTitle => 'Offline Maps';
+
+  @override
+  String haritaTotalUsed(String size) {
+    return 'Space used: $size';
+  }
+
+  @override
+  String get haritaUpdate => 'Update';
+
+  @override
+  String haritaVersionBoth(int installed, int latest) {
+    return 'Installed version: $installed · Latest version: $latest';
+  }
+
+  @override
+  String haritaVersionInstalledOnly(int installed) {
+    return 'Installed version: $installed';
+  }
+
+  @override
+  String haritaVersionLatest(int latest) {
+    return 'Version: $latest';
+  }
 
   @override
   String get hatimBlock => 'Block this person';
@@ -7484,7 +8691,69 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ibadetEnterIhram => 'Entering Ihram';
+
+  @override
+  String get ibadetEnterIhramSub => 'Step by step, location aware';
+
+  @override
+  String get ibadetIhramRulesSub => 'What to avoid in ihram';
+
+  @override
   String get ibadetSection => 'Worship';
+
+  @override
+  String get ibadetTabTitle => 'Worship';
+
+  @override
+  String get ibadetUmrahGuideSection => 'Umrah Rites';
+
+  @override
+  String get ilmihalMeaning => 'MEANING';
+
+  @override
+  String get ilmihalMezhepIntro =>
+      'The schools are scholarly traditions of understanding the Quran and Sunnah. All four are Sunni, united in belief; their differences in detail are a mercy. Each person follows their own school.';
+
+  @override
+  String get ilmihalMezhepIntroTab => 'Schools';
+
+  @override
+  String get ilmihalMezhepSub =>
+      'Hanafi, Maliki, Shafi\'i and Hanbali views side by side';
+
+  @override
+  String get ilmihalMezhepTitle => 'The Four Schools';
+
+  @override
+  String get ilmihalNamazIntro =>
+      'Step by step, from preparing for prayer to the final salam. Rulings follow the Hanafi school; differences in the Shafi\'i school are shown in blue boxes.';
+
+  @override
+  String get ilmihalNamazSub =>
+      'Ablution, ghusl, how to pray and its supplications';
+
+  @override
+  String get ilmihalNamazTitle => 'Prayer Guide';
+
+  @override
+  String get ilmihalNext => 'Next topic';
+
+  @override
+  String get ilmihalPrev => 'Previous';
+
+  @override
+  String get ilmihalReading => 'TRANSLITERATION';
+
+  @override
+  String get ilmihalSection => 'Prayer & Fiqh';
+
+  @override
+  String get ilmihalShafiiNote => 'In the Shafi\'i school';
+
+  @override
+  String get ilmihalTurkishOnly =>
+      'This section\'s content is currently in Turkish.';
 
   @override
   String get infoAudioGuideLocked => 'Audio guide for subscribers';
@@ -8032,6 +9301,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get katilimWithdraw => 'Withdraw request';
 
   @override
+  String get kesfetContactGuideSub => 'Reach your guide';
+
+  @override
+  String get kesfetHotelsSub => 'Around the Haram';
+
+  @override
+  String get kesfetNeedListSub => 'Packing checklist';
+
+  @override
+  String get kesfetNew => 'NEW';
+
+  @override
+  String get kesfetPedometerSub => 'Your daily steps';
+
+  @override
+  String get kesfetPlacesSub => 'Historic and holy sites';
+
+  @override
+  String get kesfetSectionHaremeyn => 'Makkah and Madinah';
+
+  @override
+  String get kesfetSectionHelp => 'Help and Support';
+
+  @override
+  String get kesfetSectionTrip => 'Journey';
+
+  @override
+  String get kesfetTechSupportSub => 'Report a problem';
+
+  @override
+  String get kesfetTitle => 'Explore';
+
+  @override
+  String get kesfetTravelGuideSub => 'Preparation and tips';
+
+  @override
   String get kibleArMode => 'AR Mode';
 
   @override
@@ -8223,6 +9528,360 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get konusmaTitle => 'Voice conversation';
+
+  @override
+  String get kutuphaneAbout => 'About the book';
+
+  @override
+  String kutuphaneChapterCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n chapters',
+      one: '1 chapter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kutuphaneChapterNo(int n) {
+    return 'Chapter $n';
+  }
+
+  @override
+  String get kutuphaneChapters => 'Chapters';
+
+  @override
+  String get kutuphaneComplete => 'Complete';
+
+  @override
+  String get kutuphaneCopied => 'Hadith copied to clipboard';
+
+  @override
+  String get kutuphaneCopy => 'Copy';
+
+  @override
+  String get kutuphaneExplanation => 'Explanation';
+
+  @override
+  String get kutuphaneFontSize => 'Text size';
+
+  @override
+  String kutuphaneHadithCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hadiths',
+      one: '1 hadith',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kutuphaneHadithNo(int n) {
+    return 'Hadith $n';
+  }
+
+  @override
+  String get kutuphaneHadiths => 'Hadiths';
+
+  @override
+  String get kutuphaneHeader => 'Shelf of classics';
+
+  @override
+  String get kutuphaneLarger => 'Larger text';
+
+  @override
+  String get kutuphaneLoadError =>
+      'The book could not be opened. Please try again.';
+
+  @override
+  String get kutuphaneNarration => 'Narration';
+
+  @override
+  String get kutuphaneNarrator => 'Narrator';
+
+  @override
+  String get kutuphaneNext => 'Next';
+
+  @override
+  String get kutuphaneNote =>
+      'Only classical works free of copyright, with their Arabic originals and Rıhven\'s translation.';
+
+  @override
+  String kutuphanePosition(int i, int n) {
+    return '$i / $n';
+  }
+
+  @override
+  String get kutuphanePrev => 'Previous';
+
+  @override
+  String get kutuphaneRetry => 'Try again';
+
+  @override
+  String get kutuphaneSelections => 'Selections';
+
+  @override
+  String get kutuphaneShare => 'Share';
+
+  @override
+  String get kutuphaneShareFooter => 'Rıhven Library';
+
+  @override
+  String get kutuphaneSmaller => 'Smaller text';
+
+  @override
+  String get kutuphaneSource => 'Source';
+
+  @override
+  String get kutuphaneSourceNote => 'Text and translation note';
+
+  @override
+  String get kutuphaneSub =>
+      'Classical hadith books with Arabic originals and translation';
+
+  @override
+  String get kutuphaneTitle => 'Library';
+
+  @override
+  String get kutuphaneTranslation => 'Translation';
+
+  @override
+  String get kutuphaneTurkishOnly =>
+      'Translations are currently in Turkish only.';
+
+  @override
+  String get kutuphaneVerses => 'Verse at the start of the chapter';
+
+  @override
+  String get mesajAccept => 'Accept';
+
+  @override
+  String get mesajActionFailed =>
+      'Something went wrong. Check your connection.';
+
+  @override
+  String get mesajAddFriend => 'Add a friend by code';
+
+  @override
+  String get mesajAlreadyFriends => 'You are already friends.';
+
+  @override
+  String get mesajCancel => 'Cancel';
+
+  @override
+  String get mesajCodeFailed =>
+      'Couldn\'t get your code. Check your connection.';
+
+  @override
+  String get mesajCodeInput => 'Your friend\'s code (8 characters)';
+
+  @override
+  String get mesajCodeNotFound => 'No one found for this code. Check the code.';
+
+  @override
+  String get mesajCopied => 'Code copied.';
+
+  @override
+  String get mesajCopy => 'Copy';
+
+  @override
+  String get mesajDelete => 'Delete message';
+
+  @override
+  String get mesajDeleteFailed => 'Couldn\'t delete the message.';
+
+  @override
+  String get mesajDirect => 'Direct messages';
+
+  @override
+  String get mesajEmpty => 'No messages yet. Say hello!';
+
+  @override
+  String get mesajFind => 'Find';
+
+  @override
+  String mesajFriendRequestBody(String ad) {
+    return '$ad wants to add you as a friend.';
+  }
+
+  @override
+  String get mesajFriendRequestTitle => 'Friend request';
+
+  @override
+  String get mesajFriends => 'My friends';
+
+  @override
+  String get mesajGiveUp => 'Never mind';
+
+  @override
+  String get mesajGroupEmpty => 'No messages yet. Say the first hello!';
+
+  @override
+  String get mesajGroupName => 'Agency Group';
+
+  @override
+  String get mesajGroupSub => 'Talk with everyone in your agency';
+
+  @override
+  String get mesajHint => 'Type a message';
+
+  @override
+  String get mesajIncoming => 'Friend requests';
+
+  @override
+  String get mesajLoadError =>
+      'Couldn\'t load messages. Check your connection.';
+
+  @override
+  String get mesajLocationDenied => 'Location permission denied.';
+
+  @override
+  String get mesajLocationFailed => 'Couldn\'t get location.';
+
+  @override
+  String get mesajLocationText => 'My location';
+
+  @override
+  String get mesajMyCode => 'My friend code';
+
+  @override
+  String get mesajMyCodeHint =>
+      'Anyone you give this code to can send you a friend request.';
+
+  @override
+  String get mesajNameMissing => 'Add your name to your profile first.';
+
+  @override
+  String get mesajNew => 'New chat';
+
+  @override
+  String get mesajNewCode => 'Get a new code';
+
+  @override
+  String get mesajNewCodeConfirm =>
+      'Your old code will stop working. Your friends are not removed.';
+
+  @override
+  String get mesajNoAgency =>
+      'Messaging is for pilgrims and staff of an agency.';
+
+  @override
+  String get mesajNoContacts =>
+      'No one here. You can message other pilgrims by tapping their name in the group.';
+
+  @override
+  String get mesajNoDirect =>
+      'No direct chats yet. Long-press a group message and choose \"Reply privately\", or start a new chat.';
+
+  @override
+  String get mesajNoFriends =>
+      'No friends yet. Share your code or add a friend\'s code.';
+
+  @override
+  String get mesajNotFriends =>
+      'This person isn\'t in your friends list. You can\'t send new messages.';
+
+  @override
+  String get mesajNowFriends => 'You are now friends.';
+
+  @override
+  String get mesajOpenFailed => 'Couldn\'t open the chat.';
+
+  @override
+  String get mesajOpenMap => 'Open in maps';
+
+  @override
+  String get mesajOutgoing => 'Sent requests';
+
+  @override
+  String get mesajOwnCode => 'This is your own code.';
+
+  @override
+  String get mesajPickPerson => 'Who do you want to message?';
+
+  @override
+  String get mesajReject => 'Decline';
+
+  @override
+  String get mesajRemoveFriend => 'Remove friend';
+
+  @override
+  String mesajRemoveFriendConfirm(String ad) {
+    return 'Remove $ad from your friends? You won\'t be able to message each other.';
+  }
+
+  @override
+  String get mesajReplyPrivately => 'Reply privately';
+
+  @override
+  String get mesajRequestAlready => 'You already sent this person a request.';
+
+  @override
+  String get mesajRequestSent => 'Friend request sent.';
+
+  @override
+  String get mesajRetry => 'Try again';
+
+  @override
+  String get mesajRoleAgency => 'Agency staff';
+
+  @override
+  String get mesajRoleGuide => 'Guide';
+
+  @override
+  String get mesajRolePilgrim => 'Pilgrim';
+
+  @override
+  String get mesajSearch => 'Search';
+
+  @override
+  String get mesajSeen => 'Seen';
+
+  @override
+  String get mesajSendFailed => 'Message not sent.';
+
+  @override
+  String get mesajSendRequest => 'Send request';
+
+  @override
+  String get mesajSent => 'Sent';
+
+  @override
+  String get mesajShare => 'Share';
+
+  @override
+  String get mesajShareLocation => 'Share location';
+
+  @override
+  String mesajShareText(String kod) {
+    return 'Add me as a friend on Rıhven. My friend code: $kod';
+  }
+
+  @override
+  String get mesajStartHint => 'Start the chat';
+
+  @override
+  String get mesajTabAgency => 'Agency';
+
+  @override
+  String get mesajTabFriends => 'Friends';
+
+  @override
+  String get mesajTitle => 'Messages';
+
+  @override
+  String get mesajToday => 'Today';
+
+  @override
+  String get mesajWaiting => 'Waiting for a reply';
+
+  @override
+  String get mesajYesterday => 'Yesterday';
+
+  @override
+  String get mesajYou => 'You';
 
   @override
   String get odemeRowPackage => 'Package';
@@ -8631,6 +10290,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get platformUpdateTitle => 'Update required';
 
   @override
+  String get profilRolePilgrimHajj => 'Hajj Pilgrim';
+
+  @override
+  String get profilRolePilgrimUmrah => 'Umrah Pilgrim';
+
+  @override
+  String get profilSectionSettings => 'Settings';
+
+  @override
+  String get profilSectionShortcuts => 'Shortcuts';
+
+  @override
+  String get profilWalletTitle => 'My Spending & Points';
+
+  @override
   String get quranAddBookmark => 'Add bookmark';
 
   @override
@@ -8961,6 +10635,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolesSupport => 'Support';
+
+  @override
+  String get sahabeBorn => 'Born';
+
+  @override
+  String sahabeCount(int count) {
+    return '$count Companions';
+  }
+
+  @override
+  String get sahabeDied => 'Died';
+
+  @override
+  String get sahabeGrave => 'Resting place';
+
+  @override
+  String get sahabeHadisNote =>
+      'Narration counts are approximate, according to the Musnad of Baqi ibn Makhlad, and include repeated reports.';
+
+  @override
+  String get sahabeHadiths => 'Hadiths Narrated';
+
+  @override
+  String get sahabeIntro =>
+      'A Companion is one who met the Prophet as a believer and died as a believer. Each entry covers their life, character, memories with the Prophet and sources.';
+
+  @override
+  String get sahabeKesfetSub =>
+      'The four caliphs, male and female Companions, hadith narrators';
+
+  @override
+  String get sahabeKesfetTitle => 'The Companions';
+
+  @override
+  String get sahabeLife => 'Life';
+
+  @override
+  String get sahabeMemories => 'Memories with the Prophet';
+
+  @override
+  String sahabeNarrations(int count) {
+    return '≈ $count hadiths';
+  }
+
+  @override
+  String get sahabeNoResult => 'No Companion matches your search.';
+
+  @override
+  String get sahabeSearchHint => 'Search Companions (e.g. Bilal, Khadija)';
+
+  @override
+  String get sahabeSectionErkek => 'Male Companions';
+
+  @override
+  String get sahabeSectionErkekSub => 'From Hamza to Abu Ayyub al-Ansari';
+
+  @override
+  String get sahabeSectionHadis => 'Hadith Narrators';
+
+  @override
+  String get sahabeSectionHadisSub =>
+      'The most prolific narrators and the hadiths they reported';
+
+  @override
+  String get sahabeSectionHulefa => 'The Four Caliphs';
+
+  @override
+  String get sahabeSectionHulefaSub =>
+      'The Rightly Guided Caliphs: Abu Bakr, Umar, Uthman, Ali';
+
+  @override
+  String get sahabeSectionKadin => 'Female Companions';
+
+  @override
+  String get sahabeSectionKadinSub =>
+      'Khadija, Aisha, Fatima and the women Companions';
+
+  @override
+  String get sahabeSources => 'Sources';
+
+  @override
+  String get sahabeSubtitle =>
+      'The noble Companions of the Prophet (pbuh): their lives, character and memories with him';
+
+  @override
+  String get sahabeTitle => 'The Companions';
+
+  @override
+  String get sahabeTraits => 'Character and Virtues';
 
   @override
   String get sayacCardSubtitle => 'Count your rounds with a tap';
@@ -9561,6 +11324,158 @@ class AppLocalizationsEn extends AppLocalizations {
   String get simWhatToDo => 'What to do?';
 
   @override
+  String get siyerBackToMap => 'Back to the map';
+
+  @override
+  String get siyerCardSub =>
+      'The Prophet\'s life: an illustrated journey with narration';
+
+  @override
+  String get siyerComplete => 'I\'ve completed it';
+
+  @override
+  String get siyerCompleted => 'Stop completed';
+
+  @override
+  String get siyerContinue => 'CONTINUE';
+
+  @override
+  String get siyerEndTitle => 'A blessing at the end of the road';
+
+  @override
+  String get siyerFinishTitle => 'You completed the journey';
+
+  @override
+  String get siyerLanguage => 'Narration language';
+
+  @override
+  String get siyerLesson => 'From this stop';
+
+  @override
+  String get siyerListen => 'Listen to the narration';
+
+  @override
+  String get siyerListening => 'Playing…';
+
+  @override
+  String get siyerNext => 'Next stop';
+
+  @override
+  String siyerProgress(int done, int total) {
+    return '$done / $total stops';
+  }
+
+  @override
+  String get siyerReset => 'Reset progress';
+
+  @override
+  String get siyerRestart => 'Restart';
+
+  @override
+  String get siyerSalavat =>
+      'O Allah, send blessings upon Muhammad and his family.';
+
+  @override
+  String get siyerSource =>
+      'Sources: Ibn Hisham, al-Sira; Turkish Presidency of Religious Affairs; TDV Encyclopedia of Islam. The Prophet and the Companions are not depicted; images show places only.';
+
+  @override
+  String get siyerStart => 'START';
+
+  @override
+  String siyerStation(int n, int total) {
+    return 'Stop $n / $total';
+  }
+
+  @override
+  String get siyerSubtitle => 'The life of the Prophet ﷺ, stop by stop';
+
+  @override
+  String get siyerTitle => 'Seerah Atlas';
+
+  @override
+  String get siyerVerse => 'From the Qur\'an';
+
+  @override
+  String get siyerVoiceDevice => 'Read with the device\'s Turkish voice';
+
+  @override
+  String get siyerVoiceRecorded => 'Narration';
+
+  @override
+  String get siyerVoiceUnavailable => 'No Turkish voice on this device';
+
+  @override
+  String get sozAyet => 'Verse';
+
+  @override
+  String get sozBgColors => 'Colours';
+
+  @override
+  String get sozBgPhotos => 'Photos';
+
+  @override
+  String get sozBgScenes => 'Scenes';
+
+  @override
+  String get sozCardSub => 'Share verses, hadiths and wise words as cards';
+
+  @override
+  String get sozEsma => 'Names';
+
+  @override
+  String get sozHadis => 'Hadith';
+
+  @override
+  String get sozLabelAyet => 'QUR\'AN';
+
+  @override
+  String get sozLabelEsma => 'THE BEAUTIFUL NAMES';
+
+  @override
+  String get sozLabelHadis => 'HADITH';
+
+  @override
+  String get sozLabelSoz => 'WISE WORDS';
+
+  @override
+  String get sozMealOffline =>
+      'An internet connection is needed once for the translation.';
+
+  @override
+  String get sozPickAdd => 'Put on card';
+
+  @override
+  String get sozPickFrom => 'From verse';
+
+  @override
+  String get sozPickSurah => 'Surah';
+
+  @override
+  String get sozPickTo => 'To verse';
+
+  @override
+  String get sozPickVerse => 'Choose surah and verse';
+
+  @override
+  String get sozPost => 'Post';
+
+  @override
+  String get sozShare => 'Share Card';
+
+  @override
+  String get sozShareFailed => 'Couldn\'t share the card.';
+
+  @override
+  String get sozSoz => 'Wisdom';
+
+  @override
+  String get sozStory => 'Story';
+
+  @override
+  String get sozTitle => 'Share Cards';
+
+  @override
   String get telsizAllAgency => 'Entire agency';
 
   @override
@@ -10033,6 +11948,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tercumanTitle => 'Offline Translator';
+
+  @override
+  String get vakitCardChoose => 'Choose location';
+
+  @override
+  String get vakitCardEmptyBody =>
+      'Choose your city and district in Türkiye to see prayer times here.';
+
+  @override
+  String get vakitCardEmptyTitle => 'Your city\'s prayer times';
+
+  @override
+  String get vakitChange => 'Change location';
+
+  @override
+  String get vakitDate => 'Date';
+
+  @override
+  String get vakitDistrictNote =>
+      'Diyanet groups central districts under the city name. If your district is not listed, choose the city name.';
+
+  @override
+  String vakitDistrictsOf(String il) {
+    return 'Districts of $il';
+  }
+
+  @override
+  String get vakitErrAbroad =>
+      'You are outside Türkiye; you can choose a city from the list.';
+
+  @override
+  String get vakitErrNoFix =>
+      'Could not get your location. Try again outdoors.';
+
+  @override
+  String get vakitErrNotFound =>
+      'Your city/district could not be matched, please choose from the list.';
+
+  @override
+  String get vakitErrPermission => 'Location permission was not granted.';
+
+  @override
+  String get vakitErrServiceOff =>
+      'Location service is off. Turn it on and try again.';
+
+  @override
+  String get vakitFinding => 'Finding location…';
+
+  @override
+  String get vakitLoadError =>
+      'Could not load prayer times. Check your internet connection.';
+
+  @override
+  String get vakitRetry => 'Refresh';
+
+  @override
+  String vakitSaved(String yer) {
+    return 'Prayer times set for $yer';
+  }
+
+  @override
+  String get vakitSearchDistrict => 'Search district';
+
+  @override
+  String get vakitSearchProvince => 'Search city';
+
+  @override
+  String get vakitSelectTitle => 'Choose Location';
+
+  @override
+  String get vakitShortcutSub => 'By your city and district';
+
+  @override
+  String get vakitSource => 'Source: Presidency of Religious Affairs (Diyanet)';
+
+  @override
+  String get vakitTitle => 'Prayer Times';
+
+  @override
+  String get vakitUseMyLocation => 'Use my location';
+
+  @override
+  String get vakitUseMyLocationSub => 'Finds your city and district by GPS';
 
   @override
   String get weatherClear => 'Clear';

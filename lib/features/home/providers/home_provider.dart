@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../common/services/exchange_rate_service.dart';
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../admin/models/event_model.dart';
@@ -12,6 +11,9 @@ import '../../admin/models/notification_model.dart';
 import '../../admin/models/trip_model.dart';
 import '../../auth/models/user_model.dart';
 import '../models/prayer_time_model.dart';
+import '../../admin/data/event_repository.dart';
+import '../../admin/data/notification_repository.dart';
+import '../data/prayer_time_repository.dart';
 
 /// Ana sayfa ve takvim ekranının kendi verileri.
 ///
@@ -100,7 +102,7 @@ class HomeProvider extends ChangeNotifier {
     _eventsError = null;
     notifyListeners();
     try {
-      _events = await FirestoreService.instance.getEventsByAgency(agencyId);
+      _events = await EventRepository.instance.getEventsByAgency(agencyId);
       _loadedAgencyId = agencyId;
     } catch (e) {
       debugPrint('HomeProvider.loadEvents: $e');
@@ -167,8 +169,8 @@ class HomeProvider extends ChangeNotifier {
     }
 
     final r = await Future.wait([
-      safe(FirestoreService.instance.getPrayerTimeMekkeByToday),
-      safe(FirestoreService.instance.getPrayerTimeMedineByToday),
+      safe(PrayerTimeRepository.instance.getPrayerTimeMekkeByToday),
+      safe(PrayerTimeRepository.instance.getPrayerTimeMedineByToday),
     ]);
     if (r[0] == null && r[1] == null) return;
     app.setSessionData(mekkePrayer: r[0], medinePrayer: r[1]);
@@ -176,7 +178,7 @@ class HomeProvider extends ChangeNotifier {
 
   Future<void> _refreshNotifications(String agencyId) async {
     try {
-      _notifications = await FirestoreService.instance.getNotificationsByAgency(agencyId);
+      _notifications = await NotificationRepository.instance.getNotificationsByAgency(agencyId);
       notifyListeners();
     } catch (e) {
       debugPrint('HomeProvider.refresh notifications: $e');
@@ -245,7 +247,7 @@ class HomeProvider extends ChangeNotifier {
     try {
       final p = await SharedPreferences.getInstance();
       _lastReadMs = p.getInt(_lastReadKey) ?? 0;
-      final list = await FirestoreService.instance.getNotificationsByAgency(agencyId, limit: 30);
+      final list = await NotificationRepository.instance.getNotificationsByAgency(agencyId, limit: 30);
       final myTrips = {user.mekkeSeferiId, user.medineSeferiId}.whereType<String>().where((s) => s.isNotEmpty);
       _inbox = list.where((n) {
         final to = n.userToken;

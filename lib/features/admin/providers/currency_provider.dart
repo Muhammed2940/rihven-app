@@ -1,15 +1,13 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../models/currency_model.dart';
+import '../data/currency_repository.dart';
 
 /// Acentenin döviz kurları.
 class CurrencyProvider extends ChangeNotifier {
   CurrencyProvider();
-
-  final FirestoreService _service = FirestoreService.instance;
 
   List<CurrencyModel> currencies = [];
   bool isLoading = false;
@@ -29,7 +27,7 @@ class CurrencyProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     try {
-      currencies = await _service.getCurrenciesByAgency(agencyId, forceRefresh: true);
+      currencies = await CurrencyRepository.instance.getCurrenciesByAgency(agencyId, forceRefresh: true);
     } catch (e) {
       debugPrint('CurrencyProvider.load: $e');
       GlobalSnackbar.showError(l10n.adminCurrencyLoadFailed);
@@ -45,9 +43,9 @@ class CurrencyProvider extends ChangeNotifier {
     final isNew = c.id.isEmpty;
     try {
       if (isNew) {
-        await _service.createCurrency(c.copyWith(agencyId: _agencyId));
+        await CurrencyRepository.instance.createCurrency(c.copyWith(agencyId: _agencyId));
       } else {
-        await _service.updateCurrency(c);
+        await CurrencyRepository.instance.updateCurrency(c);
       }
       GlobalSnackbar.showSuccess(isNew ? l10n.adminCurrencyAdded : l10n.adminCurrencyUpdated);
       await load(_agencyId);
@@ -64,7 +62,7 @@ class CurrencyProvider extends ChangeNotifier {
 
   Future<bool> delete(CurrencyModel c) async {
     try {
-      await _service.deleteCurrency(c.id);
+      await CurrencyRepository.instance.deleteCurrency(c.id);
       currencies = currencies.where((e) => e.id != c.id).toList();
       GlobalSnackbar.showSuccess(l10n.adminCurrencyDeleted);
       notifyListeners();

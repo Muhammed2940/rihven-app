@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
+import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 
 import '../../../common/widgets/acente_ozelligi_card.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../cuzdan/data/wallet_watcher.dart';
 import '../../home/screens/dualar.dart';
 import '../../home/screens/guest_profil.dart';
@@ -14,6 +13,7 @@ import '../../home/screens/info_screen.dart';
 import '../../home/screens/profil.dart';
 import '../../home/screens/takvim_screen.dart';
 import '../../sos/widgets/sos_fab.dart';
+import '../widgets/rihven_nav_bar.dart';
 
 /// Misafir kullanıcının alt menülü ana ekranı. Girişsiz kullanımda da açılır
 /// (Profil sekmesi giriş sayfası, acente sekmeleri "giriş yapın" gösterir).
@@ -62,27 +62,32 @@ class _MainScreenState extends State<MainScreen> {
         // SOS – Kayboldum: yalnız giriş yapmış misafirlere görünür (SosFab kendisi gizlenir).
         floatingActionButton: const SosFab(),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        bottomNavigationBar: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            boxShadow: [BoxShadow(color: Color(0x1A000000), blurRadius: 10, offset: Offset(0, -2))],
-          ),
-          child: SafeArea(
-            child: SalomonBottomBar(
-              currentIndex: _currentIndex,
-              onTap: (i) => setState(() => _currentIndex = i),
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: AppColors.textMuted,
-              items: [
-                SalomonBottomBarItem(icon: const Icon(Icons.home_rounded), title: Text(context.l10n.coreNavHome)),
-                SalomonBottomBarItem(icon: const Icon(Icons.menu_book_rounded), title: Text(context.l10n.coreNavPrayers)),
-                SalomonBottomBarItem(
-                    icon: const Icon(Icons.calendar_month_rounded), title: Text(context.l10n.coreNavCalendar)),
-                SalomonBottomBarItem(icon: const Icon(Icons.info_rounded), title: Text(context.l10n.coreNavInfo)),
-                SalomonBottomBarItem(icon: const Icon(Icons.person_rounded), title: Text(context.l10n.coreNavProfile)),
-              ],
+        bottomNavigationBar: RihvenNavBar(
+          currentIndex: _currentIndex,
+          onTap: (i) => setState(() => _currentIndex = i),
+          items: [
+            RihvenNavItem(icon: Icons.home_outlined, activeIcon: Icons.home_rounded, label: context.l10n.coreNavHome),
+            RihvenNavItem(
+              icon: FlutterIslamicIcons.prayer,
+              activeIcon: FlutterIslamicIcons.solidPrayer,
+              label: context.l10n.coreNavPrayers,
             ),
-          ),
+            RihvenNavItem(
+              icon: Icons.calendar_month_outlined,
+              activeIcon: Icons.calendar_month_rounded,
+              label: context.l10n.coreNavCalendar,
+            ),
+            RihvenNavItem(
+              icon: Icons.explore_outlined,
+              activeIcon: Icons.explore_rounded,
+              label: context.l10n.coreNavInfo,
+            ),
+            RihvenNavItem(
+              icon: Icons.person_outline_rounded,
+              activeIcon: Icons.person_rounded,
+              label: context.l10n.coreNavProfile,
+            ),
+          ],
         ),
       ),
     );

@@ -1,0 +1,16 @@
+{
+ "ilmihalSection": {"tr": "Namaz ve İlmihal", "en": "Prayer & Fiqh", "ar": "الصلاة والفقه"},
+ "ilmihalNamazTitle": {"tr": "Namaz Rehberi", "en": "Prayer Guide", "ar": "دليل الصلاة"},
+ "ilmihalNamazSub": {"tr": "Abdest, gusül, namazın kılınışı ve duaları", "en": "Ablution, ghusl, how to pray and its supplications", "ar": "الوضوء والغسل وكيفية الصلاة وأدعيتها"},
+ "ilmihalNamazIntro": {"tr": "Namaza hazırlıktan selam vermeye kadar adım adım. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.", "en": "Step by step, from preparing for prayer to the final salam. Rulings follow the Hanafi school; differences in the Shafi'i school are shown in blue boxes.", "ar": "خطوة بخطوة من الاستعداد للصلاة إلى التسليم. الأحكام على المذهب الحنفي، وما يختلف فيه المذهب الشافعي مبيَّن في المربعات الزرقاء."},
+ "ilmihalMezhepTitle": {"tr": "4 Mezhep Fıkhı", "en": "The Four Schools", "ar": "المذاهب الأربعة"},
+ "ilmihalMezhepSub": {"tr": "Hanefî, Mâlikî, Şâfiî ve Hanbelî görüşleri yan yana", "en": "Hanafi, Maliki, Shafi'i and Hanbali views side by side", "ar": "آراء الحنفية والمالكية والشافعية والحنابلة جنبًا إلى جنب"},
+ "ilmihalMezhepIntroTab": {"tr": "Mezhepler", "en": "Schools", "ar": "المذاهب"},
+ "ilmihalMezhepIntro": {"tr": "Mezhepler, Kur'an ve sünneti anlamada ortaya çıkan ilmî yorum ekolleridir. Dördü de Ehl-i sünnettir; inanç esaslarında birdir, ayrıntıdaki farklar rahmettir. Herkes kendi mezhebine göre amel eder.", "en": "The schools are scholarly traditions of understanding the Quran and Sunnah. All four are Sunni, united in belief; their differences in detail are a mercy. Each person follows their own school.", "ar": "المذاهب مدارس علمية في فهم القرآن والسنة، وكلها من أهل السنة، متفقة في أصول الاعتقاد، واختلافها في الفروع رحمة. ويعمل كل مسلم بمذهبه."},
+ "ilmihalShafiiNote": {"tr": "Şâfiî mezhebinde", "en": "In the Shafi'i school", "ar": "في المذهب الشافعي"},
+ "ilmihalReading": {"tr": "OKUNUŞU", "en": "TRANSLITERATION", "ar": "النطق"},
+ "ilmihalMeaning": {"tr": "ANLAMI", "en": "MEANING", "ar": "المعنى"},
+ "ilmihalPrev": {"tr": "Önceki", "en": "Previous", "ar": "السابق"},
+ "ilmihalNext": {"tr": "Sonraki konu", "en": "Next topic", "ar": "الموضوع التالي"},
+ "ilmihalTurkishOnly": {"tr": "Bu bölümün içeriği şimdilik Türkçedir.", "en": "This section's content is currently in Turkish.", "ar": "محتوى هذا القسم باللغة التركية حاليًا."}
+}

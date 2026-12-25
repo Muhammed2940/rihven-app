@@ -5,7 +5,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 
-import '../../../common/services/firestore_service.dart';
 import '../../../common/services/google_auth_service.dart';
 import '../../../common/services/token_service.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -14,6 +13,10 @@ import '../../../core/services/local_cache_service.dart';
 import '../../../core/services/session_loader.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../control_center/settings/platform_settings_service.dart';
+import '../../auth/data/user_repository.dart';
+import '../../../core/backend/api_client.dart';
+import '../../auth/data/api_auth_service.dart';
+import '../../auth/providers/login_provider.dart';
 
 /// Açılış: internet kontrolü, oturum varsa veriyi yükleme (online) veya
 /// önbellekten açma (offline). Navigasyon yapmaz; AppWrapper [isLoading]'e bakar.
@@ -151,6 +154,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Online: FirebaseAuth oturumu varsa kullanıcıyı ve verileri yükler.
   Future<void> userCheck(AppStateProvider appState) async {
+    if (ApiAuthService.enabled) return _apiUserCheck(appState);
     final authUser = FirebaseAuth.instance.currentUser;
     if (authUser == null) {
       _status(l10n.authSplashPleaseLogin);
@@ -162,7 +166,7 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> loginWithToken(AppStateProvider appState, String userId) async {
     _status(l10n.authSplashLoadingUser);
     try {
-      final user = await FirestoreService.instance.getUserByToken(userId).timeout(const Duration(seconds: 15));
+      final user = await UserRepository.instance.getUserById(userId).timeout(const Duration(seconds: 15));
       final viaGoogle = await GoogleAuthService.isSocialSession(FirebaseAuth.instance.currentUser);
       if (user == null) {
         if (viaGoogle) {
@@ -217,8 +221,79 @@ class SplashProvider extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  /// API modu (online): saklı oturum varsa `/me` ile kullanıcı, `/me/bootstrap` ile veri.
+  /// Sunucuya ulaşılamazsa önbellekle açılır; oturum reddedilirse giriş ekranı.
+  Future<void> _apiUserCheck(AppStateProvider appState) async {
+    if (!await ApiAuthService.hasSession()) {
+      _status(l10n.authSplashPleaseLogin);
+      return;
+    }
+    _status(l10n.authSplashLoadingUser);
+    try {
+      final me = await ApiAuthService.fetchMe().timeout(const Duration(seconds: 20));
+      final user = me.user;
+      await TokenService.saveUserToken(user.id);
+      LoginProvider.attachApiSession(appState);
+      if (user.isMerchant) {
+        appState.setUser(user);
+        return;
+      }
+      if (me.agencyActive == false && !user.isGlobalAdmin && !user.isPlatformStaff) {
+        await ApiAuthService.logout();
+        await _rejectInactiveAgency();
+        return;
+      }
+      _status(l10n.authSplashLoadingData);
+      final data = await SessionLoader.load(user);
+      await LocalCacheService.save(data);
+      unawaited(SessionLoader.registerMessaging(user));
+      SessionLoader.apply(appState, data);
+    } on ApiException catch (e) {
+      if (e.isUnauthenticated || e.code == 'account_disabled') {
+        // Yenileme reddedildi ya da hesap kapalı: yerel oturum silinir, giriş ekranı.
+        await ApiAuthService.logout();
+        await LocalCacheService.clear();
+        await TokenService.clearToken();
+        _status(l10n.authSplashPleaseLogin);
+        return;
+      }
+      await _apiOpenCached(appState, e);
+    } catch (e) {
+      await _apiOpenCached(appState, e);
+    }
+  }
+
+  Future<void> _apiOpenCached(AppStateProvider appState, Object error) async {
+    debugPrint('Oturum yüklenemedi, önbelleğe dönülüyor: $error');
+    final uid = await ApiAuthService.sessionUid();
+    final cached = await LocalCacheService.load();
+    if (cached != null && uid != null && cached.user.id == uid) {
+      LoginProvider.attachApiSession(appState);
+      SessionLoader.apply(appState, cached, isOffline: true);
+    } else {
+      GlobalSnackbar.showError(l10n.authLoginFailed);
+    }
+  }
+
   /// Offline: önbellekteki veriyle açar.
   Future<void> userCheckOffline(AppStateProvider appState) async {
+    if (ApiAuthService.enabled) {
+      // API oturumu: Firebase oturumu yerine saklı uid ile önbellek eşlenir.
+      final uid = await ApiAuthService.sessionUid();
+      final data = uid == null ? null : await LocalCacheService.load();
+      if (data == null || data.user.id != uid) {
+        _status(l10n.authSplashPleaseLogin);
+        GlobalSnackbar.showError(l10n.authSplashNoInternetLogin);
+        return;
+      }
+      final lastUpdate = await LocalCacheService.getLastUpdate();
+      if (lastUpdate != null && DateTime.now().difference(lastUpdate) > _cacheMaxAge) {
+        GlobalSnackbar.showError(l10n.authSplashDataStale);
+      }
+      LoginProvider.attachApiSession(appState);
+      SessionLoader.apply(appState, data, isOffline: true);
+      return;
+    }
     final authUser = FirebaseAuth.instance.currentUser;
     final hasCached = await LocalCacheService.hasCachedUser();
     if (authUser == null && !hasCached) {

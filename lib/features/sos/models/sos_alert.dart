@@ -29,9 +29,15 @@ class SosAlert {
   final DateTime? createdAt;
   final String? ackedBy;
   final String? ackedByName;
+  final DateTime? ackedAt;
   final String? resolvedBy;
   final String? resolvedByName;
   final String? resolution;
+  final String sosType;
+  final int? battery;
+
+  /// İnternetsiz ağdan (Bluetooth/yerel ağ) gelip bir rehber tarafından taşındıysa.
+  final String? relayedByName;
 
   /// Belge henüz sunucuya ulaşmadı (çevrimdışı kuyrukta).
   final bool pending;
@@ -52,10 +58,14 @@ class SosAlert {
     this.locationAt,
     this.createdAt,
     this.ackedBy,
+    this.ackedAt,
     this.ackedByName,
     this.resolvedBy,
     this.resolvedByName,
     this.resolution,
+    this.sosType = 'lost',
+    this.battery,
+    this.relayedByName,
     this.pending = false,
   });
 
@@ -85,10 +95,14 @@ class SosAlert {
       locationAt: toDateTime(d['location_at']),
       createdAt: toDateTime(d['created_at']),
       ackedBy: str(d['acked_by']),
+      ackedAt: toDateTime(d['acked_at']),
       ackedByName: str(d['acked_by_name']),
       resolvedBy: str(d['resolved_by']),
       resolvedByName: str(d['resolved_by_name']),
       resolution: str(d['resolution']),
+      sosType: toStr(d['sos_type'], 'lost'),
+      battery: d['battery'] is num ? (d['battery'] as num).toInt() : null,
+      relayedByName: str(d['relayed_by_name']),
       pending: doc.metadata.hasPendingWrites,
     );
   }

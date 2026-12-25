@@ -52,15 +52,17 @@ class _ReviewSheetState extends State<_ReviewSheet> {
     });
     try {
       await EsnafService.instance
-          .submitReview(ShopReview(
-            txId: widget.tx.id,
-            shopId: widget.tx.shopId,
-            guestUid: widget.guestUid,
-            guestAgencyId: widget.tx.guestAgencyId,
-            rating: _rating,
-            comment: _comment.text.trim(),
-            complaint: _complaint,
-          ))
+          .submitReview(
+            ShopReview(
+              txId: widget.tx.id,
+              shopId: widget.tx.shopId,
+              guestUid: widget.guestUid,
+              guestAgencyId: widget.tx.guestAgencyId,
+              rating: _rating,
+              comment: _comment.text.trim(),
+              complaint: _complaint,
+            ),
+          )
           .timeout(const Duration(seconds: 20));
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -91,13 +93,17 @@ class _ReviewSheetState extends State<_ReviewSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t.cuzdanReviewTitle,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.text)),
+              Text(
+                t.cuzdanReviewTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.text),
+              ),
               const SizedBox(height: 4),
-              Text(widget.tx.shopName,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.primary)),
+              Text(
+                widget.tx.shopName,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.primary),
+              ),
               const SizedBox(height: 14),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -116,9 +122,11 @@ class _ReviewSheetState extends State<_ReviewSheet> {
               ),
               SizedBox(
                 height: 20,
-                child: Text(_rating == 0 ? '' : labels[_rating - 1],
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text)),
+                child: Text(
+                  _rating == 0 ? '' : labels[_rating - 1],
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text),
+                ),
               ),
               const SizedBox(height: 10),
               TextField(
@@ -141,7 +149,10 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                 subtitle: Text(t.cuzdanReviewComplaintHint, style: const TextStyle(fontSize: 12.5)),
               ),
               if (_error != null) ...[
-                Text(_error!, style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w600)),
+                Text(
+                  _error!,
+                  style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 8),
               ],
               const SizedBox(height: 4),
@@ -155,14 +166,20 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                   onPressed: _saving ? null : _save,
                   icon: _saving
                       ? const SizedBox(
-                          width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.surface))
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.surface),
+                        )
                       : const Icon(Icons.send_rounded),
                   label: Text(t.cuzdanReviewSend, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
               ),
               const SizedBox(height: 6),
-              Text(t.cuzdanReviewOnce,
-                  textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              Text(
+                t.cuzdanReviewOnce,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+              ),
             ],
           ),
         ),

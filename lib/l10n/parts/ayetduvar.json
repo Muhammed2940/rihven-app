@@ -1,0 +1,247 @@
+{
+ "ayetDuvarTitle": {
+  "tr": "Vakit Ayetleri",
+  "en": "Prayer-Time Verses",
+  "ar": "آيات الأوقات"
+ },
+ "ayetDuvarShortcutSub": {
+  "tr": "Her vakitte ekranında yeni bir ayet",
+  "en": "A new verse on your screen every prayer time",
+  "ar": "آية جديدة على شاشتك في كل وقت صلاة"
+ },
+ "ayetDuvarIntro": {
+  "tr": "Her namaz vakti girdiğinde ana ekranına ve kilit ekranına o vakte uygun bir ayet ve görsel yerleşir. Uygulama kapalıyken de çalışır.",
+  "en": "When each prayer time begins, a verse suited to that time is placed on your home and lock screen with an image. It works even when the app is closed.",
+  "ar": "عند دخول كل وقت صلاة تُوضع على شاشتك الرئيسية وشاشة القفل آيةٌ تناسب ذلك الوقت مع صورة. يعمل حتى والتطبيق مغلق."
+ },
+ "ayetDuvarEnable": {
+  "tr": "Vakit ayetlerini aç",
+  "en": "Turn on prayer-time verses",
+  "ar": "تفعيل آيات الأوقات"
+ },
+ "ayetDuvarEnableSub": {
+  "tr": "Duvar kâğıdın vakit girince kendiliğinden değişir",
+  "en": "Your wallpaper changes by itself at each prayer time",
+  "ar": "تتغير خلفيتك تلقائيًا عند دخول الوقت"
+ },
+ "ayetDuvarTarget": {
+  "tr": "Nerede görünsün?",
+  "en": "Where should it appear?",
+  "ar": "أين تظهر؟"
+ },
+ "ayetDuvarTargetBoth": {
+  "tr": "İkisi de",
+  "en": "Both",
+  "ar": "كلاهما"
+ },
+ "ayetDuvarTargetHome": {
+  "tr": "Ana ekran",
+  "en": "Home screen",
+  "ar": "الشاشة الرئيسية"
+ },
+ "ayetDuvarTargetLock": {
+  "tr": "Kilit ekranı",
+  "en": "Lock screen",
+  "ar": "شاشة القفل"
+ },
+ "ayetDuvarStyle": {
+  "tr": "Görsel",
+  "en": "Image",
+  "ar": "الصورة"
+ },
+ "ayetDuvarStyleSky": {
+  "tr": "Vakte uygun gökyüzü",
+  "en": "Sky of the hour",
+  "ar": "سماء الوقت"
+ },
+ "ayetDuvarStyleSkySub": {
+  "tr": "Sabahta tan yeri, akşamda gün batımı, yatsıda hilal",
+  "en": "Dawn at Fajr, sunset at Maghrib, crescent at Isha",
+  "ar": "الفجر صباحًا، والغروب مغربًا، والهلال عشاءً"
+ },
+ "ayetDuvarStylePhoto": {
+  "tr": "Harem fotoğrafları",
+  "en": "Photos of the holy sites",
+  "ar": "صور الأماكن المقدسة"
+ },
+ "ayetDuvarStylePhotoSub": {
+  "tr": "Mescid-i Haram, Mescid-i Nebevî, Kuba, Hira…",
+  "en": "Masjid al-Haram, Masjid an-Nabawi, Quba, Hira…",
+  "ar": "المسجد الحرام، المسجد النبوي، قباء، حراء…"
+ },
+ "ayetDuvarStyleMix": {
+  "tr": "Karışık",
+  "en": "Mixed",
+  "ar": "مختلط"
+ },
+ "ayetDuvarStyleMixSub": {
+  "tr": "Gökyüzü ve fotoğraflar sırayla",
+  "en": "Sky and photos in turn",
+  "ar": "السماء والصور بالتناوب"
+ },
+ "ayetDuvarLocation": {
+  "tr": "Vakitler",
+  "en": "Prayer times",
+  "ar": "المواقيت"
+ },
+ "ayetDuvarLocationNone": {
+  "tr": "Önce vakitler için konum seç",
+  "en": "First choose a location for prayer times",
+  "ar": "اختر موقعًا للمواقيت أولًا"
+ },
+ "ayetDuvarChange": {
+  "tr": "Değiştir",
+  "en": "Change",
+  "ar": "تغيير"
+ },
+ "ayetDuvarChoose": {
+  "tr": "Konum seç",
+  "en": "Choose location",
+  "ar": "اختر الموقع"
+ },
+ "ayetDuvarPreview": {
+  "tr": "Sıradaki duvar kâğıdın",
+  "en": "Your next wallpaper",
+  "ar": "خلفيتك القادمة"
+ },
+ "ayetDuvarApplyNow": {
+  "tr": "Şimdi uygula",
+  "en": "Apply now",
+  "ar": "طبّق الآن"
+ },
+ "ayetDuvarApplied": {
+  "tr": "Duvar kâğıdı güncellendi",
+  "en": "Wallpaper updated",
+  "ar": "تم تحديث الخلفية"
+ },
+ "ayetDuvarApplyFailed": {
+  "tr": "Duvar kâğıdı ayarlanamadı. Telefonun buna izin vermiyor olabilir.",
+  "en": "Could not set the wallpaper. Your phone may not allow it.",
+  "ar": "تعذّر تعيين الخلفية. قد لا يسمح هاتفك بذلك."
+ },
+ "ayetDuvarUpcoming": {
+  "tr": "Sıradaki vakitler",
+  "en": "Upcoming prayer times",
+  "ar": "الأوقات القادمة"
+ },
+ "ayetDuvarNow": {
+  "tr": "Şu an",
+  "en": "Now",
+  "ar": "الآن"
+ },
+ "ayetDuvarPermTitle": {
+  "tr": "Tam vaktinde değişsin",
+  "en": "Change right on time",
+  "ar": "ليتغير في وقته تمامًا"
+ },
+ "ayetDuvarPermExact": {
+  "tr": "Alarm ve hatırlatıcı izni",
+  "en": "Alarms & reminders permission",
+  "ar": "إذن المنبهات والتذكيرات"
+ },
+ "ayetDuvarPermExactSub": {
+  "tr": "Vakit girdiği dakika değişmesi için. Kapalıysa birkaç dakika gecikebilir.",
+  "en": "So it changes the minute the time begins. Without it, it may be a few minutes late.",
+  "ar": "ليتغير في دقيقة دخول الوقت. بدونه قد يتأخر بضع دقائق."
+ },
+ "ayetDuvarPermBattery": {
+  "tr": "Pil kısıtlaması",
+  "en": "Battery restriction",
+  "ar": "قيود البطارية"
+ },
+ "ayetDuvarPermBatterySub": {
+  "tr": "Bazı telefonlar arka plandaki işleri durdurur. Listede Rıhven'i bulup \"Kısıtlama yok\" seç.",
+  "en": "Some phones stop background work. Find Rıhven in the list and choose \"Unrestricted\".",
+  "ar": "بعض الهواتف توقف الأعمال في الخلفية. ابحث عن Rıhven في القائمة واختر «غير مقيد»."
+ },
+ "ayetDuvarPermGranted": {
+  "tr": "Açık",
+  "en": "On",
+  "ar": "مفعّل"
+ },
+ "ayetDuvarPermGrant": {
+  "tr": "İzin ver",
+  "en": "Allow",
+  "ar": "اسمح"
+ },
+ "ayetDuvarPermOpen": {
+  "tr": "Ayarları aç",
+  "en": "Open settings",
+  "ar": "افتح الإعدادات"
+ },
+ "ayetDuvarPreparing": {
+  "tr": "Ayetler hazırlanıyor…",
+  "en": "Preparing verses…",
+  "ar": "جارٍ تجهيز الآيات…"
+ },
+ "ayetDuvarIosNote": {
+  "tr": "iPhone'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android'de çalışır.",
+  "en": "On iPhone, apps cannot change the wallpaper. For now this feature works only on Android.",
+  "ar": "لا تستطيع التطبيقات تغيير الخلفية على iPhone. تعمل هذه الميزة حاليًا على Android فقط."
+ },
+ "ayetDuvarNotifTitle": {
+  "tr": "Vakit ayetleri bitmek üzere",
+  "en": "Prayer-time verses running out",
+  "ar": "آيات الأوقات توشك على النفاد"
+ },
+ "ayetDuvarNotifBody": {
+  "tr": "Yeni ayetler hazırlansın diye Rıhven'i bir kez aç.",
+  "en": "Open Rıhven once so new verses can be prepared.",
+  "ar": "افتح Rıhven مرة واحدة لتجهيز آيات جديدة."
+ },
+ "ayetDuvarOff": {
+  "tr": "Vakit ayetleri kapatıldı. Duvar kâğıdın şimdiki haliyle kalır.",
+  "en": "Prayer-time verses turned off. Your wallpaper stays as it is now.",
+  "ar": "تم إيقاف آيات الأوقات. تبقى خلفيتك كما هي الآن."
+ },
+ "ayetDuvarOn": {
+  "tr": "Vakit ayetleri açıldı",
+  "en": "Prayer-time verses turned on",
+  "ar": "تم تفعيل آيات الأوقات"
+ },
+ "ayetDuvarSource": {
+  "tr": "Meal: Diyanet İşleri Başkanlığı. Arapça metin ve meal quran.com'dan alınmıştır.",
+  "en": "Translation: Saheeh International. Arabic text and translation from quran.com.",
+  "ar": "النص العربي من quran.com."
+ },
+ "ayetDuvarBrand": {
+  "tr": "RIHVEN · VAKİT AYETLERİ",
+  "en": "RIHVEN · PRAYER-TIME VERSES",
+  "ar": "RIHVEN · آيات الأوقات"
+ },
+ "ayetDuvarSlotImsak": {
+  "tr": "Sabah vakti",
+  "en": "Fajr",
+  "ar": "وقت الفجر"
+ },
+ "ayetDuvarSlotOgle": {
+  "tr": "Öğle vakti",
+  "en": "Dhuhr",
+  "ar": "وقت الظهر"
+ },
+ "ayetDuvarSlotIkindi": {
+  "tr": "İkindi vakti",
+  "en": "Asr",
+  "ar": "وقت العصر"
+ },
+ "ayetDuvarSlotAksam": {
+  "tr": "Akşam vakti",
+  "en": "Maghrib",
+  "ar": "وقت المغرب"
+ },
+ "ayetDuvarSlotYatsi": {
+  "tr": "Yatsı vakti",
+  "en": "Isha",
+  "ar": "وقت العشاء"
+ },
+ "ayetDuvarBadgeOn": {
+  "tr": "AÇIK",
+  "en": "ON",
+  "ar": "مفعّل"
+ },
+ "ayetDuvarBadgeOff": {
+  "tr": "KAPALI",
+  "en": "OFF",
+  "ar": "متوقف"
+ }
+}

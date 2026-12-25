@@ -1,0 +1,571 @@
+{
+  "_kaynak": "Siyer bilgileri: İbn Hişâm, es-Sîretü'n-Nebeviyye; Diyanet İşleri Başkanlığı, Hz. Muhammed'in (s.a.s.) Hayatı; TDV İslâm Ansiklopedisi ilgili maddeler. Tarihler kaynakların çoğunluğunun kabul ettiği tarihlerdir; farklı rivayetler bulunan yerlerde 'rivayete göre' denmiştir. Peygamberimiz ve sahâbîler görsel olarak tasvir edilmez; görseller yalnız mekânlardır.",
+  "donemler": [
+    {"id": "cocukluk", "baslik": "Rahmetin Doğuşu", "alt": "571 – 610 · Doğumdan peygamberliğe", "renk": "fecr"},
+    {"id": "mekke", "baslik": "Mekke Yılları", "alt": "610 – 622 · Vahiy, davet ve sabır", "renk": "gece"},
+    {"id": "hicret", "baslik": "Hicret", "alt": "622 · Mekke'den Medine'ye", "renk": "col"},
+    {"id": "medine", "baslik": "Medine Yılları", "alt": "622 – 632 · Bir medeniyetin kuruluşu", "renk": "vaha"}
+  ],
+  "duraklar": [
+    {
+      "id": "dogum",
+      "donem": "cocukluk",
+      "miladi": "571",
+      "hicri": "Fil Yılı",
+      "yas": "Doğum",
+      "baslik": "Mekke'de Doğan Nur",
+      "yer": "Mekke",
+      "gorsel": "mevlid",
+      "ikon": "yildiz",
+      "anlatim": [
+        "Yıl 571. Mekke, aylar önce Kâbe'yi yıkmaya gelen Ebrehe'nin fil ordusunun nasıl dağıldığını hâlâ konuşuyordu. İşte o yıl, Rebîülevvel ayının bir pazartesi sabahı, Hâşimoğulları'nın evinde bir çocuk dünyaya geldi.",
+        "Babası Abdullah, o doğmadan birkaç ay önce bir ticaret dönüşünde Yesrib'de vefat etmişti. Annesi Âmine, yetim doğan oğlunu kucağına aldığında, dedesi Abdülmuttalib onu Kâbe'ye götürdü ve ona o güne kadar pek duyulmamış bir isim verdi: Muhammed. Yani çokça övülen.",
+        "Kimse bilmiyordu ama o sabah, yeryüzüne âlemlere rahmet olarak gönderilecek olanın ilk nefesi alınmıştı."
+      ],
+      "ibret": "Allah, rahmetini en büyük kayıpların ortasında doğurur. Yetim doğan bir çocuk, bütün yetimlerin sığınağı olacaktı.",
+      "ayet": "21:107"
+    },
+    {
+      "id": "halime",
+      "donem": "cocukluk",
+      "miladi": "571 – 575",
+      "hicri": "",
+      "yas": "0 – 4 yaş",
+      "baslik": "Çölde Bereket: Halîme",
+      "yer": "Benî Sa'd yurdu",
+      "gorsel": "",
+      "ikon": "cadir",
+      "anlatim": [
+        "Mekke'nin soylu aileleri, çocuklarını temiz havada büyüsün ve saf Arapçayı öğrensin diye çöldeki sütannelere verirdi. O yıl Benî Sa'd kabilesinden gelen kadınlar yetim bir çocuğu almak istemedi; ücretini kim ödeyecekti?",
+        "Halîme de önce tereddüt etti. Ama eli boş dönmektense o yetimi aldı. Rivayete göre o andan itibaren cılız devesinin sütü bollaştı, kuraklık içindeki çadırına bereket yağdı.",
+        "Küçük Muhammed, dört yıl boyunca çölün sessizliğinde, yıldızların altında büyüdü. Halîme onu hayatı boyunca anneliğinin en güzel hatırası olarak andı."
+      ],
+      "ibret": "Kimsenin istemediği yetimi kucaklayan, bereketin ta kendisini kucaklamış olur.",
+      "ayet": "93:6"
+    },
+    {
+      "id": "amine",
+      "donem": "cocukluk",
+      "miladi": "577 – 579",
+      "hicri": "",
+      "yas": "6 – 8 yaş",
+      "baslik": "Ebvâ'da Bir Mezar",
+      "yer": "Ebvâ",
+      "gorsel": "",
+      "ikon": "ay",
+      "anlatim": [
+        "Altı yaşındaydı. Annesi Âmine, onu babasının kabrini ziyaret etmek için Yesrib'e götürdü. Dönüş yolunda, Ebvâ denen yerde Âmine hastalandı ve orada, küçük oğlunun gözleri önünde hayata gözlerini yumdu.",
+        "Bir çocuk için yeryüzünün en uzun yolu, annesini toprağa verdiği yerden eve dönülen yoldur. Onu dadısı Ümmü Eymen Mekke'ye getirdi; dedesi Abdülmuttalib bağrına bastı.",
+        "İki yıl sonra dedesini de kaybetti. Sekiz yaşındaki yetimi bu kez amcası Ebû Tâlib, kendi çocuklarından daha çok sevecek bir şefkatle evine aldı. Yıllar sonra Peygamberimiz annesinin kabrini ziyaret ettiğinde ağladı ve yanındakiler de onunla birlikte ağladılar."
+      ],
+      "ibret": "Acıyı en erken tadan kalp, başkalarının acısını en derinden anlayan kalp olur.",
+      "ayet": "93:7"
+    },
+    {
+      "id": "sam",
+      "donem": "cocukluk",
+      "miladi": "583",
+      "hicri": "",
+      "yas": "12 yaş",
+      "baslik": "Şam Yolunda",
+      "yer": "Busrâ",
+      "gorsel": "",
+      "ikon": "deve",
+      "anlatim": [
+        "On iki yaşındaydı. Amcası Ebû Tâlib, Şam'a giden ticaret kervanına onu da aldı. Çölün sıcağında günlerce yol aldılar.",
+        "Rivayete göre kervan Busrâ'da konakladığında, oradaki rahip Bahîrâ bu çocukta kitaplarda okuduğu bazı alametleri gördü ve Ebû Tâlib'e, yeğenini iyi korumasını tembihledi.",
+        "Küçük Muhammed bu yolculukta pazarları, şehirleri, insanların alışverişini ve sözlerini tuttuklarını ya da tutmadıklarını gördü. Ticaret hayatının dürüstlükle nasıl yürütüleceğini erkenden öğrendi."
+      ],
+      "ibret": "Allah, kullarını gelecekteki görevlerine çocukluklarından itibaren hazırlar.",
+      "ayet": ""
+    },
+    {
+      "id": "fudul",
+      "donem": "cocukluk",
+      "miladi": "590 civarı",
+      "hicri": "",
+      "yas": "20 yaş",
+      "baslik": "el-Emîn ve Erdemliler Yemini",
+      "yer": "Mekke",
+      "gorsel": "",
+      "ikon": "el",
+      "anlatim": [
+        "Yemenli bir tüccar Mekke'ye mal getirdi. Mekke'nin güçlülerinden biri malını aldı ama parasını vermedi. Garip adam Kâbe'nin yanında bağırarak yardım istedi.",
+        "Bunun üzerine Mekke'nin bazı ileri gelenleri bir evde toplandı ve yemin ettiler: Mekke'de kim zulme uğrarsa, hakkı alınana kadar onun yanında olacaklardı. Bu yemine Hilfü'l-Fudûl, yani Erdemliler Antlaşması dendi. Genç Muhammed de oradaydı.",
+        "Yıllar sonra peygamber olduğunda bile şöyle diyecekti: Bugün böyle bir antlaşmaya çağrılsam, yine koşarak giderim. Mekkeliler ona artık tek bir isimle sesleniyordu: el-Emîn, yani güvenilir."
+      ],
+      "ibret": "Zulme karşı mazlumun yanında durmak, peygamberlikten önce de onun yoluydu.",
+      "ayet": "4:135"
+    },
+    {
+      "id": "hatice",
+      "donem": "cocukluk",
+      "miladi": "595",
+      "hicri": "",
+      "yas": "25 yaş",
+      "baslik": "Hz. Hatice ile Bir Yuva",
+      "yer": "Mekke",
+      "gorsel": "",
+      "ikon": "ev",
+      "anlatim": [
+        "Mekke'nin saygın ve varlıklı kadını Hatice, ticaret kervanlarını güvendiği insanlarla gönderirdi. Herkesin el-Emîn dediği genç adamı da Şam'a gönderdi. Kervan, beklenenden çok daha kazançlı döndü; ama Hatice'yi asıl etkileyen, onun dürüstlüğü ve ahlakı oldu.",
+        "Hatice ona evlenme teklif etti. Kaynakların çoğuna göre Muhammed yirmi beş, Hatice kırk yaşındaydı. Bu evlilik, sevgi ve sadakatle dolu yirmi beş yıl sürdü.",
+        "Hatice, en zor günlerinde ona ilk inanan, malını ve canını onun yoluna koyan kişi olacaktı. Peygamberimiz onu ömrü boyunca hasretle andı."
+      ],
+      "ibret": "Güzel ahlak, en değerli servettir; hayırlı bir eş ise en büyük destek.",
+      "ayet": "30:21"
+    },
+    {
+      "id": "hakem",
+      "donem": "cocukluk",
+      "miladi": "605",
+      "hicri": "",
+      "yas": "35 yaş",
+      "baslik": "Kâbe'de Hakemlik",
+      "yer": "Kâbe",
+      "gorsel": "mescid_i_haram",
+      "ikon": "kabe",
+      "anlatim": [
+        "Bir sel Kâbe'nin duvarlarını yıpratmıştı. Kureyş kabileleri Kâbe'yi birlikte yeniden inşa ettiler. Ama Hacerü'l-Esved'i yerine koyma zamanı gelince kavga çıktı: Bu şerefi hangi kabile alacaktı? Kılıçlar çekilmek üzereydi.",
+        "Sonunda karar verdiler: Harem'e o kapıdan ilk giren kişi hakem olacaktı. İlk giren genç Muhammed'di. Herkes rahatladı: El-Emîn geldi, onun hükmüne razıyız.",
+        "Hırkasını yere serdi, taşı ortasına koydu ve her kabilenin reisine hırkanın bir ucundan tutmasını söyledi. Taşı hep birlikte kaldırdılar; yerine ise kendi mübarek elleriyle koydu. Bir savaş, bir hırkanın etrafında barışa dönüştü."
+      ],
+      "ibret": "Hikmet, herkesi kazanan kılan çözümü bulabilmektir.",
+      "ayet": ""
+    },
+    {
+      "id": "hira",
+      "donem": "mekke",
+      "miladi": "610",
+      "hicri": "Nübüvvetin 1. yılı",
+      "yas": "40 yaş",
+      "baslik": "Hira'da İlk Vahiy: Oku!",
+      "yer": "Hira Mağarası",
+      "gorsel": "hira",
+      "ikon": "kitap",
+      "anlatim": [
+        "Kırk yaşına yaklaşırken yalnızlığı sever olmuştu. Nur Dağı'nın tepesindeki küçük Hira mağarasına çekilir, günlerce tefekkür ederdi. Ramazan ayının bir gecesiydi.",
+        "Mağarada birden Cebrail belirdi ve ona: Oku! dedi. Ben okuma bilmem, diye cevap verdi. Melek onu sıkıca kucakladı ve üç kez aynı şeyi söyledi. Sonra o ilk ayetler indi: Yaratan Rabbinin adıyla oku!",
+        "Titreyerek evine döndü: Örtün beni, örtün beni. Hatice onu örttü ve tarihe geçen o sözleri söyledi: Vallahi Allah seni asla utandırmaz. Sen akrabanı gözetirsin, zayıfın yükünü taşırsın, yoksula verirsin, misafiri ağırlarsın, hak yolunda olana yardım edersin. O gece insanlık için yeni bir sabah başladı."
+      ],
+      "ibret": "Kurtuluşun ilk emri okumaktır; okumak ise Rabbin adıyla başlar.",
+      "ayet": "96:1-5"
+    },
+    {
+      "id": "ilkmuslumanlar",
+      "donem": "mekke",
+      "miladi": "610 – 613",
+      "hicri": "",
+      "yas": "",
+      "baslik": "İlk İnananlar",
+      "yer": "Mekke · Erkam'ın evi",
+      "gorsel": "",
+      "ikon": "kalp",
+      "anlatim": [
+        "Davet önce en yakınlardan başladı. İlk inanan Hz. Hatice oldu. Ardından evinde büyüyen küçük Ali, azatlı kölesi ve evlatlığı Zeyd ve can dostu Ebû Bekir.",
+        "Ebû Bekir, hiç tereddüt etmeden: O söylüyorsa doğrudur, dedi. Onun davetiyle Osman, Abdurrahman bin Avf, Sa'd bin Ebî Vakkâs gibi isimler de Müslüman oldu.",
+        "Üç yıl boyunca davet gizli yürüdü. Müslümanlar Safa tepesinin yakınındaki Erkam'ın evinde toplanır, Kur'an öğrenir, gizlice namaz kılarlardı. Küçük bir ev, büyük bir medeniyetin ilk okulu oldu."
+      ],
+      "ibret": "Büyük değişimler, birkaç samimi yürekle başlar.",
+      "ayet": ""
+    },
+    {
+      "id": "safa",
+      "donem": "mekke",
+      "miladi": "613",
+      "hicri": "Nübüvvetin 4. yılı",
+      "yas": "43 yaş",
+      "baslik": "Safa Tepesinden Açık Davet",
+      "yer": "Safa Tepesi",
+      "gorsel": "mescid_i_haram",
+      "ikon": "dag",
+      "anlatim": [
+        "Ve en yakın akrabanı uyar, emri geldiğinde Safa tepesine çıktı ve Kureyş'in kollarını tek tek çağırdı. Herkes toplandı.",
+        "Size şu dağın arkasında bir ordu var desem, bana inanır mısınız? diye sordu. Hep bir ağızdan cevap verdiler: Evet, senin yalan söylediğini hiç görmedik. Öyleyse, dedi, ben sizi çetin bir azaptan önce uyaran biriyim.",
+        "Kalabalığın içinden amcası Ebû Leheb öfkeyle bağırdı ve topluluk dağıldı. O günden sonra Mekke'de hiçbir şey eskisi gibi olmadı. Ama o, kırk yıl boyunca bir kez bile yalan söylemediğini herkese kabul ettirmişti."
+      ],
+      "ibret": "Hakkı söyleyenin en büyük delili, geçmişteki doğruluğudur.",
+      "ayet": "26:214"
+    },
+    {
+      "id": "sabir",
+      "donem": "mekke",
+      "miladi": "613 – 615",
+      "hicri": "",
+      "yas": "",
+      "baslik": "Ehad, Ehad! ve Habeşistan",
+      "yer": "Mekke · Habeşistan",
+      "gorsel": "",
+      "ikon": "yildiz",
+      "anlatim": [
+        "Müslümanlara baskı her gün artıyordu. Köle Bilâl'i kızgın kumlara yatırıp göğsüne kaya koydular. Dudaklarından tek bir kelime döküldü: Ehad, Ehad! Allah birdir. Yâsir ve hanımı Sümeyye, İslam'ın ilk şehitleri oldular.",
+        "Peygamberimiz, Ammâr'ın ailesinin önünden geçerken şöyle diyordu: Sabredin ey Yâsir ailesi, sizin için vaat edilen yer cennettir.",
+        "615 yılında bir grup Müslüman, adaletiyle bilinen Habeşistan kralı Necâşî'ye sığındı. Mekkeliler peşlerinden elçi gönderdi. Ca'fer bin Ebî Tâlib kralın huzurunda Meryem sûresinden ayetler okuyunca Necâşî ağladı ve Müslümanları teslim etmedi."
+      ],
+      "ibret": "İman, en ağır işkencenin altında bile tek kelimeyle ayakta kalabilir: Allah birdir.",
+      "ayet": "2:214"
+    },
+    {
+      "id": "hamza_omer",
+      "donem": "mekke",
+      "miladi": "616",
+      "hicri": "Nübüvvetin 6. yılı",
+      "yas": "",
+      "baslik": "Hamza ve Ömer",
+      "yer": "Mekke",
+      "gorsel": "",
+      "ikon": "kalkan",
+      "anlatim": [
+        "Bir gün Ebû Cehil, Peygamberimize ağır hakaretlerde bulundu. Avdan dönen amcası Hamza bunu duyunca öfkeyle gitti, yayını Ebû Cehil'in başına indirdi ve dedi ki: Ben de onun dinindeyim! Hamza o gün Müslüman oldu.",
+        "Aynı günlerde Ömer, kılıcını kuşanmış, Peygamberimizi öldürmeye gidiyordu. Yolda kız kardeşinin Müslüman olduğunu öğrendi. Kızgınlıkla eve daldı ama orada okunan Tâhâ sûresinin ayetleri onun kalbini yumuşattı.",
+        "Ömer, Erkam'ın evine kılıcıyla değil, kalbiyle geldi ve şehadet getirdi. Müslümanlar o gün ilk kez Kâbe'nin yanında açıkça namaz kıldılar."
+      ],
+      "ibret": "Kalpleri çeviren Allah'tır; en sert düşman, en güçlü dost olabilir.",
+      "ayet": "20:14"
+    },
+    {
+      "id": "boykot",
+      "donem": "mekke",
+      "miladi": "616 – 619",
+      "hicri": "",
+      "yas": "",
+      "baslik": "Üç Yıllık Boykot",
+      "yer": "Şi'b-i Ebî Tâlib",
+      "gorsel": "",
+      "ikon": "zincir",
+      "anlatim": [
+        "Kureyş bir karar aldı ve bunu Kâbe'nin duvarına astı: Hâşimoğulları ile kimse alışveriş yapmayacak, evlenmeyecek, konuşmayacaktı. Peygamberimiz, Müslümanlar ve onu koruyan akrabaları, Mekke'nin dışındaki dar bir vadiye çekilmek zorunda kaldı.",
+        "Üç yıl boyunca açlık çektiler. Ağaç yaprakları yediler, kurumuş deri parçalarını kaynatıp içtiler. Çocukların ağlama sesleri vadinin dışından duyuluyordu.",
+        "Sonunda Mekke'nin vicdan sahibi birkaç insanı bu zulme dayanamadı ve boykot kaldırıldı. Rivayete göre duvardaki o kâğıdı, Allah'ın adı yazılı kısmı dışında güveler yemişti."
+      ],
+      "ibret": "Zulmün yazısı ne kadar sağlam asılsa da sonunda çürür.",
+      "ayet": "2:155"
+    },
+    {
+      "id": "huzun",
+      "donem": "mekke",
+      "miladi": "619",
+      "hicri": "Nübüvvetin 10. yılı",
+      "yas": "49 yaş",
+      "baslik": "Hüzün Yılı",
+      "yer": "Mekke · Cennetü'l-Muallâ",
+      "gorsel": "cennetul_mualla",
+      "ikon": "ay",
+      "anlatim": [
+        "Boykotun bitmesinden kısa bir süre sonra, onu kırk yıl boyunca koruyan amcası Ebû Tâlib vefat etti. Birkaç hafta sonra ise yirmi beş yıllık hayat arkadaşı, ilk inanan, en büyük destekçisi Hz. Hatice de dünyaya veda etti.",
+        "Peygamberimiz onu Mekke'deki Hacûn kabristanına, bugünkü Cennetü'l-Muallâ'ya kendi elleriyle defnetti. Bu yıla Âmü'l-Hüzn, yani Hüzün Yılı dendi.",
+        "Yıllar sonra bile Hz. Hatice'yi andığında gözleri dolar, onun dostlarına hediyeler gönderirdi: İnsanlar beni yalanlarken o beni tasdik etti, herkes beni mahrum bırakırken o malıyla bana destek oldu."
+      ],
+      "ibret": "Vefa, sevdiklerimiz gittikten sonra da onları anmaya devam etmektir.",
+      "ayet": "94:5-6"
+    },
+    {
+      "id": "taif",
+      "donem": "mekke",
+      "miladi": "619",
+      "hicri": "",
+      "yas": "",
+      "baslik": "Taif Yolunda Taşlar",
+      "yer": "Taif",
+      "gorsel": "taif",
+      "ikon": "dua",
+      "anlatim": [
+        "Mekke'de kapılar kapanınca, azatlısı Zeyd ile birlikte yürüyerek Taif'e gitti. Belki oradakiler dinlerdi. Ama Taif'in ileri gelenleri onu alayla karşıladı; şehrin çocuklarını ve ayak takımını peşine taktılar. Taşlandı. Mübarek ayakları kan içinde kaldı.",
+        "Bir bağa sığındı ve ellerini kaldırıp en içten duasını yaptı: Allah'ım, gücümün azlığını, çaresizliğimi sana arz ediyorum. Eğer bana karşı öfkeli değilsen, başıma gelenlere aldırmam.",
+        "Rivayete göre o an dağlar meleği gelip, istersen şu iki dağı üzerlerine kapatayım, dedi. O ise şöyle cevap verdi: Hayır, umarım Allah onların neslinden, yalnız O'na kulluk edecek insanlar çıkarır. Bağın sahibinin hizmetçisi Addâs, ona bir salkım üzüm getirdi ve o gün Müslüman oldu."
+      ],
+      "ibret": "Taşlananın bedduası değil, duası vardır; merhamet en büyük güçtür.",
+      "ayet": "21:107"
+    },
+    {
+      "id": "mirac",
+      "donem": "mekke",
+      "miladi": "620 civarı",
+      "hicri": "",
+      "yas": "",
+      "baslik": "İsrâ ve Mi'rac",
+      "yer": "Mekke · Kudüs · Semâlar",
+      "gorsel": "",
+      "ikon": "hilal",
+      "anlatim": [
+        "Hüzünlerin ve taşların ardından, bir gece Rabbi onu kendi katına davet etti. Mescid-i Haram'dan Kudüs'teki Mescid-i Aksâ'ya götürüldü, oradan semâlara yükseltildi.",
+        "Bu yolculukta peygamberlerle karşılaştı ve ümmetine bir hediye ile döndü: Günde beş vakit namaz. Namaz, her mümin için bir miraç oldu.",
+        "Ertesi sabah bunu anlattığında Mekkeliler alay etti. Gidip Ebû Bekir'e sordular. O ise tek cümleyle cevap verdi: Eğer o söylediyse, doğrudur. O günden sonra adı Sıddîk oldu."
+      ],
+      "ibret": "Her zorluğun ardından Allah'ın bir ikramı gelir; namaz, o ikramın her gün tekrarıdır.",
+      "ayet": "17:1"
+    },
+    {
+      "id": "akabe",
+      "donem": "mekke",
+      "miladi": "621 – 622",
+      "hicri": "",
+      "yas": "",
+      "baslik": "Akabe'de Verilen Söz",
+      "yer": "Mina · Akabe",
+      "gorsel": "mescid_i_biat",
+      "ikon": "el",
+      "anlatim": [
+        "Hac mevsiminde Mina'daki Akabe denen yerde, Yesrib'den gelen birkaç kişi onu dinledi ve iman etti. Ertesi yıl on iki kişiyle geldiler ve Allah'a şirk koşmayacaklarına, hırsızlık yapmayacaklarına, kimseye iftira etmeyeceklerine söz verdiler.",
+        "Peygamberimiz onlarla birlikte genç sahabî Mus'ab bin Umeyr'i Yesrib'e gönderdi. Mus'ab bir yıl içinde şehirde neredeyse her eve İslam'ı ulaştırdı.",
+        "622'deki ikinci Akabe buluşmasında yetmişten fazla Medineli, onu ve Müslümanları kendi canları gibi koruyacaklarına söz verdi. Artık hicretin yolu açılmıştı."
+      ],
+      "ibret": "Bir öğretmenin sabrı, bütün bir şehrin kalbini değiştirebilir.",
+      "ayet": "48:10"
+    },
+    {
+      "id": "sevr",
+      "donem": "hicret",
+      "miladi": "622",
+      "hicri": "Hicret",
+      "yas": "52 yaş",
+      "baslik": "Sevr Mağarası: Üzülme!",
+      "yer": "Sevr Dağı",
+      "gorsel": "sevr",
+      "ikon": "magara",
+      "anlatim": [
+        "Mekkeliler onu öldürmeye karar vermişti. O gece evinin etrafı kuşatıldı. Peygamberimiz yatağına Hz. Ali'yi yatırdı, emanetleri sahiplerine geri vermesini tembihledi ve evden çıktı.",
+        "Can dostu Ebû Bekir ile birlikte Medine'nin tam ters yönüne, Sevr Dağı'ndaki bir mağaraya sığındılar. Takipçiler mağaranın ağzına kadar geldi. Ebû Bekir fısıldadı: Ya Resûlallah, eğilip baksalar bizi görecekler.",
+        "O ise sükûnetle cevap verdi: İkincisi Allah olan iki kişi hakkında ne düşünürsün? Üzülme, Allah bizimle beraberdir. Üç gün mağarada kaldılar, sonra kılavuzları Abdullah bin Uraykıt ile sahil yolundan Medine'ye doğru yola çıktılar."
+      ],
+      "ibret": "Bütün sebepleri tükettikten sonra gelen tevekkül, kalbe sükûnet indirir: Üzülme, Allah bizimle.",
+      "ayet": "9:40"
+    },
+    {
+      "id": "kuba",
+      "donem": "hicret",
+      "miladi": "622",
+      "hicri": "1. yıl",
+      "yas": "",
+      "baslik": "Kuba: İlk Mescid",
+      "yer": "Kuba",
+      "gorsel": "kuba",
+      "ikon": "cami",
+      "anlatim": [
+        "Medineliler haftalardır her sabah şehrin dışına çıkıyor, güneş yükselene kadar yolu gözlüyordu. Bir gün bir Yahudi'nin sesi yankılandı: Ey Araplar, beklediğiniz kişi geldi!",
+        "Peygamberimiz Medine'nin girişindeki Kuba köyünde birkaç gün kaldı. Burada kendi mübarek elleriyle taş taşıyarak İslam tarihinin ilk mescidini inşa etti.",
+        "Kur'an bu mescidi, ilk gününden takva üzerine kurulan mescid olarak övdü. Peygamberimiz Medine'de yaşadığı yıllar boyunca her cumartesi Kuba'yı ziyaret etti."
+      ],
+      "ibret": "Yeni bir hayatın ilk taşı, bir secde yeridir.",
+      "ayet": "9:108",
+      "ayetKesit": {"ar": ["لمسجد", null], "tr": ["İlk gününden", null]}
+    },
+    {
+      "id": "medine",
+      "donem": "hicret",
+      "miladi": "622",
+      "hicri": "1. yıl",
+      "yas": "",
+      "baslik": "Medine'ye Varış ve Kardeşlik",
+      "yer": "Medine",
+      "gorsel": "mescid_i_nebevi",
+      "ikon": "hilal",
+      "anlatim": [
+        "Bir cuma günü Medine'ye girdi. Herkes onu kendi evinde misafir etmek istiyordu. Devesinin yularını bıraktı: Onu serbest bırakın, o emrolunmuştur. Deve, Ebû Eyyûb el-Ensârî'nin evinin önüne çöktü.",
+        "Devenin çöktüğü arsada Mescid-i Nebevî inşa edildi. Hurma kütüklerinden direkleri, hurma yapraklarından çatısı olan bu sade mescid; ibadethane, okul, meclis ve misafirhane oldu.",
+        "Sonra eşi benzeri görülmemiş bir şey yaptı: Mekke'den her şeyini bırakıp gelen muhacirlerle Medineli Ensar'ı birbirine kardeş ilan etti. Ensar evlerini, bahçelerini kardeşleriyle paylaştı. Yesrib'in adı artık Medînetü'n-Nebî idi: Peygamber Şehri."
+      ],
+      "ibret": "Gerçek kardeşlik, sahip olduğunu paylaşabilmektir.",
+      "ayet": "59:9"
+    },
+    {
+      "id": "kible",
+      "donem": "medine",
+      "miladi": "624",
+      "hicri": "2. yıl",
+      "yas": "",
+      "baslik": "Kıble Kâbe'ye Dönüyor",
+      "yer": "Kıbleteyn Mescidi",
+      "gorsel": "kibleteyn",
+      "ikon": "kabe",
+      "anlatim": [
+        "Müslümanlar on altı-on yedi ay boyunca Kudüs'e doğru namaz kıldı. Peygamberimiz ise yüzünü sık sık göğe çevirir, kıblenin İbrahim'in inşa ettiği Kâbe olmasını içten içe arzu ederdi.",
+        "Bir gün, Selimoğulları yurdundaki mescidde öğle namazını kıldırırken vahiy geldi: Yüzünü Mescid-i Haram tarafına çevir. Namazın ortasında cemaatle birlikte Kâbe'ye döndü.",
+        "Bu mescid o günden beri Kıbleteyn, yani iki kıbleli mescid diye anılır. Kıble, ümmetin kalbinin tek bir noktaya yönelmesinin sembolü oldu."
+      ],
+      "ibret": "Allah, kulunun içten gelen arzusunu bilir ve vakti gelince karşılık verir.",
+      "ayet": "2:144"
+    },
+    {
+      "id": "bedir",
+      "donem": "medine",
+      "miladi": "624",
+      "hicri": "2. yıl · 17 Ramazan",
+      "yas": "",
+      "baslik": "Bedir: Furkan Günü",
+      "yer": "Bedir",
+      "gorsel": "bedir",
+      "ikon": "kalkan",
+      "anlatim": [
+        "Ramazan ayıydı. Üç yüz on küsur Müslüman, iki atı ve yetmiş kadar devesiyle Bedir kuyularının başında, bin kişilik Mekke ordusunun karşısındaydı.",
+        "Gece herkes uyurken o, gölgelikte ellerini kaldırmış, ridası omzundan düşene kadar dua ediyordu: Allah'ım, bana olan vaadini yerine getir. Bu küçük topluluk yok olursa, yeryüzünde sana kulluk edecek kimse kalmayacak.",
+        "Ertesi gün, 17 Ramazan'da, Allah az olanı çok olana galip getirdi. Kur'an o günü Furkan Günü, yani hak ile batılın ayrıldığı gün olarak andı. Esirlere ise okuma-yazma öğretmeleri karşılığında özgürlük verildi."
+      ],
+      "ibret": "Zafer sayıyla değil, Allah'ın yardımıyladır; bilgi ise bir esirin bile fidyesi olabilir.",
+      "ayet": "3:123"
+    },
+    {
+      "id": "uhud",
+      "donem": "medine",
+      "miladi": "625",
+      "hicri": "3. yıl",
+      "yas": "",
+      "baslik": "Uhud: Sevdiğimiz Dağ",
+      "yer": "Uhud Dağı",
+      "gorsel": "uhud",
+      "ikon": "dag",
+      "anlatim": [
+        "Mekkeliler Bedir'in intikamını almak için üç bin kişiyle geldi. Peygamberimiz, ordusunu Uhud Dağı'nı arkasına alarak dizdi ve elli okçuyu Ayneyn tepesine yerleştirdi: Bizim kuşları kapıştığını görseniz bile yerinizden ayrılmayın.",
+        "Savaşın başında Müslümanlar üstündü. Ama düşmanın kaçtığını gören okçuların çoğu ganimet için tepeyi terk etti. Arkadan gelen süvari saldırısıyla saflar dağıldı. Peygamberimiz yaralandı, mübarek dişi kırıldı. Amcası Hz. Hamza şehit düştü.",
+        "Buna rağmen Uhud'a küsmedi. Medine'ye dönerken dağa bakıp şöyle dedi: Uhud öyle bir dağdır ki o bizi sever, biz de onu severiz."
+      ],
+      "ibret": "İtaatsizliğin bedeli ağırdır; ama acı bile sevgiyi bitiremez.",
+      "ayet": "3:139"
+    },
+    {
+      "id": "hendek",
+      "donem": "medine",
+      "miladi": "627",
+      "hicri": "5. yıl",
+      "yas": "",
+      "baslik": "Hendek: Açlıkla Kazılan Zafer",
+      "yer": "Medine · Sel'a Dağı",
+      "gorsel": "yedi_mescitler",
+      "ikon": "kazma",
+      "anlatim": [
+        "On bin kişilik müttefik ordu Medine'ye yürüyordu. Selmân-ı Fârisî bir fikir verdi: Şehrin açık tarafına bir hendek kazalım. Peygamberimiz de kazmayı eline aldı ve sahabîlerle birlikte toprak taşıdı.",
+        "Açlık o kadar şiddetliydi ki sahabîler karınlarına taş bağlamıştı. Birisi karnını açıp taşını gösterdiğinde, Peygamberimiz de kendi karnını açtı: Onun karnında iki taş vardı.",
+        "Medine haftalarca kuşatma altında kaldı. Sonunda şiddetli bir rüzgâr düşman ordusunun çadırlarını söküp ateşlerini söndürdü. Ordu çekilip gitti. Bu, Mekkelilerin Medine'ye yaptığı son saldırı oldu."
+      ],
+      "ibret": "Lider, en ağır yükü en önde taşıyandır.",
+      "ayet": "33:22"
+    },
+    {
+      "id": "hudeybiye",
+      "donem": "medine",
+      "miladi": "628",
+      "hicri": "6. yıl",
+      "yas": "",
+      "baslik": "Hudeybiye: Apaçık Fetih",
+      "yer": "Hudeybiye",
+      "gorsel": "",
+      "ikon": "kalem",
+      "anlatim": [
+        "Bin dört yüz sahabî ihram giymiş, umre yapmak için Mekke'ye doğru yola çıktı. Ama Mekkeliler Hudeybiye'de yollarını kesti. Elçi olarak gönderilen Osman'ın öldürüldüğü haberi gelince, bir ağacın altında ölümüne bağlılık sözü verdiler: Rıdvan Biatı.",
+        "Sonra bir antlaşma yapıldı. Maddeleri Müslümanların aleyhine görünüyordu: O yıl umre yapmadan geri dönecek, Mekke'den kaçıp gelenleri iade edeceklerdi. Sahabîler çok üzüldü.",
+        "Ama dönüş yolunda Fetih sûresi indi: Biz sana apaçık bir fetih verdik. İki yıl süren barış döneminde İslam'a girenlerin sayısı, o güne kadar girenlerden daha fazla oldu."
+      ],
+      "ibret": "Bazen yenilgi gibi görünen bir sabır, zaferin kapısını açar.",
+      "ayet": "48:1"
+    },
+    {
+      "id": "mektuplar",
+      "donem": "medine",
+      "miladi": "628",
+      "hicri": "7. yıl",
+      "yas": "",
+      "baslik": "Krallara Mektuplar",
+      "yer": "Medine'den dünyaya",
+      "gorsel": "",
+      "ikon": "mektup",
+      "anlatim": [
+        "Hudeybiye barışından sonra Peygamberimiz, döneminin hükümdarlarına İslam'a davet mektupları gönderdi: Bizans imparatoru Herakleios'a, İran kisrası Hüsrev'e, Mısır'ın yöneticisi Mukavkıs'a, Habeşistan'ın Necâşî'sine.",
+        "Mektuplar için bir mühür yaptırdı. Üzerinde alt alta üç kelime vardı: Allah, Resûl, Muhammed.",
+        "Mektuplar farklı karşılandı. Kimi saygıyla sakladı, kimi hediyeler gönderdi, kimi ise öfkeyle yırttı. Ama Arap yarımadasından çıkan bu çağrı artık bütün dünyaya ulaşmıştı."
+      ],
+      "ibret": "Hak davet, sesini en güçlülere de nezaketle ulaştırır.",
+      "ayet": "34:28"
+    },
+    {
+      "id": "hayber",
+      "donem": "medine",
+      "miladi": "628",
+      "hicri": "7. yıl",
+      "yas": "",
+      "baslik": "Hayber",
+      "yer": "Hayber",
+      "gorsel": "hayber",
+      "ikon": "kale",
+      "anlatim": [
+        "Hayber, Medine'nin kuzeyinde, sağlam kalelerle çevrili bir vahaydı ve Medine'ye karşı kurulan ittifakların merkezi olmuştu.",
+        "Günlerce süren kuşatmanın ardından Peygamberimiz şöyle dedi: Yarın sancağı, Allah'ı ve Resûlünü seven, Allah'ın ve Resûlünün de onu sevdiği birine vereceğim. Ertesi sabah sancağı Hz. Ali'ye verdi ve kaleler fethedildi.",
+        "Hayber halkı topraklarında kalıp ürünün yarısını vermek şartıyla çalışmaya devam etti. Fetih, intikamla değil adaletle tamamlandı."
+      ],
+      "ibret": "Gerçek güç, zaferden sonra adaletli kalabilmektir.",
+      "ayet": ""
+    },
+    {
+      "id": "fetih",
+      "donem": "medine",
+      "miladi": "630",
+      "hicri": "8. yıl · Ramazan",
+      "yas": "",
+      "baslik": "Mekke'nin Fethi: Bugün Kınama Yok",
+      "yer": "Mekke",
+      "gorsel": "mescid_i_haram",
+      "ikon": "kabe",
+      "anlatim": [
+        "Mekkeliler Hudeybiye antlaşmasını bozmuştu. Ramazan ayında on bin kişilik bir ordu Mekke'ye yürüdü. Peygamberimiz şehre, devesinin üzerinde başı öne eğik, alnı neredeyse eğere değecek kadar tevazu içinde girdi.",
+        "Kâbe'deki üç yüz altmış putu tek tek devirirken şu ayeti okuyordu: Hak geldi, batıl yok oldu. Bilâl, bir zamanlar işkence gördüğü şehirde Kâbe'nin üzerine çıkıp ezan okudu.",
+        "Sonra yıllarca kendisine eziyet eden, onu yurdundan çıkaran, ashabını öldüren Mekkelilere döndü: Size ne yapacağımı sanıyorsunuz? Kardeşim Yusuf'un dediği gibi diyorum: Bugün size kınama yok. Gidin, hepiniz serbestsiniz."
+      ],
+      "ibret": "En büyük zafer, güç elindeyken affedebilmektir.",
+      "ayet": "17:81"
+    },
+    {
+      "id": "tebuk",
+      "donem": "medine",
+      "miladi": "630",
+      "hicri": "9. yıl",
+      "yas": "",
+      "baslik": "Tebük: Zorluk Ordusu",
+      "yer": "Tebük",
+      "gorsel": "tebuk",
+      "ikon": "gunes",
+      "anlatim": [
+        "Bizans'ın büyük bir ordu topladığı haberi geldi. Mevsim yazdı, sıcak kavuruyordu, hurmalar olgunlaşmıştı ve yol çok uzundu. Bu sefere Ceyşü'l-Usre, yani zorluk ordusu dendi.",
+        "Peygamberimiz yardım istedi. Ömer malının yarısını getirdi. Ebû Bekir ise her şeyini getirdi. Ailene ne bıraktın? sorusuna cevabı şuydu: Onlara Allah'ı ve Resûlünü bıraktım. Osman, ordunun büyük kısmını tek başına donattı.",
+        "Otuz bin kişilik ordu Tebük'e ulaştı ama Bizans ordusu karşılarına çıkmadı. Bu yürüyüş, Arap yarımadasında İslam'ın gücünü herkese gösterdi."
+      ],
+      "ibret": "Fedakârlık, zor zamanda verilenle ölçülür.",
+      "ayet": "9:41"
+    },
+    {
+      "id": "veda",
+      "donem": "medine",
+      "miladi": "632",
+      "hicri": "10. yıl · Zilhicce",
+      "yas": "63 yaş",
+      "baslik": "Veda Haccı ve Veda Hutbesi",
+      "yer": "Arafat",
+      "gorsel": "arafat",
+      "ikon": "dua",
+      "anlatim": [
+        "Yüz binden fazla Müslüman onunla birlikte hac için Mekke'ye geldi. Arafat'ta, Rahmet Tepesi'nin yakınında, devesinin üzerinden insanlığa son kez seslendi.",
+        "Canlarınız, mallarınız ve namuslarınız, bu ayınız ve bu şehriniz gibi dokunulmazdır, dedi. Kadınların hakları konusunda Allah'tan korkun, dedi. Arabın Arap olmayana, beyazın siyaha üstünlüğü yoktur; üstünlük ancak takvadadır, dedi.",
+        "Sonra kalabalığa sordu: Tebliğ ettim mi? Yüz bin ses yükseldi: Evet, tebliğ ettin. Parmağını göğe kaldırdı: Şahit ol Allah'ım, şahit ol. O gün dinin tamamlandığını bildiren ayet indi."
+      ],
+      "ibret": "Bütün insanlar bir tarağın dişleri gibi eşittir; üstünlük yalnız takvadadır.",
+      "ayet": "5:3",
+      "ayetKesit": {"ar": ["اليوم اكملت", "دينا"], "tr": ["Bugün, size dininizi", "beğendim."]}
+    },
+    {
+      "id": "vefat",
+      "donem": "medine",
+      "miladi": "632",
+      "hicri": "11. yıl · Rebîülevvel",
+      "yas": "63 yaş",
+      "baslik": "Refîk-i A'lâ'ya Yolculuk",
+      "yer": "Medine · Hz. Âişe'nin odası",
+      "gorsel": "mescid_i_nebevi",
+      "ikon": "nur",
+      "anlatim": [
+        "Veda Haccı'ndan birkaç ay sonra hastalandı. Ateşi yükseldikçe bile ümmetini düşünüyordu. Son günlerinde perdeyi aralayıp, Ebû Bekir'in arkasında saf tutan ashabına baktı ve tebessüm etti. Onları namazda görmek, gözünün nuru idi.",
+        "Son sözleri arasında şunlar vardı: Namaza dikkat edin, namaza; ve elinizin altındakilere iyi davranın. Ve sonra, Hz. Âişe'nin kucağında, gözleri yukarıda, fısıldadı: Allah'ım, Refîk-i A'lâ'ya, en yüce dosta.",
+        "Medine sarsıldı. Ömer bile buna inanmak istemedi. Ebû Bekir mescide çıkıp seslendi: Kim Muhammed'e kulluk ediyorduysa bilsin ki Muhammed vefat etti. Kim Allah'a kulluk ediyorsa bilsin ki Allah diridir, ölmez. Bugün O, kendi mescidinin yanında, Ravza'nın yanı başında yatıyor. Ve her gün milyonlarca dudaktan aynı söz yükseliyor: Allahümme salli alâ Muhammed."
+      ],
+      "ibret": "O gitti ama bıraktığı Kur'an ve sünnet, kıyamete kadar yolumuzu aydınlatıyor.",
+      "ayet": "33:56"
+    }
+  ]
+}

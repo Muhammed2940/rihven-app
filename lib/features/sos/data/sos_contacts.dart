@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../common/services/firestore_service.dart';
+import '../../admin/data/agency_repository.dart';
+import '../../admin/data/trip_repository.dart';
 import '../../admin/models/trip_model.dart';
+import '../../auth/data/user_repository.dart';
 import '../../auth/models/user_model.dart';
 
 /// SOS yedek kanalı için arama/SMS numaraları: seferin rehber(ler)i ve tur şirketi.
@@ -25,15 +27,19 @@ class SosContacts {
   /// SMS'in gideceği numara: önce rehber, yoksa tur şirketi.
   String? get smsPhone => hasGuide ? guidePhone : (hasAgency ? agencyPhone : null);
 
-  Map<String, dynamic> toJson() =>
-      {'guide_name': guideName, 'guide_phone': guidePhone, 'agency_name': agencyName, 'agency_phone': agencyPhone};
+  Map<String, dynamic> toJson() => {
+    'guide_name': guideName,
+    'guide_phone': guidePhone,
+    'agency_name': agencyName,
+    'agency_phone': agencyPhone,
+  };
 
   factory SosContacts.fromJson(Map<String, dynamic> j) => SosContacts(
-        guideName: j['guide_name']?.toString() ?? '',
-        guidePhone: j['guide_phone']?.toString() ?? '',
-        agencyName: j['agency_name']?.toString() ?? '',
-        agencyPhone: j['agency_phone']?.toString() ?? '',
-      );
+    guideName: j['guide_name']?.toString() ?? '',
+    guidePhone: j['guide_phone']?.toString() ?? '',
+    agencyName: j['agency_name']?.toString() ?? '',
+    agencyPhone: j['agency_phone']?.toString() ?? '',
+  );
 
   static String _key(String uid) => 'sos_contacts_$uid';
 
@@ -53,7 +59,6 @@ class SosContacts {
   static Future<SosContacts> resolve(UserModel user, {TripModel? activeTrip}) async {
     final agencyId = user.agencyId ?? '';
     if (agencyId.isEmpty) return empty;
-    final fs = FirestoreService.instance;
     var guideName = '', guidePhone = '', agencyName = '', agencyPhone = '';
     try {
       final tripIds = <String>{
@@ -63,8 +68,8 @@ class SosContacts {
       };
       outer:
       for (final tripId in tripIds) {
-        for (final id in await fs.getTripManagerIds(tripId, agencyId: agencyId)) {
-          final m = await fs.getUserByToken(id);
+        for (final id in await TripRepository.instance.getTripManagerIds(tripId, agencyId: agencyId)) {
+          final m = await UserRepository.instance.getUserById(id);
           if (m != null && m.userTel.trim().isNotEmpty) {
             guideName = m.userName;
             guidePhone = m.userTel.trim();
@@ -76,7 +81,7 @@ class SosContacts {
       debugPrint('SosContacts rehber: $e');
     }
     try {
-      final a = await fs.getAgencyById(agencyId);
+      final a = await AgencyRepository.instance.getAgencyById(agencyId);
       agencyName = a?.name ?? '';
       agencyPhone = a?.phone?.trim() ?? '';
     } catch (e) {

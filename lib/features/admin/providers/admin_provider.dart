@@ -1,10 +1,8 @@
-import 'package:cloud_firestore/cloud_firestore.dart' show FieldValue;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../common/services/auth_account_service.dart';
 import '../../../common/services/auth_api_service.dart';
-import '../../../common/services/firestore_service.dart';
 import '../../../common/services/guide_assignment_service.dart';
 import '../../../core/config/auth_api_config.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -16,6 +14,11 @@ import '../models/agency_model.dart';
 import '../models/hotel_model.dart';
 import '../models/room_model.dart';
 import '../models/trip_model.dart';
+import '../data/agency_repository.dart';
+import '../data/hotel_repository.dart';
+import '../data/room_repository.dart';
+import '../data/trip_repository.dart';
+import '../../auth/data/user_repository.dart';
 
 /// Yönetici panelinin ana verisi: kişiler, seferler, oteller, odalar.
 ///
@@ -24,8 +27,6 @@ import '../models/trip_model.dart';
 /// [overrideAgencyId] dolar; boşsa tüm verileri görür.
 class AdminProvider extends ChangeNotifier {
   AdminProvider();
-
-  final FirestoreService _service = FirestoreService.instance;
 
   UserModel? _currentUser;
   String? overrideAgencyId;
@@ -124,32 +125,32 @@ class AdminProvider extends ChangeNotifier {
     try {
       final a = agencyId;
       if (isGlobalAdmin) {
-        agencies = await _service.getAgencies();
+        agencies = await AgencyRepository.instance.getAgencies();
       }
       if (a == null && isGlobalAdmin) {
         final r = await Future.wait([
-          _service.getAllUsers(),
-          _service.getTrips(),
-          _service.getHotels(),
-          _service.getRooms(),
+          UserRepository.instance.getAllUsers(),
+          TripRepository.instance.getTrips(),
+          HotelRepository.instance.getHotels(),
+          RoomRepository.instance.getRooms(),
         ]);
         users = r[0] as List<UserModel>;
         trips = r[1] as List<TripModel>;
         hotels = r[2] as List<HotelModel>;
         rooms = r[3] as List<RoomModel>;
-        tripManagers = await _service.getAllTripManagers();
+        tripManagers = await TripRepository.instance.getAllTripManagers();
       } else if (a != null) {
         final r = await Future.wait([
-          _service.getUsersByAgency(a),
-          _service.getTripsByAgency(a),
-          _service.getHotelsByAgency(a),
-          _service.getRoomsByAgency(a),
+          UserRepository.instance.getUsersByAgency(a),
+          TripRepository.instance.getTripsByAgency(a),
+          HotelRepository.instance.getHotelsByAgency(a),
+          RoomRepository.instance.getRoomsByAgency(a),
         ]);
         users = r[0] as List<UserModel>;
         trips = r[1] as List<TripModel>;
         hotels = r[2] as List<HotelModel>;
         rooms = r[3] as List<RoomModel>;
-        tripManagers = await _service.getAllTripManagers(agencyId: a);
+        tripManagers = await TripRepository.instance.getAllTripManagers(agencyId: a);
       } else {
         users = [];
         trips = [];
@@ -173,9 +174,8 @@ class AdminProvider extends ChangeNotifier {
 
   // ------------------------------------------------------------ yardımcılar
   /// Sefer yöneticisi seçilebilenler: yönetici, acente adminleri ve rehberler.
-  List<UserModel> get managerUsers => users
-      .where((u) => u.userType == UserType.yonetici || u.userType == UserType.acenteAdmin || u.isRehber)
-      .toList();
+  List<UserModel> get managerUsers =>
+      users.where((u) => u.userType == UserType.yonetici || u.userType == UserType.acenteAdmin || u.isRehber).toList();
 
   /// Yalnız `rehber` tipindeki kişiler (kişi bazlı rehber ataması için).
   List<UserModel> get rehberUsers => users.where((u) => u.isRehber).toList();
@@ -269,7 +269,9 @@ class AdminProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _withGuideSync([user.id], () async {
-        await _service.updateUserFields(user.id, {'rehber_uid': value ?? FieldValue.delete()});
+        value == null
+            ? await UserRepository.instance.clearUserFields(user.id, const ['rehber_uid'])
+            : await UserRepository.instance.updateUserFields(user.id, {'rehber_uid': value});
         users = users.map((u) => u.id == user.id ? _patchUser(u, {'rehber_uid': value}) : u).toList();
       });
       GlobalSnackbar.showSuccess(RehberStrings.assignSaved);
@@ -289,11 +291,11 @@ class AdminProvider extends ChangeNotifier {
     _setSaving(true);
     try {
       final t = trip.copyWith(agencyId: agencyId);
-      final id = await _service.createTrip(t);
+      final id = await TripRepository.instance.createTrip(t);
       final a = t.agencyId;
       if (a != null) {
         for (final m in managerIds) {
-          await _service.assignTripManager(id, m, agencyId: a);
+          await TripRepository.instance.assignTripManager(id, m, agencyId: a);
         }
       }
       tripManagers[id] = List.of(managerIds);
@@ -313,16 +315,16 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> updateTrip(TripModel trip, {List<String> managerIds = const []}) async {
     _setSaving(true);
     try {
-      await _service.updateTrip(trip);
+      await TripRepository.instance.updateTrip(trip);
       final a = trip.agencyId ?? agencyId;
       await _withGuideSync(_guestsOfTrip(trip.id).map((u) => u.id), () async {
         if (a != null) {
           final old = tripManagers[trip.id] ?? const <String>[];
           for (final m in old.where((m) => !managerIds.contains(m))) {
-            await _service.removeTripManager(trip.id, m, agencyId: a);
+            await TripRepository.instance.removeTripManager(trip.id, m, agencyId: a);
           }
           for (final m in managerIds.where((m) => !old.contains(m))) {
-            await _service.assignTripManager(trip.id, m, agencyId: a);
+            await TripRepository.instance.assignTripManager(trip.id, m, agencyId: a);
           }
         }
         tripManagers[trip.id] = List.of(managerIds);
@@ -342,7 +344,7 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> deleteTrip(String tripId) async {
     _setSaving(true);
     try {
-      await _service.deleteTrip(tripId, agencyId: agencyId);
+      await TripRepository.instance.deleteTrip(tripId, agencyId: agencyId);
       trips = trips.where((t) => t.id != tripId).toList();
       await _withGuideSync(_guestsOfTrip(tripId).map((u) => u.id), () async {
         tripManagers.remove(tripId);
@@ -374,7 +376,7 @@ class AdminProvider extends ChangeNotifier {
     _setSaving(true);
     try {
       final h = hotel.copyWith(agencyId: agencyId);
-      final id = await _service.createHotel(h);
+      final id = await HotelRepository.instance.createHotel(h);
       hotels = [...hotels, HotelModel.fromMap(id, h.toJson())]..sort((a, b) => a.name.compareTo(b.name));
       GlobalSnackbar.showSuccess(l10n.adminHotelCreated);
       return true;
@@ -390,7 +392,7 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> updateHotel(HotelModel hotel) async {
     _setSaving(true);
     try {
-      await _service.updateHotel(hotel);
+      await HotelRepository.instance.updateHotel(hotel);
       hotels = hotels.map((h) => h.id == hotel.id ? hotel : h).toList();
       GlobalSnackbar.showSuccess(l10n.adminHotelUpdated);
       return true;
@@ -406,7 +408,7 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> deleteHotel(String hotelId) async {
     _setSaving(true);
     try {
-      await _service.deleteHotel(hotelId, agencyId: agencyId);
+      await HotelRepository.instance.deleteHotel(hotelId, agencyId: agencyId);
       hotels = hotels.where((h) => h.id != hotelId).toList();
       rooms = rooms.where((r) => r.hotelId != hotelId).toList();
       users = users.map((u) {
@@ -433,7 +435,7 @@ class AdminProvider extends ChangeNotifier {
     _setSaving(true);
     try {
       final r = room.copyWith(agencyId: agencyId);
-      final id = await _service.createRoom(r);
+      final id = await RoomRepository.instance.createRoom(r);
       rooms = [...rooms, RoomModel.fromMap(id, r.toJson())];
       GlobalSnackbar.showSuccess(l10n.adminRoomCreated);
       return true;
@@ -449,7 +451,7 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> updateRoom(RoomModel room) async {
     _setSaving(true);
     try {
-      await _service.updateRoom(room);
+      await RoomRepository.instance.updateRoom(room);
       rooms = rooms.map((r) => r.id == room.id ? room : r).toList();
       GlobalSnackbar.showSuccess(l10n.adminRoomUpdated);
       return true;
@@ -465,7 +467,7 @@ class AdminProvider extends ChangeNotifier {
   Future<bool> deleteRoom(String roomId) async {
     _setSaving(true);
     try {
-      await _service.deleteRoom(roomId, agencyId: agencyId);
+      await RoomRepository.instance.deleteRoom(roomId, agencyId: agencyId);
       rooms = rooms.where((r) => r.id != roomId).toList();
       users = users.map((u) {
         final m = u.mekkeOdaId == roomId, d = u.medineOdaId == roomId;
@@ -526,14 +528,14 @@ class AdminProvider extends ChangeNotifier {
       final a = isStaffType(userType)
           ? ''
           : (_currentUser?.isAgencyAdmin ?? false)
-              ? _currentUser!.agencyId
-              : (agencyIdOverride ?? agencyId);
+          ? _currentUser!.agencyId
+          : (agencyIdOverride ?? agencyId);
       // Yönetici/personel dışındaki türler (ve süper admin olmayan admin) acentesiz açılamaz.
       if ((a == null || a.isEmpty) && !(isSuperAdmin && isAgencyless(userType))) {
         GlobalSnackbar.showError(l10n.adminUserAgencyRequired);
         return false;
       }
-      final existing = await _service.getUserByTc(userTc, agencyId: isGlobalAdmin ? null : a);
+      final existing = await UserRepository.instance.getUserByTc(userTc, agencyId: isGlobalAdmin ? null : a);
       if (existing != null) {
         GlobalSnackbar.showError(l10n.adminUserTcExists);
         return false;
@@ -546,10 +548,11 @@ class AdminProvider extends ChangeNotifier {
       if (pending != null && pending.userType == userType && pending.agencyId == (a ?? '')) {
         issued = pending.credentials.withUser(userName, userType);
       } else {
-        issued = (authApiEnabled
-                ? await AuthApiService.createAccount(userType: userType, agencyId: a ?? '')
-                : await AuthAccountService.createIdAccount(userType: userType))
-            .withUser(userName, userType);
+        issued =
+            (authApiEnabled && !AuthAccountService.usesApi
+                    ? await AuthApiService.createAccount(userType: userType, agencyId: a ?? '')
+                    : await AuthAccountService.createIdAccount(userType: userType, agencyId: a))
+                .withUser(userName, userType);
       }
       final uid = issued.uid;
       final user = UserModel(
@@ -565,7 +568,7 @@ class AdminProvider extends ChangeNotifier {
       );
       final String id;
       try {
-        id = await _service.createOrUpdateUser(user, isNew: true);
+        id = await UserRepository.instance.createOrUpdateUser(user, isNew: true);
       } catch (e) {
         // Bilgiler yalnız bir kez döndü: hata ile birlikte gösterilsin, tekrar kayıtta aynı uid kullanılsın.
         debugPrint('createUser users/{uid} yazılamadı: $e');
@@ -667,7 +670,7 @@ class AdminProvider extends ChangeNotifier {
         'cinsiyet': cinsiyet,
         'dogum_tarihi': dogumTarihi,
       };
-      await _service.updateUserFields(user.id, fields);
+      await UserRepository.instance.updateUserFields(user.id, fields);
       if (userType != user.userType) {
         await AuthAccountService.setRole(user.id, role: userType, agencyId: user.agencyId);
         if (user.isRehber) await GuideAssignmentService.removeGuide(user.id);
@@ -712,7 +715,13 @@ class AdminProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _withGuideSync([user.id], () async {
-        await _service.updateUserAssignments(user.id, city: city, tripId: tripId, hotelId: hotelId, roomId: roomId);
+        await UserRepository.instance.updateUserAssignments(
+          user.id,
+          city: city,
+          tripId: tripId,
+          hotelId: hotelId,
+          roomId: roomId,
+        );
         final p = city == 'Mekke' ? 'mekke' : 'medine';
         users = users
             .map(
@@ -750,7 +759,7 @@ class AdminProvider extends ChangeNotifier {
       if (target != null && target.userType == UserType.misafir) {
         await GuideAssignmentService.applyDiff({userId: _guidesOf(target)}, const {});
       }
-      await _service.deleteUser(userId);
+      await UserRepository.instance.deleteUser(userId);
       await AuthAccountService.removeRole(userId);
       if (target != null && target.isRehber) await GuideAssignmentService.removeGuide(userId);
       users = users.where((u) => u.id != userId).toList();

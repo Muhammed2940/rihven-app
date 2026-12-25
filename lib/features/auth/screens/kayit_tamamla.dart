@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -21,9 +20,9 @@ import '../widgets/section_title.dart';
 /// Kaydedince normal giriş sonrası akışa geçilir ve AppWrapper MainScreen'i gösterir.
 /// Geri çıkılırsa Google ve Firebase oturumları kapatılır.
 class KayitTamamlaScreen extends StatefulWidget {
-  final User googleUser;
+  final PendingRegistration pending;
 
-  const KayitTamamlaScreen({super.key, required this.googleUser});
+  const KayitTamamlaScreen({super.key, required this.pending});
 
   @override
   State<KayitTamamlaScreen> createState() => _KayitTamamlaScreenState();
@@ -42,8 +41,8 @@ class _KayitTamamlaScreenState extends State<KayitTamamlaScreen> {
   void initState() {
     super.initState();
     // Apple adı yalnız ilk yetkilendirmede verir; Firebase profiline yazılmamış olabilir.
-    final display = ((widget.googleUser.displayName ?? '').trim().isNotEmpty
-            ? widget.googleUser.displayName!
+    final display = ((widget.pending.displayName ?? '').trim().isNotEmpty
+            ? widget.pending.displayName!
             : (GoogleAuthService.lastAppleName ?? ''))
         .trim();
     _name = TextEditingController(text: display.length > 60 ? display.substring(0, 60) : display);
@@ -89,7 +88,7 @@ class _KayitTamamlaScreenState extends State<KayitTamamlaScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final email = widget.googleUser.email ?? '';
+    final email = widget.pending.email ?? '';
     // Kayıt yazılırken geri/kapat devre dışı: yarım kalan kayıtla çıkış (ve vazgeçme
     // akışının Auth kaydını silmeye çalışması) yazımla yarışmasın.
     final loading = context.select<LoginProvider, bool>((p) => p.isLoading);
@@ -153,7 +152,7 @@ class _KayitTamamlaScreenState extends State<KayitTamamlaScreen> {
                   const SizedBox(height: 36),
                   if (email.isNotEmpty) ...[
                     SectionTitle(
-                      title: widget.googleUser.providerData.any((p) => p.providerId == 'apple.com')
+                      title: widget.pending.isApple
                           ? l.bireyselSignedInAsApple(email)
                           : l.bireyselSignedInAs(email),
                     ),

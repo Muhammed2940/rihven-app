@@ -39,6 +39,16 @@ class AppColors {
     end: Alignment.bottomRight,
   );
 
+  /// Petrol yeşili: alt menü ve profil üst alanı.
+  static const petrol900 = Color(0xFF052E35);
+  static const petrol700 = Color(0xFF0A4A52);
+  static const petrol500 = Color(0xFF13656B);
+  static const petrolGradient = LinearGradient(
+    colors: [petrol900, petrol700, petrol500],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
   /// Vurgu (çizgi, nokta, ilerleme, rozet). Üzerine yazı gerekiyorsa [onAccent].
   static const accent = gold;
   static const onAccent = emerald900;
@@ -79,9 +89,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         // Alt köşeleri oval
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(22)),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(bottom: Radius.circular(22))),
         titleTextStyle: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
       ),
       cardTheme: CardThemeData(
@@ -100,9 +108,7 @@ class AppTheme {
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: AppColors.primary),
-      ),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: AppColors.primary)),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
@@ -115,10 +121,22 @@ class AppTheme {
         filled: true,
         fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.divider)),
-        enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.divider)),
-        focusedBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.primary, width: 2)),
-        errorBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: AppColors.error)),
+        border: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.divider),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.divider),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.error),
+        ),
       ),
       // Açık: zümrüt yol + beyaz topuz. Kapalı: açık yol, gri topuz ve ince kenar.
       // (Eskiden topuz da zümrüttü; açıkken yolla aynı renge girip görünmüyordu.)
@@ -137,14 +155,18 @@ class AppTheme {
           }
           return on ? AppColors.primary : AppColors.divider;
         }),
-        trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected)
-            ? Colors.transparent
-            : AppColors.textMuted.withValues(alpha: s.contains(WidgetState.disabled) ? 0.2 : 0.45)),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? Colors.transparent
+              : AppColors.textMuted.withValues(alpha: s.contains(WidgetState.disabled) ? 0.2 : 0.45),
+        ),
       ),
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected)
-            ? (s.contains(WidgetState.disabled) ? AppColors.primary.withValues(alpha: 0.4) : AppColors.primary)
-            : Colors.transparent),
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? (s.contains(WidgetState.disabled) ? AppColors.primary.withValues(alpha: 0.4) : AppColors.primary)
+              : Colors.transparent,
+        ),
         checkColor: const WidgetStatePropertyAll(Colors.white),
         side: const BorderSide(color: AppColors.textMuted, width: 1.6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),

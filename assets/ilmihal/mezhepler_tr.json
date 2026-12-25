@@ -1,0 +1,92 @@
+{
+ "_kaynak": "Her mezhebin meşhur (mûtemed) görüşü verilmiştir; mezhep içinde farklı görüşler de bulunabilir. Başvuru kaynakları: Abdurrahman el-Cezîrî, el-Fıkh ale'l-Mezâhibi'l-Erbaa; Vehbe ez-Zühaylî, el-Fıkhu'l-İslâmî ve Edilletüh; İbn Rüşd, Bidâyetü'l-Müctehid; Diyanet İşleri Başkanlığı, İlmihal I. Kendi mezhebinize göre amel ediniz; özel durumlarda bir din görevlisine danışınız.",
+ "mezhepler": [
+  {"id": "h", "ad": "Hanefî", "imam": "İmam-ı Âzam Ebû Hanîfe (ö. 150/767), Kûfe", "yayginlik": "Türkiye, Balkanlar, Orta Asya, Hint alt kıtası", "ozet": "Kıyas ve istihsana genişçe yer veren, re'y (akıl yürütme) ekolünün öncüsü. Talebeleri Ebû Yûsuf ve İmam Muhammed ile sistemleşti; Osmanlı'nın resmî mezhebi oldu."},
+  {"id": "m", "ad": "Mâlikî", "imam": "İmam Mâlik b. Enes (ö. 179/795), Medine", "yayginlik": "Kuzey ve Batı Afrika, Mısır'ın bir kısmı, Körfez'in bir kısmı", "ozet": "Medine ehlinin uygulamasını (amel-i ehl-i Medîne) delil sayar. İmam Mâlik'in el-Muvatta' adlı eseri ilk hadis ve fıkıh kitaplarındandır."},
+  {"id": "s", "ad": "Şâfiî", "imam": "İmam Şâfiî, Muhammed b. İdrîs (ö. 204/820), Mısır", "yayginlik": "Mısır, Doğu ve Güneydoğu Anadolu, Endonezya, Malezya, Doğu Afrika, Yemen", "ozet": "Fıkıh usulünü ilk kez sistemli olarak yazan imam (er-Risâle). Hadise ve kıyasın kurallarına sıkı bağlılığıyla bilinir."},
+  {"id": "hb", "ad": "Hanbelî", "imam": "İmam Ahmed b. Hanbel (ö. 241/855), Bağdat", "yayginlik": "Suudi Arabistan, Katar ve Körfez'in bir kısmı", "ozet": "Hadis ve sahâbe sözlerine en çok yer veren ekol. İmam Ahmed'in el-Müsned'i en büyük hadis kitaplarındandır."}
+ ],
+ "konular": [
+  {
+   "id": "abdest",
+   "baslik": "Abdest",
+   "maddeler": [
+    {"soru": "Abdestin farzları", "h": "4: Yüzü, kolları dirseklerle, ayakları topuklarla yıkamak; başın dörtte birini meshetmek.", "m": "7: Niyet, yüz, kollar, başın tamamını meshetmek, ayaklar, uzuvları ovmak (delk) ve ara vermemek (muvâlât).", "s": "6: Niyet, yüz, kollar, başın bir kısmını meshetmek, ayaklar ve tertip (sıraya uymak).", "hb": "6: Yüz (ağız ve burun dahil), kollar, başın tamamını kulaklarla meshetmek, ayaklar, tertip ve muvâlât. Niyet şarttır."},
+    {"soru": "Niyet", "h": "Sünnet.", "m": "Farz.", "s": "Farz.", "hb": "Şart."},
+    {"soru": "Ağza ve burna su vermek", "h": "Sünnet.", "m": "Sünnet.", "s": "Sünnet.", "hb": "Farz (yüzün parçası sayılır)."},
+    {"soru": "Kan, irin akması", "h": "Akıp yayılırsa abdesti bozar.", "m": "Bozmaz.", "s": "Bozmaz.", "hb": "Çok miktarda olursa bozar."},
+    {"soru": "Ağız dolusu kusmak", "h": "Bozar.", "m": "Bozmaz.", "s": "Bozmaz.", "hb": "Çok miktarda olursa bozar."},
+    {"soru": "Kadın ile erkeğin tenlerinin değmesi", "h": "Bozmaz.", "m": "Lezzet kastedilir veya duyulursa bozar.", "s": "Mahrem olmayanların perdesiz değmesi bozar.", "hb": "Şehvetle olursa bozar."},
+    {"soru": "Avret yerine elle dokunmak", "h": "Bozmaz.", "m": "Avuç içi veya parmak içiyle olursa bozar.", "s": "Avuç içiyle olursa bozar.", "hb": "Bozar."},
+    {"soru": "Namazda kahkaha ile gülmek", "h": "Hem namazı hem abdesti bozar.", "m": "Yalnız namazı bozar.", "s": "Yalnız namazı bozar.", "hb": "Yalnız namazı bozar."},
+    {"soru": "Deve eti yemek", "h": "Bozmaz.", "m": "Bozmaz.", "s": "Bozmaz.", "hb": "Bozar."},
+    {"soru": "Mest üzerine mesh süresi", "h": "Mukime 1 gün, yolcuya 3 gün.", "m": "Meşhur görüşe göre süre sınırı yoktur; haftada bir çıkarılması müstehaptır.", "s": "Mukime 1 gün, yolcuya 3 gün.", "hb": "Mukime 1 gün, yolcuya 3 gün."}
+   ]
+  },
+  {
+   "id": "gusul",
+   "baslik": "Gusül ve Teyemmüm",
+   "maddeler": [
+    {"soru": "Gusülde ağza ve burna su vermek", "h": "Farz.", "m": "Sünnet.", "s": "Sünnet.", "hb": "Farz."},
+    {"soru": "Gusülde niyet", "h": "Sünnet.", "m": "Farz.", "s": "Farz.", "hb": "Şart."},
+    {"soru": "Teyemmüm neyle yapılır?", "h": "Toprak ve toprak cinsinden her şeyle (taş, kum, kireç).", "m": "Toprak ve yeryüzü cinsinden şeylerle.", "s": "Yalnız tozu olan temiz toprakla.", "hb": "Yalnız tozu olan temiz toprakla."},
+    {"soru": "Bir teyemmümle kaç farz namaz?", "h": "Bozulmadıkça istenen kadar.", "m": "Her farz için ayrı teyemmüm.", "s": "Her farz için ayrı teyemmüm.", "hb": "Vakit çıkınca bozulur; vakit içinde birden çok farz kılınabilir."}
+   ]
+  },
+  {
+   "id": "namaz",
+   "baslik": "Namaz",
+   "maddeler": [
+    {"soru": "Fâtiha okumak", "h": "Vacip; farz olan, herhangi bir ayet okumaktır.", "m": "Her rekâtta farz.", "s": "Her rekâtta farz.", "hb": "Her rekâtta farz."},
+    {"soru": "İmamın arkasında Fâtiha", "h": "Okunmaz, susup dinlenir.", "m": "Sesli namazda okunmaz; gizli namazda okunması güzeldir.", "s": "Her rekâtta okunur (farz).", "hb": "Sesli namazda dinlenir; gizli namazda okunması güzeldir."},
+    {"soru": "Besmele", "h": "Fâtiha'dan önce gizlice okunur; Fâtiha'nın ayeti değildir.", "m": "Farz namazlarda Fâtiha'dan önce okunmaz.", "s": "Fâtiha'nın ayetidir; sesli namazlarda sesli okunur.", "hb": "Gizlice okunur."},
+    {"soru": "Ellerin bağlanması", "h": "Erkek göbek altında, kadın göğüs üzerinde.", "m": "Farzlarda eller yanlara salınır (meşhur görüş).", "s": "Göğsün altında, göbeğin üstünde.", "hb": "Göbek altında (meşhur görüş)."},
+    {"soru": "Âmîn demek", "h": "Gizli.", "m": "Gizli; imam sesli namazda söylemez (meşhur görüş).", "s": "Sesli namazlarda sesli.", "hb": "Sesli namazlarda sesli."},
+    {"soru": "Rükûda elleri kaldırmak", "h": "Yalnız iftitah tekbirinde.", "m": "Yalnız iftitah tekbirinde.", "s": "İftitahta, rükûya giderken, rükûdan kalkarken ve üçüncü rekâta kalkarken.", "hb": "İftitahta, rükûya giderken ve rükûdan kalkarken."},
+    {"soru": "Ta'dîl-i erkân (rükünlerde durmak)", "h": "Vacip (Ebû Yûsuf'a göre farz).", "m": "Farz.", "s": "Farz.", "hb": "Farz."},
+    {"soru": "Son oturuşta teşehhüd", "h": "Vacip.", "m": "Sünnet.", "s": "Farz (salavatla birlikte).", "hb": "Farz (salavatla birlikte)."},
+    {"soru": "Selam vermek", "h": "Vacip.", "m": "Farz (ilk selam).", "s": "Farz (ilk selam).", "hb": "Farz (iki selam)."},
+    {"soru": "Sabah namazında kunut", "h": "Okunmaz.", "m": "Müstehap; rükûdan önce gizlice.", "s": "Müekked sünnet; ikinci rekâtta rükûdan sonra.", "hb": "Okunmaz (büyük bir musibet dışında)."},
+    {"soru": "Vitir namazı", "h": "Vacip; tek selamla üç rekât, kunut yıl boyu rükûdan önce.", "m": "Müekked sünnet; bir rekât, öncesinde iki rekât (şef') ayrı selamla.", "s": "Müekked sünnet; 1-11 rekât, kunut Ramazan'ın ikinci yarısında.", "hb": "Müekked sünnet; 1-11 rekât, kunut yıl boyu rükûdan sonra."},
+    {"soru": "Namazda Mushaf'tan bakarak okumak", "h": "Namazı bozar (Ebû Hanîfe).", "m": "Farzda mekruh, nafilede caiz.", "s": "Bozmaz.", "hb": "Nafilede caiz."}
+   ]
+  },
+  {
+   "id": "cuma_bayram",
+   "baslik": "Cuma ve Bayram",
+   "maddeler": [
+    {"soru": "Cuma için gereken cemaat", "h": "İmamdan başka en az 3 kişi.", "m": "İmamdan başka en az 12 kişi.", "s": "İmam dahil 40 kişi.", "hb": "İmam dahil 40 kişi."},
+    {"soru": "Bayram namazının hükmü", "h": "Vacip.", "m": "Müekked sünnet.", "s": "Müekked sünnet.", "hb": "Farz-ı kifâye."},
+    {"soru": "Bayram namazındaki ilave tekbirler", "h": "Her rekâtta 3; birincide kıraatten önce, ikincide sonra.", "m": "Birincide 6, ikincide 5; kıraatten önce.", "s": "Birincide 7, ikincide 5; kıraatten önce.", "hb": "Birincide 6, ikincide 5; kıraatten önce."}
+   ]
+  },
+  {
+   "id": "sefer",
+   "baslik": "Yolculuk (Seferîlik)",
+   "maddeler": [
+    {"soru": "Sefer mesafesi", "h": "Üç günlük yol, yaklaşık 90 km.", "m": "Dört berîd, yaklaşık 80-90 km.", "s": "Dört berîd, yaklaşık 80-90 km.", "hb": "Dört berîd, yaklaşık 80-90 km."},
+    {"soru": "Mukim olmak için kalma niyeti", "h": "15 gün veya daha fazla.", "m": "Dört tam gün (20 vakit namaz).", "s": "Giriş ve çıkış günleri hariç dört gün.", "hb": "Dört günden fazla (21 vakitten çok)."},
+    {"soru": "Dört rekâtlıları kısaltmak", "h": "Vacip (azîmet).", "m": "Müekked sünnet.", "s": "Ruhsat; tam kılmak da caiz.", "hb": "Ruhsat; kısaltmak daha faziletli."},
+    {"soru": "Namazları birleştirmek (cem)", "h": "Yalnız hacda Arafat ve Müzdelife'de.", "m": "Yolculukta şartlarıyla caiz.", "s": "Yolculukta caiz.", "hb": "Yolculukta, hastalıkta ve bazı zorunluluklarda caiz."}
+   ]
+  },
+  {
+   "id": "oruc",
+   "baslik": "Oruç",
+   "maddeler": [
+    {"soru": "Unutarak yiyip içmek", "h": "Orucu bozmaz.", "m": "Farz orucu bozar, kaza gerekir (kefaret yok).", "s": "Orucu bozmaz.", "hb": "Orucu bozmaz."},
+    {"soru": "Hacamat (kan aldırmak)", "h": "Bozmaz.", "m": "Bozmaz (zayıf düşürecekse mekruh).", "s": "Bozmaz.", "hb": "Hem yaptıranın hem yapanın orucunu bozar."},
+    {"soru": "Ramazan orucu için niyet zamanı", "h": "Akşamdan ertesi gün kuşluk vaktine (dahve-i kübrâ) kadar.", "m": "Geceden; Ramazan'ın başında bütün ay için bir niyet yeterli.", "s": "Her gün için geceden (imsaktan önce).", "hb": "Her gün için geceden (imsaktan önce)."},
+    {"soru": "Kasten bozmanın kefareti", "h": "Yiyip içerek veya cinsel ilişkiyle bozana kefaret gerekir.", "m": "Yiyip içerek veya cinsel ilişkiyle bozana kefaret gerekir.", "s": "Yalnız cinsel ilişkiyle bozana kefaret gerekir.", "hb": "Yalnız cinsel ilişkiyle bozana kefaret gerekir."}
+   ]
+  },
+  {
+   "id": "taharet",
+   "baslik": "Temizlik (Necaset)",
+   "maddeler": [
+    {"soru": "Köpeğin salyası", "h": "Necistir; değdiği kap üç kez yıkanır.", "m": "Temizdir; yaladığı kabın yedi kez yıkanması taabbüdîdir.", "s": "Ağır necasettir; biri toprakla yedi kez yıkanır.", "hb": "Ağır necasettir; biri toprakla yedi kez yıkanır."},
+    {"soru": "Az miktarda necasetle namaz", "h": "Katı necasette 3 gram (bir dirhem) kadarı affedilir.", "m": "Kan ve irinde dirhem kadarı affedilir.", "s": "Gözle görülmeyecek kadar azı ve az miktarda kan affedilir.", "hb": "Az miktarda kan ve irin affedilir."}
+   ]
+  }
+ ]
+}

@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
-import '../../../common/services/firestore_service.dart';
 import '../../../common/services/telsiz_status_service.dart';
 import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -23,6 +22,7 @@ import '../widgets/hotspot_guest_card.dart';
 import '../widgets/hotspot_guide_panel.dart';
 import '../widgets/telsiz_widgets.dart';
 import '../../rehber/providers/rehber_provider.dart';
+import '../../admin/data/trip_repository.dart';
 
 /// Telsiz: rehberden misafirlere canlı ses (LiveKit). Rehber izin verirse
 /// misafir de bas-konuş ile konuşabilir.
@@ -139,7 +139,7 @@ class _GuideViewState extends State<_GuideView> {
       // Rehber acentenin tüm seferlerini okuyamaz: yalnız atandığı seferler (RehberProvider).
       final trips = widget.user.isRehber
           ? await _guideTrips()
-          : await FirestoreService.instance.getTripsByAgency(widget.user.agencyId!);
+          : await TripRepository.instance.getTripsByAgency(widget.user.agencyId!);
       if (!mounted) return;
       setState(() {
         _trips = trips;

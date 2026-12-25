@@ -13,6 +13,7 @@ import '../../dualar/screens/say_dualari_page.dart';
 import '../../dualar/screens/zikirmatik.dart';
 import '../../dualar/widgets/content_download_dialog.dart';
 import '../../dualar/widgets/dualar_widgets.dart';
+import '../../info_screen/screens/ihram_restrictions_screen.dart';
 import '../../info_screen/widgets/info_widgets.dart' show InfoSectionLabel;
 
 /// Dualar sekmesi: en üstte ayet, altında günün hadisi, sonra alt alta liste
@@ -65,7 +66,7 @@ class _DualarState extends State<Dualar> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text(l.homeDuasTitle),
+        title: Text(l.ibadetTabTitle),
         actions: [
           IconButton(
             tooltip: l.homeDownloadContent,
@@ -87,6 +88,31 @@ class _DualarState extends State<Dualar> {
               arabic: lang == 'ar',
               onNext: _nextHadis,
               nextTooltip: DualarTexts.nextHadis(lang),
+            ),
+
+            const SizedBox(height: 12),
+            DualarMenuRow(
+              icon: Icons.ios_share_rounded,
+              title: l.sozTitle,
+              subtitle: l.sozCardSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/soz-kartlari'),
+            ),
+
+            // Namaz ve ilmihal
+            InfoSectionLabel(l.ilmihalSection, icon: FlutterIslamicIcons.prayer),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidPrayer,
+              title: l.ilmihalNamazTitle,
+              subtitle: l.ilmihalNamazSub,
+              onTap: () => Navigator.pushNamed(context, '/namaz-rehberi'),
+            ),
+            DualarMenuRow(
+              icon: Icons.account_balance_rounded,
+              title: l.ilmihalMezhepTitle,
+              subtitle: l.ilmihalMezhepSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/dort-mezhep'),
             ),
 
             // Kur'an
@@ -112,6 +138,42 @@ class _DualarState extends State<Dualar> {
                 tone: DualarTone.gold,
                 onTap: () => Navigator.pushNamed(context, '/hatim'),
               ),
+
+            // Umre ibadeti rehberleri (Keşfet'ten taşındı)
+            InfoSectionLabel(l.ibadetUmrahGuideSection, icon: FlutterIslamicIcons.hadji),
+            DualarMenuRow(
+              icon: Icons.checkroom_rounded,
+              title: l.ibadetEnterIhram,
+              subtitle: l.ibadetEnterIhramSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/ihrama-girme'),
+            ),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidHadji,
+              title: l.infoCardIhram,
+              subtitle: l.ibadetIhramRulesSub,
+              onTap: () => _push(const IhramRestrictionsScreen()),
+            ),
+            DualarMenuRow(
+              icon: Icons.place_rounded,
+              title: l.infoCardMiqat,
+              subtitle: l.infoCardMiqatSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/mikat'),
+            ),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidKaaba,
+              title: l.infoCardTawafSim,
+              subtitle: l.infoCardTawafSimSub,
+              onTap: () => Navigator.pushNamed(context, '/tavaf-simulasyonu'),
+            ),
+            DualarMenuRow(
+              icon: Icons.route_rounded,
+              title: l.infoCardRouteSim,
+              subtitle: l.infoCardRouteSimSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/rota-simulasyonu'),
+            ),
 
             // Umre duaları
             InfoSectionLabel(l.homeDuasUmrahSection, icon: FlutterIslamicIcons.kaaba),

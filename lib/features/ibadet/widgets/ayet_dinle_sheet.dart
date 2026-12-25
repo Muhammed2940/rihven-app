@@ -18,12 +18,12 @@ import '../data/arapca_arama.dart';
 /// Konuşma tanıma cihazın servisiyle yapılır (Android: Google konuşma tanıma). Arapça
 /// çevrimdışı paket yüklü değilse ses tanıma için internet gerekebilir.
 Future<void> ayetDinleAc(BuildContext context) => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.background,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (_) => const _AyetDinleSayfasi(),
-    );
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: AppColors.background,
+  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+  builder: (_) => const _AyetDinleSayfasi(),
+);
 
 class _AyetDinleSayfasi extends StatefulWidget {
   const _AyetDinleSayfasi();
@@ -36,8 +36,8 @@ enum _Durum { hazirlaniyor, dinliyor, durdu, izinYok, dilYok }
 
 class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerProviderStateMixin {
   final _stt = SpeechToText();
-  late final AnimationController _nabiz =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
+  late final AnimationController _nabiz = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))
+    ..repeat();
 
   _Durum _durum = _Durum.hazirlaniyor;
   String? _dilId;
@@ -86,7 +86,8 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
       final ar = (await _stt.locales()).where((l) => l.localeId.toLowerCase().startsWith('ar')).toList();
       _dilId = ar.isEmpty
           ? 'ar-SA'
-          : (ar.where((l) => l.localeId.toLowerCase().replaceAll('-', '_') == 'ar_sa').firstOrNull ?? ar.first).localeId;
+          : (ar.where((l) => l.localeId.toLowerCase().replaceAll('-', '_') == 'ar_sa').firstOrNull ?? ar.first)
+                .localeId;
     } catch (_) {
       _dilId = 'ar-SA';
     }
@@ -201,9 +202,11 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Text(_durumMetni(t),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.text)),
+              child: Text(
+                _durumMetni(t),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.text),
+              ),
             ),
             if (_duyulan.isNotEmpty)
               Padding(
@@ -225,8 +228,10 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                   if (_adaylar.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8, left: 2),
-                      child: Text(t.dinleCandidates,
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.goldDark)),
+                      child: Text(
+                        t.dinleCandidates,
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.goldDark),
+                      ),
                     ),
                   for (var i = 0; i < _adaylar.length; i++) _aday(_adaylar[i], i == 0),
                 ],
@@ -242,13 +247,13 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                       label: Text(t.dinleStop),
                     )
                   : (_durum == _Durum.durdu
-                      ? ElevatedButton.icon(
-                          onPressed: _tekrar,
-                          style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                          icon: const Icon(Icons.mic_rounded),
-                          label: Text(t.dinleAgain),
-                        )
-                      : const SizedBox.shrink()),
+                        ? ElevatedButton.icon(
+                            onPressed: _tekrar,
+                            style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+                            icon: const Icon(Icons.mic_rounded),
+                            label: Text(t.dinleAgain),
+                          )
+                        : const SizedBox.shrink()),
             ),
           ],
         ),
@@ -257,12 +262,12 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
   }
 
   String _durumMetni(AppLocalizations t) => switch (_durum) {
-        _Durum.hazirlaniyor => t.dinlePreparing,
-        _Durum.dinliyor => _adaylar.isEmpty ? t.dinleListening : t.dinleKeepListening,
-        _Durum.durdu => _adaylar.isEmpty ? t.dinleNothing : t.dinleStopped,
-        _Durum.izinYok => t.dinleNoPermission,
-        _Durum.dilYok => t.dinleNoArabic,
-      };
+    _Durum.hazirlaniyor => t.dinlePreparing,
+    _Durum.dinliyor => _adaylar.isEmpty ? t.dinleListening : t.dinleKeepListening,
+    _Durum.durdu => _adaylar.isEmpty ? t.dinleNothing : t.dinleStopped,
+    _Durum.izinYok => t.dinleNoPermission,
+    _Durum.dilYok => t.dinleNoArabic,
+  };
 
   Widget _daire() {
     final dinliyor = _durum == _Durum.dinliyor;
@@ -276,17 +281,19 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
           children: [
             if (dinliyor)
               for (final gecikme in [0.0, 0.5])
-                Builder(builder: (_) {
-                  final v = (_nabiz.value + gecikme) % 1.0;
-                  return Container(
-                    width: 100 + 70 * v,
-                    height: 100 + 70 * v,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.gold.withValues(alpha: 0.28 * (1 - v)),
-                    ),
-                  );
-                }),
+                Builder(
+                  builder: (_) {
+                    final v = (_nabiz.value + gecikme) % 1.0;
+                    return Container(
+                      width: 100 + 70 * v,
+                      height: 100 + 70 * v,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.gold.withValues(alpha: 0.28 * (1 - v)),
+                      ),
+                    );
+                  },
+                ),
             AnimatedContainer(
               duration: const Duration(milliseconds: 120),
               width: 100 + (dinliyor ? 14 * _ses : 0),
@@ -296,7 +303,13 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                 gradient: dinliyor
                     ? AppColors.primaryGradient
                     : const LinearGradient(colors: [AppColors.textMuted, AppColors.emerald700]),
-                boxShadow: [BoxShadow(color: AppColors.emerald900.withValues(alpha: 0.25), blurRadius: 18, offset: const Offset(0, 6))],
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.emerald900.withValues(alpha: 0.25),
+                    blurRadius: 18,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: Icon(dinliyor ? Icons.graphic_eq_rounded : Icons.mic_none_rounded, size: 46, color: Colors.white),
             ),
@@ -336,13 +349,17 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(8)),
-                      child: Text('${s.sure}:${s.ayet}${a.sonrakiyleBirlikte ? '–${s.ayet + 1}' : ''}',
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      child: Text(
+                        '${s.sure}:${s.ayet}${a.sonrakiyleBirlikte ? '–${s.ayet + 1}' : ''}',
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(surahName(s.sure),
-                          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                      child: Text(
+                        surahName(s.sure),
+                        style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text),
+                      ),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -350,9 +367,14 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                         color: guclu ? AppColors.goldSoft : AppColors.background,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text(guclu ? t.dinleStrong : t.dinlePossible,
-                          style: TextStyle(
-                              fontSize: 11, fontWeight: FontWeight.w700, color: guclu ? AppColors.goldDark : AppColors.textMuted)),
+                      child: Text(
+                        guclu ? t.dinleStrong : t.dinlePossible,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: guclu ? AppColors.goldDark : AppColors.textMuted,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -363,7 +385,12 @@ class _AyetDinleSayfasiState extends State<_AyetDinleSayfasi> with SingleTickerP
                   textAlign: TextAlign.right,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 19, height: 1.9, color: AppColors.paperInk),
+                  style: const TextStyle(
+                    fontFamily: 'AmiriQuran',
+                    fontSize: 19,
+                    height: 1.9,
+                    color: AppColors.paperInk,
+                  ),
                 ),
               ],
             ),
