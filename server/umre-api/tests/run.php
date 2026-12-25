@@ -2221,7 +2221,7 @@ foreach ($GLOBALS['TMPDIRS'] ?? [] as $d) {
     rmrf($d);
     rmrf($d . 'x');
 }
-@unlink($errLog);
+if (!getenv("UMRE_KEEP_LOG")) { @unlink($errLog); }
 $T = $GLOBALS['T'];
 echo "\n";
 foreach ($T['fails'] as $f) {

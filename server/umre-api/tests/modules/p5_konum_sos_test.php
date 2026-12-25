@@ -213,6 +213,7 @@ return static function (): void {
                 same([], $b['items'], 'misA Google: acente konumu görünmez (kişisel kayıt yok)');
                 continue;
             }
+            sort($exp);
             same($exp, p5uids($w, $b['items']), "$who " . json_encode($q));
         }
         same(400, $w->call('yon', 'GET', '/v1/locations')[0], 'genel yönetici agency_id vermeli');

@@ -158,12 +158,13 @@ final class LocationService
             $chans[] = 'agency:' . $agency;
         }
         foreach ($chans as $k) {
+            // system_kv anahtarı ^[a-z0-9_.-]{1,80}$: kanal adı (":" ve büyük harfli acente id) özetlenir.
             $won = $d->value(
                 "INSERT INTO system_kv (key, value) VALUES (?, ?::jsonb)
                  ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
                  WHERE COALESCE((system_kv.value->>'t')::bigint, 0) <= ?
                  RETURNING 1",
-                ['rt.loc.' . $k, json_encode(['t' => $now]), $now - self::RT_GAP]
+                ['rt.loc.' . sha1($k), json_encode(['t' => $now]), $now - self::RT_GAP]
             );
             if ($won !== null) {
                 RtEvents::publish($d, $k, str_starts_with($k, 'agency:') ? 'staff_location.changed' : 'location.changed', $agency);
@@ -190,15 +191,13 @@ final class LocationService
      */
     private function visibleSql(Ctx $c, ?string $agency, array &$p, bool $includeStaffForGuests = true): string
     {
-        $p[] = $c->uid;
-        $self = 'l.user_id = ?';
-        if ($agency === null) {
-            return $self;
-        }
-        if ($c->isGlobal() || ($c->isAgencyAdmin() && $c->agency === $agency)) {
+        // Tam yetkide "?" yok: uid yalnız $self kullanılınca eklenir (yoksa parametre sayısı tutmaz).
+        if ($agency !== null && ($c->isGlobal() || ($c->isAgencyAdmin() && $c->agency === $agency))) {
             return 'TRUE';
         }
-        if ($c->agency !== $agency) {
+        $p[] = $c->uid;
+        $self = 'l.user_id = ?';
+        if ($agency === null || $c->agency !== $agency) {
             return $self;
         }
         $or = [$self];
