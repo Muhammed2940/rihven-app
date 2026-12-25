@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../../core/utils/firestore_utils.dart';
 
 /// `tracking_links/{hash}` belgesi (docs/plan/AILE_TAKIBI_SOZLESME.md). Belge id'si = sha256(token).
 class TrackingLink {
@@ -27,7 +27,8 @@ class TrackingLink {
   });
 
   factory TrackingLink.fromDoc(String hash, Map<String, dynamic> d) {
-    DateTime? ts(dynamic v) => v is Timestamp ? v.toDate() : null;
+    // Firestore Timestamp ya da API'nin ISO metni.
+    DateTime? ts(dynamic v) => toDateTime(v);
     return TrackingLink(
       hash: hash,
       ownerUid: (d['owner_uid'] as String?) ?? '',
@@ -60,7 +61,7 @@ class TrackingView {
   const TrackingView({this.firstAt, this.lastAt, this.count = 0, this.device = ''});
 
   factory TrackingView.fromDoc(Map<String, dynamic> d) {
-    DateTime? ts(dynamic v) => v is Timestamp ? v.toDate() : (v is num ? DateTime.fromMillisecondsSinceEpoch(v.toInt()) : null);
+    DateTime? ts(dynamic v) => v is num ? DateTime.fromMillisecondsSinceEpoch(v.toInt()) : toDateTime(v);
     return TrackingView(
       firstAt: ts(d['first_at']),
       lastAt: ts(d['last_at']),

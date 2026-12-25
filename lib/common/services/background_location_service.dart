@@ -21,6 +21,7 @@ import 'location_filter.dart';
 import 'location_backend.dart';
 import 'location_permission.dart';
 import 'tracking_public_service.dart';
+import '../../features/aile_takibi/data/tracking_backend.dart';
 import '../../features/aile_takibi/models/tracking_link.dart';
 import 'notification_watcher.dart';
 
@@ -269,7 +270,7 @@ Future<void> onStart(ServiceInstance service) async {
   }
 
   StreamSubscription<Position>? posSub;
-  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? linksSub;
+  StreamSubscription<List<TrackingLink>>? linksSub;
   Timer? timer;
   NotificationWatcher? watcher;
   var stopped = false;
@@ -396,12 +397,7 @@ Future<void> onStart(ServiceInstance service) async {
     }
   }
 
-  linksSub = FirebaseFirestore.instance
-      .collection('tracking_links')
-      .where('owner_uid', isEqualTo: uid)
-      .snapshots()
-      .listen((snap) {
-    final all = snap.docs.map((d) => TrackingLink.fromDoc(d.id, d.data())).toList();
+  linksSub = TrackingBackend.instance.watchMine(uid).listen((all) {
     for (final l in all.where((l) => !l.isActive())) {
       TrackingPublicService.remove(l.hash);
     }

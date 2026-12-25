@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../common/services/tracking_public_service.dart';
 import '../../auth/models/user_model.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
+import '../data/tracking_backend.dart';
 import '../models/tracking_link.dart';
 
 /// Aile Takibi bağlantıları (docs/plan/AILE_TAKIBI_SOZLESME.md).
@@ -22,10 +22,10 @@ class AileTakibiProvider extends ChangeNotifier {
   static const linkDuration = Duration(days: 30);
   static const hideDuration = Duration(hours: 2);
 
-  final _col = FirebaseFirestore.instance.collection('tracking_links');
+  TrackingBackend get _b => TrackingBackend.instance;
 
   UserModel? _user;
-  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
+  StreamSubscription<List<TrackingLink>>? _sub;
   List<TrackingLink> _links = const [];
   bool _loading = true;
   bool _error = false;
@@ -53,8 +53,8 @@ class AileTakibiProvider extends ChangeNotifier {
     _sub?.cancel();
     _loading = true;
     _error = false;
-    _sub = _col.where('owner_uid', isEqualTo: user.id).snapshots().listen((snap) {
-      final list = snap.docs.map((d) => TrackingLink.fromDoc(d.id, d.data())).toList()
+    _sub = _b.watchMine(user.id).listen((all) {
+      final list = [...all]
         ..sort((a, b) => (b.createdAt ?? DateTime.now()).compareTo(a.createdAt ?? DateTime.now()));
       _links = list;
       _loading = false;
@@ -109,41 +109,25 @@ class AileTakibiProvider extends ChangeNotifier {
     }
     final token = generateToken();
     final hash = hashOf(token);
-    await _col.doc(hash).set({
-      'owner_uid': u.id,
-      'kind': u.isBireysel ? 'bireysel' : 'acente',
-      'agency_id': u.isBireysel ? '' : (u.agencyId ?? ''),
-      'label': name,
-      'approx': approx,
-      'hidden_until': null,
-      'revoked': false,
-      'created_at': FieldValue.serverTimestamp(),
-      'expires_at': Timestamp.fromDate(expires),
-    }).timeout(const Duration(seconds: 15));
+    final link = TrackingLink(
+      hash: hash,
+      ownerUid: u.id,
+      kind: u.isBireysel ? 'bireysel' : 'acente',
+      agencyId: u.isBireysel ? '' : (u.agencyId ?? ''),
+      label: name,
+      approx: approx,
+      hiddenUntil: null,
+      revoked: false,
+      createdAt: now,
+      expiresAt: expires,
+    );
+    await _b.create(link);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('$tokenKeyPrefix$hash', token);
-    // Ara mod: web'in okuyacağı düğüm (konumu arka plan servisi ekler).
-    await TrackingPublicService.publish(
-      link: TrackingLink(
-        hash: hash,
-        ownerUid: u.id,
-        kind: u.isBireysel ? 'bireysel' : 'acente',
-        agencyId: u.isBireysel ? '' : (u.agencyId ?? ''),
-        label: name,
-        approx: approx,
-        hiddenUntil: null,
-        revoked: false,
-        createdAt: now,
-        expiresAt: expires,
-      ),
-      ownerUid: u.id,
-      userName: u.userName,
-    );
+    // Web'in okuyacağı kayıt (konumu arka plan servisi ekler).
+    await TrackingPublicService.publish(link: link, ownerUid: u.id, userName: u.userName);
     return token;
   }
-
-  Future<void> _update(String hash, Map<String, dynamic> data) =>
-      _col.doc(hash).update(data).timeout(const Duration(seconds: 15));
 
   /// Ara mod: Firestore değişikliğini web düğümüne de yansıtır.
   Future<void> _mirror(TrackingLink l) async {
@@ -166,26 +150,26 @@ class AileTakibiProvider extends ChangeNotifier {
       );
 
   Future<void> setApprox(TrackingLink l, bool value) async {
-    await _update(l.hash, {'approx': value});
+    await _b.update(l.hash, approx: value);
     await _mirror(_with(l, approx: value));
   }
 
-  Future<void> setLabel(TrackingLink l, String label) => _update(l.hash, {'label': label.trim()});
+  Future<void> setLabel(TrackingLink l, String label) => _b.update(l.hash, label: label.trim());
 
   Future<void> hideFor2Hours(TrackingLink l) async {
     final until = DateTime.now().add(hideDuration);
-    await _update(l.hash, {'hidden_until': Timestamp.fromDate(until)});
+    await _b.update(l.hash, hiddenUntil: until);
     await _mirror(_with(l, hiddenUntil: until));
   }
 
   Future<void> unhide(TrackingLink l) async {
-    await _update(l.hash, {'hidden_until': null});
+    await _b.update(l.hash, clearHidden: true);
     await _mirror(_with(l, clearHidden: true));
   }
 
   /// İptal geri alınamaz. Yerel token da silinir (paylaşılacak bir şey kalmaz).
   Future<void> revoke(TrackingLink l) async {
-    await _update(l.hash, {'revoked': true});
+    await _b.update(l.hash, revoked: true);
     await TrackingPublicService.remove(l.hash);
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -195,8 +179,7 @@ class AileTakibiProvider extends ChangeNotifier {
 
   /// "Kim baktı": son görüntüleme önce.
   Future<List<TrackingView>> views(TrackingLink l) async {
-    final snap = await _col.doc(l.hash).collection('views').get().timeout(const Duration(seconds: 15));
-    final list = snap.docs.map((d) => TrackingView.fromDoc(d.data())).toList()
+    final list = [...await _b.views(l.hash)]
       ..sort((a, b) => (b.lastAt ?? DateTime(0)).compareTo(a.lastAt ?? DateTime(0)));
     return list;
   }
@@ -204,20 +187,7 @@ class AileTakibiProvider extends ChangeNotifier {
   /// Hesap silme: kullanıcının tüm bağlantıları (önce views alt koleksiyonu, kurallar sahibine
   /// views silme izni vermiyorsa o belgeler sunucuda sahipsiz kalır) ve yerel token'lar.
   static Future<void> deleteAllFor(String uid) async {
-    final col = FirebaseFirestore.instance.collection('tracking_links');
-    final snap = await col.where('owner_uid', isEqualTo: uid).get();
-    for (final d in snap.docs) {
-      await TrackingPublicService.remove(d.id);
-      try {
-        final views = await d.reference.collection('views').get();
-        for (final v in views.docs) {
-          await v.reference.delete();
-        }
-      } catch (e) {
-        debugPrint('views silinemedi: $e');
-      }
-      await d.reference.delete();
-    }
+    await TrackingBackend.instance.deleteAllFor(uid);
     final prefs = await SharedPreferences.getInstance();
     for (final k in prefs.getKeys().where((k) => k.startsWith(tokenKeyPrefix)).toList()) {
       await prefs.remove(k);

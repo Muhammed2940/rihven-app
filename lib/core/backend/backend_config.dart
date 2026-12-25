@@ -48,6 +48,7 @@ enum BackendFeature {
   // P5: konum, SOS, takip, telsiz
   location,
   sos,
+  tracking,
 }
 
 enum BackendKind { firebase, api }
