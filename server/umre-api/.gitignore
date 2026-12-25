@@ -9,3 +9,4 @@ private/service-account*.json
 # Gizli klasörde yalnız örnek yapılandırma git'e girer (mağaza/Play anahtarları, AuthKey.p8, export dökümleri dahil hepsi dışarıda).
 private/*
 !private/config.example.php
+!private/.htaccess

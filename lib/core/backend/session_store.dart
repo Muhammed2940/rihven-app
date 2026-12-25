@@ -60,6 +60,24 @@ class SessionStore {
     return _refreshToken;
   }
 
+  /// Yenilemeden hemen önce: jetonu depodan YENİDEN okur. Arka plan konum servisi ayrı bir
+  /// isolate'te kendi kopyasıyla çalışır; öteki isolate jetonu döndürdüyse yenisi buradan gelir
+  /// (eskisini göndermek sunucuda "yeniden kullanım" sayılırdı).
+  Future<String?> latestRefreshToken() async {
+    await load();
+    try {
+      final stored = await _storage.read(key: _kRefresh);
+      if (stored != null && stored.isNotEmpty && stored != _refreshToken) {
+        _refreshToken = stored;
+        _accessToken = null; // öteki isolate'in jetonu; erişim jetonu da yenilenecek
+        _accessExpiresAt = null;
+      }
+    } catch (e) {
+      debugPrint('SessionStore.latestRefreshToken: $e');
+    }
+    return _refreshToken;
+  }
+
   /// Giriş ya da yenileme yanıtını kaydeder.
   Future<void> save({
     required String accessToken,

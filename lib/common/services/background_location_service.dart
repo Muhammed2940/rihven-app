@@ -10,9 +10,11 @@ import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/backend/session_store.dart';
 import '../../core/providers/app_state_provider.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/services/local_cache_service.dart';
+import '../../features/auth/data/api_auth_service.dart';
 import '../../features/auth/models/user_model.dart';
 import '../../features/hatim/data/hatim_watcher.dart';
 import '../../core/utils/firebase_init.dart';
@@ -304,24 +306,35 @@ Future<void> onStart(ServiceInstance service) async {
   }
   await LocalNotificationService.init();
 
-  // FirebaseAuth oturumu isolate'ler arasında paylaşılır.
-  final auth = FirebaseAuth.instance;
-  final user = auth.currentUser ??
-      await auth.authStateChanges().firstWhere((u) => u != null).timeout(
-            const Duration(seconds: 15),
-            onTimeout: () => null,
-          );
-  if (user == null) {
+  // Oturum: API kipinde kendi oturumumuz (yenileme jetonu güvenli depoda, isolate'ler arasında
+  // ortak; bkz. SessionStore.latestRefreshToken), değilse FirebaseAuth (isolate'ler arasında paylaşılır).
+  final api = ApiAuthService.enabled;
+  User? user;
+  String? sessionUid;
+  if (api) {
+    await SessionStore.instance.load();
+    sessionUid = SessionStore.instance.uid;
+  } else {
+    final auth = FirebaseAuth.instance;
+    user = auth.currentUser ??
+        await auth.authStateChanges().firstWhere((u) => u != null).timeout(
+              const Duration(seconds: 15),
+              onTimeout: () => null,
+            );
+    sessionUid = user?.uid;
+  }
+  if (sessionUid == null || sessionUid.isEmpty) {
     debugPrint('Servis: oturum yok, durduruluyor');
     return shutdown();
   }
-  final uid = user.uid;
+  final uid = sessionUid;
 
   final prefs = await SharedPreferences.getInstance();
   await prefs.reload();
   if (prefs.getBool(BackgroundLocationService.sharingKey) == false) return shutdown();
 
-  // Kullanıcı bilgisi: önce önbellek, yoksa Firestore.
+  // Kullanıcı bilgisi: önce önbellek, yoksa sunucu (API: /v1/me, Firebase: users/{uid}).
+  ApiMe? me;
   Map<String, dynamic>? userMap;
   try {
     final s = prefs.getString(LocalCacheService.cachedUser);
@@ -332,14 +345,19 @@ Future<void> onStart(ServiceInstance service) async {
   } catch (_) {}
   if (userMap == null) {
     try {
-      final doc = await FirebaseFirestore.instance.collection('users').doc(uid).get();
-      userMap = doc.data();
+      if (api) {
+        me = await ApiAuthService.fetchMe();
+        userMap = me.user.toJson();
+      } else {
+        final doc = await FirebaseFirestore.instance.collection('users').doc(uid).get();
+        userMap = doc.data();
+      }
     } catch (e) {
       debugPrint('Servis users/$uid okunamadı: $e');
     }
   }
   var agencyId = userMap?['agency_id']?.toString() ?? '';
-  if (agencyId.isEmpty) {
+  if (agencyId.isEmpty && user != null) {
     try {
       final claims = (await user.getIdTokenResult()).claims;
       agencyId = claims?['agencyId']?.toString() ?? '';
@@ -350,6 +368,15 @@ Future<void> onStart(ServiceInstance service) async {
 
   /// Hak: entitlements/{uid} paket aile|full, status active, paid_until > now.
   Future<bool> familyEntitled() async {
+    if (api) {
+      try {
+        final e = (me ??= await ApiAuthService.fetchMe()).entitlement;
+        return e != null && (e['paket'] == 'aile' || e['paket'] == 'full') && e['active'] == true;
+      } catch (e) {
+        debugPrint('Servis paket hakkı okunamadı: $e');
+        return true; // çevrimdışıyken kesme; sunucu ayrıca denetler
+      }
+    }
     try {
       final d = (await FirebaseFirestore.instance.collection('entitlements').doc(uid).get()).data();
       final until = d?['paid_until'];

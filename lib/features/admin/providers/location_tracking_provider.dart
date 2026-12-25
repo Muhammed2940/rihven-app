@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../auth/data/user_repository.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../common/services/location_backend.dart';
@@ -164,8 +164,7 @@ class LocationTrackingProvider extends ChangeNotifier {
     final cached = _nameCache[uid];
     if (cached != null) return cached;
     try {
-      final doc = await FirebaseFirestore.instance.collection('users').doc(uid).get();
-      final n = (doc.data()?['user_name'] as String?)?.trim();
+      final n = (await UserRepository.instance.getUserById(uid))?.userName.trim();
       final name = (n == null || n.isEmpty) ? l10n.adminUnknown : n;
       _nameCache[uid] = name;
       return name;

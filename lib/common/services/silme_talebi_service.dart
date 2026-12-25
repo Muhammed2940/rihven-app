@@ -1,5 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../core/backend/api_client.dart';
+import '../../core/backend/realtime_hub.dart';
+import '../../features/auth/data/api_auth_service.dart';
 import '../../features/auth/models/user_model.dart';
 
 /// Hesap silme talebi (App Store 5.1.1(v)): acentenin açtığı hesaplar (Kullanıcı ID ile giren
@@ -15,9 +18,21 @@ class SilmeTalebiService {
 
   CollectionReference<Map<String, dynamic>> get _col => FirebaseFirestore.instance.collection('deletion_requests');
 
-  Stream<bool> talepVarMi(String uid) => _col.doc(uid).snapshots().map((s) => s.exists);
+  static bool get _api => ApiAuthService.enabled;
 
-  Future<void> talepEt(UserModel u) => _col.doc(u.id).set({
+  Stream<bool> talepVarMi(String uid) => _api
+      ? RealtimeHub.instance.refreshing<bool>(
+          ['user:$uid'],
+          () async => (await ApiClient.instance.getMap('/me/deletion-request'))['request'] != null,
+        )
+      : _col.doc(uid).snapshots().map((s) => s.exists);
+
+  Future<void> talepEt(UserModel u) async {
+    if (_api) {
+      await ApiClient.instance.post('/me/deletion-request');
+      return;
+    }
+    await _col.doc(u.id).set({
         'uid': u.id,
         'user_name': u.userName.length > 60 ? u.userName.substring(0, 60) : u.userName,
         'user_type': u.userType,
@@ -25,15 +40,21 @@ class SilmeTalebiService {
         'login_id': u.loginId ?? '',
         'created_at': FieldValue.serverTimestamp(),
       });
+  }
 
-  Future<void> geriCek(String uid) => _col.doc(uid).delete();
+  Future<void> geriCek(String uid) => _api ? ApiClient.instance.delete('/me/deletion-request') : _col.doc(uid).delete();
 
   /// Yönetim: bekleyen talepler (eskiden yeniye).
   Future<List<Map<String, dynamic>>> liste() async {
+    if (_api) {
+      final j = await ApiClient.instance.getMap('/admin/deletion-requests');
+      return [for (final m in ApiClient.asList(j['items'])) {...m, 'id': m['uid']}];
+    }
     final s = await _col.orderBy('created_at').limit(300).get();
     return s.docs.map((d) => {...d.data(), 'id': d.id}).toList();
   }
 
   /// Yönetim: hesap silindikten sonra talebi kapatır.
-  Future<void> kapat(String uid) => _col.doc(uid).delete();
+  Future<void> kapat(String uid) =>
+      _api ? ApiClient.instance.delete('/admin/deletion-requests/$uid') : _col.doc(uid).delete();
 }

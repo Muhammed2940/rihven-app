@@ -479,7 +479,11 @@ test('PG refresh: dönüşüm; eski jeton tekrar gelince TÜM aile iptal; başka
     same(Jwt::parse($l1['access_token'])['claims']['sid'], $c['sid'], 'aynı aile');
     [$st, $r2] = pgCall($e, 'POST', '/v1/auth/refresh', ['refresh_token' => $r1['refresh_token']]);
     same(200, $st, 'zincir devam eder');
-    // Saldırgan eski (kullanılmış) jetonu getirir:
+    // 30 sn içinde eski jeton: aynı cihazda iki isolate yarışı sayılır; jeton verilmez, aile korunur.
+    [$st, $b] = pgCall($e, 'POST', '/v1/auth/refresh', ['refresh_token' => $r1['refresh_token']]);
+    same([409, 'refresh_race'], [$st, $b['error']], 'yarış toleransı');
+    // Saldırgan eski (kullanılmış) jetonu süre geçince getirir:
+    $e->clock->advance(RefreshTokens::RACE_GRACE + 1);
     [$st, $b] = pgCall($e, 'POST', '/v1/auth/refresh', ['refresh_token' => $l1['refresh_token']]);
     same(401, $st);
     same('refresh_reused', $b['error']);
@@ -491,7 +495,7 @@ test('PG refresh: dönüşüm; eski jeton tekrar gelince TÜM aile iptal; başka
     same('invalid_refresh', pgCall($e, 'POST', '/v1/auth/refresh', [])[1]['error']);
 });
 
-test('PG refresh yarışı: aynı jetonla 20 paralel istek -> en çok 1 başarı, aile iptal', function () {
+test('PG refresh yarışı: aynı jetonla 20 paralel istek -> en çok 1 başarı, diğerleri refresh_race, aile korunur', function () {
     $e = pgEnv();
     $ag = pgAgency($e);
     $u = pgUser($e, 'misafir', $ag);
@@ -500,8 +504,8 @@ test('PG refresh yarışı: aynı jetonla 20 paralel istek -> en çok 1 başarı
     $codes = array_count_values(array_map(fn($r) => (string)$r['status'] . ':' . ($r['body']['error'] ?? 'ok'), $res));
     ok(($codes['200:ok'] ?? 0) <= 1, 'en çok bir başarı: ' . json_encode($codes));
     same(20, array_sum($codes));
-    ok(($codes['401:refresh_reused'] ?? 0) >= 19 - 0, 'diğerleri yeniden kullanım: ' . json_encode($codes));
-    same(0, (int)$e->db->value('SELECT count(*) FROM auth_refresh_tokens WHERE user_id = ? AND revoked_at IS NULL', [$u['id']]), 'aile tümden iptal');
+    ok(($codes['409:refresh_race'] ?? 0) >= 19, 'diğerleri yarış: ' . json_encode($codes));
+    same(($codes['200:ok'] ?? 0), (int)$e->db->value('SELECT count(*) FROM auth_refresh_tokens WHERE user_id = ? AND revoked_at IS NULL', [$u['id']]), 'kazananın yeni jetonu geçerli');
 });
 
 test('PG refresh: süresi dolmuş, devre dışı/silinmiş hesap -> invalid_refresh', function () {

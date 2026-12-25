@@ -22,6 +22,9 @@ final class RefreshTokens
     public const OK = 'ok';
     public const INVALID = 'invalid';
     public const REUSED = 'reused';
+    /** Az önce döndürülmüş jeton yeniden geldi (aynı cihazda iki isolate yarıştı): aile iptal edilmez. */
+    public const RACE = 'race';
+    public const RACE_GRACE = 30;
 
     public function __construct(private Db $db, private Clock $clock, private int $ttl = 5184000)
     {
@@ -78,6 +81,7 @@ final class RefreshTokens
             $r = $db->one(
                 'SELECT t.id, t.user_id, t.family_id, t.amr, extract(epoch FROM t.auth_time)::bigint AS auth_time,
                         extract(epoch FROM t.expires_at)::bigint AS expires_at, t.revoked_at, t.revoke_reason,
+                        extract(epoch FROM t.revoked_at)::bigint AS revoked_epoch,
                         t.device_id, t.platform, u.disabled, u.deleted_at
                  FROM auth_refresh_tokens t JOIN users u ON u.id = t.user_id
                  WHERE t.token_hash = ? FOR UPDATE OF t',
@@ -87,6 +91,10 @@ final class RefreshTokens
                 return ['status' => self::INVALID];
             }
             if ($r['revoked_at'] !== null) {
+                if ($r['revoke_reason'] === 'rotated' && (int)$r['revoked_epoch'] >= $now - self::RACE_GRACE) {
+                    // Arka plan servisi ile uygulama aynı anda yeniledi: istemci saklanan yeni jetonu okuyup yeniden dener.
+                    return ['status' => self::RACE, 'user_id' => (string)$r['user_id'], 'family' => (string)$r['family_id']];
+                }
                 if ($r['revoke_reason'] === 'rotated') {
                     $this->revokeFamilyIn($db, (string)$r['family_id'], 'reuse');
                     return ['status' => self::REUSED, 'user_id' => (string)$r['user_id'], 'family' => (string)$r['family_id']];

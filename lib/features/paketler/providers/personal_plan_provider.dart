@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../admin/models/trip_model.dart';
+import '../../../core/backend/api_client.dart';
 import '../../auth/data/api_auth_service.dart';
 
 /// Bireysel paket kimlikleri (docs/plan/BIREYSEL_PLAN.md).
@@ -178,13 +179,17 @@ class PersonalPlanProvider extends ChangeNotifier {
     final uid = _uid;
     if (uid == null) throw StateError('oturum yok');
     if (hasPaidPackage) throw StateError('mevcut hak var');
-    await _entRef(uid).set({
+    if (ApiAuthService.enabled) {
+      await ApiClient.instance.post('/entitlements/full-request').timeout(const Duration(seconds: 15));
+    } else {
+      await _entRef(uid).set({
       'paket': PaketId.full.name,
       'status': 'pending_approval',
       'paid_until': Timestamp.fromDate(DateTime.now().add(const Duration(days: 30))),
       'source': 'request',
       'updated_at': FieldValue.serverTimestamp(),
-    }).timeout(const Duration(seconds: 15));
+      }).timeout(const Duration(seconds: 15));
+    }
     _paket = PaketId.full;
     _approved = false;
     _paidUntil = null;
@@ -197,7 +202,11 @@ class PersonalPlanProvider extends ChangeNotifier {
   Future<void> cancelFullRequest() async {
     final uid = _uid;
     if (uid == null || !awaitingApproval) return;
-    await _entRef(uid).delete().timeout(const Duration(seconds: 15));
+    if (ApiAuthService.enabled) {
+      await ApiClient.instance.delete('/entitlements/full-request').timeout(const Duration(seconds: 15));
+    } else {
+      await _entRef(uid).delete().timeout(const Duration(seconds: 15));
+    }
     _reset();
     await _save();
   }

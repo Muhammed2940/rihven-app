@@ -8,7 +8,10 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../../core/backend/session_store.dart';
 import '../../../core/config/worker_config.dart';
+import '../../auth/data/api_auth_service.dart';
 import '../providers/personal_plan_provider.dart';
 
 /// Satın alma akışının durumu (sepet ekranı izler).
@@ -79,17 +82,20 @@ class MagazaOdemeService extends ChangeNotifier {
   }
 
   /// Mağaza satın alma penceresini açar. Sonuç [durum] ile izlenir.
+  /// Oturumdaki uid: API kipinde kendi oturumumuz, değilse Firebase.
+  static String? get _uid => ApiAuthService.enabled ? SessionStore.instance.uid : FirebaseAuth.instance.currentUser?.uid;
+
   Future<bool> satinAl(PaketId id) async {
-    final user = FirebaseAuth.instance.currentUser;
+    final uid = _uid;
     final urun = _detay[id];
-    if (user == null || urun == null || durum == OdemeDurum.magazada || durum == OdemeDurum.dogrulaniyor) {
+    if (uid == null || urun == null || durum == OdemeDurum.magazada || durum == OdemeDurum.dogrulaniyor) {
       return false;
     }
     islemdeki = id;
     hataKodu = null;
     _durum(OdemeDurum.magazada);
     try {
-      final param = PurchaseParam(productDetails: urun, applicationUserName: hesapIsareti(user.uid));
+      final param = PurchaseParam(productDetails: urun, applicationUserName: hesapIsareti(uid));
       // Süreli paket tekrar alınabilsin: tüketilebilir ürün (sunucu doğrulayınca tüketilir).
       final ok = await _iap.buyConsumable(purchaseParam: param);
       if (!ok) _durum(OdemeDurum.bos);
@@ -142,26 +148,15 @@ class MagazaOdemeService extends ChangeNotifier {
   }
 
   Future<void> _dogrula(PurchaseDetails p) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return; // girişten sonra mağaza yeniden verir
+    if (_uid == null) return; // girişten sonra mağaza yeniden verir
     _durum(OdemeDurum.dogrulaniyor);
-    final body = <String, dynamic>{
-      'platform': Platform.isIOS ? 'ios' : 'android',
-      'productId': p.productID,
-      if (Platform.isIOS) 'transactionId': p.purchaseID,
-      if (Platform.isAndroid) 'purchaseToken': p.verificationData.serverVerificationData,
-    };
-    int? kod;
     try {
-      final idToken = await user.getIdToken();
-      final res = await http
-          .post(
-            Uri.parse(WorkerConfig.purchaseEndpoint),
-            headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $idToken'},
-            body: jsonEncode(body),
-          )
-          .timeout(const Duration(seconds: 25));
-      kod = res.statusCode;
+      final (kod, err) = await gonder(
+        ios: Platform.isIOS,
+        productId: p.productID,
+        transactionId: p.purchaseID,
+        purchaseToken: p.verificationData.serverVerificationData,
+      );
       if (kod == 200) {
         await _iap.completePurchase(p);
         await personalPlan.refreshFromServer();
@@ -172,7 +167,6 @@ class MagazaOdemeService extends ChangeNotifier {
         _durum(OdemeDurum.bekliyor); // mağazada ödeme henüz kesinleşmedi; tamamlanmaz
         return;
       }
-      final err = _errorOf(res.body);
       debugPrint('Satın alma doğrulanamadı: $kod $err');
       hataKodu = err;
       // Kalıcı ret (başka hesabın satın alması, ürün uyuşmazlığı, iptal): tekrar tekrar
@@ -184,6 +178,53 @@ class MagazaOdemeService extends ChangeNotifier {
       hataKodu = 'network';
       _durum(OdemeDurum.hata);
     }
+  }
+
+  /// Doğrulama isteği → (HTTP durumu, hata kodu). API kipinde `POST /v1/purchases/verify`,
+  /// değilse eski Worker `/purchase` (Firebase ID token ile). Yanıt anlamları ikisinde aynı.
+  @visibleForTesting
+  static Future<(int, String)> gonder({
+    required bool ios,
+    required String productId,
+    String? transactionId,
+    String? purchaseToken,
+    ApiClient? client,
+  }) async {
+    if (ApiAuthService.enabled || client != null) {
+      try {
+        final j = ApiClient.asMap(
+          await (client ?? ApiClient.instance).post(
+            '/purchases/verify',
+            body: {
+              'platform': ios ? 'ios' : 'android',
+              'product_id': productId,
+              if (ios) 'transaction_id': transactionId,
+              if (!ios) 'purchase_token': purchaseToken,
+            },
+          ).timeout(const Duration(seconds: 25)),
+        );
+        // 202: ödeme mağazada henüz kesinleşmedi.
+        return j['error'] == 'pending' ? (202, 'pending') : (200, '');
+      } on ApiException catch (e) {
+        return (e.statusCode ?? 500, e.code);
+      }
+    }
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return (401, 'session');
+    final idToken = await user.getIdToken();
+    final res = await http
+        .post(
+          Uri.parse(WorkerConfig.purchaseEndpoint),
+          headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $idToken'},
+          body: jsonEncode({
+            'platform': ios ? 'ios' : 'android',
+            'productId': productId,
+            if (ios) 'transactionId': transactionId,
+            if (!ios) 'purchaseToken': purchaseToken,
+          }),
+        )
+        .timeout(const Duration(seconds: 25));
+    return (res.statusCode, res.statusCode == 200 ? '' : _errorOf(res.body));
   }
 
   static String _errorOf(String body) {

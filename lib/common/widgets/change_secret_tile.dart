@@ -77,7 +77,9 @@ class _ChangeSecretDialogState extends State<_ChangeSecretDialog> {
   bool _saving = false;
 
   /// Oturumdaki kullanıcının Kullanıcı ID'si (Auth e-postasından); şifrede ID geçmesin diye.
-  String? _ownLoginId() => loginIdFromEmail(FirebaseAuth.instance.currentUser?.email);
+  String? _ownLoginId() => ApiAuthService.enabled
+      ? context.read<AppStateProvider>().currentUser?.loginId
+      : loginIdFromEmail(FirebaseAuth.instance.currentUser?.email);
 
   @override
   void dispose() {

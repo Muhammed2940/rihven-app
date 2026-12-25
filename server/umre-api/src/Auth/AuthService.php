@@ -277,6 +277,9 @@ final class AuthService
         $tok = $b['refresh_token'] ?? null;
         $this->s->tokens();
         $r = $this->s->refreshTokens()->rotate(is_string($tok) ? $tok : '', $this->meta($req, $b));
+        if ($r['status'] === RefreshTokens::RACE) {
+            throw new ApiException(409, 'refresh_race', 'Oturum yenileniyor, lütfen tekrar deneyin.');
+        }
         if ($r['status'] === RefreshTokens::REUSED) {
             error_log('Yenileme jetonu yeniden kullanıldı; aile iptal: uid=' . $r['user_id']);
             $this->s->audit()->record(['uid' => (string)$r['user_id'], 'name' => '', 'role' => ''], 'refresh_reuse', 'session', (string)$r['family']);

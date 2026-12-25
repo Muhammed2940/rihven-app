@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/providers/app_state_provider.dart';
+import '../../auth/data/api_auth_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
@@ -55,7 +56,7 @@ class _CamiDetayScreenState extends State<CamiDetayScreen> {
   Future<void> _duzenle(CamiBilgisi? mevcut) async {
     final l = context.l10n;
     final user = context.read<AppStateProvider>().currentUser;
-    if (FirebaseAuth.instance.currentUser == null || user == null) {
+    if (user == null || (!ApiAuthService.enabled && FirebaseAuth.instance.currentUser == null)) {
       GlobalSnackbar.showError(l.camiLoginRequired);
       return;
     }

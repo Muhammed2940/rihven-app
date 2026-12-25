@@ -145,12 +145,25 @@ class ApiClient {
   Future<void> refresh() => _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
 
   Future<void> _doRefresh() async {
-    final rt = await _store.refreshToken();
+    var rt = await _store.latestRefreshToken();
     if (rt == null || rt.isEmpty) throw const ApiException('unauthenticated');
     try {
-      final j = asMap(await send('POST', '/auth/refresh', body: {'refresh_token': rt}, auth: false));
+      Map<String, dynamic> j;
+      try {
+        j = asMap(await send('POST', '/auth/refresh', body: {'refresh_token': rt}, auth: false));
+      } on ApiException catch (e) {
+        // Öteki isolate (arka plan servisi) az önce döndürdü: saklanan yeni jetonla bir kez daha.
+        if (e.code != 'refresh_race') rethrow;
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        final again = await _store.latestRefreshToken();
+        if (again == null || again == rt) rethrow;
+        rt = again;
+        j = asMap(await send('POST', '/auth/refresh', body: {'refresh_token': rt}, auth: false));
+      }
       await _saveTokens(j);
     } on ApiException catch (e) {
+      // Yarış hâlâ sürüyorsa oturum korunur (sonraki istekte yeniden denenir).
+      if (e.code == 'refresh_race') rethrow;
       // Ağ hatası, 429 ve 5xx'te oturum korunur; ret (`invalid_refresh`, `refresh_reused`, 400/403)
       // oturumu düşürür (API_SOZLESME §2.3).
       if (e.isNetwork || e.statusCode == 429 || (e.statusCode ?? 0) >= 500) rethrow;

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../admin/data/agency_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -47,8 +47,7 @@ class _KatilimTalepleriCardState extends State<KatilimTalepleriCard> {
 
   Future<String> _acenteAdi() async {
     try {
-      final d = await FirebaseFirestore.instance.collection('agencies').doc(widget.agencyId).get();
-      final n = (d.data()?['name'] as String?)?.trim() ?? '';
+      final n = (await AgencyRepository.instance.getAgencyById(widget.agencyId))?.name.trim() ?? '';
       if (n.isNotEmpty) return n;
     } catch (_) {}
     return widget.agencyId;

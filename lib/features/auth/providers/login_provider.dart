@@ -660,6 +660,10 @@ class LoginProvider extends ChangeNotifier {
     final appState = context.read<AppStateProvider>();
     final navigator = Navigator.of(context);
     final me = appState.currentUser;
+    if (ApiAuthService.enabled) {
+      if (isLoading || me == null || !me.isKisiselHesap) return false;
+      return _deleteBireyselApi(context, appState, navigator, me);
+    }
     final authUser = FirebaseAuth.instance.currentUser;
     if (isLoading || me == null || !me.isKisiselHesap || authUser == null || authUser.uid != me.id) return false;
     errorMessage = null;
@@ -810,6 +814,107 @@ class LoginProvider extends ChangeNotifier {
       GlobalSnackbar.showError(error);
       return false;
     }
+    GlobalSnackbar.showSuccess(l10n.bireyselDeleted);
+    return true;
+  }
+  /// API kipinde bireysel hesap silme: kişisel veriler (hatim, arkadaşlık, Aile Takibi, konum)
+  /// temizlenir, sonra `DELETE /v1/users/{uid}` (sunucu paket hakkını, push cihazlarını ve
+  /// oturumları da siler). Sunucu yakın zamanda giriş ister (`reauth_required`): Google ile
+  /// yeniden doğrulanıp bir kez daha denenir.
+  Future<bool> _deleteBireyselApi(
+    BuildContext context,
+    AppStateProvider appState,
+    NavigatorState navigator,
+    UserModel me,
+  ) async {
+    errorMessage = null;
+    _setLoading(true);
+    if (!await SplashProvider.isOnline()) {
+      _fail(l10n.bireyselDeleteOffline);
+      return false;
+    }
+    var deleted = false;
+    var servicesStopped = false;
+    String? error;
+    try {
+      servicesStopped = true;
+      try {
+        await BackgroundLocationService.stop();
+      } catch (e) {
+        debugPrint('Hesap silme: servis durdurulamadı: $e');
+      }
+      try {
+        await HatimService().cleanupForAccountDeletion(me);
+      } catch (e) {
+        debugPrint('Hesap silme: hatim temizliği: $e');
+        throw _HatimCleanupFailed();
+      }
+      try {
+        await ArkadasBackend.instance.hesapVerileriniSil(me.id).timeout(const Duration(seconds: 15));
+      } catch (e) {
+        debugPrint('Hesap silme: arkadaş verileri silinemedi: $e');
+      }
+      try {
+        await AileTakibiProvider.deleteAllFor(me.id).timeout(const Duration(seconds: 20));
+      } catch (e) {
+        debugPrint('Hesap silme: aile takibi bağlantıları silinemedi: $e');
+      }
+      await LocationBackend.instance.removePersonalLocation(me.id);
+
+      Future<void> del() => ApiClient.instance.delete('/users/${me.id}').timeout(const Duration(seconds: 20));
+      try {
+        await del();
+      } on ApiException catch (e) {
+        if (e.code != 'reauth_required' || me.authProvider == 'apple') rethrow;
+        final g = await GoogleAuthService.googleIdToken();
+        await ApiAuthService.google(g.idToken);
+        await del();
+      }
+      deleted = true;
+    } on GoogleAuthCancelled {
+      isLoading = false;
+      notifyListeners();
+      if (servicesStopped && context.mounted) unawaited(BackgroundLocationService.ensureStarted(context));
+      return false;
+    } on GoogleAuthException catch (e) {
+      error = e.message;
+    } on _HatimCleanupFailed {
+      error = l10n.bireyselDeleteHatimFailed;
+    } on ApiException catch (e) {
+      debugPrint('Hesap silme (API): ${e.code}');
+      error = e.isNetwork ? _network() : (e.serverMessage ?? l10n.bireyselDeleteFailed);
+    } on TimeoutException catch (e) {
+      debugPrint('Hesap silme (zaman aşımı): $e');
+      error = _network();
+    } catch (e) {
+      debugPrint('Hesap silme: $e');
+      error = l10n.bireyselDeleteFailed;
+    }
+
+    if (!deleted) {
+      if (servicesStopped && context.mounted) {
+        try {
+          await BackgroundLocationService.ensureStarted(context);
+        } catch (e) {
+          debugPrint('Hesap silme: servisler yeniden başlatılamadı: $e');
+        }
+      }
+      _fail(error ?? l10n.bireyselDeleteFailed);
+      return false;
+    }
+
+    // Sunucu oturumları zaten kapattı; yerel oturum ve veriler silinir.
+    try {
+      await ApiAuthService.logout();
+    } catch (_) {}
+    await GoogleAuthService.signOutAll();
+    await _clearLocal();
+    isLoading = false;
+    notifyListeners();
+    if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
+    appState.clear();
+    personalPlan.clear();
+    RehberProvider.instance.clear();
     GlobalSnackbar.showSuccess(l10n.bireyselDeleted);
     return true;
   }
