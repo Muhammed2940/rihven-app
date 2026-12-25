@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:battery_plus/battery_plus.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -85,7 +84,7 @@ class SosController extends ChangeNotifier {
 
   bool sending = false;
 
-  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _docSub;
+  StreamSubscription<SosAlertState>? _docSub;
   Timer? _timer;
   bool _updating = false;
 
@@ -105,11 +104,13 @@ class SosController extends ChangeNotifier {
       resumeFromMesh();
       return;
     }
-    unawaited(SosContacts.resolve(user, activeTrip: activeTrip).then((c) {
-      if (_uid != user.id) return;
-      contacts = c;
-      notifyListeners();
-    }));
+    unawaited(
+      SosContacts.resolve(user, activeTrip: activeTrip).then((c) {
+        if (_uid != user.id) return;
+        contacts = c;
+        notifyListeners();
+      }),
+    );
     await _restore(user.id);
   }
 
@@ -129,8 +130,7 @@ class SosController extends ChangeNotifier {
       final saved = prefs.getString(_activeKey);
       String? id;
       try {
-        final snap = await SosRepository.myActive(uid).get().timeout(const Duration(seconds: 8));
-        final list = SosRepository.sorted(snap);
+        final list = await SosRepository.myActiveOnce(uid).timeout(const Duration(seconds: 8));
         id = list.isEmpty ? null : list.first.id;
       } catch (e) {
         // Çevrimdışı: kayıtlı kimlikle devam et.
@@ -215,15 +215,22 @@ class SosController extends ChangeNotifier {
       _startTracking(created.id);
       if (pos != null && !locationStale) unawaited(_writeRtdb(pos));
       try {
-        await created.committed.timeout(const Duration(seconds: 8));
+        final realId = await created.committed.timeout(const Duration(seconds: 8));
+        if (realId != created.id) {
+          // Sunucu zaten açık olan uyarıyı döndürdü (API): onu izle.
+          await prefs.setString(_activeKey, realId);
+          _startTracking(realId);
+        }
         m?.markServer();
         return SosSendResult.sent;
       } on TimeoutException {
         // Kuyrukta. Reddedilirse (ör. rehber internetsiz çağrıyı önce taşıdı) güncellemeye düş.
-        unawaited(created.committed.then((_) => mesh?.markServer(), onError: (Object e) => _onCreateRejected(created.id)));
+        unawaited(
+          created.committed.then((_) => mesh?.markServer(), onError: (Object e) => _onCreateRejected(created.id)),
+        );
         return SosSendResult.queued;
-      } on FirebaseException catch (e) {
-        debugPrint('SOS yazılamadı: ${e.code}');
+      } catch (e) {
+        debugPrint('SOS yazılamadı: $e');
         if (await _onCreateRejected(created.id)) return SosSendResult.sent;
         return _meshOnlyOrFail(meshId);
       }
@@ -241,8 +248,12 @@ class SosController extends ChangeNotifier {
   Future<bool> _onCreateRejected(String id) async {
     try {
       final p = lastPosition;
-      await SosRepository.updateLocation(id, p != null && !locationStale ? p : null, sosType: kind.code, battery: battery)
-          .timeout(const Duration(seconds: 10));
+      await SosRepository.updateLocation(
+        id,
+        p != null && !locationStale ? p : null,
+        sosType: kind.code,
+        battery: battery,
+      ).timeout(const Duration(seconds: 10));
       mesh?.markServer();
       return true;
     } catch (e) {
@@ -303,9 +314,8 @@ class SosController extends ChangeNotifier {
     return lastPosition;
   }
 
-  static SosFix? _fixOf(Position? p) => p == null
-      ? null
-      : SosFix(lat: p.latitude, lon: p.longitude, accuracy: p.accuracy.round(), at: p.timestamp);
+  static SosFix? _fixOf(Position? p) =>
+      p == null ? null : SosFix(lat: p.latitude, lon: p.longitude, accuracy: p.accuracy.round(), at: p.timestamp);
 
   Future<void> _readBattery() async {
     try {
@@ -323,8 +333,14 @@ class SosController extends ChangeNotifier {
     try {
       // Çevrimdışıyken de kuyruğa alınır; beklemeden ekran kapanır.
       if (!meshOnly) {
-        unawaited(SosRepository.closeBySelf(id, uid: user.id, name: user.userName, resolution: found ? 'found' : 'cancelled')
-            .catchError((Object e) => debugPrint('SOS kapatılamadı: $e')));
+        unawaited(
+          SosRepository.closeBySelf(
+            id,
+            uid: user.id,
+            name: user.userName,
+            resolution: found ? 'found' : 'cancelled',
+          ).catchError((Object e) => debugPrint('SOS kapatılamadı: $e')),
+        );
       }
       await _cancelMesh();
       lastClosed = alert;
@@ -353,11 +369,12 @@ class SosController extends ChangeNotifier {
     _docSub = null;
     activeId = id;
     if (watchDoc) {
-      _docSub = SosRepository.ref(id).snapshots(includeMetadataChanges: true).listen((doc) {
-        if (!doc.exists) {
+      _docSub = SosRepository.watchAlert(id).listen((st) {
+        final a = st.alert;
+        if (a == null) {
           // Kuyruktaki yeni belge yerelde henüz yoksa bekle; sunucudan "yok" gelirse kapat
           // (internetsiz ağda etkin çağrı varsa o sürer).
-          if (!doc.metadata.isFromCache) {
+          if (st.serverConfirmed) {
             if (mesh?.ownActive == true) {
               meshOnly = true;
               notifyListeners();
@@ -367,9 +384,8 @@ class SosController extends ChangeNotifier {
           }
           return;
         }
-        final a = SosAlert.fromDoc(doc);
         alert = a;
-        if (!doc.metadata.hasPendingWrites) mesh?.markServer();
+        if (!a.pending) mesh?.markServer();
         if (a.isAcked) mesh?.markSeenByStaff(a.ackedByName ?? '');
         if (!a.isActive) {
           lastClosed = a;
@@ -426,7 +442,11 @@ class SosController extends ChangeNotifier {
       // Ağa her turda (konum yoksa da pil/canlılık bilgisiyle) gider.
       await mesh?.update(fix: fresh ? _fixOf(p) : null, battery: battery, charging: charging);
       if (meshOnly || !fresh) return;
-      await SosRepository.updateLocation(id, p, battery: battery).timeout(const Duration(seconds: 10), onTimeout: () {});
+      await SosRepository.updateLocation(
+        id,
+        p,
+        battery: battery,
+      ).timeout(const Duration(seconds: 10), onTimeout: () {});
       await _writeRtdb(p);
     } catch (e) {
       debugPrint('SOS konum güncellenemedi: $e');
@@ -441,12 +461,14 @@ class SosController extends ChangeNotifier {
     final agencyId = u?.agencyId ?? '';
     if (u == null || agencyId.isEmpty) return;
     try {
-      await LocationBackend.instance.updateUserLocation(
-        agencyId: agencyId,
-        uid: u.id,
-        userName: u.userName.isEmpty ? 'Kullanıcı' : u.userName,
-        position: p,
-      ).timeout(const Duration(seconds: 10));
+      await LocationBackend.instance
+          .updateUserLocation(
+            agencyId: agencyId,
+            uid: u.id,
+            userName: u.userName.isEmpty ? 'Kullanıcı' : u.userName,
+            position: p,
+          )
+          .timeout(const Duration(seconds: 10));
     } catch (e) {
       debugPrint('SOS RTDB: $e');
     }

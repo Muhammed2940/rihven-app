@@ -186,7 +186,7 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
     _agencyId = agencyId;
     _myName = name;
     await sos.goOffline();
-    sos.backend = _backendOverride != null || !_backend.available ? const NoSosRelayBackend() : FirebaseSosRelayBackend();
+    sos.backend = _backendOverride != null || !_backend.available ? const NoSosRelayBackend() : SosRelayBackends.create();
     sos.staffRelay = isStaff && agencyId.isNotEmpty
         ? (a, {required cancelled}) => SosRepository.relayFromMesh(a,
             cancelled: cancelled, agencyId: _agencyId, staffUid: sos.backend.uid, staffName: _myName)

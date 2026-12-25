@@ -75,12 +75,15 @@ class SosAlert {
 
   String? get mapsUrl => hasLocation ? sosMapsUrl(latitude!, longitude!) : null;
 
-  factory SosAlert.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory SosAlert.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      SosAlert.fromMap(doc.id, doc.data() ?? const {}, pending: doc.metadata.hasPendingWrites);
+
+  /// Firestore belgesi ya da API DTO'su (`/v1/sos`, aynı alan adları; tarihler ISO metni).
+  factory SosAlert.fromMap(String id, Map<String, dynamic> d, {bool pending = false}) {
     double? num_(Object? v) => v is num ? v.toDouble() : null;
     String? str(Object? v) => v?.toString();
     return SosAlert(
-      id: doc.id,
+      id: id,
       uid: toStr(d['uid']),
       agencyId: toStr(d['agency_id']),
       userName: toStr(d['user_name']),
@@ -103,7 +106,7 @@ class SosAlert {
       sosType: toStr(d['sos_type'], 'lost'),
       battery: d['battery'] is num ? (d['battery'] as num).toInt() : null,
       relayedByName: str(d['relayed_by_name']),
-      pending: doc.metadata.hasPendingWrites,
+      pending: pending,
     );
   }
 }

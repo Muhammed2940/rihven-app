@@ -47,6 +47,7 @@ enum BackendFeature {
   friendE2e,
   // P5: konum, SOS, takip, telsiz
   location,
+  sos,
 }
 
 enum BackendKind { firebase, api }

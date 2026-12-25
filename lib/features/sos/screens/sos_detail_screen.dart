@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -29,6 +28,8 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
   bool _mapReady = false;
   LatLng? _lastCentered;
   bool _busy = false;
+  // Akış bir kez kurulur: her yeniden çizimde yeni abonelik (API'de yeni istek) açılmasın.
+  late final Stream<SosAlertState> _alert = SosRepository.watchAlert(widget.alertId);
 
   @override
   void dispose() {
@@ -41,8 +42,7 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
     if (u == null) return;
     setState(() => _busy = true);
     try {
-      await SosRepository.acknowledge(widget.alertId, uid: u.id, name: u.userName)
-          .timeout(const Duration(seconds: 10));
+      await SosRepository.acknowledge(widget.alertId, uid: u.id, name: u.userName).timeout(const Duration(seconds: 10));
       GlobalSnackbar.showSuccess(SosStrings.ackOk);
     } catch (_) {
       GlobalSnackbar.showError(SosStrings.actionFailed);
@@ -64,8 +64,11 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
     if (!ok || !mounted) return;
     setState(() => _busy = true);
     try {
-      await SosRepository.resolveByStaff(widget.alertId, uid: u.id, name: u.userName)
-          .timeout(const Duration(seconds: 10));
+      await SosRepository.resolveByStaff(
+        widget.alertId,
+        uid: u.id,
+        name: u.userName,
+      ).timeout(const Duration(seconds: 10));
       GlobalSnackbar.showSuccess(SosStrings.resolvedOk);
       if (mounted) Navigator.of(context).maybePop();
     } catch (_) {
@@ -77,10 +80,10 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-      stream: SosRepository.ref(widget.alertId).snapshots(),
+    return StreamBuilder<SosAlertState>(
+      stream: _alert,
       builder: (context, snap) {
-        final a = snap.hasData && snap.data!.exists ? SosAlert.fromDoc(snap.data!) : null;
+        final a = snap.data?.alert;
         final point = a != null && a.hasLocation ? LatLng(a.latitude!, a.longitude!) : null;
         if (point != null && _mapReady && point != _lastCentered) {
           _lastCentered = point;
@@ -91,11 +94,7 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
         return Scaffold(
           appBar: AppBar(title: Text(a == null || a.userName.isEmpty ? SosStrings.detailTitle : 'SOS: ${a.userName}')),
           body: a == null
-              ? Center(
-                  child: snap.hasError
-                      ? const Text(SosStrings.actionFailed)
-                      : const CircularProgressIndicator(),
-                )
+              ? Center(child: snap.hasError ? const Text(SosStrings.actionFailed) : const CircularProgressIndicator())
               : Column(
                   children: [
                     Expanded(
@@ -116,15 +115,17 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
                               if (point != null)
                                 OsmMap.accuracyLayer([(point: point, accuracy: a.accuracy ?? 0, stale: !a.isActive)]),
                               if (point != null)
-                                MarkerLayer(markers: [
-                                  OsmMap.personMarker(
-                                    point: point,
-                                    name: a.userName.isEmpty ? 'Misafir' : a.userName,
-                                    highlighted: a.isActive,
-                                    stale: !a.isActive,
-                                    accuracy: a.accuracy ?? 0,
-                                  ),
-                                ]),
+                                MarkerLayer(
+                                  markers: [
+                                    OsmMap.personMarker(
+                                      point: point,
+                                      name: a.userName.isEmpty ? 'Misafir' : a.userName,
+                                      highlighted: a.isActive,
+                                      stale: !a.isActive,
+                                      accuracy: a.accuracy ?? 0,
+                                    ),
+                                  ],
+                                ),
                               OsmMap.attribution(),
                             ],
                           ),
@@ -143,12 +144,7 @@ class _SosDetailScreenState extends State<SosDetailScreen> {
                         ],
                       ),
                     ),
-                    _Panel(
-                      alert: a,
-                      busy: _busy,
-                      onAck: _ack,
-                      onResolve: _resolve,
-                    ),
+                    _Panel(alert: a, busy: _busy, onAck: _ack, onResolve: _resolve),
                   ],
                 ),
         );
@@ -168,21 +164,23 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = alert;
     Widget row(IconData icon, String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(
-            children: [
-              Icon(icon, size: 16, color: AppColors.textMuted),
-              const SizedBox(width: 8),
-              Text('$label: ', style: const TextStyle(color: AppColors.textMuted, fontSize: 13)),
-              Expanded(
-                child: Text(value,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
-              ),
-            ],
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: AppColors.textMuted),
+          const SizedBox(width: 8),
+          Text('$label: ', style: const TextStyle(color: AppColors.textMuted, fontSize: 13)),
+          Expanded(
+            child: Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+            ),
           ),
-        );
+        ],
+      ),
+    );
     return Material(
       color: Colors.white,
       elevation: 8,
@@ -209,10 +207,12 @@ class _Panel extends StatelessWidget {
               if (a.hotelName.isNotEmpty) row(Icons.hotel_rounded, SosStrings.hotel, a.hotelName),
               row(Icons.schedule_rounded, SosStrings.sentAt, formatLastSeen(a.createdAt)),
               if (a.hasLocation)
-                row(Icons.my_location_rounded, SosStrings.locationAt,
-                    '${formatLastSeen(a.locationAt)}${a.accuracy == null ? '' : '  (±${a.accuracy!.round()} m)'}'),
-              if (a.isActive && a.isAcked)
-                row(Icons.verified_rounded, SosStrings.acked, a.ackedByName ?? ''),
+                row(
+                  Icons.my_location_rounded,
+                  SosStrings.locationAt,
+                  '${formatLastSeen(a.locationAt)}${a.accuracy == null ? '' : '  (±${a.accuracy!.round()} m)'}',
+                ),
+              if (a.isActive && a.isAcked) row(Icons.verified_rounded, SosStrings.acked, a.ackedByName ?? ''),
               const SizedBox(height: 10),
               Row(
                 children: [

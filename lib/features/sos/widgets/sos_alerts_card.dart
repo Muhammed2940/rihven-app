@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import '../../../common/widgets/osm_map.dart';
@@ -21,14 +20,11 @@ class SosAlertsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final source = alerts;
     if (source != null) {
-      return StreamBuilder<List<SosAlert>>(
-        stream: source,
-        builder: (context, snap) => _card(snap.data ?? const []),
-      );
+      return StreamBuilder<List<SosAlert>>(stream: source, builder: (context, snap) => _card(snap.data ?? const []));
     }
-    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-      stream: SosRepository.activeFor(agencyId).snapshots(),
-      builder: (context, snap) => _card(snap.hasData ? SosRepository.sorted(snap.data!) : const []),
+    return StreamBuilder<List<SosAlert>>(
+      stream: SosRepository.watchActiveFor(agencyId),
+      builder: (context, snap) => _card(snap.data ?? const []),
     );
   }
 
@@ -54,9 +50,15 @@ class SosAlertsCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(SosStrings.cardTitle(alerts.length),
-                          style: const TextStyle(
-                              color: AppColors.bordo, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: .3)),
+                      Text(
+                        SosStrings.cardTitle(alerts.length),
+                        style: const TextStyle(
+                          color: AppColors.bordo,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                          letterSpacing: .3,
+                        ),
+                      ),
                       const Text(SosStrings.cardSubtitle, style: TextStyle(color: AppColors.text, fontSize: 12)),
                     ],
                   ),
@@ -104,10 +106,12 @@ class _AlertTile extends StatelessWidget {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(a.userName.isEmpty ? 'Misafir' : a.userName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            child: Text(
+                              a.userName.isEmpty ? 'Misafir' : a.userName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                            ),
                           ),
                           if (a.isAcked) ...[
                             const SizedBox(width: 6),
@@ -115,10 +119,12 @@ class _AlertTile extends StatelessWidget {
                           ],
                         ],
                       ),
-                      Text(sub,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                      Text(
+                        sub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                      ),
                     ],
                   ),
                 ),

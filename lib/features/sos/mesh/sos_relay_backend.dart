@@ -8,7 +8,9 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../../../core/backend/backend_config.dart';
 import '../../arkadas_takibi/crypto/friend_crypto.dart';
+import 'api_sos_relay_backend.dart';
 
 /// Sunucudaki opak SOS kutusunda bir kayıt.
 class SosRelayEntry {
@@ -36,6 +38,14 @@ abstract class SosRelayBackend {
 
   /// Acentenin SOS anahtarı (yoksa oluşturulur). İnternetsizken son kayıtlı anahtar.
   Future<Uint8List?> agencyKey(String agencyId);
+}
+
+/// Arka uç seçimi (`BACKEND_API_FEATURES=sos`).
+class SosRelayBackends {
+  SosRelayBackends._();
+
+  static SosRelayBackend create() =>
+      BackendConfig.usesApi(BackendFeature.sos) ? ApiSosRelayBackend() : FirebaseSosRelayBackend();
 }
 
 class NoSosRelayBackend implements SosRelayBackend {

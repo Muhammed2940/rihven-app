@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,11 +29,11 @@ class SosWatcher {
 
   final String agencyId;
   final String? guideUid;
-  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
+  StreamSubscription<List<SosAlert>>? _sub;
   StreamSubscription<List<SosAlert>>? _guideSub;
   bool _stopped = false;
 
-  /// Rehber modunda son görülen aktif uyarılar (kapananların bildirimi kaldırılır).
+  /// Son görülen aktif uyarılar (kapananların bildirimi kaldırılır).
   Set<String> _activeIds = {};
 
   static String notificationKey(String id) => 'sos_$id';
@@ -48,9 +47,9 @@ class SosWatcher {
       unawaited(_startGuide());
       return;
     }
-    _sub = SosRepository.activeFor(agencyId)
-        .snapshots()
-        .listen(_onSnapshot, onError: (Object e) => debugPrint('SosWatcher: $e'));
+    _sub = SosRepository.watchActiveFor(
+      agencyId,
+    ).listen(_onGuideAlerts, onError: (Object e) => debugPrint('SosWatcher: $e'));
   }
 
   Future<void> _startGuide() async {
@@ -59,8 +58,11 @@ class SosWatcher {
       final trips = await RehberScope.tripIds(uid, agencyId);
       final guests = await RehberScope.directGuestIds(uid, agencyId);
       if (_stopped || _guideSub != null) return;
-      _guideSub = SosRepository.activeForGuide(agencyId: agencyId, tripIds: trips, guestUids: guests)
-          .listen(_onGuideAlerts, onError: (Object e) => debugPrint('SosWatcher (rehber): $e'));
+      _guideSub = SosRepository.activeForGuide(
+        agencyId: agencyId,
+        tripIds: trips,
+        guestUids: guests,
+      ).listen(_onGuideAlerts, onError: (Object e) => debugPrint('SosWatcher (rehber): $e'));
     } catch (e) {
       debugPrint('SosWatcher rehber kapsamı okunamadı: $e');
     }
@@ -72,19 +74,6 @@ class SosWatcher {
     _sub = null;
     await _guideSub?.cancel();
     _guideSub = null;
-  }
-
-  Future<void> _onSnapshot(QuerySnapshot<Map<String, dynamic>> snap) async {
-    try {
-      for (final c in snap.docChanges) {
-        if (c.type == DocumentChangeType.removed) {
-          await LocalNotificationService.cancelKey(notificationKey(c.doc.id));
-        }
-      }
-      await _notifyNew(SosRepository.sorted(snap));
-    } catch (e) {
-      debugPrint('SosWatcher._onSnapshot: $e');
-    }
   }
 
   Future<void> _onGuideAlerts(List<SosAlert> alerts) async {
