@@ -1,0 +1,162 @@
+# Hukuki metinler incelemesi (KVKK, gizlilik, koşullar)
+
+Tarih: 25 Aralık 2026. Hazırlayan: geliştirme ekibi (Claude ile). **Bu bir avukat görüşü değildir.**
+Amacı, metinlerin uygulamanın gerçekte yaptığıyla örtüşüp örtüşmediğini kodu tarayarak göstermek ve
+avukatın karar vermesi gereken konuları listelemektir. Son metinler avukat onayından sonra yayımlanmalı.
+
+İncelenen metinler:
+- Site: `umrerehberim-web/site/src/content/yasal/{tr,en}/` → gizlilik, kvkk (aydınlatma), acik-riza, kullanim-kosullari; ayrıca hesap silme sayfası ve site formlarındaki KVKK onay kutusu.
+- Uygulama: giriş ekranındaki "KVKK Aydınlatma Metni" penceresi (`lib/l10n/parts/auth.json`, `authKvkk*`) ve onay kutusu; arka plan konum açıklaması (`core.json`); konum rızası (`bireysel.json`).
+
+Önem dereceleri: **K** = kritik (yayından önce düzeltilmeli), **Ö** = önemli, **İ** = iyileştirme.
+
+---
+
+## A. Uygulama içindeki KVKK penceresi (en acil)
+
+Giriş ekranında kullanıcıya gösterilen metin eski ve uygulamanın bugünkü haliyle **çelişiyor**. Mağaza
+incelemesinde ve olası bir şikâyette en çok bu metne bakılır.
+
+| # | Metinde yazan | Gerçek durum | Derece |
+|---|---|---|---|
+| A1 | "Konum uygulama aktifken takip edilir, **arka planda veya çıkıldığında izleme yapılmaz**." | Arka plan konum servisi var (Aile Takibi, rehber haritası, Arkadaş Takibi). | **K** |
+| A2 | "**Üçüncü kişilerle paylaşılmaz.** Hacktapot Software'in güvenli veri merkezlerinde saklanır." | Veriler Google Firebase'de (ABD, `nam5`), ses LiveKit'te, bildirim FCM'de; acente görüyor. | **K** |
+| A3 | Veri sorumlusu: "**Hacktapot** Software" | Site "**Hekzapot** Software" diyor. Unvan her yerde birebir aynı ve tam (ör. "… Ltd. Şti.") olmalı. | **K** |
+| A4 | Hukuki sebep: "kullanıcının **açık rızasına** dayanarak" (tümü) | Hesap/hizmet için doğru sebep sözleşmenin ifasıdır (md. 5/2-c). Her şeyi rızaya bağlamak, rıza geri alınınca hizmetin hukuki dayanağını da kaldırır. | **K** |
+| A5 | "Konum … **zorunludur**" + aynı metinde açık rıza | Zorunlu tutulan şey "özgür irade" ile verilmiş rıza sayılmaz. | **K** |
+| A6 | Onay kutusu: "Aydınlatma Metnini okudum ve **onaylıyorum**", "Reddet / Onaylıyorum" | Aydınlatma bilgilendirmedir, onaylanmaz. Kurul, aydınlatma ile açık rızanın aynı kutuda alınmasını kabul etmiyor. | **K** |
+| A7 | Başvuru adresi `support@rihven.app` | Site `kvkk@umrerehberim.com` ve `destek@umrerehberim.com` diyor. Tek ve çalışan bir adres olmalı. | **K** |
+| A8 | Yurt dışı: "Google Firebase ve **Cloudflare**" | Site metninde Cloudflare yok, LiveKit adı yok. Liste her yerde aynı olmalı. | Ö |
+| A9 | Veriler: T.C. kimlik no, telefon, cinsiyet, yaş | Doğru, ama site metninde cinsiyet ve doğum tarihi yok. | Ö |
+
+**Öneri:** Pencere metni sitedeki aydınlatma metninin kısa özeti olsun, "tamamı için" bağlantısı versin.
+Onay kutusu kaldırılıp yerine "Devam ederek aydınlatma metnini okuduğunuzu kabul edersiniz" bilgisi
+konsun. Açık rıza gereken işler (aşağıda C) **ayrı** pencerelerde, ilgili özellik ilk açıldığında sorulsun.
+
+## B. Metinlerde hiç geçmeyen veri işlemeleri
+
+Kod taramasında bulundu; hiçbiri aydınlatma veya gizlilik metninde yok.
+
+| # | İşleme | Nerede | Derece |
+|---|---|---|---|
+| B1 | **SOS:** basınca konum, acenteye ve yakın arkadaşlara bildirim; internetsizken yakındaki telefonlar üzerinden aktarılır (`sos_relay`) | `features/sos` | **K** |
+| B2 | **Arkadaş Takibi:** konumun arkadaşlarla paylaşımı; internetsiz modda Bluetooth (BLE) ve yerel ağ | `features/arkadas_takibi` (uçtan uca şifreli, bu yazılmalı) | **K** |
+| B3 | **Mesajlaşma:** sohbet ve mesaj içerikleri sunucuda saklanıyor (uçtan uca şifreli **değil**) | `features/mesajlar`, Firestore `sohbetler` | **K** |
+| B4 | **Konuşma tanıma:** Tercüman ve "Ayet dinle" mikrofonla konuşmayı yazıya çeviriyor; Android'de Google'ın, iPhone'da Apple'ın konuşma servisi sesi işleyebilir | `speech_to_text` | **K** |
+| B5 | **Crashlytics:** çökme kayıtları Google'a | `firebase_crashlytics` | Ö (genel "hata kayıtları" diye geçiyor; sağlayıcı adı yazılmalı) |
+| B6 | **En yakın cami:** kullanıcının konumu OpenStreetMap Overpass sunucularına (AB) gönderiliyor. Rusya'daki yedek sunucu bu incelemede **koddan çıkarıldı** | `features/cami` | Ö |
+| B7 | Harita karoları: OpenStreetMap (IP ve bakılan bölge) | `flutter_map` | İ |
+| B8 | Hava durumu Open-Meteo; döviz Yahoo Finance / open.er-api; Cuma bilgisi thegatetoharamain; içerik hactapot.xyz | çeşitli | İ (kişisel veri gitmiyorsa "konum gönderilmez" diye yazılabilir) |
+| B9 | **Esnaf:** QR ile indirim, sadakat puanı, harcama geçmişi (cüzdan), kupon, işletme değerlendirmeleri | `features/esnaf`, `cuzdan`, `shops` | **K** |
+| B10 | **Risk incelemesi:** şüpheli işlemlerin otomatik alarmla işaretlenmesi | Kontrol Merkezi › Risk | Ö (md. 11/1-g, "otomatik analiz" hakkı; alarm sonrası insan kararı verildiği yazılmalı) |
+| B11 | **Toplu Hatim:** grup adı/niyet, üyeler; şikâyet ve engelleme | `features/hatim` | Ö |
+| B12 | **Rehber hesabı ve rehber başvurusu** (sitede belge yükleme, 10 MB) | site formları, `features/rehber` | Ö |
+| B13 | Site formları (acente demo, esnaf başvurusu, rehber başvurusu) Firestore'a yazılıyor (ABD) | `site/src/lib/form.ts` | Ö |
+| B14 | Apple ile giriş | giriş ekranı | Ö |
+| B15 | Telsiz **internetsiz modu**: bir telefonun Wi-Fi ağı üzerinden cihazdan cihaza ses | `features/telsiz/local` | İ |
+
+## C. Hukuki dayanak ve rıza
+
+**C1 (K) Yurt dışına aktarım artık açık rızayla yapılamıyor.** 7499 sayılı Kanunla değişen KVKK md. 9
+(1 Haziran 2024'ten beri) düzenli aktarımı yeterlilik kararına ya da **uygun güvencelere** (en sık:
+Kurul'un **standart sözleşmesi**) bağlıyor. Açık rıza yalnız arızi (ara sıra olan) aktarımlarda geçerli.
+Firebase'e her gün yapılan aktarım düzenli aktarım. Metinlerdeki "yurt dışına aktarıma açık rıza
+veriyorum" maddesi bu yüzden **dayanak olamaz**.
+- Yapılacak: Google (Firebase), LiveKit ve varsa Cloudflare için KVKK standart sözleşmesi imzalanabiliyor mu bakılmalı. İmzalanırsa **5 iş günü içinde Kurum'a bildirim** yapılmalı.
+- Kalıcı çözüm: kendi sunucumuza geçiş (`docs/POSTGRES_GECIS.md`). Sunucu **Türkiye'de** olursa veritabanı yurt dışı aktarımı kalkar. Kalanlar FCM (bildirim), LiveKit (ses), Google/Apple girişi ve Crashlytics. **Plesk sunucusunun konumu bu yüzden önemli.**
+
+**C2 (K, avukata) Dini inanca ilişkin veri.** Umre yolculuğu, hatim üyeliği ve ibadet takibi kişinin dini
+inancını gösterebilir. Bu **özel nitelikli kişisel veri** sayılabilir (KVKK md. 6). Ticari bir uygulama
+için geçerli dayanak büyük olasılıkla açık rızadır. Konunun nasıl ele alınacağı avukatla netleşmeli.
+Örneğin hesap açılışında ayrı ve açık bir rıza gerekebilir. Bu karar VERBİS'i de etkiler (C6).
+
+**C3 (K) Aydınlatma ve açık rıza ayrı olmalı.** Site formlarındaki kutu ("aydınlatma metnini okudum;
+verilerimin işlenmesini kabul ediyorum") başvurunun işlenmesi için rıza istiyor. Başvuru sözleşme
+öncesi işlemdir (md. 5/2-c), rıza gerekmez. Gerekmediği yerde rıza istemek Kurul'ca yanıltıcı sayılıyor.
+Kutu yerine bilgilendirme cümlesi konmalı. Açık rıza metnindeki "Aydınlatma metnini okudum ve
+anladım" girişi de çıkarılmalı.
+
+**C4 (Ö)** Her açık rıza konusu tek tek ve ayrı onayla alınmalı: konum paylaşımı (arka plan dahil),
+dini inanç verisi (C2'ye göre), adımsayar (açıldığında). Kodda konum rızası `location_consent` alanı
+var. Diğerleri için de sürüm ve tarihle kayıt tutulmalı (ispat yükü veri sorumlusunda).
+
+**C5 (Ö) Çocuklar.** Play beyanı 18+ olacak, metin ise "18 yaş altı veli gözetiminde, 13 yaş altından
+bilerek veri toplamayız" diyor. Acente aile olarak gelen **çocukları** da kaydedebilir. Çocuk verisi için
+veli onayı ve acentenin bu konuda yükümlülüğü (C7) metne ve acente sözleşmesine yazılmalı.
+
+**C6 (Ö, avukata) VERBİS.** Kurul'un 2022 kararıyla 50'den az çalışanı ve 100 milyon TL'den az bilançosu
+olanlar kayıttan muaf. Ama **asıl faaliyeti özel nitelikli veri işlemek** olanlar muaf değil. C2'deki
+değerlendirmeye bağlı. Kayıt gerekiyorsa **Kişisel Veri Saklama ve İmha Politikası** da hazırlanmalı.
+
+**C7 (Ö) Acente ile rol dağılımı.** Acentenin kendi yolcularının verisini (T.C. kimlik no, oda, konum)
+Rıhven'e girmesinde acente büyük olasılıkla **veri sorumlusu**, Rıhven ise acente adına **veri işleyen**.
+Acentelerle KVKK md. 12'ye uygun bir veri işleme sözleşmesi yapılmalı. Acente kendi yolcusunu kendisi
+aydınlatmalı. Metinler bu ayrımı yapmıyor.
+
+## D. Gizlilik politikasındaki diğer hatalar
+
+| # | Konu | Derece |
+|---|---|---|
+| D1 | "Web ödemeleri **PayTR**": PayTR kaldırıldı. Satın alma yalnız Google Play / App Store'da. | **K** |
+| D2 | Şirket unvanı, adres, vergi, MERSİS **boş** (`[ŞİRKET UNVANI]`); sayfada "TASLAK" yazıyor. | **K** |
+| D3 | Saklama süresi genel ("hesap açık olduğu sürece"). Veri türüne göre süre tablosu olmalı: konum, mesaj, SOS, satın alma (vergi mevzuatı 10 yıl), giriş kayıtları, başvuru formları, çökme kayıtları. | Ö |
+| D4 | "Ziyaret istatistikleri çerezsiz tutulur": sitede istatistik aracı yok. Ya araç eklenmeli ya cümle çıkarılmalı. Site `localStorage` kullanıyor (dil tercihi, acente paneli girişi). Bunlar zorunlu teknik kayıtlar diye yazılmalı. | İ |
+| D5 | Sunucuya geçince "veritabanı: Hekzapot sunucuları, [ülke]" diye güncellenmeli (`docs/KESME_PROVASI.md` adımlarına eklendi). | Ö |
+| D6 | **Arapça** metin yok: uygulama Arapça sunuluyor, mağaza metni de Arapça olacak. | Ö |
+| D7 | Konuşmalar "sunucuda saklanmaz" (telsiz): doğru, LiveKit'te kayıt kapalı. Konuşma tanıma (B4) ayrıca yazılmalı. | İ |
+
+## E. Kullanım koşulları ve tüketici hukuku
+
+**E1 (K, avukata) Full Umre Paketi.** Uçak, vize, otel ve ulaşımı içeren umre paketini satmak Türkiye'de
+**seyahat acentesi belgesi (TÜRSAB, A grubu)** ve umre organizasyonu için **Diyanet İşleri Başkanlığı
+yetkisi** gerektiriyor (Hac ve umre organizasyonlarına ilişkin yönetmelik). Ayrıca Paket Tur Sözleşmeleri
+Yönetmeliği uygulanıyor. Hekzapot Software bu belgelere sahip değilse paket, yetkili bir acentenin
+ürünü olarak ve **o acentenin adıyla** satılmalı. Rıhven yalnız aracı/yönlendirici olabilir. Sitedeki
+"1.500 $" fiyatı ve "Satın al" düğmesi de buna göre değişmeli. Bu konu avukatla **yayından önce**
+netleşmeli.
+
+**E2 (Ö) Cayma hakkı.** Umre ve Aile paketleri dijital hizmettir. Mesafeli Sözleşmeler Yönetmeliği
+md. 15/1-ğ'deki istisna, satın alma anında tüketicinin onayıyla hemen ifaya başlandığının
+gösterilmesine bağlı. Sepet ekranına "Paket hemen etkinleşir; cayma hakkı bulunmaz" bilgisi ve
+koşullara bu madde eklenmeli. Mağaza iade süreci ayrıca geçerli.
+
+**E3 (Ö)** Kullanıcı içeriği (hatim, mesaj, değerlendirme) için içerik kuralları ve kaldırma usulü,
+koşullarda var ama mesaj ve değerlendirmeleri de kapsayacak şekilde genişletilmeli.
+
+**E4 (İ)** "Sorumluluğun sınırlandırılması": tüketiciye karşı ağır kusur ve kast sorumluluğu
+sınırlanamaz. "Kanunun izin verdiği ölçüde" ifadesi korunmalı.
+
+**E5 (İ)** Esnaf ve acenteler için ayrı **iş ortaklığı sözleşmeleri** (komisyon, veri işleme,
+indirim yükümlülüğü) hazırlanmalı. Bunlar kullanım koşullarının parçası değil.
+
+## F. Yurt dışı mevzuat (bilgi için, avukata)
+
+- **Suudi Arabistan PDPL:** Mekke-Medine esnafının (yetkili adı, telefon) ve Suudi Arabistan'da bulunan kullanıcıların verisi bu kanuna girebilir.
+- **AB GDPR:** Almanya, Hollanda gibi ülkelerdeki gurbetçilere hizmet sunulursa GDPR uygulanabilir (AB temsilcisi, ayrı bilgilendirme).
+
+## G. Mağaza formları
+
+Play "Veri güvenliği" formu ve App Store "App Privacy" bilgisi bu metinlerle **birebir** aynı olmalı.
+Mağazalar uyuşmazlığı ret sebebi sayıyor. B listesindeki her veri bu formlarda da işaretlenmeli:
+konum, ad, e-posta, telefon, kullanıcı kimliği, satın alma, mesajlar, ses (konuşma tanıma), kullanıcı
+içeriği, çökme kayıtları.
+
+Play, arka plan konum izninden önce **belirgin bir açıklama** istiyor: hangi veri, uygulama kapalıyken
+de toplandığı, ne için kullanıldığı, kimlerle paylaşıldığı. Uygulamadaki açıklama (`coreBackgroundLocationMessage`)
+yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi de eklenmeli.
+
+---
+
+## Yapılacaklar sırası
+
+1. **Sizden bilgi:** şirketin tam unvanı, adresi, vergi dairesi/no, MERSİS; tek KVKK başvuru adresi ve
+   alan adı (rihven.app mı?); sunucunun hangi ülkede olacağı.
+2. **Avukat kararları:** E1 (Full Umre), C2 (dini inanç verisi), C6 (VERBİS), C1 (standart sözleşme), C7 (acente rolü).
+3. **Biz yazarız** (avukata taslak olarak): aydınlatma metni, gizlilik politikası, açık rıza metinleri
+   (konuya göre ayrı), kullanım koşulları; TR, EN, AR. Uygulama içi pencere, onay kutusu, arka plan
+   konum açıklaması ve sepet cayma bilgisi buna göre güncellenir.
+4. Avukat onayı → sitede ve uygulamada yayın → mağaza formları aynı içerikle doldurulur.
+5. Sunucuya geçişte D5 ve C1 güncellemesi.
+
+Koddan yapılan düzeltme: "En yakın cami" sorgusundaki Rusya'daki yedek sunucu (maps.mail.ru) çıkarıldı;
+kullanıcının konumu artık yalnız AB'deki OpenStreetMap sunucularına gidiyor.

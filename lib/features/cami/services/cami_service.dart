@@ -20,10 +20,11 @@ class CamiService {
   CamiService._();
   static final instance = CamiService._();
 
+  // Sorgu kullanıcının konumunu içerir: yalnız AB sunucuları (overpass-api.de Almanya, kumi.systems Avusturya). Politikada
+  // "OpenStreetMap Overpass (AB)" olarak geçmeli; yeni sunucu eklenirse metin de güncellenmeli.
   static const _sunucular = [
     'https://overpass-api.de/api/interpreter',
     'https://overpass.kumi.systems/api/interpreter',
-    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   ];
   static const _ua = 'Rihven/1.0 (com.hekzapot.umrerehberim)';
 

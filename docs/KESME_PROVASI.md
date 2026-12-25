@@ -74,6 +74,7 @@ mağazaya **incelemeye** gönderilmiş olur. Mağaza derlemesinde `MAGAZA_ENV_JS
 | 7 | Yeni sürüm yayında | Mağazada "yayınla"; APK dağıtımı için `.\derle.ps1 -Sunucu` | |
 | 8 | **Eski sürümü zorunlu güncelle (Firebase)** | Firebase'deki `platform_settings/app`: `min_build` = yeni derleme numarası, `update_url` = mağaza bağlantısı, bakım kapalı | Eski uygulama "Güncelleme gerekli" ekranında kalır, kimse eski veriye yazamaz |
 | 9 | Duman testi | Giriş (PIN, Google), duyuru gönder → push gelir, SOS → acente bildirimi, Telsiz, Aile Takibi bağlantısı | |
+| 10 | Hukuki metinler | Gizlilik politikası ve aydınlatma metninde veritabanı yeri "Hekzapot sunucuları, [ülke]" olarak güncellenir; yurt dışı aktarım listesinden Firebase veritabanı çıkar (FCM, LiveKit, Google/Apple girişi, Crashlytics kalır). Mağaza veri formları da aynı | `docs/HUKUKI_INCELEME.md` C1, D5 |
 
 Adım 8'den sonra Firebase'e yazan istemci kalmaz. Firebase verisi o anki haliyle arşivdir.
 
