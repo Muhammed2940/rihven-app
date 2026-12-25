@@ -135,6 +135,9 @@ return [
     'livekit_api_secret' => '',
     // 'livekit_ttl' => 21600,     // oda jetonu ömrü (sn), 6 saat
 
+    // Push (bin/push_gonder.php, FCM HTTP v1). Servis hesabı 'firebase.messaging' kapsamıyla jeton alır.
+    // 'push' => ['fcm_project' => null /* null: project_id */, 'topic_fallback' => true /* eski sürümler için konuya da */],
+
     // ---- Öykünücü (yerel test) -------------------------------------------------
     // true iken gerçek OAuth yapılmaz ("Bearer owner") ve imzasız ID jetonları kabul edilir.
     // Yalnız servis hesabı dosyası YOKKEN, adresler localhost iken ve istek 127.0.0.1'den

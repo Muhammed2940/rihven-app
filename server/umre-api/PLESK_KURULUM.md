@@ -252,6 +252,7 @@ Uç noktalar: `POST /v1/web/lead`, `POST /v1/web/deletion-request` (site formlar
   dosya `413 file_too_large` alır.
 - **SMTP ve e-posta kuyruğu:** `smtp` bölümünü doldurun (`secure`: `tls` = 587/STARTTLS, `ssl` = 465).
   Plesk > Zamanlanmış Görevler > "PHP betiği çalıştır": `<uygulama>/bin/mail_gonder.php`, her dakika (`* * * * *`).
+  Push: `<uygulama>/bin/push_gonder.php --loop 55`, her dakika (`* * * * *`). SOS bildirimi birkaç saniyede gider.
   Betik `email_outbox`'ta `durum='bekliyor'` olan en çok 20 kaydı gönderir; üst üste binen çalışmalar kilitle atlanır.
   Çıktı "Gönderilen/hata/atlanan" sayılarını yazar; SMTP hatası kaydın `hata` alanında görünür. `bildirim_eposta`
   doluysa her yeni başvuru için kuyruğa bildirim eklenir.

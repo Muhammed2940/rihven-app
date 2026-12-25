@@ -655,3 +655,19 @@ Esnaf kullanamaz (403). Profilde ad yoksa 400 `name_required`. Kod 8 karakter, a
 - `DELETE /v1/friend/links/{uid}`: iki yöndeki bağ ve anahtarlar.
 - `GET /v1/friend/inbox` → `{requests:[{requester_uid, name, pub, invite_id, secret, created_at}], keys:[{from_uid, p, updated_at}],
   msgs:[{id, from_uid, p, u, t}]}`.
+
+## P6. Push
+
+Firebase projesi yalnız FCM taşıyıcısı olarak kalır. Uygulama cihaz jetonunu kaydeder; gönderimi sunucu yapar.
+
+- `POST /v1/push/devices {provider: fcm|apns|unifiedpush, platform: android|ios|web, token, app_version?, locale?}` → `{device:{id, provider, platform, app_version, locale, created_at, last_seen_at}}`.
+  Aynı `(provider, token)` varsa satır güncellenir, bu kullanıcıya devredilir ve kapalıysa açılır. Kişi başına en yeni 10 cihaz tutulur.
+  Saatte 60 istek.
+- `DELETE /v1/push/devices/{id}`: sahibi (ya da süper). Çıkışta çağrılır; başkasının cihazı 404.
+- Kuyruk: duyuru ve SOS `push_outbox`'a yazar; `bin/push_gonder.php` (her dakika, `--loop 55` ile 2 sn'de bir) gönderir.
+  Alıcılar sunucuda seçilir: `agency_<a>` acentenin bireysel olmayan herkesi, `trip_<t>` sefere kayıtlı misafir/esnaf ve
+  atanmış rehber, `user` kişinin açık cihazları. Geçiş döneminde (`push.topic_fallback`, varsayılan açık) topic satırı FCM
+  konusuna da gider; API kipindeki uygulama konuya abone olmaz.
+- FCM mesajında `data` değerleri metindir (`tur`, `ref_id`, `agency_id`, `trip_id`); Android kanalı `tur=sos` ise
+  `sos_alert_channel`, değilse `high_importance_channel`. `UNREGISTERED`/geçersiz jeton cihazı kapatır (`disabled_at`).
+
