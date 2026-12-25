@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../common/services/location_firebase_service.dart';
+import '../../../common/services/location_backend.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../admin/models/hotel_model.dart';
 import '../../admin/models/trip_model.dart';
@@ -441,7 +441,7 @@ class SosController extends ChangeNotifier {
     final agencyId = u?.agencyId ?? '';
     if (u == null || agencyId.isEmpty) return;
     try {
-      await LocationFirebaseService.updateUserLocation(
+      await LocationBackend.instance.updateUserLocation(
         agencyId: agencyId,
         uid: u.id,
         userName: u.userName.isEmpty ? 'Kullanıcı' : u.userName,

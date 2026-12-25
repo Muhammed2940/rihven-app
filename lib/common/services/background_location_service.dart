@@ -18,7 +18,7 @@ import '../../features/hatim/data/hatim_watcher.dart';
 import '../../core/utils/firebase_init.dart';
 import 'local_notification_service.dart';
 import 'location_filter.dart';
-import 'location_firebase_service.dart';
+import 'location_backend.dart';
 import 'location_permission.dart';
 import 'tracking_public_service.dart';
 import '../../features/aile_takibi/models/tracking_link.dart';
@@ -123,7 +123,7 @@ class BackgroundLocationService {
     }
     await prefs.setBool(familySharingKey, false);
     _service.invoke('stopService');
-    await LocationFirebaseService.removePersonalLocation(user.id);
+    await LocationBackend.instance.removePersonalLocation(user.id);
     await TrackingPublicService.clearLocationsFor(user.id, user.userName);
     return false;
   }
@@ -207,7 +207,7 @@ class BackgroundLocationService {
     await prefs.setBool(sharingKey, false);
     _service.invoke('stopService');
     if (user != null && (user.agencyId ?? '').isNotEmpty) {
-      await LocationFirebaseService.removeUserLocation(agencyId: user.agencyId!, uid: user.id);
+      await LocationBackend.instance.removeUserLocation(agencyId: user.agencyId!, uid: user.id);
     }
     if (user != null) _startMainWatcher(user);
     return false;
@@ -364,7 +364,7 @@ Future<void> onStart(ServiceInstance service) async {
   }
 
   Future<void> stopPersonal() async {
-    await LocationFirebaseService.removePersonalLocation(uid);
+    await LocationBackend.instance.removePersonalLocation(uid);
     await TrackingPublicService.removeAllFor(uid);
     await prefs.setBool(BackgroundLocationService.familySharingKey, false);
     await shutdown();
@@ -451,9 +451,9 @@ Future<void> onStart(ServiceInstance service) async {
     writing = true;
     try {
       if (personal) {
-        await LocationFirebaseService.updatePersonalLocation(uid: uid, position: p);
+        await LocationBackend.instance.updatePersonalLocation(uid: uid, position: p);
       } else {
-        await LocationFirebaseService.updateUserLocation(
+        await LocationBackend.instance.updateUserLocation(
           agencyId: agencyId,
           uid: uid,
           userName: userName.isEmpty ? 'Kullanıcı' : userName,

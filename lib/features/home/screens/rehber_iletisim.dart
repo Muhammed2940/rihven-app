@@ -1,13 +1,12 @@
 import 'dart:async';
 
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../common/services/location_firebase_service.dart';
+import '../../../common/services/location_backend.dart';
 import '../../../common/widgets/osm_map.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -37,7 +36,7 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
   AgencyModel? _agency;
   double? _lat, _lng, _accuracy;
   DateTime? _locationUpdatedAt;
-  StreamSubscription<DatabaseEvent>? _locationSub;
+  StreamSubscription<Map<String, dynamic>?>? _locationSub;
   String? _agencyIdForMap;
 
   @override
@@ -121,9 +120,8 @@ class _RehberIletisimPageState extends State<RehberIletisimPage> {
   void _listenToManagerLocation(String agencyId, String uid) {
     _agencyIdForMap = agencyId;
     try {
-      _locationSub = LocationFirebaseService.userRef(agencyId, uid).onValue.listen((event) {
-        final v = event.snapshot.value;
-        if (v is! Map) return;
+      _locationSub = LocationBackend.instance.watchUser(agencyId, uid).listen((v) {
+        if (v == null) return;
         final lat = (v['latitude'] as num?)?.toDouble();
         final lng = (v['longitude'] as num?)?.toDouble();
         final ts = v['timestamp'] as num?;

@@ -11,7 +11,7 @@ import '../../../common/services/auth_api_service.dart';
 import '../../../common/services/background_location_service.dart';
 import '../../../common/services/firebase_id_auth_service.dart';
 import '../../../common/services/google_auth_service.dart';
-import '../../../common/services/location_firebase_service.dart';
+import '../../../common/services/location_backend.dart';
 import '../../../common/services/notification_watcher.dart';
 import '../../../common/services/token_service.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -579,7 +579,7 @@ class LoginProvider extends ChangeNotifier {
     }
     // Aile Takibi: çıkışta eski konum kaydı kalmasın (oturum açıkken silinmeli).
     if (user != null && user.isKisiselHesap) {
-      await LocationFirebaseService.removePersonalLocation(user.id).timeout(const Duration(seconds: 5), onTimeout: () {});
+      await LocationBackend.instance.removePersonalLocation(user.id).timeout(const Duration(seconds: 5), onTimeout: () {});
     }
     if (_api) {
       await _expirySub?.cancel();
@@ -721,7 +721,7 @@ class LoginProvider extends ChangeNotifier {
       } catch (e) {
         debugPrint('Hesap silme: aile takibi bağlantıları silinemedi: $e');
       }
-      await LocationFirebaseService.removePersonalLocation(me.id);
+      await LocationBackend.instance.removePersonalLocation(me.id);
 
       // 2) users/{uid}. Yazım kuyruğu sunucuya ulaşana kadar beklenir; zaman aşımında belge
       // silinmiş sayılmaz ve Auth hesabı silinmez (sahipsiz belge kalmasın). Hata dinleyicisi
@@ -736,7 +736,7 @@ class LoginProvider extends ChangeNotifier {
       final agencyId = me.agencyId ?? '';
       if (agencyId.isNotEmpty) {
         try {
-          await LocationFirebaseService.removeUserLocation(agencyId: agencyId, uid: me.id);
+          await LocationBackend.instance.removeUserLocation(agencyId: agencyId, uid: me.id);
         } catch (e) {
           debugPrint('Hesap silme: konum kaydı silinemedi: $e');
         }

@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../../common/services/location_firebase_service.dart';
+import '../../../common/services/location_backend.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../models/user_location_model.dart';
 
@@ -37,9 +36,9 @@ class LocationTrackingProvider extends ChangeNotifier {
   String searchQuery = '';
   String? selectedUserId;
 
-  StreamSubscription<DatabaseEvent>? _allSub;
-  StreamSubscription<DatabaseEvent>? _singleSub;
-  final Map<String, StreamSubscription<DatabaseEvent>> _userSubs = {};
+  StreamSubscription<Map<String, Map<String, dynamic>>>? _allSub;
+  StreamSubscription<Map<String, dynamic>?>? _singleSub;
+  final Map<String, StreamSubscription<Map<String, dynamic>?>> _userSubs = {};
   final Map<String, String> _nameCache = {};
   bool _disposed = false;
 
@@ -56,14 +55,11 @@ class LocationTrackingProvider extends ChangeNotifier {
     error = null;
     _notify();
     _allSub?.cancel();
-    _allSub = LocationFirebaseService.agencyRef(id).onValue.listen((event) async {
-      final v = event.snapshot.value;
+    _allSub = LocationBackend.instance.watchAgency(id).listen((v) async {
       final next = <String, UserLocationModel>{};
-      if (v is Map) {
-        for (final e in v.entries) {
-          final entry = await _createLocationEntry(e.key.toString(), e.value);
-          if (entry != null) next[entry.key] = entry.value;
-        }
+      for (final e in v.entries) {
+        final entry = await _createLocationEntry(e.key, e.value);
+        if (entry != null) next[entry.key] = entry.value;
       }
       locations = next;
       isLoading = false;
@@ -100,8 +96,8 @@ class LocationTrackingProvider extends ChangeNotifier {
         continue;
       }
       var first = true;
-      _userSubs[uid] = LocationFirebaseService.userRef(id, uid).onValue.listen((event) async {
-        final entry = await _createLocationEntry(uid, event.snapshot.value);
+      _userSubs[uid] = LocationBackend.instance.watchUser(id, uid).listen((v) async {
+        final entry = await _createLocationEntry(uid, v);
         if (entry == null) {
           locations.remove(uid);
         } else {
@@ -133,8 +129,8 @@ class LocationTrackingProvider extends ChangeNotifier {
     isLoading = !locations.containsKey(uid);
     _notify();
     _singleSub?.cancel();
-    _singleSub = LocationFirebaseService.userRef(agencyId!, uid).onValue.listen((event) async {
-      final entry = await _createLocationEntry(uid, event.snapshot.value);
+    _singleSub = LocationBackend.instance.watchUser(agencyId!, uid).listen((v) async {
+      final entry = await _createLocationEntry(uid, v);
       if (entry == null) {
         locations.remove(uid);
       } else {

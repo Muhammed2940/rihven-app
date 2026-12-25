@@ -45,6 +45,8 @@ enum BackendFeature {
   mesajlar,
   arkadas,
   friendE2e,
+  // P5: konum, SOS, takip, telsiz
+  location,
 }
 
 enum BackendKind { firebase, api }
