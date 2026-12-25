@@ -31,6 +31,12 @@ class MezhepScreen extends StatelessWidget {
             appBar: AppBar(
               title: Text(l.ilmihalMezhepTitle),
               bottom: TabBar(
+                labelColor: Colors.white,
+                unselectedLabelColor: Colors.white70,
+                indicatorColor: AppColors.goldLight,
+                indicatorWeight: 3,
+                dividerColor: Colors.transparent,
+                labelStyle: const TextStyle(fontWeight: FontWeight.w700),
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 tabs: [

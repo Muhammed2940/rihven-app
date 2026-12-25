@@ -115,9 +115,11 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
   }
 
   void _openCompass(String friendId, {bool meeting = false}) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => FriendCompassScreen(targetId: friendId, meeting: meeting),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => FriendCompassScreen(targetId: friendId, meeting: meeting),
+      ),
+    );
   }
 
   Future<String?> _askText(String title, String initial) async {
@@ -148,7 +150,10 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: Text(l.arkadasGroupsFor(f.name), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                child: Text(
+                  l.arkadasGroupsFor(f.name),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
               ),
               for (final g in p.engine.groups.values)
                 CheckboxListTile(
@@ -194,31 +199,43 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
     final l = context.l10n;
     final p = context.watch<ArkadasTakibiProvider>();
     return Scaffold(
-        appBar: AppBar(
-          title: Text(l.arkadasTitle),
-          actions: [
-            IconButton(
-              tooltip: l.arkadasAddFriend,
-              icon: const Icon(Icons.person_add_alt_1_rounded),
-              onPressed: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const AddFriendScreen())),
-            ),
-            IconButton(
-              tooltip: l.arkadasSettings,
-              icon: const Icon(Icons.tune_rounded),
-              onPressed: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const ArkadasSettingsScreen())),
-            ),
+      appBar: AppBar(
+        title: Text(l.arkadasTitle),
+        actions: [
+          IconButton(
+            tooltip: l.arkadasAddFriend,
+            icon: const Icon(Icons.person_add_alt_1_rounded),
+            onPressed: () =>
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AddFriendScreen())),
+          ),
+          IconButton(
+            tooltip: l.arkadasSettings,
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: () =>
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ArkadasSettingsScreen())),
+          ),
+        ],
+        bottom: TabBar(
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: AppColors.goldLight,
+          indicatorWeight: 3,
+          dividerColor: Colors.transparent,
+          labelStyle: const TextStyle(fontWeight: FontWeight.w700),
+          controller: _tabs,
+          tabs: [
+            Tab(text: l.arkadasTabList),
+            Tab(text: l.arkadasTabMap),
           ],
-          bottom: TabBar(controller: _tabs, tabs: [Tab(text: l.arkadasTabList), Tab(text: l.arkadasTabMap)]),
         ),
-        body: !p.ready
-            ? const Center(child: CircularProgressIndicator())
-            : TabBarView(
-                controller: _tabs,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [_list(p), _mapView(p)],
-              ),
+      ),
+      body: !p.ready
+          ? const Center(child: CircularProgressIndicator())
+          : TabBarView(
+              controller: _tabs,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [_list(p), _mapView(p)],
+            ),
     );
   }
 
@@ -228,10 +245,10 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
     final until = p.engine.sharing.until;
     final (String title, String sub, IconData icon) = switch (mode) {
       SharingMode.active => (
-          l.arkadasShareOn,
-          until == null ? l.arkadasShareOnSub : l.arkadasShareUntil(_hm(until)),
-          Icons.share_location_rounded
-        ),
+        l.arkadasShareOn,
+        until == null ? l.arkadasShareOnSub : l.arkadasShareUntil(_hm(until)),
+        Icons.share_location_rounded,
+      ),
       SharingMode.paused => (l.arkadasSharePaused, l.arkadasSharePausedSub, Icons.pause_circle_outline_rounded),
       SharingMode.off => (l.arkadasShareOff, l.arkadasShareOffSub, Icons.location_off_rounded),
     };
@@ -247,7 +264,10 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
+                    Text(
+                      title,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text),
+                    ),
                     const SizedBox(height: 2),
                     Text(sub, style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.textMuted)),
                   ],
@@ -309,8 +329,10 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(m.label.isEmpty ? l.arkadasMeetingTitle : m.label,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text)),
+                      Text(
+                        m.label.isEmpty ? l.arkadasMeetingTitle : m.label,
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
+                      ),
                       Text(
                         [
                           m.mine ? l.arkadasMeetingMine : l.arkadasMeetingFrom(p.engine.friends[m.fromId]?.name ?? '-'),
@@ -324,7 +346,11 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
                 ),
                 IconButton(
                   tooltip: l.arkadasMenuCompass,
-                  icon: DirectionArrow(bearing: p.bearingTo(m.lat, m.lon), heading: _heading, color: AppColors.goldDark),
+                  icon: DirectionArrow(
+                    bearing: p.bearingTo(m.lat, m.lon),
+                    heading: _heading,
+                    color: AppColors.goldDark,
+                  ),
                   onPressed: () => _openCompass(m.fromId, meeting: true),
                 ),
                 if (m.mine)
@@ -341,13 +367,13 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
   }
 
   static FriendFix _asFix(MeetingPoint m) => FriendFix(
-        lat: m.lat,
-        lon: m.lon,
-        accuracy: 0,
-        fixTime: DateTime.now(),
-        receivedAt: DateTime.now(),
-        source: FixSource.internet,
-      );
+    lat: m.lat,
+    lon: m.lon,
+    accuracy: 0,
+    fixTime: DateTime.now(),
+    receivedAt: DateTime.now(),
+    source: FixSource.internet,
+  );
 
   Widget _list(ArkadasTakibiProvider p) {
     final l = context.l10n;
@@ -422,17 +448,21 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
                 children: [
                   const InfoIconBadge(Icons.group_add_rounded, size: 56),
                   const SizedBox(height: 12),
-                  Text(l.arkadasEmpty,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                  Text(
+                    l.arkadasEmpty,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text),
+                  ),
                   const SizedBox(height: 6),
-                  Text(l.arkadasEmptyBody,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textMuted)),
+                  Text(
+                    l.arkadasEmptyBody,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textMuted),
+                  ),
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
-                    onPressed: () => Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => const AddFriendScreen())),
+                    onPressed: () =>
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AddFriendScreen())),
                     icon: const Icon(Icons.qr_code_2_rounded),
                     label: Text(l.arkadasAddFriend),
                   ),
@@ -478,7 +508,11 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
             OsmMap.tileLayer(),
             OsmMap.accuracyLayer([
               for (final (_, fx) in fixes)
-                (point: LatLng(fx.lat, fx.lon), accuracy: fx.accuracy.toDouble(), stale: fx.freshness() != Freshness.live || fx.paused),
+                (
+                  point: LatLng(fx.lat, fx.lon),
+                  accuracy: fx.accuracy.toDouble(),
+                  stale: fx.freshness() != Freshness.live || fx.paused,
+                ),
             ]),
             MarkerLayer(
               markers: [
@@ -520,12 +554,7 @@ class _ArkadasTakibiScreenState extends State<ArkadasTakibiScreen> with SingleTi
             OsmMap.attribution(),
           ],
         ),
-        PositionedDirectional(
-          top: 12,
-          start: 12,
-          end: 12,
-          child: InfoNote(l.arkadasMapHint),
-        ),
+        PositionedDirectional(top: 12, start: 12, end: 12, child: InfoNote(l.arkadasMapHint)),
         if (me != null)
           PositionedDirectional(
             bottom: 24,
