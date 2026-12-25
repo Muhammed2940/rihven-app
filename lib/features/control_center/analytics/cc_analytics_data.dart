@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../admin/data/agency_repository.dart';
+import '../shared/cc_api.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../shared/cc_widgets.dart';
 
@@ -270,7 +272,7 @@ class CcAnalyticsProvider extends ChangeNotifier {
   /// Ekranlar arasında paylaşılan tek örnek (dönem önbelleği korunur).
   static final CcAnalyticsProvider instance = CcAnalyticsProvider._();
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
   final Map<CcPeriod, CcAnalyticsData> _cache = {};
   final Map<CcPeriod, Future<CcAnalyticsData>> _inflight = {};
 
@@ -318,7 +320,21 @@ class CcAnalyticsProvider extends ChangeNotifier {
     }
   }
 
+  /// API kipi: `/shop-transactions?from`, `/shop-reviews` (tarih süzgeci istemcide).
+  Future<List<Map<String, dynamic>>> _apiRanged(String col, DateTime? from) async {
+    final path = col == 'shop_transactions' ? '/shop-transactions' : '/shop-reviews';
+    final rows = await CcApi.items(path, query: {
+      if (from != null && col == 'shop_transactions') 'from': from.toUtc().toIso8601String(),
+      'limit': col == 'shop_transactions' ? '5000' : '1000',
+    });
+    return [
+      for (final m in rows)
+        if (from == null || !(toDateTime(m['created_at'])?.isBefore(from) ?? false)) {...m, '__id': '${m['id'] ?? m['tx_id']}'},
+    ];
+  }
+
   Future<List<Map<String, dynamic>>> _ranged(String col, DateTime? from) async {
+    if (CcApi.on) return _apiRanged(col, from);
     Query<Map<String, dynamic>> q = _db.collection(col);
     if (from != null) q = q.where('created_at', isGreaterThanOrEqualTo: Timestamp.fromDate(from));
     final snap = await q.orderBy('created_at', descending: true).limit(5000).get();
@@ -334,20 +350,24 @@ class CcAnalyticsProvider extends ChangeNotifier {
     var usersLoaded = true;
     final usersF = _users != null
         ? Future.value(_users!)
-        : _db.collection('users').get().then((s) => [for (final d in s.docs) CcUserLite.fromMap(d.id, d.data())]).catchError((Object e) {
+        : (CcApi.on
+                ? CcApi.items('/users', query: {'limit': '5000'}).then((l) => [for (final m in l) CcUserLite.fromMap('${m['id']}', m)])
+                : _db.collection('users').get().then((s) => [for (final d in s.docs) CcUserLite.fromMap(d.id, d.data())]))
+            .catchError((Object e) {
             usersLoaded = false;
             return <CcUserLite>[];
           });
     final agenciesF = _agencies != null
         ? Future.value(_agencies!)
-        : _db
-            .collection('agencies')
-            .get()
-            .then((s) => {for (final d in s.docs) d.id: toStr(d.data()['name'], d.id)})
+        : (CcApi.on
+                ? AgencyRepository.instance.getAgencies().then((l) => {for (final a in l) a.id: a.name})
+                : _db.collection('agencies').get().then((s) => {for (final d in s.docs) d.id: toStr(d.data()['name'], d.id)}))
             .catchError((Object e) => <String, String>{});
     final shopsF = _shops != null
         ? Future.value(_shops!)
-        : _db.collection('shops').get().then((s) => [for (final d in s.docs) CcShopLite.fromMap(d.id, d.data())]);
+        : CcApi.on
+            ? CcApi.items('/shops', query: {'limit': '1000'}).then((l) => [for (final m in l) CcShopLite.fromMap('${m['id']}', m)])
+            : _db.collection('shops').get().then((s) => [for (final d in s.docs) CcShopLite.fromMap(d.id, d.data())]);
     final txF = _ranged('shop_transactions', prevStart);
     final reviewsF = _ranged('shop_reviews', start).catchError((Object e) => <Map<String, dynamic>>[]);
 

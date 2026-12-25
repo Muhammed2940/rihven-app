@@ -3,7 +3,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
+import '../../../core/backend/realtime_hub.dart';
+import '../../../core/backend/session_store.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 
 /// Mesajı kim yazdı: merkez (süper admin / yönetici / destek) ya da acente admini.
 class MsgSide {
@@ -47,6 +50,21 @@ class AgencyMessage {
   /// Karşı taraf okudu mu? (çift tik)
   bool get readByOtherSide => isFromHq ? readByAgency : readByHq;
 
+  /// API satırı (`/v1/agency-messages`).
+  factory AgencyMessage.fromMap(Map<String, dynamic> d) => AgencyMessage(
+        id: toStr(d['id']),
+        agencyId: toStr(d['agency_id']),
+        fromSide: toStr(d['from_side'], MsgSide.hq),
+        fromUid: toStr(d['from_uid']),
+        fromName: toStr(d['from_name']),
+        title: toStr(d['title']),
+        body: toStr(d['body']),
+        createdAt: toDateTime(d['created_at']),
+        readByHq: d['read_by_hq'] == true,
+        readByAgency: d['read_by_agency'] == true,
+        broadcastId: toStr(d['broadcast_id']),
+      );
+
   factory AgencyMessage.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     // Gönderilmeyi bekleyen yerel yazımlarda sunucu saati henüz yoktur (null); yerel saati kullan.
     final d = doc.data() ?? const {};
@@ -74,7 +92,13 @@ class AgencyMessageService {
   AgencyMessageService._();
   static final AgencyMessageService instance = AgencyMessageService._();
 
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+
+  // API kipi: /v1/agency-messages*. Konu akışı `agency:<id>` kanalıyla, genel bakış periyodik yenilenir.
+  final _rf = CcRefresher(period: const Duration(seconds: 30));
+
+  static Future<List<AgencyMessage>> _apiList(Map<String, Object?> query) async =>
+      [for (final m in await CcApi.items('/agency-messages', query: query)) AgencyMessage.fromMap(m)];
 
   CollectionReference<Map<String, dynamic>> get _col => _db.collection('agency_messages');
 
@@ -82,20 +106,24 @@ class AgencyMessageService {
 
   /// Tek acentenin yazışması (eskiden yeniye).
   /// İndeks: agency_messages (agency_id ASC, created_at ASC).
-  Stream<List<AgencyMessage>> streamThread(String agencyId) => _col
+  Stream<List<AgencyMessage>> streamThread(String agencyId) => CcApi.on
+      ? RealtimeHub.instance.refreshing(['agency:$agencyId'], () => _apiList({'agency_id': agencyId, 'limit': '2000'}))
+      : _col
       .where('agency_id', isEqualTo: agencyId)
       .orderBy('created_at')
       .snapshots()
       .map((s) => s.docs.map(AgencyMessage.fromFirestore).toList());
 
   /// Merkez genel görünümü: son 500 mesaj (yeniden eskiye). Tek alan indeksi yeterli.
-  Stream<List<AgencyMessage>> streamHqOverview({int limit = 500}) => _col
+  Stream<List<AgencyMessage>> streamHqOverview({int limit = 500}) => CcApi.on
+      ? _rf.watch(() => _apiList({'limit': '$limit'}))
+      : _col
       .orderBy('created_at', descending: true)
       .limit(limit)
       .snapshots()
       .map((s) => s.docs.map(AgencyMessage.fromFirestore).toList());
 
-  String get _uid => FirebaseAuth.instance.currentUser?.uid ?? '';
+  String get _uid => CcApi.on ? (SessionStore.instance.uid ?? '') : FirebaseAuth.instance.currentUser?.uid ?? '';
 
   Map<String, dynamic> _doc({
     required String agencyId,
@@ -126,6 +154,11 @@ class AgencyMessageService {
     String title = '',
     required String body,
   }) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/agency-messages', body: {'agency_id': agencyId, 'title': title.trim(), 'body': body.trim()});
+      _rf.bump();
+      return;
+    }
     await _col.add(_doc(agencyId: agencyId, side: MsgSide.hq, sender: sender, title: title, body: body));
     await AuditLog.write(
       action: AuditAction.messageSend,
@@ -143,7 +176,13 @@ class AgencyMessageService {
     required UserModel? sender,
     String title = '',
     required String body,
-  }) => _col.add(_doc(agencyId: agencyId, side: MsgSide.agency, sender: sender, title: title, body: body));
+  }) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/agency-messages', body: {'title': title.trim(), 'body': body.trim()});
+      return;
+    }
+    await _col.add(_doc(agencyId: agencyId, side: MsgSide.agency, sender: sender, title: title, body: body));
+  }
 
   /// Toplu mesaj: her acente için bir belge, hepsi aynı `broadcast_id` ile (≤400'lük batch'ler).
   /// Gönderilen acente sayısını döndürür.
@@ -155,6 +194,11 @@ class AgencyMessageService {
   }) async {
     final ids = agencyIds.toSet().where((e) => e.isNotEmpty).toList();
     if (ids.isEmpty) return 0;
+    if (CcApi.on) {
+      final j = await CcApi.c.post('/agency-messages/broadcast', body: {'agency_ids': ids, 'title': title.trim(), 'body': body.trim()});
+      _rf.bump();
+      return toInt((j as Map)['count'], ids.length);
+    }
     final broadcastId = _col.doc().id;
     for (var i = 0; i < ids.length; i += _batchLimit) {
       final batch = _db.batch();
@@ -187,6 +231,14 @@ class AgencyMessageService {
 
   Future<void> _markRead(Iterable<AgencyMessage> unread, String field) async {
     final list = unread.toList();
+    if (list.isEmpty) return;
+    if (CcApi.on) {
+      for (var i = 0; i < list.length; i += _batchLimit) {
+        await CcApi.c.post('/agency-messages/read', body: {'ids': [for (final m in list.skip(i).take(_batchLimit)) m.id]});
+      }
+      _rf.bump();
+      return;
+    }
     for (var i = 0; i < list.length; i += _batchLimit) {
       final batch = _db.batch();
       for (final m in list.skip(i).take(_batchLimit)) {

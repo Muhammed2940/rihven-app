@@ -80,6 +80,9 @@ return static function (): void {
         ok(in_array($priv['id'], $ids($get($e, '/v1/hatim', ['scope' => 'agency'], $tok($e, $a2))), true), 'agency');
         same([], $ids($get($e, '/v1/hatim', ['scope' => 'mine'], $tok($e, $b1))));
         ok(!in_array($priv['id'], $ids($get($e, '/v1/hatim', ['scope' => 'agency'], $tok($e, $b1))), true), 'başka acentenin listesi');
+        $sup = pgUser($e, 'super_admin');
+        ok(in_array($priv['id'], $ids($get($e, '/v1/hatim', ['scope' => 'all'], $tok($e, $sup))), true), 'süper admin tüm gruplar');
+        same(403, $get($e, '/v1/hatim', ['scope' => 'all'], $tok($e, $glob))[0], 'scope=all yalnız süper admin');
         same(400, $get($e, '/v1/hatim', ['scope' => 'hepsi'], $tok($e, $o))[0]);
     });
 

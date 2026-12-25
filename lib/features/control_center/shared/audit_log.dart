@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/backend/api_client.dart';
 import '../../../core/backend/backend_config.dart';
+import 'cc_api.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 
@@ -104,14 +105,14 @@ class AuditLog {
     AuditAction.agencyCreate, AuditAction.agencyUpdate, AuditAction.agencyDelete,
     AuditAction.userUpdate, AuditAction.userDelete, AuditAction.roleChange,
     AuditAction.financeSettings, AuditAction.settlementPaid, AuditAction.settlementUpdate,
-    AuditAction.merchantCreate, AuditAction.couponCreate, AuditAction.couponDelete,
-    AuditAction.pointsRevert, AuditAction.pointsBulk, AuditAction.riskReview, AuditAction.messageSend,
+    AuditAction.merchantCreate, AuditAction.couponCreate, AuditAction.couponUpdate, AuditAction.couponDelete, AuditAction.pointsGrant,
+    AuditAction.pointsRevert, AuditAction.pointsBulk, AuditAction.riskReview, AuditAction.txCancel, AuditAction.messageSend,
     AuditAction.entitlementUpdate, AuditAction.shopCreate, AuditAction.shopDelete, AuditAction.platformSettings, AuditAction.paymentsToggle,
   };
 
   /// API kipi: bir sayfa kayıt (yeniden eskiye). [beforeId] önceki sayfanın son kimliği.
   static Future<List<AuditLogEntry>> apiPage({DateTime? from, String? beforeId, int limit = 50}) async {
-    final j = await ApiClient.instance.getMap('/admin/audit-logs', query: {
+    final j = await CcApi.c.getMap('/admin/audit-logs', query: {
       'from': ?from?.toUtc().toIso8601String(),
       'before_id': ?beforeId,
       'limit': '$limit',
@@ -136,7 +137,7 @@ class AuditLog {
       if (BackendConfig.usesApi(BackendFeature.controlCenter)) {
         // İşlemi yapan uç kaydı zaten yazıyorsa ikinci kez gönderilmez.
         if (serverAudited.contains(action)) return;
-        await ApiClient.instance.post('/admin/audit-logs', body: {
+        await CcApi.c.post('/admin/audit-logs', body: {
           'action': action,
           'target_type': targetType,
           'target_id': targetId,

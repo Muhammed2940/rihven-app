@@ -1,13 +1,16 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/backend/api_client.dart';
 import '../../../core/utils/ezan_hesap.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../hatim/data/hatim_service.dart';
 import '../../hatim/models/hatim_group.dart';
 import '../../home/models/prayer_time_model.dart';
+import '../../shops/providers/shop_service.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 
 /// Ezan vakti düzeltmesi (mekke_/medine_prayer_times/{yyyy-MM-dd}, `manual: true`).
 /// [exists] false ise o gün vakitler otomatik hesaplanıyordur (alanlar hesaplanan değerlerdir).
@@ -55,6 +58,15 @@ class CcModerationService {
 
   /// Şikayetler (reports, tür hatim_group): grup kimliği → sebepler.
   Future<Map<String, List<String>>> loadHatimReports() async {
+    if (CcApi.on) {
+      final out = <String, List<String>>{};
+      for (final m in await CcApi.items('/admin/reports')) {
+        final id = toStr(m['target_id']);
+        if (m['type'] != 'hatim_group' || id.isEmpty) continue;
+        (out[id] ??= []).add(toStr(m['reason'], 'diger'));
+      }
+      return out;
+    }
     final snap = await _db.collection('reports').where('type', isEqualTo: 'hatim_group').limit(500).get();
     final out = <String, List<String>>{};
     for (final d in snap.docs) {
@@ -68,6 +80,10 @@ class CcModerationService {
 
   /// Gruba ait tüm şikayetleri kapatır (siler); denetim kaydı yazılır.
   Future<void> dismissHatimReports({required UserModel actor, required HatimGroup group}) async {
+    if (CcApi.on) {
+      await CcApi.c.delete('/admin/reports', query: {'target_id': group.id}); // sunucu denetim kaydı yazar
+      return;
+    }
     final snap = await _db.collection('reports').where('target_id', isEqualTo: group.id).get();
     await _deleteRefs(snap.docs.map((d) => d.reference).toList());
     await AuditLog.write(
@@ -81,6 +97,12 @@ class CcModerationService {
   }
 
   Future<List<HatimGroup>> loadHatimGroups() async {
+    if (CcApi.on) {
+      return [
+        for (final m in await CcApi.items('/hatim', query: {'scope': 'all', 'limit': '$hatimLimit'}))
+          HatimGroup.fromMap('${m['id'] ?? ''}', m),
+      ];
+    }
     final snap = await _db.collection('hatim_groups').orderBy('updated_at', descending: true).limit(hatimLimit).get();
     return snap.docs.map(HatimGroup.fromDoc).toList();
   }
@@ -89,6 +111,18 @@ class CcModerationService {
   /// olmadığından kalan (done) parçalar süper admin kuralıyla temizlenir.
   Future<void> deleteHatimGroup({required UserModel actor, required HatimGroup group}) async {
     await HatimService().delete(group);
+    if (CcApi.on) {
+      // PostgreSQL'de parçalar grupla birlikte silinir (yabancı anahtar).
+      await AuditLog.write(
+        action: AuditAction.hatimModerate,
+        actor: actor,
+        targetType: 'hatim_group',
+        targetId: group.id,
+        targetName: group.name,
+        details: {'op': 'delete', 'owner_uid': group.ownerUid, 'members': group.memberCount},
+      );
+      return;
+    }
     var leftover = 0;
     try {
       leftover = await _deletePartsOf(group.id);
@@ -131,6 +165,7 @@ class CcModerationService {
   /// Silinmiş gruplara ait kalan parçaları siler (en çok [_scanMax] parça taranır).
   /// `collectionGroup('parts')` okuma kuralı yoksa FirebaseException(permission-denied) fırlar.
   Future<({int deleted, int groups})> cleanOrphanParts({required UserModel actor}) async {
+    if (CcApi.on) return (deleted: 0, groups: 0); // PostgreSQL'de sahipsiz parça oluşmaz
     final exists = <String, bool>{};
     var scanned = 0;
     var deleted = 0;
@@ -206,9 +241,19 @@ class CcModerationService {
   static bool validTime(String v) => RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(v.trim());
 
   Future<CcPrayerDoc> loadPrayer({required bool mekke, required DateTime date}) async {
-    final doc = await _db.collection(collectionOf(mekke)).doc(ymd(date)).get();
-    final d = doc.data() ?? const <String, dynamic>{};
-    final elle = doc.exists && d['manual'] == true;
+    Map<String, dynamic> d;
+    bool elle;
+    if (CcApi.on) {
+      final rows = ApiClient.asList((await CcApi.c.getMap('/public/prayer-times',
+          query: {'city': mekke ? 'mekke' : 'medine', 'day': ymd(date)}, auth: false))['items']);
+      // API'de `day` tarih, `gun` gün adıdır; ekran gün adını `day` olarak bekler.
+      d = rows.isEmpty ? const <String, dynamic>{} : {...rows.first, 'day': rows.first['gun']};
+      elle = rows.isNotEmpty;
+    } else {
+      final doc = await _db.collection(collectionOf(mekke)).doc(ymd(date)).get();
+      d = doc.data() ?? const <String, dynamic>{};
+      elle = doc.exists && d['manual'] == true;
+    }
     final h = PrayerTimeModel.hesapla(mekke ? EzanSehri.mekke : EzanSehri.medine, date).toJson();
     String v(String k) => elle && toStr(d[k]).trim().isNotEmpty ? toStr(d[k]) : toStr(h[k]);
     return CcPrayerDoc(
@@ -229,6 +274,20 @@ class CcModerationService {
   }) async {
     final id = ymd(date);
     final col = collectionOf(mekke);
+    if (CcApi.on) {
+      await CcApi.c.put('/admin/prayer-times', body: {
+        'items': [
+          {
+            'city': mekke ? 'mekke' : 'medine',
+            'day': id,
+            'gun': day.trim(),
+            'hicri': hicri.trim(),
+            for (final k in prayerKeys) k: (times[k] ?? '').trim(),
+          },
+        ],
+      });
+      return;
+    }
     await _db.collection(col).doc(id).set({
       'date': id,
       'day': day.trim(),
@@ -250,6 +309,10 @@ class CcModerationService {
   Future<void> resetPrayer({required UserModel actor, required bool mekke, required DateTime date}) async {
     final id = ymd(date);
     final col = collectionOf(mekke);
+    if (CcApi.on) {
+      await CcApi.c.delete('/admin/prayer-times/${mekke ? 'mekke' : 'medine'}/$id');
+      return;
+    }
     await _db.collection(col).doc(id).delete();
     await AuditLog.write(
       action: AuditAction.contentUpdate,
@@ -265,6 +328,29 @@ class CcModerationService {
   static const reviewLimit = 300;
 
   Future<List<CcReviewItem>> loadReviews() async {
+    if (CcApi.on) {
+      final rows = await CcApi.items('/shop-reviews', query: {'limit': '$reviewLimit'});
+      final names = <String, String>{};
+      try {
+        for (final sh in await ShopService.instance.forAdmin(isSuper: true)) {
+          names[sh.id] = sh.name;
+        }
+      } catch (e) {
+        debugPrint('CcModerationService.loadReviews dükkanlar: $e');
+      }
+      return [
+        for (final m in rows)
+          CcReviewItem(
+            txId: toStr(m['tx_id']),
+            shopId: toStr(m['shop_id']),
+            shopName: names[toStr(m['shop_id'])] ?? '',
+            rating: toInt(m['rating']).clamp(0, 5),
+            comment: toStr(m['comment']),
+            complaint: m['complaint'] == true,
+            createdAt: toDateTime(m['created_at']),
+          ),
+      ];
+    }
     final snap = await _db.collection('shop_reviews').orderBy('created_at', descending: true).limit(reviewLimit).get();
     final names = <String, String>{};
     try {
@@ -290,6 +376,10 @@ class CcModerationService {
   }
 
   Future<void> deleteReview({required UserModel actor, required CcReviewItem review}) async {
+    if (CcApi.on) {
+      await CcApi.c.delete('/shop-reviews/${Uri.encodeComponent(review.txId)}'); // sunucu denetim kaydı yazar
+      return;
+    }
     await _db.collection('shop_reviews').doc(review.txId).delete();
     await AuditLog.write(
       action: AuditAction.reviewModerate,

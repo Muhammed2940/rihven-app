@@ -180,6 +180,7 @@ return static function (): void {
         [$st, $b] = $get($e, '/v1/admin/analytics/summary', [], $k['mt']);
         same(200, $st);
         ok(($b['users_by_type']['misafir'] ?? 0) >= 1 && isset($b['transactions']['count']));
+        ok(is_int($b['active_24h']) && is_int($b['open_agency_messages']) && $b['users_total'] >= $b['users_by_type']['misafir'], 'ana sayfa sayaçları');
         same(403, $get($e, '/v1/admin/analytics/summary', [], $dt)[0]);
         // Personel: destek -> muhasebe, geçmiş; süper değiştirilemez.
         [, $l] = $get($e, '/v1/admin/staff', [], $k['st']);

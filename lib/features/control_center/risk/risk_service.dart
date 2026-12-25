@@ -4,7 +4,9 @@ import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../esnaf/models/shop_transaction.dart';
 import '../finance/finance_service.dart';
+import '../../auth/data/user_repository.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 import 'risk_engine.dart';
 
 /// `risk_reviews/{alarmId}`.
@@ -25,10 +27,12 @@ class RiskReview {
     required this.reviewedAt,
   });
 
-  factory RiskReview.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory RiskReview.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      RiskReview.fromMap(doc.id, doc.data() ?? const {});
+
+  factory RiskReview.fromMap(String id, Map<String, dynamic> d) {
     return RiskReview(
-      alarmId: toStr(d['alarm_id'], doc.id),
+      alarmId: toStr(d['alarm_id'], id),
       status: toStr(d['status'], RiskStatus.reviewed),
       note: toStr(d['note']),
       reviewedBy: toStr(d['reviewed_by']),
@@ -48,9 +52,16 @@ class CcRiskService {
   CcRiskService._();
   static final CcRiskService instance = CcRiskService._();
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
 
+  // API kipi: /v1/admin/risk-reviews*, /v1/point-adjustments?from, /v1/coupons,
+  // /v1/shop-transactions/{id}/cancel. Denetim kaydı sunucuda.
   Future<Map<String, RiskReview>> reviews() async {
+    if (CcApi.on) {
+      return {
+        for (final m in await CcApi.items('/admin/risk-reviews')) '${m['alarm_id']}': RiskReview.fromMap('${m['alarm_id']}', m),
+      };
+    }
     final s = await _db.collection('risk_reviews').get();
     return {for (final d in s.docs) d.id: RiskReview.fromFirestore(d)};
   }
@@ -60,6 +71,25 @@ class CcRiskService {
     if (!computeAlarms) return RiskData(alarms: const [], reviews: await reviews());
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day).subtract(const Duration(days: RiskRules.windowDays));
+    if (CcApi.on) {
+      final r = await Future.wait<Object>([
+        CcFinanceService.instance.transactions(from, now.add(const Duration(days: 1))),
+        CcApi.items('/point-adjustments', query: {'from': from.toUtc().toIso8601String(), 'limit': '5000'}),
+        CcApi.items('/coupons'),
+        reviews(),
+      ]);
+      final grants = [for (final m in r[1] as List<Map<String, dynamic>>) RiskGrant.fromMap('${m['id']}', m)];
+      final coupons = [for (final m in r[2] as List<Map<String, dynamic>>) RiskCoupon.fromMap('${m['code']}', m)];
+      return RiskData(
+        alarms: RiskEngine(
+          txs: r[0] as List<FinTx>,
+          grants: grants,
+          coupons: coupons,
+          adminNames: await _userNames(grants.map((g) => g.createdBy).toSet()),
+        ).run(),
+        reviews: r[3] as Map<String, RiskReview>,
+      );
+    }
     final ts = Timestamp.fromDate(from);
     final results = await Future.wait<Object>([
       CcFinanceService.instance.transactions(from, now.add(const Duration(days: 1))),
@@ -87,8 +117,8 @@ class CcRiskService {
     final out = <String, String>{};
     await Future.wait([
       for (final uid in uids.where((u) => u.isNotEmpty))
-        _db.collection('users').doc(uid).get().then((d) {
-          final n = toStr(d.data()?['user_name']);
+        UserRepository.instance.getUserById(uid).then((u) {
+          final n = u?.userName ?? '';
           if (n.isNotEmpty) out[uid] = n;
         }).catchError((_) {}),
     ]);
@@ -96,6 +126,15 @@ class CcRiskService {
   }
 
   Future<void> saveReview(RiskAlarm alarm, {required String status, required String note, required UserModel actor}) async {
+    if (CcApi.on) {
+      await CcApi.c.put('/admin/risk-reviews/${Uri.encodeComponent(alarm.id)}', body: {
+        'alarm_type': alarm.type.name,
+        'severity': alarm.severity.name,
+        'status': status,
+        'note': note,
+      });
+      return;
+    }
     await _db.collection('risk_reviews').doc(alarm.id).set({
       'alarm_id': alarm.id,
       'status': status,
@@ -118,6 +157,10 @@ class CcRiskService {
 
   /// Süper admin: şüpheli işlemi iptal eder (kayıt silinmez, işaretlenir).
   Future<void> cancelTransaction(FinTx t, {required String reason, required UserModel actor, String alarmId = ''}) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/shop-transactions/${Uri.encodeComponent(t.id)}/cancel', body: {'reason': reason, if (alarmId.isNotEmpty) 'alarm_id': alarmId});
+      return;
+    }
     await _db.collection('shop_transactions').doc(t.id).update({
       'status': ShopTransaction.statusCancelled,
       'cancel_reason': reason,

@@ -2,6 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/backend/api_client.dart';
+import '../../../core/utils/firestore_utils.dart';
+import '../shared/cc_api.dart';
 import '../../../common/widgets/change_secret_tile.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
@@ -55,7 +58,7 @@ class _Module {
 }
 
 class _ControlCenterScreenState extends State<ControlCenterScreen> {
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
   Future<_Kpis>? _kpis;
   Future<List<AuditLogEntry>>? _recent;
 
@@ -94,6 +97,22 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
     if (u == null) return k;
     final finance = u.isSuperAdmin || u.isFinance;
     final hq = u.isSuperAdmin || u.isSupport;
+    if (CcApi.on) {
+      // Tek özet çağrısı (`/v1/admin/analytics/summary`, son 30 gün); yetkisizse sayaçlar boş kalır.
+      final j = await _safe(CcApi.c.getMap('/admin/analytics/summary'));
+      if (j == null) return k;
+      final tx = ApiClient.asMap(j['transactions'] ?? const {});
+      k.agencies = toInt(j['agencies']);
+      k.users = toInt(j['users_total']);
+      k.dau = toInt(j['active_24h']);
+      if (finance) {
+        k.activeShops = toInt(j['active_shops']);
+        k.volume30 = (tx['net'] as num?)?.toDouble() ?? 0;
+        k.tx30 = toInt(tx['count']);
+      }
+      if (hq) k.openMessages = toInt(j['open_agency_messages']);
+      return k;
+    }
     final dayAgo = Timestamp.fromDate(DateTime.now().subtract(const Duration(hours: 24)));
     await Future.wait([
       _safe(_count(_db.collection('agencies'))).then((v) => k.agencies = v),
@@ -142,6 +161,7 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
   }
 
   Future<List<AuditLogEntry>> _loadRecent() async {
+    if (CcApi.on) return AuditLog.apiPage(limit: 5);
     final s = await AuditLog.collection.orderBy('created_at', descending: true).limit(5).get();
     return s.docs.map(AuditLogEntry.fromFirestore).toList();
   }

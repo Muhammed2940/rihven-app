@@ -5,7 +5,10 @@ import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../esnaf/models/shop_transaction.dart';
 import '../../shops/models/shop_model.dart';
+import '../../admin/data/agency_repository.dart';
+import '../../shops/providers/shop_service.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 
 /// Esnaf işlemi + kupon alanları (kupon alanları ham veriden savunmacı okunur).
 class FinTx {
@@ -15,11 +18,13 @@ class FinTx {
 
   const FinTx(this.tx, {this.couponId = '', this.couponDiscount = 0});
 
-  factory FinTx.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory FinTx.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      FinTx.fromMap(doc.id, doc.data() ?? const {});
+
+  factory FinTx.fromMap(String id, Map<String, dynamic> d) {
     final c = d['coupon_discount'];
     return FinTx(
-      ShopTransaction.fromFirestore(doc),
+      ShopTransaction.fromMap(id, d),
       couponId: toStr(d['coupon_id']),
       couponDiscount: c is num ? c.toDouble() : double.tryParse('$c') ?? 0,
     );
@@ -106,10 +111,12 @@ class Settlement {
 
   static double _d(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 
-  factory Settlement.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const {};
+  factory Settlement.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      Settlement.fromMap(doc.id, doc.data() ?? const {});
+
+  factory Settlement.fromMap(String id, Map<String, dynamic> d) {
     return Settlement(
-      id: doc.id,
+      id: id,
       shopId: toStr(d['shop_id']),
       shopName: toStr(d['shop_name']),
       period: toStr(d['period']),
@@ -243,7 +250,33 @@ class CcFinanceService {
 
   static const defaultPlatformPercent = 50;
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+
+  // API kipi: /v1/finance/settings, /v1/settlements*, /v1/shop-transactions?from&to. Hakediş tutarlarını
+  // sunucu hesaplar; denetim kaydı sunucuda.
+  Future<FinanceMonth> _apiMonth(DateTime start, DateTime end, String period) async {
+    final r = await Future.wait<Object>([
+      transactions(start, end),
+      CcApi.items('/settlements', query: {'period': period}),
+      ShopService.instance.forAdmin(isSuper: true),
+      _agencyNames(),
+      CcApi.c.getMap('/finance/settings'),
+    ]);
+    final set = r[4] as Map<String, dynamic>;
+    final pct = set['platform_share_percent'];
+    return FinanceMonth(
+      month: start,
+      txs: r[0] as List<FinTx>,
+      settlements: {
+        for (final m in r[1] as List<Map<String, dynamic>>)
+          settlementId('${m['shop_id']}', period): Settlement.fromMap('${m['id']}', m),
+      },
+      shops: {for (final sh in r[2] as List<ShopModel>) sh.id: sh},
+      agencyNames: r[3] as Map<String, String>,
+      platformPercent: pct is num ? pct.toInt().clamp(0, 100) : defaultPlatformPercent,
+      platformPercentIsDefault: set['is_default'] == true || pct is! num,
+    );
+  }
 
   static String periodKey(DateTime m) => DateFormat('yyyy-MM').format(m);
   static String settlementId(String shopId, String period) => '${shopId}_$period';
@@ -255,6 +288,7 @@ class CcFinanceService {
     final start = DateTime(month.year, month.month);
     final end = DateTime(month.year, month.month + 1);
     final period = periodKey(start);
+    if (CcApi.on) return _apiMonth(start, end, period);
     final results = await Future.wait<Object>([
       transactions(start, end),
       _db.collection('settlements').where('period', isEqualTo: period).get(),
@@ -279,6 +313,15 @@ class CcFinanceService {
 
   /// [from] dahil, [to] hariç; iptaller dahil (çağıran süzer).
   Future<List<FinTx>> transactions(DateTime from, DateTime to) async {
+    if (CcApi.on) {
+      final rows = await CcApi.items('/shop-transactions', query: {
+        'from': from.toUtc().toIso8601String(),
+        'to': to.toUtc().toIso8601String(),
+        'limit': '5000',
+      });
+      return [for (final m in rows) FinTx.fromMap('${m['id']}', m)]
+        ..sort((a, b) => (a.createdAt ?? DateTime(0)).compareTo(b.createdAt ?? DateTime(0)));
+    }
     final s = await _db
         .collection('shop_transactions')
         .where('created_at', isGreaterThanOrEqualTo: Timestamp.fromDate(from))
@@ -289,11 +332,16 @@ class CcFinanceService {
   }
 
   Future<Map<String, String>> _agencyNames() async {
+    if (CcApi.on) return {for (final a in await AgencyRepository.instance.getAgencies()) a.id: a.name};
     final s = await _db.collection('agencies').get();
     return {for (final d in s.docs) d.id: toStr(d.data()['name'], d.id)};
   }
 
   Future<void> setPlatformPercent(int percent, {required UserModel actor, required int previous}) async {
+    if (CcApi.on) {
+      await CcApi.c.put('/finance/settings', body: {'platform_share_percent': percent});
+      return;
+    }
     await _settingsDoc.set({
       'platform_share_percent': percent,
       'updated_at': FieldValue.serverTimestamp(),
@@ -311,6 +359,10 @@ class CcFinanceService {
   /// İşlemi olan her dükkan için dönem kaydını oluşturur/günceller.
   /// Ödenmiş kayıtların tutarlarına dokunulmaz. Dönen değer: güncellenen kayıt sayısı.
   Future<int> generatePeriod(FinanceMonth m, {required UserModel actor}) async {
+    if (CcApi.on) {
+      final j = await CcApi.c.post('/settlements/generate', body: {'period': m.period});
+      return toInt((j as Map)['updated']);
+    }
     var batch = _db.batch();
     var ops = 0, updated = 0;
     for (final r in m.rows) {
@@ -357,6 +409,10 @@ class CcFinanceService {
   }
 
   Future<void> markPaid(Settlement s, {required UserModel actor, String note = ''}) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/settlements/${Uri.encodeComponent(s.id)}/paid', body: {'note': note});
+      return;
+    }
     await _db.collection('settlements').doc(s.id).update({
       'status': Settlement.paid,
       'paid_at': FieldValue.serverTimestamp(),
@@ -375,6 +431,10 @@ class CcFinanceService {
   }
 
   Future<void> revertToPending(Settlement s, {required UserModel actor}) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/settlements/${Uri.encodeComponent(s.id)}/revert', body: const <String, Object?>{});
+      return;
+    }
     await _db.collection('settlements').doc(s.id).update({
       'status': Settlement.pending,
       'paid_at': null,

@@ -121,7 +121,11 @@ final class HatimService
                 'SELECT * FROM hatim_groups WHERE agency_id = ? ORDER BY updated_at DESC, id LIMIT ?',
                 [$c->agency, $limit]
             ),
-            default => throw new ApiException(400, 'invalid_request', 'scope public, agency ya da mine olmalı.'),
+            // Kontrol Merkezi moderasyonu: tüm gruplar (yalnız süper admin).
+            'all' => $c->isSuper()
+                ? $this->db()->all('SELECT * FROM hatim_groups ORDER BY updated_at DESC, id LIMIT ?', [$limit])
+                : throw new ApiException(403, 'forbidden', 'Yetkiniz yok.'),
+            default => throw new ApiException(400, 'invalid_request', 'scope public, agency, mine ya da all olmalı.'),
         };
         return $this->dtos($rows);
     }

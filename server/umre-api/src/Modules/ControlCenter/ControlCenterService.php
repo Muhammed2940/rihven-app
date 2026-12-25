@@ -384,6 +384,9 @@ final class ControlCenterService
             'agencies' => (int)$d->value('SELECT count(*) FROM agencies'),
             'shops' => (int)$d->value('SELECT count(*) FROM shops'),
             'active_shops' => (int)$d->value('SELECT count(*) FROM shops WHERE is_active'),
+            'users_total' => array_sum($users),
+            'active_24h' => (int)$d->value('SELECT count(*) FROM users WHERE deleted_at IS NULL AND last_active_at >= ?', [Db::ts($this->s->clock->now() - 86400)]),
+            'open_agency_messages' => (int)$d->value("SELECT count(*) FROM agency_messages WHERE from_side = 'agency' AND NOT read_by_hq"),
             'transactions' => [
                 'count' => (int)$tx['n'], 'gross' => P3::num($tx['gross']), 'net' => P3::num($tx['net']),
                 'discount' => P3::num($tx['discount']), 'coupon' => P3::num($tx['coupon']), 'commission' => P3::num($tx['commission']),

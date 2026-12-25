@@ -5,7 +5,12 @@ import '../../auth/models/user_model.dart';
 import '../../esnaf/esnaf_config.dart';
 import '../../esnaf/models/point_adjustment.dart';
 import '../../esnaf/models/shop_transaction.dart';
+import '../../../core/backend/api_client.dart';
+import '../../admin/data/agency_repository.dart';
+import '../../admin/data/trip_repository.dart';
+import '../../auth/data/user_repository.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 
 /// Bir misafirin puan özeti (Kontrol Merkezi listesi için).
 class GuestPoints {
@@ -95,10 +100,30 @@ class LoyaltyService {
   /// Firestore batch sınırı 500; denetim kaydına yer kalsın diye 400.
   static const chunkSize = 400;
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
   CollectionReference<Map<String, dynamic>> get _adj => _db.collection('point_adjustments');
 
+  /// API kipi: misafirler, acenteler, işlemler ve puan hareketleri sunucudan; bakiye yine istemcide
+  /// özetlenir (ekran aynı kalır). Yazmalar `/v1/point-adjustments*`, denetim kaydı sunucuda.
+  Future<LoyaltyData> _apiLoad() async {
+    final r = await Future.wait<Object>([
+      UserRepository.instance.getAllUsers(),
+      AgencyRepository.instance.getAgencies(),
+      CcApi.items('/shop-transactions', query: {'limit': '5000'}),
+      CcApi.items('/point-adjustments', query: {'limit': '2000'}),
+    ]);
+    final users = r[0] as List<UserModel>;
+    return LoyaltyData(
+      guests: users.where((u) => u.userType == UserType.misafir).toList()
+        ..sort((a, b) => a.userName.toLowerCase().compareTo(b.userName.toLowerCase())),
+      agencies: {for (final a in r[1] as List) a.id as String: a.name as String},
+      transactions: [for (final m in r[2] as List<Map<String, dynamic>>) ShopTransaction.fromMap('${m['id']}', m)],
+      adjustments: [for (final m in r[3] as List<Map<String, dynamic>>) PointAdjustment.fromMap('${m['id']}', m)],
+    );
+  }
+
   Future<LoyaltyData> load() async {
+    if (CcApi.on) return _apiLoad();
     final results = await Future.wait([
       _db.collection('users').where('user_type', isEqualTo: UserType.misafir).get(),
       _db.collection('agencies').get(),
@@ -116,6 +141,9 @@ class LoyaltyService {
 
   /// Acentenin seferleri (toplu yüklemede isteğe bağlı filtre).
   Future<List<TripModel>> trips(String agencyId) async {
+    if (CcApi.on) {
+      return (await TripRepository.instance.getTripsByAgency(agencyId))..sort((a, b) => a.name.compareTo(b.name));
+    }
     final s = await _db.collection('trips').where('agency_id', isEqualTo: agencyId).get();
     return s.docs.map(TripModel.fromFirestore).toList()..sort((a, b) => a.name.compareTo(b.name));
   }
@@ -127,6 +155,10 @@ class LoyaltyService {
     required int points,
     required String reason,
   }) async {
+    if (CcApi.on) {
+      await CcApi.c.post('/point-adjustments', body: {'guest_uid': guest.id, 'points': points, 'reason': reason});
+      return;
+    }
     final batch = _db.batch();
     final ref = _adj.doc();
     batch.set(
@@ -156,6 +188,10 @@ class LoyaltyService {
   /// + denetim kaydı, tek batch.
   Future<void> revert({required UserModel actor, required PointAdjustment original, required String reason}) async {
     if (!original.canRevert) throw StateError('Bu kayıt geri alınamaz');
+    if (CcApi.on) {
+      await CcApi.c.post('/point-adjustments/${Uri.encodeComponent(original.id)}/revert', body: {'reason': reason});
+      return;
+    }
     final batch = _db.batch();
     final ref = _adj.doc();
     batch.set(
@@ -206,6 +242,23 @@ class LoyaltyService {
     String tripName = '',
     void Function(int done)? onProgress,
   }) async {
+    if (CcApi.on) {
+      // Sunucu tek işlemde en çok 1000 misafir alır; parça parça gönderilir.
+      String batchId = '';
+      var sent = 0;
+      for (var i = 0; i < guests.length; i += 1000) {
+        final part = guests.sublist(i, (i + 1000).clamp(0, guests.length));
+        final j = ApiClient.asMap(await CcApi.c.post('/point-adjustments/bulk', body: {
+          'guest_uids': [for (final g in part) g.id],
+          'points': points,
+          'reason': reason,
+        }));
+        if (batchId.isEmpty) batchId = '${j['batch_id'] ?? ''}';
+        sent += part.length;
+        onProgress?.call(sent);
+      }
+      return batchId;
+    }
     final batchId = _adj.doc().id;
     var done = 0;
     for (var i = 0; i < guests.length; i += chunkSize - 1) {

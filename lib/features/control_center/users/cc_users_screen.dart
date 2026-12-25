@@ -2,6 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../admin/data/agency_repository.dart';
+import '../../admin/models/agency_model.dart';
+import '../shared/cc_api.dart';
 import '../../../common/services/auth_api_service.dart';
 import '../../../common/widgets/auth_access_widgets.dart';
 import '../../../core/providers/app_state_provider.dart';
@@ -43,19 +46,32 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
   String _query = '';
   late Future<({List<_Row> rows, Map<String, String> agencies})> _future = _load();
 
+  static int _byActivity(_Row a, _Row b) {
+    final x = a.lastActive, y = b.lastActive;
+    if (x == null && y == null) return a.user.userName.compareTo(b.user.userName);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return y.compareTo(x);
+  }
+
   Future<({List<_Row> rows, Map<String, String> agencies})> _load() async {
+    if (CcApi.on) {
+      final r = await Future.wait<Object>([
+        CcApi.items('/users', query: {'limit': '5000'}),
+        AgencyRepository.instance.getAgencies(),
+      ]);
+      final rows = [
+        for (final m in r[0] as List<Map<String, dynamic>>)
+          _Row(UserModel.fromMap('${m['id']}', m), toDateTime(m['last_active_at'])),
+      ]..sort(_byActivity);
+      return (rows: rows, agencies: {for (final a in r[1] as List<AgencyModel>) a.id: a.name});
+    }
     final db = FirebaseFirestore.instance;
     final results = await Future.wait([db.collection('users').get(), db.collection('agencies').get()]);
     final rows = [
       for (final d in results[0].docs)
         _Row(UserModel.fromFirestore(d), toDateTime(d.data()['last_active_at'])),
-    ]..sort((a, b) {
-        final x = a.lastActive, y = b.lastActive;
-        if (x == null && y == null) return a.user.userName.compareTo(b.user.userName);
-        if (x == null) return 1;
-        if (y == null) return -1;
-        return y.compareTo(x);
-      });
+    ]..sort(_byActivity);
     final agencies = {for (final d in results[1].docs) d.id: toStr(d.data()['name'], d.id)};
     return (rows: rows, agencies: agencies);
   }

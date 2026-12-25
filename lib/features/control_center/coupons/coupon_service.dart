@@ -4,7 +4,9 @@ import '../../auth/models/user_model.dart';
 import '../../esnaf/models/coupon.dart';
 import '../../shops/models/shop_model.dart';
 import '../../shops/providers/shop_service.dart';
+import '../../../core/backend/api_client.dart';
 import '../shared/audit_log.dart';
+import '../shared/cc_api.dart';
 
 /// Kupon durumu (liste rozetleri).
 enum CouponStatus { active, scheduled, expired, inactive, exhausted }
@@ -40,22 +42,58 @@ class CouponService {
   CouponService._();
   static final instance = CouponService._();
 
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+  final _rf = CcRefresher();
+
+  // API kipi: /v1/coupons*, /v1/coupon-redemptions (sunucu denetim kaydını kendisi yazar).
+  static Map<String, dynamic> _body(Coupon c) => {
+        'title': c.title,
+        'description': c.description,
+        'type': c.type,
+        'value': c.value,
+        'min_spend': c.minSpend,
+        'max_discount': c.maxDiscount,
+        'valid_from': c.validFrom?.toUtc().toIso8601String(),
+        'valid_until': c.validUntil?.toUtc().toIso8601String(),
+        'agency_id': c.agencyId,
+        'shop_id': c.shopId,
+        'max_uses': c.maxUses,
+        'active': c.active,
+      };
+
+  static Future<List<CouponRedemption>> _apiRedemptions([String? code]) async => [
+        for (final m in await CcApi.items('/coupon-redemptions', query: {'coupon_id': ?code, 'limit': '3000'}))
+          CouponRedemption.fromMap('${m['id']}', m),
+      ];
   CollectionReference<Map<String, dynamic>> get _col => _db.collection('coupons');
   CollectionReference<Map<String, dynamic>> get _red => _db.collection('coupon_redemptions');
 
   /// Tüm kuponlar (yeniden eskiye; sıralama istemcide).
-  Stream<List<Coupon>> watchAll() => _col.snapshots().map((s) => s.docs.map(Coupon.fromFirestore).toList()
+  Stream<List<Coupon>> watchAll() => CcApi.on
+      ? _rf.watch(() async => [for (final m in await CcApi.items('/coupons')) Coupon.fromMap('${m['code']}', m)])
+      : _col.snapshots().map((s) => s.docs.map(Coupon.fromFirestore).toList()
     ..sort((a, b) => (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100))));
 
   /// Tüm kullanımlar (KPI ve kupon başına toplam indirim için).
   Future<List<CouponRedemption>> allRedemptions() async {
+    if (CcApi.on) return _apiRedemptions();
     final s = await _red.limit(3000).get();
     return s.docs.map(CouponRedemption.fromFirestore).toList();
   }
 
   /// Bir kuponun kullanımları; misafir ve dükkan adı işlem kaydından okunur.
   Future<List<RedemptionView>> redemptionsOf(String code) async {
+    if (CcApi.on) {
+      final rows = await CcApi.items('/coupon-redemptions', query: {'coupon_id': code, 'limit': '500'});
+      return [
+        for (final m in rows)
+          RedemptionView(
+            r: CouponRedemption.fromMap('${m['id']}', m),
+            guestName: '${ApiClient.asMap(m['tx'])['guest_name'] ?? ''}',
+            shopName: '${ApiClient.asMap(m['tx'])['shop_name'] ?? ''}',
+          ),
+      ];
+    }
     final s = await _red.where('coupon_id', isEqualTo: code).limit(500).get();
     final list = s.docs.map(CouponRedemption.fromFirestore).toList()
       ..sort((a, b) => (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100)));
@@ -82,6 +120,20 @@ class CouponService {
 
   /// Yeni kupon ([isNew]) ya da düzenleme. Yeni kodda belge varsa [CouponCodeTakenException].
   Future<void> save({required UserModel actor, required Coupon coupon, required bool isNew}) async {
+    if (CcApi.on) {
+      try {
+        if (isNew) {
+          await CcApi.c.post('/coupons', body: {'code': coupon.code, ..._body(coupon)});
+        } else {
+          await CcApi.c.patch('/coupons/${Uri.encodeComponent(coupon.code)}', body: _body(coupon));
+        }
+      } on ApiException catch (e) {
+        if (isNew && e.statusCode == 409) throw const CouponCodeTakenException();
+        rethrow;
+      }
+      _rf.bump();
+      return;
+    }
     final ref = _col.doc(coupon.code);
     if (isNew && (await ref.get()).exists) throw const CouponCodeTakenException();
     final batch = _db.batch();
@@ -110,6 +162,11 @@ class CouponService {
   }
 
   Future<void> setActive({required UserModel actor, required Coupon coupon, required bool active}) async {
+    if (CcApi.on) {
+      await CcApi.c.patch('/coupons/${Uri.encodeComponent(coupon.code)}', body: {'active': active});
+      _rf.bump();
+      return;
+    }
     final batch = _db.batch();
     batch.update(_col.doc(coupon.code), {'active': active});
     AuditLog.addToBatch(
@@ -128,6 +185,16 @@ class CouponService {
   /// (pasife alınmalı, geçmiş raporlar bozulmasın).
   Future<void> delete({required UserModel actor, required Coupon coupon}) async {
     if (coupon.usedCount > 0) throw const CouponInUseException();
+    if (CcApi.on) {
+      try {
+        await CcApi.c.delete('/coupons/${Uri.encodeComponent(coupon.code)}');
+      } on ApiException catch (e) {
+        if (e.statusCode == 409) throw const CouponInUseException();
+        rethrow;
+      }
+      _rf.bump();
+      return;
+    }
     final batch = _db.batch();
     batch.delete(_col.doc(coupon.code));
     AuditLog.addToBatch(

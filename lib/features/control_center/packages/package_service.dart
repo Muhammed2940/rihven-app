@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/backend/api_client.dart';
 import '../../../core/backend/backend_config.dart';
+import '../shared/cc_api.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
@@ -86,7 +87,7 @@ class PackageService {
 
   /// API kipi (`/v1/admin/entitlements*`): sunucu denetim kaydını kendisi yazar.
   static bool get _api => BackendConfig.usesApi(BackendFeature.controlCenter);
-  static ApiClient get _c => ApiClient.instance;
+  static ApiClient get _c => CcApi.c;
 
   static PackageRow _fromApi(Map<String, dynamic> m) =>
       PackageRow.fromMap('${m['uid']}', m, name: toStr(m['name']), email: toStr(m['email']));
