@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../common/services/push_device_service.dart';
 import '../../../common/services/notification_topic_service.dart';
 import '../../admin/models/hotel_model.dart';
 import '../../admin/models/room_model.dart';
@@ -133,7 +134,7 @@ class RehberProvider extends ChangeNotifier {
 
       // Sefer listesi değiştiyse `trip_<id>` topic aboneliklerini güncelle.
       if (!setEquals(oldTrips.toSet(), ids.toSet())) {
-        NotificationTopicService().updateGuideTrips(user, oldTrips, ids).ignore();
+        if (PushDeviceService.instance.usesTopics) NotificationTopicService().updateGuideTrips(user, oldTrips, ids).ignore();
       }
     } catch (e) {
       debugPrint('RehberProvider.load: $e');

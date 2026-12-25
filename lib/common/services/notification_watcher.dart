@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/backend/backend_config.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firestore_utils.dart';
 import '../../features/rehber/data/rehber_scope.dart';
@@ -47,7 +48,8 @@ class NotificationWatcher {
   final List<StreamSubscription<QuerySnapshot<Map<String, dynamic>>>> _guideSubs = [];
   final Map<String, List<QueryDocumentSnapshot<Map<String, dynamic>>>> _guideDocs = {};
   bool _guideStarted = false;
-  bool get isRunning => _sub != null || _guideStarted;
+  bool _pushOnly = false;
+  bool get isRunning => _sub != null || _guideStarted || _pushOnly;
 
   /// `cached_user` JSON'undan (veya Firestore users belgesinden) kurar.
   static NotificationWatcher? fromUserMap(String uid, Map<String, dynamic> u) {
@@ -70,6 +72,11 @@ class NotificationWatcher {
   void start() {
     if (isRunning) return;
     if (watchSos) _sos = SosWatcher(agencyId: agencyId, guideUid: isGuide ? uid : null)..start();
+    // P6: duyuruyu sunucu push ile gönderir; Firestore'u dinleyip yerel bildirim gösterme (çift olur).
+    if (BackendConfig.usesApi(BackendFeature.push)) {
+      _pushOnly = true;
+      return;
+    }
     if (isGuide) {
       _guideStarted = true;
       unawaited(_startGuide());
@@ -90,6 +97,7 @@ class NotificationWatcher {
     await _sub?.cancel();
     _sub = null;
     _guideStarted = false;
+    _pushOnly = false;
     for (final s in _guideSubs) {
       await s.cancel();
     }

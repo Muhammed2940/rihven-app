@@ -50,6 +50,9 @@ enum BackendFeature {
   sos,
   tracking,
   telsiz,
+
+  // P6: push cihaz kaydı (FCM yalnız taşıyıcı)
+  push,
 }
 
 enum BackendKind { firebase, api }

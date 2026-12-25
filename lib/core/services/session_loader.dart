@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../common/services/push_device_service.dart';
 import '../../common/services/firebase_messaging_service.dart';
 import '../../common/services/notification_topic_service.dart';
 import '../../features/admin/models/currency_model.dart';
@@ -10,7 +11,6 @@ import '../../features/admin/models/notification_model.dart';
 import '../../features/admin/models/room_model.dart';
 import '../../features/admin/models/trip_model.dart';
 import '../../features/auth/data/session_repository.dart';
-import '../../features/auth/data/user_repository.dart';
 import '../../features/auth/models/user_model.dart';
 import '../../features/home/models/prayer_time_model.dart';
 import '../../features/rehber/data/rehber_scope.dart';
@@ -80,7 +80,7 @@ class SessionLoader {
     try {
       final token = await api.getFcmToken().timeout(const Duration(seconds: 10));
       if (token != null && token.isNotEmpty) {
-        await UserRepository.instance.updateUserFcmToken(user.id, token);
+        await PushDeviceService.instance.register(user.id, token);
       }
     } catch (e) {
       debugPrint('FCM token kaydedilemedi: $e');
@@ -93,11 +93,13 @@ class SessionLoader {
         debugPrint('Rehber seferleri okunamadı (topic): $e');
       }
     }
+    // API kipinde hedeflemeyi sunucu yapar; önceki sürümden kalan konu aboneliği çift bildirim olmasın.
+    final topics = PushDeviceService.instance.usesTopics;
     for (final topic in topicsFor(user, guideTripIds: guideTrips)) {
       try {
-        await api.subscribe(topic).timeout(const Duration(seconds: 10));
+        await (topics ? api.subscribe(topic) : api.unsubscribe(topic)).timeout(const Duration(seconds: 10));
       } catch (e) {
-        debugPrint('Topic aboneliği başarısız ($topic): $e');
+        debugPrint('Topic aboneliği güncellenemedi ($topic): $e');
       }
     }
   }

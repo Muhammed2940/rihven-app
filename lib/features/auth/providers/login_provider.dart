@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../common/services/push_device_service.dart';
 import '../../../common/services/auth_api_service.dart';
 import '../../../common/services/background_location_service.dart';
 import '../../../common/services/firebase_id_auth_service.dart';
@@ -566,7 +567,7 @@ class LoginProvider extends ChangeNotifier {
 
     if (user != null && !user.isMerchant) {
       try {
-        await UserRepository.instance.logoutUserFcmToken(user.id).timeout(const Duration(seconds: 8));
+        await PushDeviceService.instance.unregister(user.id).timeout(const Duration(seconds: 8));
       } catch (e) {
         debugPrint('FCM token silinemedi: $e');
       }
