@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -13,6 +15,9 @@ import '../../info_screen/widgets/info_widgets.dart';
 /// YouTube'un resmî IFrame oynatıcısı WebView'de açılır (YouTube politikası: resmî oynatıcı,
 /// ses ayırma/arka plan oynatma yok). Kilit: oynatıcıdan YouTube'a ya da başka sayfaya geçiş
 /// engellenir (ana çerçevede yalnız kendi sayfamız). Tam ekran kendi düğmemizle (yatay).
+/// Gömülü görünüm: YouTube kontrolleri kapalı (`controls:0`), dokunuşlar oynatıcıya gitmez,
+/// başlık/logo şeridi kutunun dışında kalır; oynat/duraklat ve ses kendi düğmelerimizle.
+/// Kayıtlı video canlı değilse (`isLive == false`) kanalın o anki canlı yayınına geçilir.
 ///
 /// Kanallar (11 Ara 2026 doğrulandı, ikisi de gömülmeye açık): KSA Qur'an TV
 /// (UCos52azQNBgW63_9uDJoPDA) ve Sunnah TV (UCROKYPep-UuODNwyipe6JMw).
@@ -36,7 +41,8 @@ class _Yayin {
 
 const _varsayilan = {
   'mekke': _Yayin(acik: true, videoId: 'IsJTAdC3-Jw', kanalId: 'UCos52azQNBgW63_9uDJoPDA'),
-  'medine': _Yayin(acik: true, videoId: '27cln-IxOGo', kanalId: 'UCROKYPep-UuODNwyipe6JMw'),
+  // 26 Ara 2026: Sunnah TV'nin 24 saat canlı yayını (eski 27cln-IxOGo bitmiş 5 dk'lık kayıttı).
+  'medine': _Yayin(acik: true, videoId: 'lsOqkXH9reI', kanalId: 'UCROKYPep-UuODNwyipe6JMw'),
 };
 
 class _HaremeynCanliScreenState extends State<HaremeynCanliScreen> {
@@ -244,6 +250,39 @@ class _OynaticiState extends State<_Oynatici> {
   bool _yukleniyor = true;
   bool _kanalaGecildi = false;
   bool _hata = false;
+  bool _oynuyor = false;
+  bool _sessiz = false;
+  bool _kontrolGorunur = false;
+  Timer? _gizleZamani;
+
+  bool get _kontrolAcik => (_kontrolGorunur || !_oynuyor) && !_yukleniyor;
+
+  /// Dokununca kendi kontrollerimizi kısa süre göster (YouTube'unkiler kapalı).
+  void _kontrolleriGoster() {
+    _gizleZamani?.cancel();
+    setState(() => _kontrolGorunur = true);
+    _gizleZamani = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _kontrolGorunur = false);
+    });
+  }
+
+  void _oynatDuraklat() {
+    _c.runJavaScript(_oynuyor ? 'duraklat()' : 'oynat()');
+    setState(() => _oynuyor = !_oynuyor);
+    _kontrolleriGoster();
+  }
+
+  void _sesDegistir() {
+    _c.runJavaScript(_sessiz ? 'sesAc()' : 'sesKapat()');
+    setState(() => _sessiz = !_sessiz);
+    _kontrolleriGoster();
+  }
+
+  @override
+  void dispose() {
+    _gizleZamani?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -276,14 +315,29 @@ class _OynaticiState extends State<_Oynatici> {
     _c.loadHtmlString('''
 <!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;inset:0;width:100%;height:100%}</style>
-</head><body><div id="p"></div>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+/* Oynatıcı kutudan uzun: üstteki başlık şeridi ve alttaki logo görünür alanın dışında kalır,
+   görüntü ortada tam görünür. Dokunuşlar oynatıcıya gitmez (YouTube'a geçiş/menü yok). */
+#k{position:absolute;inset:0;overflow:hidden}
+#p{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);pointer-events:none}
+</style>
+</head><body><div id="k"><div id="p"></div></div>
 <script>
-var pv = {autoplay:1, playsinline:1, rel:0, modestbranding:1, fs:0, iv_load_policy:3, disablekb:1, origin:'$_koken', widget_referrer:'$_koken'};
+var pl;
+var pv = {autoplay:1, controls:0, playsinline:1, rel:0, modestbranding:1, fs:0, iv_load_policy:3, disablekb:1, cc_load_policy:0, origin:'$_koken', widget_referrer:'$_koken'};
+function oynat(){ if(pl){ pl.playVideo(); } }
+function duraklat(){ if(pl){ pl.pauseVideo(); } }
+function sesAc(){ if(pl){ pl.unMute(); pl.setVolume(100); } }
+function sesKapat(){ if(pl){ pl.mute(); } }
 function onYouTubeIframeAPIReady(){
-  new YT.Player('p', {width:'100%', height:'100%', $kaynak,
+  pl = new YT.Player('p', {width:'100%', height:'100%', $kaynak,
     events:{
-      onReady:function(e){ e.target.playVideo(); Rihven.postMessage('ready'); },
+      onReady:function(e){
+        var d = e.target.getVideoData ? e.target.getVideoData() : null;
+        if (!$_kanalaGecildi && d && d.isLive === false) { Rihven.postMessage('notlive'); return; }
+        e.target.playVideo(); Rihven.postMessage('ready');
+      },
       onError:function(e){ Rihven.postMessage('error:'+e.data); },
       onStateChange:function(e){ Rihven.postMessage('state:'+e.data); }
     }});
@@ -296,9 +350,14 @@ function onYouTubeIframeAPIReady(){
   void _mesaj(String m) {
     if (!mounted) return;
     if (m == 'ready' || m.startsWith('state:1')) {
-      setState(() => _yukleniyor = false);
-    } else if (m.startsWith('error:')) {
-      // Video bitmiş/değişmiş olabilir: kanalın o anki canlı yayınını dene (bir kez).
+      setState(() {
+        _yukleniyor = false;
+        _oynuyor = true;
+      });
+    } else if (m.startsWith('state:2')) {
+      setState(() => _oynuyor = false);
+    } else if (m.startsWith('error:') || (m == 'notlive' && !_kanalaGecildi)) {
+      // Video bitmiş/değişmiş ya da canlı değil: kanalın o anki canlı yayınını dene (bir kez).
       if (!_kanalaGecildi) {
         setState(() {
           _kanalaGecildi = true;
@@ -333,6 +392,41 @@ function onYouTubeIframeAPIReady(){
       fit: StackFit.expand,
       children: [
         WebViewWidget(controller: _c),
+        // Dokunuşları WebView'e bırakma: YouTube menüsü/bağlantısı hiç açılmasın.
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _kontrolleriGoster,
+            child: AnimatedOpacity(
+              opacity: _kontrolAcik ? 1 : 0,
+              duration: const Duration(milliseconds: 200),
+              child: IgnorePointer(
+                ignoring: !_kontrolAcik,
+                child: ColoredBox(
+                  color: Colors.black26,
+                  child: Stack(
+                    children: [
+                      Center(
+                        child: _YuvarlakDugme(
+                          icon: _oynuyor ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          onTap: _oynatDuraklat,
+                        ),
+                      ),
+                      PositionedDirectional(
+                        bottom: 10,
+                        start: 10,
+                        child: _YuvarlakDugme(
+                          icon: _sessiz ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                          onTap: _sesDegistir,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
         if (_yukleniyor)
           const ColoredBox(
             color: Colors.black,
