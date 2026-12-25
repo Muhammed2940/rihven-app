@@ -4,6 +4,7 @@ import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/backend/api_client.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../features/telsiz/telsiz_config.dart';
 
@@ -38,6 +39,7 @@ abstract class TelsizTokenProvider {
   /// Yapılandırmaya göre sağlayıcı; yapılandırılmamışsa null.
   static TelsizTokenProvider? get instance {
     if (_override != null) return _override;
+    if (TelsizConfig.useApi) return const ApiTokenProvider();
     if (TelsizConfig.useEndpoint) return const EndpointTokenProvider();
     if (TelsizConfig.useLocalDev) return const LocalDevTokenProvider();
     return null;
@@ -49,7 +51,37 @@ abstract class TelsizTokenProvider {
   static set instance(TelsizTokenProvider? provider) => _override = provider;
 }
 
-/// ASIL YOL: kendi token sunucumuz (Cloudflare Worker).
+/// Kendi sunucumuz: `POST /v1/telsiz/token {room, name}` → `{token, url}` (eski Worker'ın yerine).
+/// Yetki (rol, acente, sefer, misafirin söz hakkı) sunucuda; LiveKit anahtarı sunucuda.
+class ApiTokenProvider implements TelsizTokenProvider {
+  const ApiTokenProvider({this.client});
+  final ApiClient? client;
+
+  @override
+  Future<TelsizConnectionDetails> fetch({
+    required String roomName,
+    required String identity,
+    required String name,
+    required bool canPublish,
+  }) async {
+    final Map<String, dynamic> data;
+    try {
+      data = ApiClient.asMap(
+        await (client ?? ApiClient.instance)
+            .post('/telsiz/token', body: {'room': roomName, 'name': name})
+            .timeout(const Duration(seconds: 15)),
+      );
+    } on ApiException catch (e) {
+      throw TelsizTokenException(e.serverMessage ?? e.code, statusCode: e.statusCode);
+    }
+    final token = data['token'];
+    if (token is! String || token.isEmpty) throw TelsizTokenException(l10n.coreInvalidTokenResponse);
+    final url = data['url'];
+    return TelsizConnectionDetails(serverUrl: url is String && url.isNotEmpty ? url : TelsizConfig.serverUrl, token: token);
+  }
+}
+
+/// ESKİ YOL: Cloudflare Worker.
 /// `POST <tokenEndpoint>`, `Authorization: Bearer <Firebase ID token>`,
 /// gövde `{"room": "...", "name": "..."}`, yanıt `{"token": "...", "url": "wss://..."}`.
 /// Kimlik (uid), rol (yayın yetkisi) ve acente/oda kontrolü sunucuda yapılır;

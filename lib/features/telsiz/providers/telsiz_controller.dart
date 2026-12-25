@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart' as rtc;
 import 'package:livekit_client/livekit_client.dart' as lk;
@@ -10,6 +10,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../../../common/services/telsiz_foreground_service.dart';
 import '../../../common/services/telsiz_status_service.dart';
 import '../../../common/services/telsiz_token_provider.dart';
+import '../../../core/backend/api_client.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../auth/models/user_model.dart';
@@ -95,7 +96,7 @@ class TelsizController extends ChangeNotifier {
   Timer? _heartbeat;
   Timer? _ticker;
   Timer? _reconnectTimer;
-  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _docSub;
+  StreamSubscription<TelsizBroadcast?>? _docSub;
   StreamSubscription<bool>? _requestSub;
   String? _guideIdentity;
   bool _wantConnected = false;
@@ -307,13 +308,12 @@ class TelsizController extends ChangeNotifier {
 
   void _watchBroadcastDoc(String id) {
     _docSub?.cancel();
-    _docSub = FirebaseFirestore.instance.collection('telsiz').doc(id).snapshots().listen((snap) {
-      if (!snap.exists) {
+    _docSub = TelsizStatusService.instance.watchBroadcast(id).listen((b) {
+      if (b == null) {
         debugPrint('TELSIZ belge yok id=$id');
         _endedByGuide();
         return;
       }
-      final b = TelsizBroadcast.fromFirestore(snap);
       if (!b.live) {
         debugPrint('TELSIZ belge live=false (rehber bitirdi) id=$id');
         _endedByGuide();
@@ -332,7 +332,7 @@ class TelsizController extends ChangeNotifier {
       if (!wasMine && canTalk) {
         // Token sunucusu misafire mikrofon iznini token anında verir (söz verilmişse):
         // söz gelince yeni token ile yeniden bağlan; sonra mikrofon kendiliğinden açılır.
-        if (TelsizConfig.useEndpoint) {
+        if (TelsizConfig.usesServerToken) {
           _reconnectForPublish();
         } else {
           startTalking();
@@ -409,7 +409,7 @@ class TelsizController extends ChangeNotifier {
     if (!canTalk || bid == null) return;
     await stopTalking();
     try {
-      await TelsizStatusService.instance.clearSpeaker(bid);
+      await TelsizStatusService.instance.releaseSpeaker(bid);
     } catch (e) {
       debugPrint('Telsiz söz bırakma: $e');
     }
@@ -721,7 +721,7 @@ class TelsizController extends ChangeNotifier {
         unawaited(TelsizStatusService.instance.deleteRequest(bid, me).catchError((Object _) {}));
       }
       if (speakerUid == me) {
-        unawaited(TelsizStatusService.instance.clearSpeaker(bid).catchError((Object _) {}));
+        unawaited(TelsizStatusService.instance.releaseSpeaker(bid).catchError((Object _) {}));
       }
     }
     if (endFirestore && mode == TelsizMode.guide && a != null && t != null) {
@@ -763,7 +763,8 @@ class TelsizController extends ChangeNotifier {
       if (e.statusCode == null) return e.message;
       return l10n.telsizServerDenied(e.statusCode!);
     }
-    if (e is FirebaseException && e.code == 'permission-denied') {
+    if ((e is FirebaseException && e.code == 'permission-denied') ||
+        (e is ApiException && (e.statusCode == 401 || e.statusCode == 403))) {
       return l10n.telsizStatusSaveDenied;
     }
     final s = e.toString();

@@ -49,6 +49,7 @@ enum BackendFeature {
   location,
   sos,
   tracking,
+  telsiz,
 }
 
 enum BackendKind { firebase, api }

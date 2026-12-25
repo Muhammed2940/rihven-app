@@ -1,3 +1,5 @@
+import '../../core/backend/backend_config.dart';
+
 /// Telsiz (LiveKit) yapılandırması. Değerler kaynağa YAZILMAZ, derlemede verilir:
 /// `flutter build apk --release --dart-define-from-file=telsiz.env.json`
 /// (telsiz.env.json gitignore'da: LIVEKIT_URL, LIVEKIT_DEV_API_KEY, LIVEKIT_DEV_API_SECRET,
@@ -32,5 +34,10 @@ class TelsizConfig {
 
   static bool get useEndpoint => tokenEndpoint.trim().isNotEmpty;
   static bool get useLocalDev => devApiKey.trim().isNotEmpty && devApiSecret.trim().isNotEmpty;
-  static bool get isConfigured => useEndpoint || useLocalDev;
+  /// Kendi sunucumuz (`POST /v1/telsiz/token`): `BACKEND_API_FEATURES=telsiz`. LiveKit anahtarı sunucuda.
+  static bool get useApi => BackendConfig.usesApi(BackendFeature.telsiz);
+
+  /// Jetonu sunucu verir (yetki ve misafirin söz hakkı jetonda).
+  static bool get usesServerToken => useApi || useEndpoint;
+  static bool get isConfigured => usesServerToken || useLocalDev;
 }

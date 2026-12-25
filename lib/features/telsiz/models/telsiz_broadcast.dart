@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/providers/locale_provider.dart';
+import '../../../core/utils/firestore_utils.dart';
 
 /// `telsiz/{agencyId}_{tripId|all}` belgesi: bir rehber yayınının durumu.
 class TelsizBroadcast {
@@ -51,13 +52,16 @@ class TelsizBroadcast {
     return (now ?? DateTime.now()).difference(u) < staleAfter;
   }
 
-  factory TelsizBroadcast.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final d = doc.data() ?? const <String, dynamic>{};
-    DateTime? ts(Object? v) => v is Timestamp ? v.toDate() : null;
+  factory TelsizBroadcast.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      TelsizBroadcast.fromMap(doc.id, doc.data() ?? const <String, dynamic>{});
+
+  /// Firestore belgesi ya da API yanıtı (tarihler Timestamp ya da ISO metni).
+  factory TelsizBroadcast.fromMap(String id, Map<String, dynamic> d) {
+    DateTime? ts(Object? v) => toDateTime(v);
     final agency = d['agency_id'] as String? ?? '';
     final trip = d['trip_id'] as String? ?? allTrips;
     return TelsizBroadcast(
-      id: doc.id,
+      id: id,
       agencyId: agency,
       tripId: trip,
       room: d['room'] as String? ?? roomName(agency, trip),
