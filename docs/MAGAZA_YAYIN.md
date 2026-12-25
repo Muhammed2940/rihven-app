@@ -17,7 +17,7 @@ içindeki yarım özellikler gizlenir (`lib/core/config/magaza_config.dart`). Te
 | Girişsiz kullanım (kural 5.1.1) | Dualar, Kur'an, zikirmatik, kıble, bilgi ekranları giriş istemez. |
 | Kullanıcı içeriği (kural 1.2) | Toplu Hatim: şikayet et, kişiyi engelle, içerik kuralı notu; şikayetler Kontrol Merkezi › Toplu Hatim Moderasyonu'nda. |
 | Hesap silme (kural 5.1.1(v)) | Bireysel: anında silme. Acente hesapları: silme talebi → Kontrol Merkezi › Hesap Silme Talepleri (30 gün içinde). |
-| Yarım içerik (kural 2.1) | Mağaza sürümünde adımsayar, Kıble AR, "acente eşleşme", hazır olmayan diller, E-SIM kutusu gizli. "Çok Yakında" duyuru bölümü kalır. |
+| Yarım içerik (kural 2.1) | Mağaza sürümünde Kıble AR, "acente eşleşme", hazır olmayan diller, E-SIM kutusu gizli. "Çok Yakında" duyuru bölümü kalır. |
 | iOS | iPhone'a özel (iPad kapalı), iOS 15+, izin metinleri, arka plan modları, push + Apple girişi yetkileri, gizlilik bildirimi (`PrivacyInfo.xcprivacy`). |
 | Firebase iOS | iOS uygulaması kayıtlı, `firebase_options.dart` iOS değerleri var. |
 | Derleme | Android: `.\magaza_derle.ps1` ya da Codemagic `android-play`. iOS: Codemagic `ios-appstore` → TestFlight. |

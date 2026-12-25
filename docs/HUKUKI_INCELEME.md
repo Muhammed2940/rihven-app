@@ -77,7 +77,7 @@ Kutu yerine bilgilendirme cümlesi konmalı. Açık rıza metnindeki "Aydınlatm
 anladım" girişi de çıkarılmalı.
 
 **C4 (Ö)** Her açık rıza konusu tek tek ve ayrı onayla alınmalı: konum paylaşımı (arka plan dahil),
-dini inanç verisi (C2'ye göre), adımsayar (açıldığında). Kodda konum rızası `location_consent` alanı
+dini inanç verisi (C2'ye göre). Adımsayar rıza gerektirmez: veri yalnız cihazda kalır, yalnız Android etkinlik izni istenir. Kodda konum rızası `location_consent` alanı
 var. Diğerleri için de sürüm ve tarihle kayıt tutulmalı (ispat yükü veri sorumlusunda).
 
 **C5 (Ö) Çocuklar.** Play beyanı 18+ olacak, metin ise "18 yaş altı veli gözetiminde, 13 yaş altından
@@ -154,7 +154,7 @@ yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi d
 - Dört metin baştan yazıldı, **TR, EN ve AR** (`site/src/content/yasal/{tr,en,ar}/`). Arapça sayfa artık Arapça metni gösteriyor. Metinler son mimariye göre yazıldı: veritabanı **Türkiye'de** (Bulutova); yurt dışı yalnız Google, Apple, LiveKit, OpenStreetMap.
 - A1–A9: uygulama içi pencere yeni metinle; "Hacktapot" düzeldi; onay kutusu "okudum" oldu, düğmeler "Okudum / Kapat"; pencereden tam metne bağlantı. Metin sürümü `2026-12-v2`.
 - B1–B15: tüm işlemeler aydınlatma ve gizlilik metninde.
-- C1: aktarım dayanağı md. 9 güvenceleri; açık rıza maddesi kaldırıldı. C3: site formlarındaki rıza kutusu yerine aydınlatma cümlesi. C4: açık rıza konuları ayrı (konum, SOS, dini inanç, adımsayar). C5, C7: çocuk ve acente rolü yazıldı.
+- C1: aktarım dayanağı md. 9 güvenceleri; açık rıza maddesi kaldırıldı. C3: site formlarındaki rıza kutusu yerine aydınlatma cümlesi. C4: açık rıza konuları ayrı (konum, SOS, dini inanç); adımsayar gizlilik metninde "yalnız cihazda" diye yazıldı. C5, C7: çocuk ve acente rolü yazıldı.
 - D1–D7, E1–E4: PayTR çıktı, saklama tablosu, Full Umre yetkili acente üzerinden, cayma hakkı maddesi; satın alma ekranına cayma bilgisi eklendi.
 - G: profil ve misafir profiline "Gizlilik ve yasal metinler" (dört belge, dile göre); arka plan konum açıklaması Play'in istediği içerikte.
 
