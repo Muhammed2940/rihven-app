@@ -1,4 +1,3 @@
-import '../../kutuphane/screens/kutuphane_screen.dart';
 import '../../sahabe/screens/sahabeler_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
@@ -142,15 +141,6 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
             alt: context.l10n.sahabeKesfetSub,
             ikon: Icons.groups_rounded,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SahabelerScreen())),
-          ),
-          const SizedBox(height: 12),
-          _FotoAfis(
-            foto: 'assets/images/gezi/kuran_basim_kompleksi.webp',
-            arapca: 'اقْرَأْ بِاسْمِ رَبِّكَ',
-            baslik: context.l10n.kutuphaneTitle,
-            alt: context.l10n.kutuphaneSub,
-            ikon: Icons.local_library_rounded,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const KutuphaneScreen())),
           ),
           const SizedBox(height: 16),
           const VakitAyetiAfisi(),
