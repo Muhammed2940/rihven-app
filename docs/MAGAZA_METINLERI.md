@@ -132,3 +132,21 @@ Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.com
 - Kategori: Seyahat ve Yerel. Web sitesi: muhammed2940.github.io/rihven.
 - Görseller `build/magaza_gorselleri/` içinde üretildi (git dışı).
 - Eksik: telefon ekran görüntüleri (8 adet, ikişer ekranlı birleşik).
+
+## İzin beyanı videoları ve metinleri (25 Aralık 2026)
+Videolar `build/magaza_gorselleri/` içinde (git dışı). YouTube'a "Liste dışı" yüklenip bağlantısı Play'e girilir.
+
+| Video | Play'deki yeri |
+|---|---|
+| video_1_arka_plan_konum.mp4 (47 sn) | Konum izinleri beyanı + Ön plan hizmeti › Konum › "Arka planda konum güncellemeleri" ve "Kullanıcı tarafından başlatılan konum paylaşımı" |
+| video_2_telsiz_mikrofon.mp4 (50 sn) | Ön plan hizmeti › Mikrofon › "Arka planda ses girişi" |
+| video_3_ses_oynatma.mp4 (32 sn) | Ön plan hizmeti › Medya oynatma › "Medya oynatma" |
+
+**Konum izinleri (arka plan konum) açıklaması:**
+Rıhven is used by pilgrims travelling in organised Umrah groups. When the pilgrim turns on "Location sharing" in Profile, the app keeps sending the pilgrim's location to their own tour guide (and family members the user has chosen) even when the app is closed or the screen is off, so a pilgrim who gets lost in the crowds of Mecca or Medina can be found. A prominent disclosure explains this before the permission is requested. Sharing is off by default and can be turned off at any time from the same switch; a persistent notification is shown while it runs.
+
+**Ön plan – Konum:** Continuous location sharing with the tour guide while the app is in the background, started by the user from Profile > Location sharing, with an ongoing notification and a stop option.
+
+**Ön plan – Mikrofon:** Walkie-talkie: the tour guide starts a live voice broadcast to their group and keeps talking with the screen off or the app in the background. The service runs only while the guide is broadcasting and stops when they tap "End broadcast".
+
+**Ön plan – Medya oynatma:** Quran recitation, audio guide and walkie-talkie listening continue in the background with media controls in the notification.
