@@ -43,8 +43,6 @@ Future<void> main() async {
 /// runApp'ten önce yapılması gereken her şey. Sadece Firebase zorunlu;
 /// diğer adımlar başarısız olsa da uygulama açılır.
 Future<void> _initServices() async {
-  // Veri arka ucu (BACKEND=firebase|api): repository uygulamaları seçilir.
-  configureBackends();
   // Uygulama dili (tr / en / ar): kayıtlı seçim yüklenir, Intl tarih biçimleri hazırlanır.
   try {
     await localeProvider.load().timeout(const Duration(seconds: 5));
@@ -53,6 +51,10 @@ Future<void> _initServices() async {
   }
 
   await ensureFirebaseInitialized().timeout(const Duration(seconds: 20));
+
+  // Veri arka ucu (BACKEND=firebase|api): repository uygulamaları seçilir. Firebase uygulamaları
+  // kurulurken FirebaseFirestore.instance'a eriştiği için Firebase başlatıldıktan SONRA çağrılmalı.
+  configureBackends();
 
   if (!kDebugMode) {
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
