@@ -63,6 +63,10 @@ final class MeService
     /** @return array<string,mixed>|null */
     private function entitlement(string $uid): ?array
     {
+        // Full planı (tarih/otel) dahil: Entitlements modülü (P7).
+        if ($this->s->has('entitlements.service')) {
+            return $this->s->get('entitlements.service')->ofUser($uid);
+        }
         $e = $this->s->db()->one('SELECT paket, status, paid_until FROM entitlements WHERE user_id = ?', [$uid]);
         if ($e === null) {
             return null;

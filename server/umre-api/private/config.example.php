@@ -135,6 +135,14 @@ return [
     'livekit_api_secret' => '',
     // 'livekit_ttl' => 21600,     // oda jetonu ömrü (sn), 6 saat
 
+    // Mağaza satın alma doğrulaması (POST /v1/purchases/verify; eski Worker /purchase). Boşsa uç 503.
+    // 'store' => [
+    //     'android_package' => 'com.hekzapot.umrerehberim',
+    //     'play_service_account_file' => __DIR__ . '/play-service-account.json', // Play Console > API erişimi
+    //     'ios_bundle_id' => 'com.hekzapot.umrerehberim',
+    //     'asc_issuer_id' => '', 'asc_key_id' => '', 'asc_private_key_file' => __DIR__ . '/AuthKey.p8',
+    // ],
+
     // Push (bin/push_gonder.php, FCM HTTP v1). Servis hesabı 'firebase.messaging' kapsamıyla jeton alır.
     // 'push' => ['fcm_project' => null /* null: project_id */, 'topic_fallback' => true /* eski sürümler için konuya da */],
 

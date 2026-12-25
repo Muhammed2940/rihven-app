@@ -518,6 +518,11 @@ final class UserService
             $d->exec('DELETE FROM auth_identities WHERE user_id = ?', [$id]);
             $d->exec('DELETE FROM ilk_sifreler WHERE user_id = ?', [$id]);
             $d->exec('DELETE FROM agency_link_requests WHERE user_id = ?', [$id]);
+            // Kişisel kalıntılar (P7): bildirim cihazları, Aile Takibi bağlantıları, paket hakkı, son konum.
+            $d->exec('DELETE FROM push_devices WHERE user_id = ?', [$id]);
+            $d->exec('DELETE FROM tracking_links WHERE owner_uid = ?', [$id]);
+            $d->exec('DELETE FROM entitlements WHERE user_id = ?', [$id]);
+            $d->exec('DELETE FROM user_locations WHERE user_id = ?', [$id]);
             $now = Db::ts($this->s->clock->now());
             $d->exec('UPDATE users SET deleted_at = ?, disabled = true, rehber_uid = NULL, mekke_seferi_id = NULL, medine_seferi_id = NULL,
                         mekke_otel_id = NULL, medine_otel_id = NULL, mekke_oda_id = NULL, medine_oda_id = NULL, updated_at = ? WHERE id = ?',

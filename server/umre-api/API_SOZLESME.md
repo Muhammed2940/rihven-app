@@ -671,3 +671,25 @@ Firebase projesi yalnız FCM taşıyıcısı olarak kalır. Uygulama cihaz jeton
 - FCM mesajında `data` değerleri metindir (`tur`, `ref_id`, `agency_id`, `trip_id`); Android kanalı `tur=sos` ise
   `sos_alert_channel`, değilse `high_importance_channel`. `UNREGISTERED`/geçersiz jeton cihazı kapatır (`disabled_at`).
 
+## P7. Paketler (bireysel paket hakkı ve mağaza satın almaları)
+
+Hak nesnesi: `{uid, paket: umre|aile|full, status: active|pending_approval|expired|revoked, paid_until, source, active,
+approved_by, approved_at, updated_at, mekke_start, mekke_end, medine_start, medine_end (YYYY-MM-DD), mekke_hotel, medine_hotel}`.
+`GET /v1/me` yanıtındaki `entitlement` da aynı biçimdedir.
+
+- `GET /v1/me/entitlement` → `{entitlement|null}`.
+- `POST /v1/entitlements/full-request` (yalnız bireysel, geçerli hak yokken; 30 gün "onay bekliyor") → 201 `{entitlement}`; varsa 409 `entitlement_exists`.
+- `DELETE /v1/entitlements/full-request`: yalnız onay bekleyen Full; yoksa 409 `not_pending`.
+- `POST /v1/purchases/verify {platform: android|ios, product_id, purchase_token (android) | transaction_id (ios)}` (eski Worker `/purchase`):
+  sunucu Google Play / App Store'a sorar. 200 `{paket, paid_until, already}`; ödeme bekliyorsa 202 `{error: pending}`;
+  bulunamadı 404; hesap/ürün uyuşmazlığı 403; aynı satın alma başka hesapta 409 `used_by_other`; Full varken 409 `full_exists`;
+  mağaza yapılandırılmadıysa 503. Ürünler: `umre_paketi_30g`, `aile_paketi_30g` (30 gün; süresi dolmamış hakkın üstüne eklenir, Aile Umre'yi kapsar).
+  Android `obfuscatedAccountId` = sha256(uid) hex; iOS `appAccountToken` = sha256(uid)'nin ilk 16 baytından UUID v4.
+- Yönetim (okuma: süper + muhasebe; yazma: süper; hepsi denetim kaydına yazılır):
+  `GET /v1/admin/entitlements` → `{items}` (ad ve e-posta dahil), `GET /v1/admin/entitlements/{uid}`,
+  `PUT /v1/admin/entitlements/{uid} {paket, days 1-366}` (elle atama),
+  `POST /v1/admin/entitlements/{uid}/approve {mekke_start?, mekke_end?, medine_start?, medine_end?, mekke_hotel?, medine_hotel?}`
+  (Full onayı; `paid_until` = son çıkış + 2 gün, geçmişse 400 `dates_past`, talep yoksa 404 `package_gone`),
+  `POST /v1/admin/entitlements/{uid}/extend {days?=30}`, `DELETE /v1/admin/entitlements/{uid}`.
+- Bireysel hesap kendini `DELETE /v1/users/{kendi uid}` ile siler; paket hakkı, push cihazları, Aile Takibi bağlantıları ve son konum da silinir.
+
