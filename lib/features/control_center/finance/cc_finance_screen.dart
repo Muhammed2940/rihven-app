@@ -38,7 +38,7 @@ class _CcFinanceScreenState extends State<CcFinanceScreen> {
     _reload();
   }
 
-  void _reload() => setState(() => _future = CcFinanceService.instance.loadMonth(_month));
+  void _reload() => setState(() { _future = CcFinanceService.instance.loadMonth(_month); });
 
   void _shiftMonth(int delta) {
     final next = DateTime(_month.year, _month.month + delta);

@@ -8709,6 +8709,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ibadetUmrahGuideSection => 'Umrah Rites';
 
   @override
+  String get ilkSifreCopied => 'User ID and password copied';
+
+  @override
+  String get ilkSifreCopy => 'Copy';
+
+  @override
+  String ilkSifreCopyText(String loginId, String secret) {
+    return 'Your Rıhven login\nUser ID: $loginId\nPassword: $secret\nYou will be asked to change it at first login.';
+  }
+
+  @override
+  String get ilkSifreDone => 'Handed out';
+
+  @override
+  String get ilkSifreDoneBody =>
+      'Remove it if you have handed it out. A removed password cannot be shown again; renew the person\'s password if needed.';
+
+  @override
+  String get ilkSifreDoneTitle => 'Remove from the list?';
+
+  @override
+  String get ilkSifreEmpty => 'No passwords waiting to be handed out.';
+
+  @override
+  String get ilkSifreInfo =>
+      'PINs and passwords created for new, moved or renewed accounts. Remove them once handed out; they are deleted after 30 days. They must be changed at first login.';
+
+  @override
+  String get ilkSifreLoadError => 'The list could not be loaded.';
+
+  @override
+  String get ilkSifreMenu => 'Initial passwords';
+
+  @override
+  String get ilkSifreMenuSub => 'Hand out new PINs';
+
+  @override
+  String get ilkSifreRemoveError => 'Could not remove. Please try again.';
+
+  @override
+  String get ilkSifreRemoved => 'Removed from the list';
+
+  @override
   String get ilmihalMeaning => 'MEANING';
 
   @override

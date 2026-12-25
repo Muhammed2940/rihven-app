@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -6,6 +5,7 @@ import '../../../common/services/silme_talebi_service.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/firestore_utils.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../admin/widgets/no_access_screen.dart';
 import '../shared/cc_widgets.dart';
@@ -30,7 +30,7 @@ class _CcDeletionRequestsScreenState extends State<CcDeletionRequestsScreen> {
     _reload();
   }
 
-  void _reload() => setState(() => _future = SilmeTalebiService.instance.liste());
+  void _reload() => setState(() { _future = SilmeTalebiService.instance.liste(); });
 
   Future<void> _kapat(String uid) async {
     final l = context.l10n;
@@ -101,7 +101,7 @@ class _CcDeletionRequestsScreenState extends State<CcDeletionRequestsScreen> {
                                     if ((r['login_id'] ?? '').toString().isNotEmpty) 'ID ${r['login_id']}',
                                     '${r['user_type'] ?? ''}',
                                     if ((r['agency_id'] ?? '').toString().isNotEmpty) '${r['agency_id']}',
-                                    if (r['created_at'] is Timestamp) CcFmt.date((r['created_at'] as Timestamp).toDate()),
+                                    if (toDateTime(r['created_at']) case final d?) CcFmt.date(d),
                                   ].join('  •  '),
                                   style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
                                 ),

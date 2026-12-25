@@ -1,0 +1,75 @@
+{
+  "ilkSifreMenu": {
+    "tr": "İlk Şifreler",
+    "en": "Initial passwords",
+    "ar": "كلمات المرور الأولية"
+  },
+  "ilkSifreMenuSub": {
+    "tr": "Yeni PIN'leri kişilere ilet",
+    "en": "Hand out new PINs",
+    "ar": "سلّم الرموز الجديدة للأشخاص"
+  },
+  "ilkSifreInfo": {
+    "tr": "Yeni hesap, taşıma ya da yenileme sonrası üretilen PIN ve şifreler. Kişiye ilettikten sonra listeden kaldırın; 30 gün sonra kendiliğinden silinir. İlk girişte değiştirmek zorunludur.",
+    "en": "PINs and passwords created for new, moved or renewed accounts. Remove them once handed out; they are deleted after 30 days. They must be changed at first login.",
+    "ar": "الرموز وكلمات المرور المنشأة للحسابات الجديدة أو المنقولة أو المجددة. احذفها بعد تسليمها؛ تُحذف تلقائيًا بعد 30 يومًا. يجب تغييرها عند أول دخول."
+  },
+  "ilkSifreEmpty": {
+    "tr": "Dağıtılmayı bekleyen şifre yok.",
+    "en": "No passwords waiting to be handed out.",
+    "ar": "لا توجد كلمات مرور بانتظار التسليم."
+  },
+  "ilkSifreLoadError": {
+    "tr": "Liste yüklenemedi.",
+    "en": "The list could not be loaded.",
+    "ar": "تعذر تحميل القائمة."
+  },
+  "ilkSifreCopy": {
+    "tr": "Kopyala",
+    "en": "Copy",
+    "ar": "نسخ"
+  },
+  "ilkSifreCopied": {
+    "tr": "Kullanıcı ID ve şifre kopyalandı",
+    "en": "User ID and password copied",
+    "ar": "تم نسخ معرف المستخدم وكلمة المرور"
+  },
+  "ilkSifreDone": {
+    "tr": "İletildi",
+    "en": "Handed out",
+    "ar": "تم التسليم"
+  },
+  "ilkSifreDoneTitle": {
+    "tr": "Listeden kaldırılsın mı?",
+    "en": "Remove from the list?",
+    "ar": "هل تريد الحذف من القائمة؟"
+  },
+  "ilkSifreDoneBody": {
+    "tr": "Kişiye ilettiyseniz kaldırın. Kaldırılan şifre bir daha gösterilemez; gerekirse kişinin şifresini yenileyin.",
+    "en": "Remove it if you have handed it out. A removed password cannot be shown again; renew the person's password if needed.",
+    "ar": "احذفها إذا سلّمتها. لا يمكن عرض كلمة المرور المحذوفة مرة أخرى؛ جدّد كلمة مرور الشخص عند الحاجة."
+  },
+  "ilkSifreRemoved": {
+    "tr": "Listeden kaldırıldı",
+    "en": "Removed from the list",
+    "ar": "تم الحذف من القائمة"
+  },
+  "ilkSifreRemoveError": {
+    "tr": "Kaldırılamadı. Tekrar deneyin.",
+    "en": "Could not remove. Please try again.",
+    "ar": "تعذر الحذف. حاول مرة أخرى."
+  },
+  "ilkSifreCopyText": {
+    "tr": "Rıhven giriş bilgileriniz\nKullanıcı ID: {loginId}\nŞifre: {secret}\nİlk girişte şifrenizi değiştirmeniz istenecek.",
+    "en": "Your Rıhven login\nUser ID: {loginId}\nPassword: {secret}\nYou will be asked to change it at first login.",
+    "ar": "بيانات الدخول إلى Rıhven\nمعرف المستخدم: {loginId}\nكلمة المرور: {secret}\nسيُطلب منك تغييرها عند أول دخول.",
+    "placeholders": {
+      "loginId": {
+        "type": "String"
+      },
+      "secret": {
+        "type": "String"
+      }
+    }
+  }
+}

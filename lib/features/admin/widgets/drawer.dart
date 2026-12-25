@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../auth/data/api_auth_service.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -30,6 +31,9 @@ List<AdminMenuItem> adminMenuItems(BuildContext context) {
     AdminMenuItem(t.adminMenuLiveLocation, t.adminMenuLiveLocationSub, Icons.map, '/admin/map', AppColors.bordo),
     AdminMenuItem(t.adminMenuCalendar, t.adminMenuCalendarSub, Icons.event_note, '/admin/events', AppColors.emerald600),
     AdminMenuItem(t.adminMenuPeople, t.adminMenuPeopleSub, Icons.people_alt, '/admin/users', AppColors.emerald700),
+    // Kendi sunucumuzda: taşıma/hesap açma sonrası dağıtılacak PIN'ler (Firebase kipinde yok).
+    if (isAgencyAdmin && ApiAuthService.enabled)
+      AdminMenuItem(t.ilkSifreMenu, t.ilkSifreMenuSub, Icons.key_rounded, '/admin/ilk-sifreler', AppColors.gold),
     AdminMenuItem(t.adminMenuTrips, t.adminMenuTripsSub, Icons.flight_takeoff, '/admin/trips', AppColors.gold),
     AdminMenuItem(t.adminMenuHotels, t.adminMenuHotelsSub, Icons.hotel, '/admin/hotels', AppColors.emerald800),
     AdminMenuItem(t.adminMenuCurrency, t.adminMenuCurrencySub, Icons.currency_exchange, '/admin/currency', AppColors.goldDark),

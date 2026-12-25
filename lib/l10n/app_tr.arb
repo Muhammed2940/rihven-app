@@ -4954,6 +4954,29 @@
   "ibadetSection": "İbadet",
   "ibadetTabTitle": "İbadet",
   "ibadetUmrahGuideSection": "Umre İbadeti",
+  "ilkSifreCopied": "Kullanıcı ID ve şifre kopyalandı",
+  "ilkSifreCopy": "Kopyala",
+  "ilkSifreCopyText": "Rıhven giriş bilgileriniz\nKullanıcı ID: {loginId}\nŞifre: {secret}\nİlk girişte şifrenizi değiştirmeniz istenecek.",
+  "@ilkSifreCopyText": {
+    "placeholders": {
+      "loginId": {
+        "type": "String"
+      },
+      "secret": {
+        "type": "String"
+      }
+    }
+  },
+  "ilkSifreDone": "İletildi",
+  "ilkSifreDoneBody": "Kişiye ilettiyseniz kaldırın. Kaldırılan şifre bir daha gösterilemez; gerekirse kişinin şifresini yenileyin.",
+  "ilkSifreDoneTitle": "Listeden kaldırılsın mı?",
+  "ilkSifreEmpty": "Dağıtılmayı bekleyen şifre yok.",
+  "ilkSifreInfo": "Yeni hesap, taşıma ya da yenileme sonrası üretilen PIN ve şifreler. Kişiye ilettikten sonra listeden kaldırın; 30 gün sonra kendiliğinden silinir. İlk girişte değiştirmek zorunludur.",
+  "ilkSifreLoadError": "Liste yüklenemedi.",
+  "ilkSifreMenu": "İlk Şifreler",
+  "ilkSifreMenuSub": "Yeni PIN'leri kişilere ilet",
+  "ilkSifreRemoveError": "Kaldırılamadı. Tekrar deneyin.",
+  "ilkSifreRemoved": "Listeden kaldırıldı",
   "ilmihalMeaning": "ANLAMI",
   "ilmihalMezhepIntro": "Mezhepler, Kur'an ve sünneti anlamada ortaya çıkan ilmî yorum ekolleridir. Dördü de Ehl-i sünnettir; inanç esaslarında birdir, ayrıntıdaki farklar rahmettir. Herkes kendi mezhebine göre amel eder.",
   "ilmihalMezhepIntroTab": "Mezhepler",

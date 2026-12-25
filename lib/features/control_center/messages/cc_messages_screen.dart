@@ -50,7 +50,7 @@ class _CcMessagesScreenState extends State<CcMessagesScreen> {
   }
 
   Future<void> _reload() async {
-    setState(() => _agencies = AgencyRepository.instance.getAgencies());
+    setState(() { _agencies = AgencyRepository.instance.getAgencies(); });
     await _agencies;
   }
 

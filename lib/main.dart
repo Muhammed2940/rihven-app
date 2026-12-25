@@ -123,7 +123,7 @@ class _BootstrapState extends State<_Bootstrap> {
                         Text('${snap.error}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
                         const SizedBox(height: 16),
                         ElevatedButton(
-                          onPressed: () => setState(() => _init = _initServices()),
+                          onPressed: () => setState(() { _init = _initServices(); }),
                           child: Text(l10n.commonRetry),
                         ),
                       ],

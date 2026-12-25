@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/backend/api_client.dart';
 import '../../../core/backend/backend_config.dart';
 import '../../admin/data/agency_repository.dart';
+import '../shared/cc_api.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../shared/audit_log.dart';
@@ -79,12 +80,12 @@ class PlatformSettingsService {
   static bool get _api => BackendConfig.usesApi(BackendFeature.settings);
 
   static Future<Map<String, dynamic>> _apiGet(String id) async {
-    final j = await ApiClient.instance.getMap(id == 'app' ? '/public/settings/app' : '/settings/$id', auth: id != 'app');
+    final j = await CcApi.c.getMap(id == 'app' ? '/public/settings/app' : '/settings/$id', auth: id != 'app');
     return ApiClient.asMap(j['data']);
   }
 
   static Future<void> _apiPut(String id, Map<String, dynamic> data) =>
-      ApiClient.instance.put('/admin/settings/$id', body: {'data': data, 'merge': true});
+      CcApi.c.put('/admin/settings/$id', body: {'data': data, 'merge': true});
 
   /// Açılış okuması: hata/zaman aşımında null (engelleme yok).
   Future<PlatformAppSettings?> fetchApp({Duration timeout = const Duration(seconds: 5)}) async {

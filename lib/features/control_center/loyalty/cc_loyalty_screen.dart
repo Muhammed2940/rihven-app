@@ -48,7 +48,7 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
 
   Future<void> _reload() {
     final f = LoyaltyService.instance.load();
-    setState(() => _future = f);
+    setState(() { _future = f; });
     return f.then((_) {}, onError: (_) {});
   }
 

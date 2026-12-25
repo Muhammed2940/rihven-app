@@ -8704,6 +8704,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ibadetUmrahGuideSection => 'مناسك العمرة';
 
   @override
+  String get ilkSifreCopied => 'تم نسخ معرف المستخدم وكلمة المرور';
+
+  @override
+  String get ilkSifreCopy => 'نسخ';
+
+  @override
+  String ilkSifreCopyText(String loginId, String secret) {
+    return 'بيانات الدخول إلى Rıhven\nمعرف المستخدم: $loginId\nكلمة المرور: $secret\nسيُطلب منك تغييرها عند أول دخول.';
+  }
+
+  @override
+  String get ilkSifreDone => 'تم التسليم';
+
+  @override
+  String get ilkSifreDoneBody =>
+      'احذفها إذا سلّمتها. لا يمكن عرض كلمة المرور المحذوفة مرة أخرى؛ جدّد كلمة مرور الشخص عند الحاجة.';
+
+  @override
+  String get ilkSifreDoneTitle => 'هل تريد الحذف من القائمة؟';
+
+  @override
+  String get ilkSifreEmpty => 'لا توجد كلمات مرور بانتظار التسليم.';
+
+  @override
+  String get ilkSifreInfo =>
+      'الرموز وكلمات المرور المنشأة للحسابات الجديدة أو المنقولة أو المجددة. احذفها بعد تسليمها؛ تُحذف تلقائيًا بعد 30 يومًا. يجب تغييرها عند أول دخول.';
+
+  @override
+  String get ilkSifreLoadError => 'تعذر تحميل القائمة.';
+
+  @override
+  String get ilkSifreMenu => 'كلمات المرور الأولية';
+
+  @override
+  String get ilkSifreMenuSub => 'سلّم الرموز الجديدة للأشخاص';
+
+  @override
+  String get ilkSifreRemoveError => 'تعذر الحذف. حاول مرة أخرى.';
+
+  @override
+  String get ilkSifreRemoved => 'تم الحذف من القائمة';
+
+  @override
   String get ilmihalMeaning => 'المعنى';
 
   @override

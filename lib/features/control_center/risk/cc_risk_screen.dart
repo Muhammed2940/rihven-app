@@ -142,7 +142,7 @@ class _CcRiskScreenState extends State<CcRiskScreen> {
     });
   }
 
-  void _reload() => setState(() => _future = CcRiskService.instance.load(computeAlarms: _isSuper));
+  void _reload() => setState(() { _future = CcRiskService.instance.load(computeAlarms: _isSuper); });
 
   String _statusOf(RiskData d, RiskAlarm a) => d.reviews[a.id]?.status ?? RiskStatus.fresh;
 

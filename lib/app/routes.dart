@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../common/widgets/acente_ozelligi_card.dart';
 import '../core/providers/locale_provider.dart';
 
+import '../features/admin/screens/users/ilk_sifreler_screen.dart';
 import '../features/admin/screens/admin_analytics_screen.dart';
 import '../features/admin/screens/all_locations_map_view.dart';
 import '../features/admin/screens/admin_dashboard_screen.dart';
@@ -229,6 +230,7 @@ class AppRoutes {
     '/cc/risk': (_) => const CcRiskScreen(),
     '/cc/messages': (_) => const CcMessagesScreen(),
     '/cc/agency-inbox': (_) => const AgencyInboxScreen(),
+    '/admin/ilk-sifreler': (_) => const IlkSifrelerScreen(),
     '/cc/audit': (_) => const CcAuditScreen(),
     '/cc/staff': (_) => const CcStaffScreen(),
   };

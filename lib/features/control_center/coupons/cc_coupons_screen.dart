@@ -36,7 +36,7 @@ class _CcCouponsScreenState extends State<CcCouponsScreen> {
     _reloadRedemptions();
   }
 
-  void _reloadRedemptions() => setState(() => _redemptions = CouponService.instance.allRedemptions());
+  void _reloadRedemptions() => setState(() { _redemptions = CouponService.instance.allRedemptions(); });
 
   Future<void> _loadRefs() async {
     try {

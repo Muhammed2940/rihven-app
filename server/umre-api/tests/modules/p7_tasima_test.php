@@ -7,6 +7,8 @@ use UmreApi\Migration\Exporter;
 use UmreApi\Migration\Importer;
 use UmreApi\Migration\Ndjson;
 use UmreApi\Migration\Schema;
+use UmreApi\Migration\SecretIssuer;
+use UmreApi\Modules\Users\IlkSifreler;
 use UmreApi\Migration\Verifier;
 use UmreApi\RealtimeClient;
 use UmreApi\Ts;
@@ -79,6 +81,12 @@ return static function (): void {
         ok(is_file($dir . '/ozet.json') && is_file(Ndjson::file($dir, 'rtdb')), 'özet ve rtdb dökümü');
         $line = json_decode((string)strtok((string)file_get_contents(Ndjson::file($dir, 'agencies')), "\n"), true);
         same(['__ts' => PG_T0 - 86400], $line['data']['created_at'], 'zaman damgası korunur');
+        // firebase auth:export çıktısı: Google kimliği auth_identities'e (u1 PIN'li, ek olarak Google da bağlı).
+        $sub = 'gsub-' . bin2hex(random_bytes(4));
+        file_put_contents($dir . '/firebase_auth.json', json_encode(['users' => [
+            ['localId' => $u1, 'email' => 'ali@x.test', 'emailVerified' => true, 'createdAt' => (string)(PG_T0 * 1000),
+                'providerUserInfo' => [['providerId' => 'google.com', 'rawId' => $sub, 'email' => 'ali@x.test'], ['providerId' => 'password', 'rawId' => 'x']]],
+        ]]));
         // Bozuk satır: okuma hatası sayılır, durmaz.
         file_put_contents(Ndjson::file($dir, 'currencies'), "{bozuk\n", FILE_APPEND);
 
@@ -102,6 +110,7 @@ return static function (): void {
         $u = $db->one('SELECT * FROM users WHERE id = ?', [$u1]);
         same([$lid, $trip, null, null, true], [$u['login_id'], $u['mekke_seferi_id'], $u['mekke_otel_id'], $u['user_tc'], $u['location_consent']], "olmayan otel NULL, '' NULL");
         same(1, $rep['warnings']['yetim_referans:users.mekke_otel_id'] ?? 0);
+        same(['google', $u1, true], array_values($db->one('SELECT provider, user_id, email_verified FROM auth_identities WHERE subject = ?', [$sub])));
         same(['fcm', 'android', $u1], array_values($db->one('SELECT provider, platform, user_id FROM push_devices WHERE token = ?', ['fcm-token-12345'])));
         same('bcrypt_hmac', $db->value('SELECT algo FROM auth_secrets WHERE user_id = ?', [$u1]));
         same([null, null], array_values($db->one('SELECT agency_id, shop_id FROM coupons WHERE id = ?', [$code])), "'all' → NULL");
@@ -137,5 +146,18 @@ return static function (): void {
         (new Exporter($fs, $rt))->run($dir);
         (new Importer($db, $schema, PG_T0))->run($dir);
         ok((new Verifier($db))->run($dir)['ok'], 'doğrulama geçti');
+
+        // Şifresi taşınamayan rehber ($u2): yeni şifre, ilk girişte değiştirme zorunlu, düz metin şifreli ilk_sifreler'de.
+        $svc = $e->api->services();
+        $iss = new SecretIssuer($svc);
+        ok(in_array($u2, array_column($iss->pending(), 'uid'), true) && !in_array($u1, array_column($iss->pending(), 'uid'), true));
+        $done = $iss->issue($ag);
+        same([$u2], array_column($done, 'uid'));
+        ok(preg_match('/^\d{7}$/', $done[0]['login_id']) === 1, 'Kullanıcı ID ayrıldı');
+        $sec = $db->one('SELECT * FROM auth_secrets WHERE user_id = ?', [$u2]);
+        same(['password', true], [$sec['kind'], $sec['must_change']]);
+        $plain = (new IlkSifreler($svc))->decrypt($u2, (string)$db->value('SELECT sifre_enc FROM ilk_sifreler WHERE user_id = ?', [$u2]));
+        ok(is_string($plain) && $svc->accounts()->verify($plain, $sec), 'ilk şifre özetle eşleşir');
+        same([], $iss->issue($ag), 'ikinci çalıştırma bir şey üretmez');
     });
 };

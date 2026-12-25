@@ -40,7 +40,7 @@ class _CcStaffScreenState extends State<CcStaffScreen> {
 
   Future<void> _reload() async {
     final f = StaffService.load();
-    setState(() => _future = f);
+    setState(() { _future = f; });
     try {
       await f;
     } catch (_) {}

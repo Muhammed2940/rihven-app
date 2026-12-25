@@ -155,6 +155,38 @@ final class Plan
     }
 
     /**
+     * `firebase auth:export firebase_auth.json --format=json` → auth_identities (Google/Apple `sub`).
+     * Kullanıcı bir şey yapmaz: ilk `/auth/google` çağrısında `sub` eşleşir (§6.2).
+     * @param array<string,mixed> $json @return list<array{0:string,1:array<string,mixed>}>
+     */
+    public static function authExport(array $json): array
+    {
+        $out = [];
+        foreach (is_array($json['users'] ?? null) ? $json['users'] : [] as $u) {
+            $uid = is_array($u) ? ($u['localId'] ?? null) : null;
+            if (!is_string($uid) || $uid === '') {
+                continue;
+            }
+            foreach (is_array($u['providerUserInfo'] ?? null) ? $u['providerUserInfo'] : [] as $p) {
+                $prov = match ($p['providerId'] ?? '') {
+                    'google.com' => 'google',
+                    'apple.com' => 'apple',
+                    default => null,
+                };
+                $sub = $p['rawId'] ?? null;
+                if ($prov === null || !is_string($sub) || $sub === '') {
+                    continue;
+                }
+                $ms = (int)($u['createdAt'] ?? 0);
+                $out[] = ['auth_identities', ['provider' => $prov, 'subject' => $sub, 'user_id' => $uid,
+                    'email' => $p['email'] ?? ($u['email'] ?? null), 'email_verified' => ($u['emailVerified'] ?? false) === true,
+                    'created_at' => $ms > 0 ? new Ts(intdiv($ms, 1000)) : null]];
+            }
+        }
+        return $out;
+    }
+
+    /**
      * RTDB `locations/{agencyId}/{uid}` → user_locations. @param array<string,mixed> $tree
      * @return list<array{0:string,1:array<string,mixed>}>
      */

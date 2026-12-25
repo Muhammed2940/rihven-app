@@ -36,7 +36,7 @@ class _CcPackagesScreenState extends State<CcPackagesScreen> {
   }
 
   Future<void> _refresh() async {
-    setState(() => _future = PackageService.instance.loadAll());
+    setState(() { _future = PackageService.instance.loadAll(); });
     await _future.catchError((_) => <PackageRow>[]);
   }
 

@@ -76,6 +76,15 @@ final class Importer
             }
         }
 
+        $authFile = rtrim($dir, '/\\') . '/firebase_auth.json';
+        if (is_file($authFile)) {
+            $j = json_decode((string)file_get_contents($authFile), true);
+            if (is_array($j)) {
+                $collect(Plan::authExport($j), 'firebase_auth.json');
+            } else {
+                $this->error('firebase_auth.json', 'JSON okunamadı');
+            }
+        }
         $pdo = $this->db->pdo();
         $pdo->beginTransaction();
         try {

@@ -32,7 +32,7 @@ class _CcReviewsScreenState extends State<CcReviewsScreen> {
     });
   }
 
-  void _reload() => setState(() => _future = CcModerationService.instance.loadReviews());
+  void _reload() => setState(() { _future = CcModerationService.instance.loadReviews(); });
 
   bool _match(CcReviewItem r) => switch (_filter) {
         _ReviewFilter.all => true,

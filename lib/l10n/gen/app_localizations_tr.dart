@@ -8651,6 +8651,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ibadetUmrahGuideSection => 'Umre İbadeti';
 
   @override
+  String get ilkSifreCopied => 'Kullanıcı ID ve şifre kopyalandı';
+
+  @override
+  String get ilkSifreCopy => 'Kopyala';
+
+  @override
+  String ilkSifreCopyText(String loginId, String secret) {
+    return 'Rıhven giriş bilgileriniz\nKullanıcı ID: $loginId\nŞifre: $secret\nİlk girişte şifrenizi değiştirmeniz istenecek.';
+  }
+
+  @override
+  String get ilkSifreDone => 'İletildi';
+
+  @override
+  String get ilkSifreDoneBody =>
+      'Kişiye ilettiyseniz kaldırın. Kaldırılan şifre bir daha gösterilemez; gerekirse kişinin şifresini yenileyin.';
+
+  @override
+  String get ilkSifreDoneTitle => 'Listeden kaldırılsın mı?';
+
+  @override
+  String get ilkSifreEmpty => 'Dağıtılmayı bekleyen şifre yok.';
+
+  @override
+  String get ilkSifreInfo =>
+      'Yeni hesap, taşıma ya da yenileme sonrası üretilen PIN ve şifreler. Kişiye ilettikten sonra listeden kaldırın; 30 gün sonra kendiliğinden silinir. İlk girişte değiştirmek zorunludur.';
+
+  @override
+  String get ilkSifreLoadError => 'Liste yüklenemedi.';
+
+  @override
+  String get ilkSifreMenu => 'İlk Şifreler';
+
+  @override
+  String get ilkSifreMenuSub => 'Yeni PIN\'leri kişilere ilet';
+
+  @override
+  String get ilkSifreRemoveError => 'Kaldırılamadı. Tekrar deneyin.';
+
+  @override
+  String get ilkSifreRemoved => 'Listeden kaldırıldı';
+
+  @override
   String get ilmihalMeaning => 'ANLAMI';
 
   @override

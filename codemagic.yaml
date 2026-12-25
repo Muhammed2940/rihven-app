@@ -23,7 +23,14 @@ definitions:
           echo "HATA: magaza.env.json LIVEKIT_DEV_API_* içeriyor. Token sunucusu (TELSIZ_TOKEN_ENDPOINT) kullanın."
           exit 1
         fi
-        if ! grep -q "TELSIZ_TOKEN_ENDPOINT" magaza.env.json; then
+        # Kendi sunucumuz (BACKEND=api): API_BASE https olmalı; telsiz jetonu da API'den gelir.
+        if grep -Eq '"BACKEND"[[:space:]]*:[[:space:]]*"api"' magaza.env.json; then
+          if ! grep -Eq '"API_BASE"[[:space:]]*:[[:space:]]*"https://' magaza.env.json; then
+            echo "HATA: BACKEND=api ama API_BASE https:// ile başlamıyor."
+            exit 1
+          fi
+          echo "Arka uç: kendi sunucumuz (BACKEND=api)"
+        elif ! grep -q "TELSIZ_TOKEN_ENDPOINT" magaza.env.json; then
           echo "UYARI: TELSIZ_TOKEN_ENDPOINT yok; mağaza sürümünde internetli telsiz 'yapılandırılmadı' der."
         fi
     - &version_check

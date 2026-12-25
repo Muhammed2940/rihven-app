@@ -34,7 +34,7 @@ class _CcHatimModerationScreenState extends State<CcHatimModerationScreen> {
   }
 
   void _reload() {
-    setState(() => _future = CcModerationService.instance.loadHatimGroups());
+    setState(() { _future = CcModerationService.instance.loadHatimGroups(); });
     _loadReports();
   }
 

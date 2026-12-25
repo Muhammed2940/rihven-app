@@ -10,6 +10,7 @@ import 'package:umrerehberim/core/backend/session_store.dart';
 import 'package:umrerehberim/features/auth/models/user_model.dart';
 import 'package:umrerehberim/features/control_center/coupons/coupon_service.dart';
 import 'package:umrerehberim/features/control_center/packages/package_service.dart';
+import 'package:umrerehberim/features/control_center/settings/platform_settings_service.dart';
 import 'package:umrerehberim/features/control_center/shared/audit_log.dart';
 import 'package:umrerehberim/features/control_center/shared/cc_api.dart';
 import 'package:umrerehberim/features/esnaf/models/coupon.dart';
@@ -31,7 +32,7 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     BackendConfig.debugApiBaseOverride = 'https://api.test';
     BackendConfig.debugKindOverride = BackendKind.firebase;
-    BackendConfig.debugFeaturesOverride = {BackendFeature.controlCenter};
+    BackendConfig.debugFeaturesOverride = {BackendFeature.controlCenter, BackendFeature.settings};
     reqs = [];
     routes = {};
     final store = SessionStore();
@@ -110,5 +111,22 @@ void main() {
     expect(page.single.id, '9');
     expect(page.single.createdAt, isNotNull);
     expect(reqs.last.url.queryParameters, {'before_id': '10', 'limit': '5'});
+  });
+
+  test('bakım modu ve en düşük sürüm API kipinde girişsiz okunur; hata/zaman aşımında engel yok', () async {
+    routes['GET /public/settings/app'] = (r) {
+      expect(r.headers['authorization'], isNull, reason: 'girişten önce okunur');
+      return json({
+        'id': 'app',
+        'data': {'maintenance_mode': true, 'maintenance_message': 'Bakım', 'min_build': kAppBuildNumber + 1},
+      });
+    };
+    final s = await PlatformSettingsService.instance.fetchApp();
+    expect(s!.maintenanceMode, isTrue);
+    expect(s.maintenanceMessage, 'Bakım');
+    expect(s.updateRequired, isTrue);
+
+    routes['GET /public/settings/app'] = (_) => json({'error': 'internal', 'message': 'x'}, 500);
+    expect(await PlatformSettingsService.instance.fetchApp(), isNull);
   });
 }

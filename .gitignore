@@ -24,6 +24,7 @@ tool/service-account*.json
 # Telsiz (LiveKit) test anahtarları — GİZLİ, gite girmez
 telsiz.env.json
 magaza.env.json
+sunucu.env.json
 tool/rules-test/node_modules/
 tool/rules-test/firestore.rules
 tool/rules-test/database.rules.json

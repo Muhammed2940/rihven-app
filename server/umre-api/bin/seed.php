@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 // Demo verisi (PostgreSQL). tool/DEMO_HESAPLARI.md'deki hesaplarla uyumlu: aynı Kullanıcı ID'leri,
-// aynı acente/sefer/otel kimlikleri. Yalnız kimlik ve acente çekirdeği (P0); diğer içerik P7'de.
+// aynı acente/sefer/otel kimlikleri: acente, 7 hesap, Mekke/Medine seferleri, oteller, odalar, döviz,
+// duyurular, etkinlik takvimi, rehber ataması. Ezan vakitleri sunucuda hesaplanır (elle düzeltme yok).
 // Kullanım:
 //   php bin/seed.php                 eksikleri ekler; var olan hesabın PIN/şifresine DOKUNMAZ
 //   php bin/seed.php --reset         demo_ kayıtlarını silip baştan kurar (yeni PIN/şifreler)
@@ -116,6 +117,14 @@ try {
         ] as [$id, $t, $m, $h]) {
             $db->exec('INSERT INTO notifications (id, agency_id, title, message, created_at) VALUES (?, ?, ?, ?, now() - make_interval(hours => ?)) ON CONFLICT (id) DO NOTHING',
                 [$id, AG, $t, $m, $h]);
+        }
+        foreach ([
+            ['demo_event_1', 'demo_trip_mekke', 'Umre ibadeti (ihram, tavaf, sa\'y)', 'Otel lobisinde toplanılacak, ihramlar otelde giyilecek.', '2026-12-06', '09:00', '4 saat'],
+            ['demo_event_2', 'demo_trip_mekke', 'Mekke ziyaretleri', 'Sevr, Arafat, Müzdelife ve Mina ziyareti.', '2026-12-09', '08:30', '5 saat'],
+            ['demo_event_3', 'demo_trip_medine', 'Medine ziyaretleri', 'Kuba Mescidi, Uhud ve Kıbleteyn ziyareti.', '2026-12-16', '09:00', '4 saat'],
+        ] as [$id, $trip, $t, $d, $day, $time, $dur]) {
+            $db->exec('INSERT INTO events (id, agency_id, trip_id, title, description, date, time, duration) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT (id) DO NOTHING', [$id, AG, $trip, $t, $d, $day . 'T06:00:00Z', $time, $dur]);
         }
         $db->exec("INSERT INTO platform_settings (id, data) VALUES ('app', '{\"maintenance_mode\": false, \"min_build\": 0}'::jsonb) ON CONFLICT (id) DO NOTHING");
 

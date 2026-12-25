@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../admin/screens/users/ilk_sifreler_screen.dart';
+import '../../auth/data/api_auth_service.dart';
 import '../../../core/backend/api_client.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../shared/cc_api.dart';
@@ -225,6 +227,8 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
         () => _go('/cc/staff'));
 
     // Yeni giriş: eski (TC) hesapları Kullanıcı ID + PIN/şifreye taşıma (yalnız süper admin).
+    final ilkSifre = _Module(t.ilkSifreMenu, t.ilkSifreMenuSub, Icons.key_rounded, CcColors.gold,
+        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const IlkSifrelerScreen())));
     final migrate = _Module(t.authApiMigrateTitle, t.authApiMigrateDesc, Icons.swap_horiz_rounded, CcColors.info,
         () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CcMigrateScreen())));
 
@@ -247,10 +251,12 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
     if (u.isSuperAdmin) {
       return [
         agencies, shops, packages, reports, analytics, perf, loyalty, coupons, finance, risk, reviews, messages,
-        hatim, prayer, deletions, platform, audit, staff, migrate,
+        hatim, prayer, deletions, platform, audit, staff,
+        // Kendi sunucumuzda eski hesap taşıma yok (veri bin/pg_import ile gelir); yerine İlk Şifreler.
+        if (ApiAuthService.enabled) ilkSifre else migrate,
       ];
     }
-    if (u.isSupport) return [agencies, messages, risk, deletions];
+    if (u.isSupport) return [agencies, messages, risk, deletions, if (ApiAuthService.enabled) ilkSifre];
     if (u.isFinance) return [finance, reports, perf, loyalty, coupons];
     return const [];
   }

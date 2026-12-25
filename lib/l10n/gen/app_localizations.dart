@@ -15500,6 +15500,84 @@ abstract class AppLocalizations {
   /// **'Umre İbadeti'**
   String get ibadetUmrahGuideSection;
 
+  /// No description provided for @ilkSifreCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı ID ve şifre kopyalandı'**
+  String get ilkSifreCopied;
+
+  /// No description provided for @ilkSifreCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get ilkSifreCopy;
+
+  /// No description provided for @ilkSifreCopyText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rıhven giriş bilgileriniz\nKullanıcı ID: {loginId}\nŞifre: {secret}\nİlk girişte şifrenizi değiştirmeniz istenecek.'**
+  String ilkSifreCopyText(String loginId, String secret);
+
+  /// No description provided for @ilkSifreDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'İletildi'**
+  String get ilkSifreDone;
+
+  /// No description provided for @ilkSifreDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişiye ilettiyseniz kaldırın. Kaldırılan şifre bir daha gösterilemez; gerekirse kişinin şifresini yenileyin.'**
+  String get ilkSifreDoneBody;
+
+  /// No description provided for @ilkSifreDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listeden kaldırılsın mı?'**
+  String get ilkSifreDoneTitle;
+
+  /// No description provided for @ilkSifreEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dağıtılmayı bekleyen şifre yok.'**
+  String get ilkSifreEmpty;
+
+  /// No description provided for @ilkSifreInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni hesap, taşıma ya da yenileme sonrası üretilen PIN ve şifreler. Kişiye ilettikten sonra listeden kaldırın; 30 gün sonra kendiliğinden silinir. İlk girişte değiştirmek zorunludur.'**
+  String get ilkSifreInfo;
+
+  /// No description provided for @ilkSifreLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste yüklenemedi.'**
+  String get ilkSifreLoadError;
+
+  /// No description provided for @ilkSifreMenu.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk Şifreler'**
+  String get ilkSifreMenu;
+
+  /// No description provided for @ilkSifreMenuSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni PIN\'leri kişilere ilet'**
+  String get ilkSifreMenuSub;
+
+  /// No description provided for @ilkSifreRemoveError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldırılamadı. Tekrar deneyin.'**
+  String get ilkSifreRemoveError;
+
+  /// No description provided for @ilkSifreRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listeden kaldırıldı'**
+  String get ilkSifreRemoved;
+
   /// No description provided for @ilmihalMeaning.
   ///
   /// In tr, this message translates to:
