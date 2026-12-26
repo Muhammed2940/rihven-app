@@ -9794,6 +9794,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mesajNowFriends => 'You are now friends.';
 
   @override
+  String get mesajOfflineBanner =>
+      'No internet. Your message travels encrypted through nearby phones and is saved to the server once you are online. Up to 140 characters.';
+
+  @override
+  String get mesajOfflineGroupNoKey =>
+      'No internet. The group is not ready for offline use yet (open the app online once). Your message will be sent when you are online.';
+
+  @override
+  String get mesajOfflineNoKey =>
+      'No internet. This chat is not ready for offline use yet (both of you need to open the app online once). Your message will be sent when you are online.';
+
+  @override
   String get mesajOpenFailed => 'Couldn\'t open the chat.';
 
   @override
@@ -9804,6 +9816,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mesajOwnCode => 'This is your own code.';
+
+  @override
+  String get mesajPending => 'Not on the server yet';
 
   @override
   String get mesajPickPerson => 'Who do you want to message?';
@@ -9880,6 +9895,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mesajToday => 'Today';
+
+  @override
+  String get mesajUnverified =>
+      'Sender not verified yet (verified when online)';
+
+  @override
+  String get mesajViaMesh => 'Received offline';
 
   @override
   String get mesajWaiting => 'Waiting for a reply';

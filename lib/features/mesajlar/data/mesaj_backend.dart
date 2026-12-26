@@ -44,6 +44,8 @@ abstract class MesajBackend {
     required String agencyId,
   });
 
+  /// [id] verilirse mesaj bu kimlikle yazılır (internetsiz gönderilip sonradan sunucuya çıkan
+  /// mesaj: alıcıda ağdan gelen kopyayla aynı kimlik, iki kez görünmez). [yazildi] o zamanki saat.
   Future<void> gonder({
     required String sohbetId,
     required String ben,
@@ -52,6 +54,8 @@ abstract class MesajBackend {
     double? lat,
     double? lng,
     required String onizleme,
+    String? id,
+    DateTime? yazildi,
   });
 
   Future<void> okundu(String sohbetId, String ben);

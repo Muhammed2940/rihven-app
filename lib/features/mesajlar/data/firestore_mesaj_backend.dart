@@ -46,6 +46,7 @@ Mesaj mesajFromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     lng: (d['lng'] as num?)?.toDouble(),
     // Sunucu zamanı yazılana kadar (bekleyen yazma) yerel saat.
     zaman: z is Timestamp ? z.toDate() : (doc.metadata.hasPendingWrites ? DateTime.now() : null),
+    yazildi: d['yazildi'] is Timestamp ? (d['yazildi'] as Timestamp).toDate() : null,
   );
 }
 
@@ -141,10 +142,13 @@ class FirestoreMesajBackend implements MesajBackend {
     double? lat,
     double? lng,
     required String onizleme,
+    String? id,
+    DateTime? yazildi,
   }) async {
     final ref = _sohbetler.doc(sohbetId);
     final b = _db.batch();
-    b.set(ref.collection('mesajlar').doc(), {
+    final mesajlar = ref.collection('mesajlar');
+    b.set(id == null ? mesajlar.doc() : mesajlar.doc(id), {
       'gonderen': ben,
       'gonderen_ad': benAd,
       'tur': lat != null ? 'konum' : 'yazi',
@@ -152,6 +156,7 @@ class FirestoreMesajBackend implements MesajBackend {
       'lat': ?lat,
       'lng': ?lng,
       'zaman': FieldValue.serverTimestamp(),
+      if (yazildi != null) 'yazildi': Timestamp.fromDate(yazildi),
     });
     b.update(ref, {
       'son_mesaj': {'metin': onizleme, 'gonderen': ben},

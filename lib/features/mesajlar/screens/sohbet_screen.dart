@@ -10,6 +10,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../data/arkadas_backend.dart';
 import '../data/mesaj_service.dart';
+import '../mesh/mesh_chat.dart';
+import '../mesh/mesh_chat_protocol.dart';
 import 'sohbetler_screen.dart' show Avatar;
 
 /// Tek sohbet: balonlar, konum paylaşımı, birebirde okundu bilgisi.
@@ -61,8 +63,10 @@ class _SohbetScreenState extends State<SohbetScreen> with WidgetsBindingObserver
   }
 
   Future<void> _gonder() async {
-    final metin = _yazi.text.trim();
+    var metin = _yazi.text.trim();
     if (metin.isEmpty || _gonderiyor) return;
+    // İnternetsiz ağda paket sınırı: 140 harf.
+    if (_svc.agdanGider(widget.sohbetId)) metin = ChatPlain.kes(metin);
     final u = context.read<AppStateProvider>().currentUser;
     if (u == null) return;
     setState(() => _gonderiyor = true);
@@ -261,14 +265,13 @@ class _SohbetScreenState extends State<SohbetScreen> with WidgetsBindingObserver
                         final x = m[i];
                         final onceki = i + 1 < m.length ? m[i + 1] : null;
                         final benim = x.gonderen == ben;
-                        final gunBasi =
-                            onceki == null ||
-                            (x.zaman != null && onceki.zaman != null && !_ayniGun(x.zaman!, onceki.zaman!));
+                        final xz = x.gorunenZaman, oz = onceki?.gorunenZaman;
+                        final gunBasi = onceki == null || (xz != null && oz != null && !_ayniGun(xz, oz));
                         final ilkSeri = onceki == null || onceki.gonderen != x.gonderen || gunBasi;
                         final okundu = benim && digerOkudu != null && x.zaman != null && !digerOkudu.isBefore(x.zaman!);
                         return Column(
                           children: [
-                            if (gunBasi && x.zaman != null) _GunAyraci(zaman: x.zaman!),
+                            if (gunBasi && xz != null) _GunAyraci(zaman: xz),
                             _Balon(
                               mesaj: x,
                               benim: benim,
@@ -299,12 +302,32 @@ class _SohbetScreenState extends State<SohbetScreen> with WidgetsBindingObserver
                       style: const TextStyle(fontSize: 15, color: AppColors.textMuted, height: 1.4),
                     ),
                   )
-                : _Giris(
-                    controller: _yazi,
-                    gonderiyor: _gonderiyor,
-                    konumAliniyor: _konumAliniyor,
-                    onGonder: _gonder,
-                    onKonum: _konumGonder,
+                : ListenableBuilder(
+                    listenable: MeshChat.instance,
+                    builder: (context, _) {
+                      final ag = MeshChat.instance;
+                      final agdan = _svc.agdanGider(widget.sohbetId);
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!ag.internet)
+                            _AgBandi(
+                              metin: agdan
+                                  ? l.mesajOfflineBanner
+                                  : (widget.grup ? l.mesajOfflineGroupNoKey : l.mesajOfflineNoKey),
+                              hazir: agdan,
+                            ),
+                          _Giris(
+                            controller: _yazi,
+                            gonderiyor: _gonderiyor,
+                            konumAliniyor: _konumAliniyor,
+                            onGonder: _gonder,
+                            onKonum: _konumGonder,
+                            sinir: agdan ? ChatPlain.maxChars : 2000,
+                          ),
+                        ],
+                      );
+                    },
                   ),
           ),
         ],
@@ -367,7 +390,9 @@ class _Balon extends StatelessWidget {
     final l = context.l10n;
     final renk = benim ? AppColors.emerald700 : Colors.white;
     final yaziRengi = benim ? Colors.white : AppColors.text;
-    final saat = mesaj.zaman == null ? '' : DateFormat('HH:mm').format(mesaj.zaman!);
+    final z = mesaj.gorunenZaman;
+    final saat = z == null ? '' : DateFormat('HH:mm').format(z);
+    final soluk = benim ? Colors.white70 : AppColors.textMuted;
     return Align(
       alignment: benim ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
@@ -416,8 +441,33 @@ class _Balon extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text(saat, style: TextStyle(fontSize: 11, color: benim ? Colors.white70 : AppColors.textMuted)),
-                      if (okundu != null) ...[
+                      if (mesaj.dogrulanmadi) ...[
+                        Tooltip(
+                          message: l.mesajUnverified,
+                          child: Icon(
+                            Icons.gpp_maybe_outlined,
+                            size: 14,
+                            color: AppColors.goldDark,
+                            semanticLabel: l.mesajUnverified,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                      ],
+                      if (mesaj.internetsiz && !benim) ...[
+                        Tooltip(
+                          message: l.mesajViaMesh,
+                          child: Icon(Icons.bluetooth_rounded, size: 13, color: soluk, semanticLabel: l.mesajViaMesh),
+                        ),
+                        const SizedBox(width: 3),
+                      ],
+                      Text(saat, style: TextStyle(fontSize: 11, color: soluk)),
+                      if (mesaj.bekliyor) ...[
+                        const SizedBox(width: 4),
+                        Tooltip(
+                          message: l.mesajPending,
+                          child: Icon(Icons.schedule_rounded, size: 14, color: soluk, semanticLabel: l.mesajPending),
+                        ),
+                      ] else if (okundu != null) ...[
                         const SizedBox(width: 4),
                         Icon(
                           okundu! ? Icons.done_all_rounded : Icons.done_rounded,
@@ -498,8 +548,11 @@ class _Giris extends StatelessWidget {
     required this.konumAliniyor,
     required this.onGonder,
     required this.onKonum,
+    this.sinir = 2000,
   });
 
+  /// Harf sınırı (internetsiz ağda 140).
+  final int sinir;
   final TextEditingController controller;
   final bool gonderiyor;
   final bool konumAliniyor;
@@ -527,10 +580,11 @@ class _Giris extends StatelessWidget {
               controller: controller,
               minLines: 1,
               maxLines: 5,
-              maxLength: 2000,
+              maxLength: sinir,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                counterText: '',
+                // İnternetsizde kalan harf görünür; normalde sayaç gizli.
+                counterText: sinir < 2000 ? null : '',
                 hintText: l.mesajHint,
                 filled: true,
                 fillColor: const Color(0xFFF1F5F2),
@@ -551,6 +605,39 @@ class _Giris extends StatelessWidget {
                 child: Icon(Icons.send_rounded, color: Colors.white, size: 22),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// İnternet yokken yazı alanının üstündeki bilgi bandı.
+class _AgBandi extends StatelessWidget {
+  const _AgBandi({required this.metin, required this.hazir});
+
+  final String metin;
+
+  /// Ağdan gönderilebiliyor mu (değilse uyarı rengi).
+  final bool hazir;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      color: hazir ? AppColors.mint : AppColors.goldSoft,
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            hazir ? Icons.bluetooth_searching_rounded : Icons.cloud_off_rounded,
+            size: 18,
+            color: hazir ? AppColors.emerald700 : AppColors.goldDark,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(metin, style: const TextStyle(fontSize: 12.5, color: AppColors.text, height: 1.35)),
           ),
         ],
       ),

@@ -85,6 +85,9 @@ class FriendEngine extends ChangeNotifier {
   /// SOS katmanı ([SosMesh]) kendini buraya bağlar.
   SosPacketHandler? sosHandler;
 
+  /// İnternetsiz sohbet katmanı (`lib/features/mesajlar/mesh/mesh_chat.dart`) kendini buraya bağlar.
+  SosPacketHandler? chatHandler;
+
   /// Kasa okunamadı (cihaz anahtarı bozuk olabilir): veri üzerine yazılmaz.
   bool vaultError = false;
   int _seq = 0;
@@ -433,6 +436,10 @@ class FriendEngine extends ChangeNotifier {
       case FriendPacket.typeSos || FriendPacket.typeSosAck:
         relay.add(packet);
         await sosHandler?.call(packet, source);
+      case FriendPacket.typeChatGroup || FriendPacket.typeChatDm:
+        // Okuyamadığımız sohbet de kafilede aktarılır.
+        relay.add(packet);
+        await chatHandler?.call(packet, source);
     }
   }
 

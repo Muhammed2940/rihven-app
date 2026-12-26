@@ -201,6 +201,13 @@ class FriendCrypto {
   static Future<Uint8List> msgTag(PairKeyMaterial k, Uint8List recipientPub, int period) =>
       _prf8(k.tag, [2, ...recipientPub, ..._u32(period)]);
 
+  /// İnternetsiz sohbet, acente grubu kitle etiketi (grup sohbet anahtarından).
+  static Future<Uint8List> chatGroupTag(SenderKeyMaterial k, int period) => _prf8(k.tag, [7, ..._u32(period)]);
+
+  /// İnternetsiz sohbet, birebir: alıcıya yönelik etiket (arkadaş takibi mesaj etiketinden ayrı alan).
+  static Future<Uint8List> chatDmTag(PairKeyMaterial k, Uint8List recipientPub, int period) =>
+      _prf8(k.tag, [8, ...recipientPub, ..._u32(period)]);
+
   /// Arkadaşlık isteği etiketi: QR'daki açık anahtarı bilen herkes hesaplayabilir
   /// (QR zaten yalnız yüz yüze gösterilir); içerik yine ikili anahtarla şifrelidir.
   static Future<Uint8List> reqTag(Uint8List recipientPub, int period) async {

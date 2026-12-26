@@ -9795,6 +9795,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mesajNowFriends => 'أصبحتما صديقين.';
 
   @override
+  String get mesajOfflineBanner =>
+      'لا يوجد إنترنت. تنتقل رسالتك مشفّرة عبر الهواتف القريبة، وتُحفظ في الخادم عند عودة الاتصال. 140 حرفًا كحد أقصى.';
+
+  @override
+  String get mesajOfflineGroupNoKey =>
+      'لا يوجد إنترنت. المجموعة غير جاهزة للاستخدام دون إنترنت بعد (افتح التطبيق مرة مع الإنترنت). ستُرسل رسالتك عند عودة الاتصال.';
+
+  @override
+  String get mesajOfflineNoKey =>
+      'لا يوجد إنترنت. هذه المحادثة غير جاهزة للاستخدام دون إنترنت بعد (يجب أن يفتح كلاكما التطبيق مرة مع الإنترنت). ستُرسل رسالتك عند عودة الاتصال.';
+
+  @override
   String get mesajOpenFailed => 'تعذّر فتح المحادثة.';
 
   @override
@@ -9805,6 +9817,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mesajOwnCode => 'هذا رمزك أنت.';
+
+  @override
+  String get mesajPending => 'لم تصل إلى الخادم بعد';
 
   @override
   String get mesajPickPerson => 'لمن تريد أن تكتب؟';
@@ -9881,6 +9896,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mesajToday => 'اليوم';
+
+  @override
+  String get mesajUnverified =>
+      'لم يتم التحقق من المرسل بعد (يتم عند عودة الاتصال)';
+
+  @override
+  String get mesajViaMesh => 'وصلت دون إنترنت';
 
   @override
   String get mesajWaiting => 'بانتظار الرد';

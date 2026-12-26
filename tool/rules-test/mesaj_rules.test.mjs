@@ -97,6 +97,27 @@ await t('mesaj düzenlenemez', async () => {
   await assertFails(updateDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', m2), { metin: 'değişti' }));
 });
 
+console.log('--- internetsiz gönderilip sonra çıkan mesaj (yazildi)');
+{
+  const gid = 'ag_' + A;
+  const { Timestamp } = await import('firebase/firestore');
+  const once = Timestamp.fromMillis(Date.now() - 3 * 3600 * 1000);
+  await t('ağ kimliği + yazildi ile yazılır', () =>
+    assertSucceeds(setDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', 'x0123456789abcdef'), msj('g1', { yazildi: once }))));
+  await t('yazildi rastgele kimlikle yazılamaz', () =>
+    assertFails(setDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', 'rastgele123'), msj('g1', { yazildi: once }))));
+  await t('yazildi gelecekte olamaz', () =>
+    assertFails(setDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', 'x1123456789abcdef'),
+      msj('g1', { yazildi: Timestamp.fromMillis(Date.now() + 3600 * 1000) }))));
+  await t('yazildi 8 günden eski olamaz', () =>
+    assertFails(setDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', 'x2123456789abcdef'),
+      msj('g1', { yazildi: Timestamp.fromMillis(Date.now() - 9 * 86400 * 1000) }))));
+  await t('yazildi zaman damgası olmalı', () =>
+    assertFails(setDoc(doc(as('g1'), 'sohbetler', gid, 'mesajlar', 'x3123456789abcdef'), msj('g1', { yazildi: 'dün' }))));
+  await t('başkası adına ağ mesajı yazılamaz', () =>
+    assertFails(setDoc(doc(as('g2'), 'sohbetler', gid, 'mesajlar', 'x4123456789abcdef'), msj('g1', { yazildi: once }))));
+}
+
 console.log(`\nmesaj: ${pass} geçti, ${fail} hata`);
 await env.cleanup();
 if (fail) process.exit(1);

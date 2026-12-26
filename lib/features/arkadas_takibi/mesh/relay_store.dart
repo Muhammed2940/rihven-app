@@ -37,6 +37,9 @@ class RelayStore {
   static const msgTtl = Duration(hours: 6);
   static const sosTtl = Duration(hours: 12);
 
+  /// İnternetsiz sohbet mesajı: gönderen bir gün içinde internete çıkmazsa da kafilede dolaşır.
+  static const chatTtl = Duration(hours: 24);
+
   /// Gelecekten gelen paket için tolerans (çevrimdışı telefonlarda saat farkı olabilir).
   static const futureSkew = Duration(minutes: 10);
 
@@ -57,6 +60,7 @@ class RelayStore {
   Duration _ttl(int type) => switch (type) {
         FriendPacket.typeFix => fixTtl,
         FriendPacket.typeSos || FriendPacket.typeSosAck => sosTtl,
+        FriendPacket.typeChatGroup || FriendPacket.typeChatDm => chatTtl,
         _ => msgTtl,
       };
 
@@ -185,8 +189,9 @@ class RelayStore {
     var size = headerBytes;
     for (final e in candidates) {
       final p = e.value.bytes;
-      if (size + 1 + p.length > maxBytes) continue;
-      size += 1 + p.length;
+      // Uzunluk ön eki: sohbet paketi varsa demet sürüm 2 (2 bayt); güvenli tarafta 2 sayılır.
+      if (size + 2 + p.length > maxBytes) continue;
+      size += 2 + p.length;
       out.add(FriendPacket.withHop(p, FriendPacket.hopOf(p) + (e.value.own ? 0 : 1)));
       sent.add(e.key);
     }

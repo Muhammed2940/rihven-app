@@ -368,5 +368,35 @@
     "type": "String"
    }
   }
+ },
+ "mesajOfflineBanner": {
+  "tr": "İnternet yok. Mesajınız yakındaki telefonlar üzerinden şifreli gider, internet gelince sunucuya da yazılır. En çok 140 harf.",
+  "en": "No internet. Your message travels encrypted through nearby phones and is saved to the server once you are online. Up to 140 characters.",
+  "ar": "لا يوجد إنترنت. تنتقل رسالتك مشفّرة عبر الهواتف القريبة، وتُحفظ في الخادم عند عودة الاتصال. 140 حرفًا كحد أقصى."
+ },
+ "mesajOfflineNoKey": {
+  "tr": "İnternet yok. Bu sohbet internetsiz kullanılmaya henüz hazır değil (ikinizin de uygulamayı bir kez internetle açması gerekir). Mesajınız internet gelince gider.",
+  "en": "No internet. This chat is not ready for offline use yet (both of you need to open the app online once). Your message will be sent when you are online.",
+  "ar": "لا يوجد إنترنت. هذه المحادثة غير جاهزة للاستخدام دون إنترنت بعد (يجب أن يفتح كلاكما التطبيق مرة مع الإنترنت). ستُرسل رسالتك عند عودة الاتصال."
+ },
+ "mesajOfflineGroupNoKey": {
+  "tr": "İnternet yok. Grup internetsiz kullanılmaya henüz hazır değil (uygulamayı bir kez internetle açın). Mesajınız internet gelince gider.",
+  "en": "No internet. The group is not ready for offline use yet (open the app online once). Your message will be sent when you are online.",
+  "ar": "لا يوجد إنترنت. المجموعة غير جاهزة للاستخدام دون إنترنت بعد (افتح التطبيق مرة مع الإنترنت). ستُرسل رسالتك عند عودة الاتصال."
+ },
+ "mesajPending": {
+  "tr": "Sunucuya henüz ulaşmadı",
+  "en": "Not on the server yet",
+  "ar": "لم تصل إلى الخادم بعد"
+ },
+ "mesajViaMesh": {
+  "tr": "İnternetsiz geldi",
+  "en": "Received offline",
+  "ar": "وصلت دون إنترنت"
+ },
+ "mesajUnverified": {
+  "tr": "Gönderen henüz doğrulanamadı (internet gelince doğrulanır)",
+  "en": "Sender not verified yet (verified when online)",
+  "ar": "لم يتم التحقق من المرسل بعد (يتم عند عودة الاتصال)"
  }
 }

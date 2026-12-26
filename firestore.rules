@@ -1907,7 +1907,14 @@ service cloud.firestore {
         function ust() { return get(/databases/$(database)/documents/sohbetler/$(sid)).data; }
         allow read: if okur(ust()) || arkadasOkur(ust());
         allow create: if (okur(ust()) || (arkadasOkur(ust()) && arkadasMi(ust().uyeler)))
-            && request.resource.data.keys().hasOnly(['gonderen', 'gonderen_ad', 'tur', 'metin', 'lat', 'lng', 'zaman'])
+            && request.resource.data.keys().hasOnly(['gonderen', 'gonderen_ad', 'tur', 'metin', 'lat', 'lng', 'zaman', 'yazildi'])
+            // İnternetsiz (Bluetooth/yerel ağ) gönderilip sonra sunucuya çıkan mesaj: belge kimliği ağ
+            // kimliği (x + 16 hex), yazildi telefondaki yazılma zamanı (en çok 8 gün önce, gelecekte değil).
+            && (!('yazildi' in request.resource.data)
+                || (request.resource.data.yazildi is timestamp
+                    && request.resource.data.yazildi <= request.time + duration.value(5, 'm')
+                    && request.resource.data.yazildi >= request.time - duration.value(8, 'd')
+                    && mid.matches('^x[0-9a-f]{16}$')))
             && request.resource.data.gonderen == request.auth.uid
             && request.resource.data.gonderen_ad is string && request.resource.data.gonderen_ad.size() <= 80
             && request.resource.data.metin is string && request.resource.data.metin.size() >= 1

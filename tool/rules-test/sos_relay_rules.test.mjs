@@ -88,6 +88,13 @@ console.log('--- sos_relay silme');
   });
 }
 
+console.log('--- chat_pubs (internetsiz mesaj kimlik anahtarı)');
+await t('kendi kimlik anahtarını yazar', () => assertSucceeds(set(ref(dbOf('u1'), 'chat_pubs/u1'), 'Ab-_'.repeat(10) + 'Ab-')));
+await t('başkası okur', () => assertSucceeds(get(ref(dbOf('u2'), 'chat_pubs/u1'))));
+await t('girişsiz okuyamaz', () => assertFails(get(ref(anonDb(), 'chat_pubs/u1'))));
+await t('başkasınınkini yazamaz', () => assertFails(set(ref(dbOf('u2'), 'chat_pubs/u1'), 'B'.repeat(43))));
+await t('bozuk anahtar yazılamaz', () => assertFails(set(ref(dbOf('u1'), 'chat_pubs/u1'), 'kısa')));
+
 console.log('--- sos_pubs');
 const PUB = 'a'.repeat(43);
 await t('kendi açık anahtarını yazar', () => assertSucceeds(set(ref(dbOf('u1'), 'sos_pubs/u1'), PUB)));

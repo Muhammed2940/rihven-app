@@ -9715,6 +9715,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mesajNowFriends => 'Artık arkadaşsınız.';
 
   @override
+  String get mesajOfflineBanner =>
+      'İnternet yok. Mesajınız yakındaki telefonlar üzerinden şifreli gider, internet gelince sunucuya da yazılır. En çok 140 harf.';
+
+  @override
+  String get mesajOfflineGroupNoKey =>
+      'İnternet yok. Grup internetsiz kullanılmaya henüz hazır değil (uygulamayı bir kez internetle açın). Mesajınız internet gelince gider.';
+
+  @override
+  String get mesajOfflineNoKey =>
+      'İnternet yok. Bu sohbet internetsiz kullanılmaya henüz hazır değil (ikinizin de uygulamayı bir kez internetle açması gerekir). Mesajınız internet gelince gider.';
+
+  @override
   String get mesajOpenFailed => 'Sohbet açılamadı.';
 
   @override
@@ -9725,6 +9737,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mesajOwnCode => 'Bu senin kendi kodun.';
+
+  @override
+  String get mesajPending => 'Sunucuya henüz ulaşmadı';
 
   @override
   String get mesajPickPerson => 'Kime yazmak istersin?';
@@ -9801,6 +9816,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mesajToday => 'Bugün';
+
+  @override
+  String get mesajUnverified =>
+      'Gönderen henüz doğrulanamadı (internet gelince doğrulanır)';
+
+  @override
+  String get mesajViaMesh => 'İnternetsiz geldi';
 
   @override
   String get mesajWaiting => 'Yanıt bekleniyor';

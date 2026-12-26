@@ -217,6 +217,8 @@ class ApiMesajBackend implements MesajBackend {
     double? lat,
     double? lng,
     required String onizleme,
+    String? id,
+    DateTime? yazildi,
   }) async {
     final body = <String, Object?>{
       'tur': lat != null && lng != null ? 'konum' : 'yazi',
@@ -224,7 +226,10 @@ class ApiMesajBackend implements MesajBackend {
       if (lat != null && lng != null) 'lat': lat,
       if (lat != null && lng != null) 'lng': lng,
       'onizleme': onizleme.length > 300 ? onizleme.substring(0, 300) : onizleme,
-      'istemci_id': yeniIstemciId(),
+      // İnternetsiz gönderilen mesajda istemci kimliği ağdaki kimliktir (tekrar gönderim güvenli;
+      // sunucu `istemci_id`yi geri döner, ağdan gelen kopyayla tekilleştirme bununla yapılır).
+      // Not: sunucu henüz `yazildi` almıyor (Json::only); mesaj sunucuya çıktığı saatle görünür.
+      'istemci_id': id ?? yeniIstemciId(),
     };
     for (var deneme = 1; ; deneme++) {
       try {

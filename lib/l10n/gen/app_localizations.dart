@@ -17414,6 +17414,24 @@ abstract class AppLocalizations {
   /// **'Artık arkadaşsınız.'**
   String get mesajNowFriends;
 
+  /// No description provided for @mesajOfflineBanner.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok. Mesajınız yakındaki telefonlar üzerinden şifreli gider, internet gelince sunucuya da yazılır. En çok 140 harf.'**
+  String get mesajOfflineBanner;
+
+  /// No description provided for @mesajOfflineGroupNoKey.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok. Grup internetsiz kullanılmaya henüz hazır değil (uygulamayı bir kez internetle açın). Mesajınız internet gelince gider.'**
+  String get mesajOfflineGroupNoKey;
+
+  /// No description provided for @mesajOfflineNoKey.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet yok. Bu sohbet internetsiz kullanılmaya henüz hazır değil (ikinizin de uygulamayı bir kez internetle açması gerekir). Mesajınız internet gelince gider.'**
+  String get mesajOfflineNoKey;
+
   /// No description provided for @mesajOpenFailed.
   ///
   /// In tr, this message translates to:
@@ -17437,6 +17455,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu senin kendi kodun.'**
   String get mesajOwnCode;
+
+  /// No description provided for @mesajPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucuya henüz ulaşmadı'**
+  String get mesajPending;
 
   /// No description provided for @mesajPickPerson.
   ///
@@ -17581,6 +17605,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugün'**
   String get mesajToday;
+
+  /// No description provided for @mesajUnverified.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderen henüz doğrulanamadı (internet gelince doğrulanır)'**
+  String get mesajUnverified;
+
+  /// No description provided for @mesajViaMesh.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternetsiz geldi'**
+  String get mesajViaMesh;
 
   /// No description provided for @mesajWaiting.
   ///

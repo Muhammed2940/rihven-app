@@ -25,6 +25,7 @@ import '../sync/friend_sync.dart';
 import '../transport/ble_transport.dart';
 import '../transport/lan_transport.dart';
 import '../transport/mesh_transport.dart';
+import '../../mesajlar/mesh/mesh_chat.dart';
 
 /// Ekrandaki bağlantı özeti.
 enum LinkMode { internet, offlineMesh, none }
@@ -75,6 +76,7 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
     if (state == AppLifecycleState.paused || state == AppLifecycleState.detached) {
       unawaited(engine.flush());
       unawaited(sos.flush());
+      unawaited(MeshChat.instance.flush());
     }
   }
 
@@ -141,9 +143,32 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
     final key = '$uid|$name|$agencyId|$staff';
     if (key == _userKey) return;
     _userKey = key;
+    // İnternetsiz mesajlaşma uygulamanın kullanıcı kimliğini kullanır (sohbet üyeliği).
+    _chatUid = u == null || u.isMerchant ? '' : u.id;
     _initChain = _initChain
         .then((_) => init(uid: uid, name: name, agencyId: agencyId, isStaff: staff))
         .catchError((Object e) => debugPrint('ARKADAS init: $e'));
+  }
+
+  String _chatUid = '';
+
+  /// İnternetsiz mesajlaşma: aynı motor/ağ; internet yokken ağı 'mesaj' adına açık tutar.
+  /// Yalnız uygulamadaki gerçek örnek bağlanır (testlerde taşıma verilir).
+  Future<void> _initChat(String name, String agencyId) async {
+    if (_ble == null) return;
+    final chat = MeshChat.instance;
+    chat.attach(
+      engine: engine,
+      nudge: () {
+        for (final t in _transports) {
+          t.nudge();
+        }
+      },
+      hold: () => hold('mesaj'),
+      release: () => release('mesaj'),
+    );
+    if (_backend.available) chat.baglanti(_backend.connected);
+    await chat.kullanici(uid: _chatUid, ad: name, agencyId: _chatUid.isEmpty ? '' : agencyId);
   }
 
   bool _isStaff = false;
@@ -173,6 +198,7 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
     _initialized = true;
     unawaited(engine.shareSigningKeyOnce());
     await _initSos(name: name, agencyId: agencyId, isStaff: isStaff);
+    unawaited(_initChat(name, agencyId).catchError((Object e) => debugPrint('MESH_CHAT init: $e')));
     notifyListeners();
     if (first && engine.sharing.mode != SharingMode.off) {
       // Önceki oturumda açıktıysa izin sormadan (izin varsa) devam et.

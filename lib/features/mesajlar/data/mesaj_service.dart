@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../common/services/local_notification_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../auth/models/user_model.dart';
+import '../mesh/mesh_chat.dart';
 import 'arkadas_backend.dart';
 import 'mesaj_backend.dart';
 import 'mesaj_models.dart';
@@ -12,11 +13,56 @@ import 'mesaj_models.dart';
 export 'mesaj_models.dart';
 
 /// Mesajlaşma: okunmamış rozeti ve yerel bildirimler. Veri erişimi [MesajBackend] (Firestore ya da API).
+/// İnternet yokken mesajlar [MeshChat] ile Bluetooth/yerel ağdan gider; ağdan gelenler sunucu
+/// akışlarına eklenir (aynı mesaj iki kez görünmez), internet gelince sunucuya yazılır.
 class MesajService {
   MesajService._();
   static final instance = MesajService._();
 
   MesajBackend get _b => MesajBackend.instance;
+  MeshChat get _ag => MeshChat.instance;
+
+  /// Kaynak akışın son değerini ağ katmanı her değiştiğinde [f] ile yeniden yayar.
+  Stream<T> _agla<T>(Stream<T> kaynak, T Function(T) f) {
+    late final StreamController<T> c;
+    StreamSubscription<T>? sub;
+    T? son;
+    var geldi = false;
+    void yay() {
+      if (geldi && !c.isClosed) c.add(f(son as T));
+    }
+
+    c = StreamController<T>(
+      onListen: () {
+        _ag.addListener(yay);
+        sub = kaynak.listen(
+          (v) {
+            son = v;
+            geldi = true;
+            yay();
+          },
+          onError: c.addError,
+          onDone: c.close,
+        );
+      },
+      onCancel: () async {
+        _ag.removeListener(yay);
+        await sub?.cancel();
+      },
+    );
+    return c.stream;
+  }
+
+  Sohbet? _uygulaTek(Sohbet? s) => s == null || _ben.isEmpty ? s : _ag.uygula(s, _ben);
+  List<Sohbet> _uygula(List<Sohbet> l) {
+    if (_ben.isEmpty) return l;
+    final out = [for (final s in l) _ag.uygula(s, _ben)];
+    out.sort((a, b) => (b.guncellendi ?? DateTime(2000)).compareTo(a.guncellendi ?? DateTime(2000)));
+    return out;
+  }
+
+  /// Ağ katmanı için oturumdaki kullanıcı (izle ile gelir).
+  String _ben = '';
 
   static String grupId(String agencyId) => 'ag_$agencyId';
 
@@ -47,6 +93,7 @@ class MesajService {
     if (_izlenen == anahtar) return;
     durdur();
     _izlenen = anahtar;
+    _ben = uid;
     _ilkGrup = _ilkDm = _ilkIstek = true;
     // Çıkışta dinleyiciler kapanır; aynı kullanıcı yeniden girince yeniden kurulabilsin.
     _oturumSub = _b.oturumKapandi().listen((_) => durdur());
@@ -79,6 +126,11 @@ class MesajService {
     final birebirler = agencyId.isEmpty ? arkadasSohbetleri(uid) : _uyesiOldugum(uid);
     _dmSub = birebirler.listen((l) {
       _dmler = l;
+      // İnternetsiz birebir için karşı tarafların açık anahtarları (internet varken) alınır.
+      _ag.kisiler([
+        for (final s in l)
+          if (s.digeri(uid).isNotEmpty) (uid: s.digeri(uid), ad: s.adlar[s.digeri(uid)] ?? ''),
+      ]);
       _guncelle(uid, grupAdi, ilk: _ilkDm);
       _ilkDm = false;
     }, onError: (Object e) => debugPrint('Birebir sohbetler izlenemedi: $e'));
@@ -91,6 +143,7 @@ class MesajService {
     _oturumSub?.cancel();
     _grupSub = _dmSub = _istekSub = _oturumSub = null;
     _izlenen = null;
+    _ben = '';
     _grup = null;
     _dmler = const [];
     _istekler = const [];
@@ -118,10 +171,10 @@ class MesajService {
     }
   }
 
-  Stream<Sohbet?> grup(String agencyId) => _b.grup(agencyId);
+  Stream<Sohbet?> grup(String agencyId) => _agla(_b.grup(agencyId), _uygulaTek);
 
   /// Tek sohbet (sohbet ekranının başlığı ve okundu bilgisi).
-  Stream<Sohbet?> sohbet(String sohbetId) => _b.sohbet(sohbetId);
+  Stream<Sohbet?> sohbet(String sohbetId) => _agla(_b.sohbet(sohbetId), _uygulaTek);
 
   /// Acente içi birebir sohbetler (arkadaş sohbetleri hariç).
   Stream<List<Sohbet>> dmler(String uid) => _uyesiOldugum(uid).map(
@@ -131,12 +184,17 @@ class MesajService {
     ],
   );
 
-  Stream<List<Sohbet>> arkadasSohbetleri(String uid) => _b.arkadasSohbetleri(uid);
+  Stream<List<Sohbet>> arkadasSohbetleri(String uid) => _agla(_b.arkadasSohbetleri(uid), _uygula);
 
   /// Acenteli kullanıcının üyesi olduğu bütün iki kişilik sohbetler.
-  Stream<List<Sohbet>> _uyesiOldugum(String uid) => _b.uyesiOldugum(uid);
+  Stream<List<Sohbet>> _uyesiOldugum(String uid) => _agla(_b.uyesiOldugum(uid), _uygula);
 
-  Stream<List<Mesaj>> mesajlar(String sohbetId, {int limit = 200}) => _b.mesajlar(sohbetId, limit: limit);
+  /// Sunucudaki mesajlar + ağdan gelenler + sunucuya henüz çıkmamış kendi mesajlarımız.
+  Stream<List<Mesaj>> mesajlar(String sohbetId, {int limit = 200}) =>
+      _agla(_b.mesajlar(sohbetId, limit: limit), (l) => _ag.birlestir(sohbetId, l));
+
+  /// İnternet yok: mesaj ağdan gider (bu sohbet için anahtar varsa).
+  bool agdanGider(String sohbetId) => !_ag.internet && _ag.yazilabilir(sohbetId);
 
   /// Acente grubu yoksa oluşturur.
   Future<void> grubuHazirla(String agencyId) => _b.grubuHazirla(agencyId);
@@ -158,17 +216,33 @@ class MesajService {
     double? lat,
     double? lng,
     required String onizleme,
-  }) => _b.gonder(
-    sohbetId: sohbetId,
-    ben: ben,
-    benAd: benAd,
-    metin: metin,
-    lat: lat,
-    lng: lng,
-    onizleme: onizleme,
-  );
+  }) async {
+    if (agdanGider(sohbetId)) {
+      await _ag.gonder(sohbetId: sohbetId, metin: metin, lat: lat, lng: lng, onizleme: onizleme);
+      return;
+    }
+    final f = _b.gonder(
+      sohbetId: sohbetId,
+      ben: ben,
+      benAd: benAd,
+      metin: metin,
+      lat: lat,
+      lng: lng,
+      onizleme: onizleme,
+    );
+    // İnternet yok ve ağ yolu yok: Firestore yazmayı kuyruğa alır ama sunucu onayı gelene kadar
+    // beklenmez (yazı alanı takılı kalmasın). API ise ağ hatası verir.
+    if (!_ag.internet) {
+      await f.timeout(const Duration(seconds: 8), onTimeout: () {});
+      return;
+    }
+    await f;
+  }
 
-  Future<void> okundu(String sohbetId, String ben) => _b.okundu(sohbetId, ben);
+  Future<void> okundu(String sohbetId, String ben) {
+    _ag.okunduYap(sohbetId);
+    return _b.okundu(sohbetId, ben);
+  }
 
   Future<void> sil(String sohbetId, String mesajId) => _b.sil(sohbetId, mesajId);
 
