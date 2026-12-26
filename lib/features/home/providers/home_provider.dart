@@ -13,6 +13,7 @@ import '../../auth/models/user_model.dart';
 import '../models/prayer_time_model.dart';
 import '../../admin/data/event_repository.dart';
 import '../../admin/data/notification_repository.dart';
+import '../data/genel_bildirim.dart';
 import '../data/prayer_time_repository.dart';
 
 /// Ana sayfa ve takvim ekranının kendi verileri.
@@ -153,7 +154,7 @@ class HomeProvider extends ChangeNotifier {
       if (app != null) _refreshPrayerTimes(app),
       if (hasAgency) loadEvents(agencyId, force: true),
       if (hasAgency) _refreshNotifications(agencyId),
-      if (hasAgency && user != null) loadInbox(user),
+      loadInbox(user),
     ]);
   }
 
@@ -237,26 +238,60 @@ class HomeProvider extends ChangeNotifier {
 
   bool isUnread(NotificationModel n) => (n.createdAt?.millisecondsSinceEpoch ?? 0) > _lastReadMs;
 
-  /// Kullanıcıya yönelik son 30 duyuru: başkasına özel olanlar ve misafirin
-  /// seferine uymayan sefer duyuruları elenir.
+  /// Bildirimler sayfası: Rıhven'in herkese giden genel bildirimleri (girişsiz ve bireysel dahil)
+  /// + acenteliyse kullanıcıya yönelik son 30 acente duyurusu (başkasına özel olanlar ve misafirin
+  /// seferine uymayan sefer duyuruları elenir). İki kaynak arka planda ayrı, ekranda tek liste.
   Future<void> loadInbox(UserModel? user) async {
-    final agencyId = user?.agencyId;
-    if (user == null || agencyId == null || agencyId.isEmpty) return;
+    final agencyId = user?.agencyId ?? '';
     _inboxLoading = true;
     notifyListeners();
     try {
       final p = await SharedPreferences.getInstance();
       _lastReadMs = p.getInt(_lastReadKey) ?? 0;
-      final list = await NotificationRepository.instance.getNotificationsByAgency(agencyId, limit: 30);
-      final myTrips = {user.mekkeSeferiId, user.medineSeferiId}.whereType<String>().where((s) => s.isNotEmpty);
-      _inbox = list.where((n) {
-        final to = n.userToken;
-        if (to != null && to.isNotEmpty && to != user.id) return false;
-        final trip = n.tripId;
-        if (!user.isAdmin && trip != null && trip.isNotEmpty && !myTrips.contains(trip)) return false;
-        return true;
-      }).toList();
-      _inboxError = null;
+      var hata = false;
+      Future<List<NotificationModel>> genel() async {
+        try {
+          return [
+            for (final b in await GenelBildirimBackend.instance.son())
+              NotificationModel(
+                id: 'genel_${b.id}',
+                title: b.title,
+                message: b.message,
+                createdAt: b.createdAt,
+                genel: true,
+                genelTur: b.tur.name,
+              ),
+          ];
+        } catch (e) {
+          debugPrint('HomeProvider.loadInbox genel: $e');
+          hata = true;
+          return const [];
+        }
+      }
+
+      Future<List<NotificationModel>> acente() async {
+        if (user == null || agencyId.isEmpty) return const [];
+        try {
+          final list = await NotificationRepository.instance.getNotificationsByAgency(agencyId, limit: 30);
+          final myTrips = {user.mekkeSeferiId, user.medineSeferiId}.whereType<String>().where((s) => s.isNotEmpty);
+          return list.where((n) {
+            final to = n.userToken;
+            if (to != null && to.isNotEmpty && to != user.id) return false;
+            final trip = n.tripId;
+            if (!user.isAdmin && trip != null && trip.isNotEmpty && !myTrips.contains(trip)) return false;
+            return true;
+          }).toList();
+        } catch (e) {
+          debugPrint('HomeProvider.loadInbox acente: $e');
+          hata = true;
+          return const [];
+        }
+      }
+
+      final r = await Future.wait([genel(), acente()]);
+      _inbox = [...r[0], ...r[1]]
+        ..sort((a, b) => (b.createdAt ?? DateTime(2000)).compareTo(a.createdAt ?? DateTime(2000)));
+      _inboxError = hata && _inbox.isEmpty ? l10n.homeNotificationsLoadError : null;
     } catch (e) {
       debugPrint('HomeProvider.loadInbox: $e');
       _inboxError = l10n.homeNotificationsLoadError;

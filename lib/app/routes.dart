@@ -161,11 +161,8 @@ class AppRoutes {
       icon: Icons.support_agent_rounded,
       child: const RehberIletisimPage(),
     ),
-    '/bildirimler': (_) => AcenteOzelligiGate(
-      title: (c) => c.l10n.homeNotificationsTitle,
-      icon: Icons.notifications_none_rounded,
-      child: const BildirimlerScreen(),
-    ),
+    // Herkese açık: genel bildirimler bireysel/girişsiz kullanıcıya da gelir.
+    '/bildirimler': (_) => const BildirimlerScreen(),
     '/telsiz': (_) => AcenteOzelligiGate(
       title: (c) => c.l10n.telsizTitle,
       icon: Icons.settings_input_antenna_rounded,

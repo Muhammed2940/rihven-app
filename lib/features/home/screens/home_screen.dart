@@ -13,6 +13,7 @@ import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../home/models/prayer_time_model.dart';
+import '../data/genel_bildirim.dart';
 import '../providers/home_provider.dart';
 import '../widgets/basliklar.dart';
 import '../widgets/ezan_vakitleri.dart';
@@ -27,7 +28,7 @@ import '../../vakitler/widgets/turkiye_vakit_karti.dart';
 import '../../vakitler/widgets/vakit_cami_kisayollari.dart';
 
 /// Misafir ana sayfası: geri sayım, ezan vakitleri, hızlı erişim, döviz.
-/// Duyurular AppBar'daki zilden (Bildirimler sayfası) görülür.
+/// Duyurular (genel + acente) üst alandaki zilden (Bildirimler sayfası) görülür.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -67,6 +68,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       DiyanetVakitService.instance.baslat().then((_) => AyetDuvarService.instance.baslat());
       final u = context.read<AppStateProvider>().currentUser;
       home.loadInbox(u);
+      // Genel bildirimler: uygulama açıkken yeni geleni yerel bildirimle göster, rozeti yenile.
+      GenelBildirimWatcher.instance
+        ..onYeni = () {
+          if (mounted) home.loadInbox(context.read<AppStateProvider>().currentUser);
+        }
+        ..start();
       // Mesajlar: okunmamış rozeti ve uygulama açıkken yeni mesaj bildirimi.
       if (u != null && !u.isMerchant) {
         MesajService.instance.izle(uid: u.id, agencyId: u.agencyId ?? '', grupAdi: context.l10n.mesajGroupName);
@@ -271,11 +278,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             onTap: () => Navigator.pushNamed(context, '/mesajlar'),
                           ),
                         ),
-                      // Bireysel kullanıcıya acente duyurusu gelmez: zil gösterilmez.
-                      if (!bireysel) ...[
-                        const SizedBox(width: 8),
-                        _BellButton(count: home.unreadCount, onTap: _openInbox),
-                      ],
+                      // Zil herkese: Rıhven'in genel bildirimleri (güncelleme, bakım…) + acenteliyse
+                      // acente duyuruları aynı sayfada.
+                      const SizedBox(width: 8),
+                      _BellButton(count: home.unreadCount, onTap: _openInbox),
                     ],
                   ),
                 ),

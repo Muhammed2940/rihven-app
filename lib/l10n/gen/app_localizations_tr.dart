@@ -7456,6 +7456,88 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafTxTitle => 'Yeni işlem';
 
   @override
+  String get genelBildirimAudienceNote =>
+      'Acenteli, bireysel ve girişsiz bütün kullanıcıların Bildirimler sayfasına düşer. Uygulaması açık olanlara bildirim olarak da görünür.';
+
+  @override
+  String get genelBildirimConfirmBody =>
+      'Bu bildirim uygulamayı kullanan bütün kullanıcılara gider.';
+
+  @override
+  String get genelBildirimConfirmTitle => 'Herkese gönderilsin mi?';
+
+  @override
+  String get genelBildirimDeleteTitle => 'Bildirim silinsin mi?';
+
+  @override
+  String get genelBildirimFieldBody => 'Mesaj';
+
+  @override
+  String get genelBildirimFieldTitle => 'Başlık';
+
+  @override
+  String get genelBildirimHistory => 'Gönderilenler';
+
+  @override
+  String get genelBildirimKaynak => 'Rıhven';
+
+  @override
+  String get genelBildirimModuleDesc =>
+      'Güncelleme, değişiklik, bakım duyurusu';
+
+  @override
+  String get genelBildirimNew => 'Yeni bildirim';
+
+  @override
+  String get genelBildirimSend => 'Herkese gönder';
+
+  @override
+  String get genelBildirimSendError =>
+      'İşlem yapılamadı. Bağlantınızı kontrol edin.';
+
+  @override
+  String get genelBildirimSent => 'Bildirim gönderildi.';
+
+  @override
+  String get genelBildirimSubtitle => 'Uygulamayı kullanan herkese';
+
+  @override
+  String get genelBildirimTitle => 'Genel Bildirim';
+
+  @override
+  String get genelBildirimTplBakimBody =>
+      'Sistemimiz kısa bir süre bakımda olacak. Bu sırada bazı bölümler çalışmayabilir. Anlayışınız için teşekkür ederiz.';
+
+  @override
+  String get genelBildirimTplBakimTitle => 'Planlı bakım';
+
+  @override
+  String get genelBildirimTplDegisiklikBody =>
+      'Uygulamada bazı bölümleri yeniledik: ';
+
+  @override
+  String get genelBildirimTplDegisiklikTitle => 'Uygulamada yenilikler';
+
+  @override
+  String get genelBildirimTplGuncellemeBody =>
+      'Uygulamanın yeni sürümü yayınlandı. Mağazadan güncelleyerek yeni özellikleri kullanabilirsiniz.';
+
+  @override
+  String get genelBildirimTplGuncellemeTitle => 'Yeni sürüm yayında';
+
+  @override
+  String get genelBildirimTurBakim => 'Bakım';
+
+  @override
+  String get genelBildirimTurDegisiklik => 'Yenilik';
+
+  @override
+  String get genelBildirimTurDuyuru => 'Duyuru';
+
+  @override
+  String get genelBildirimTurGuncelleme => 'Güncelleme';
+
+  @override
   String get guestAgencyBody =>
       'Rehberiniz size bir Kullanıcı ID ve şifre verir. Giriş ekranında \"Misafir\" seçip bu bilgilerle girin.';
 
@@ -8338,7 +8420,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeNoNotificationsHint =>
-      'Rehberinizin duyuruları burada görünecek.';
+      'Rıhven ve rehberinizin duyuruları burada görünecek.';
 
   @override
   String get homeNoPhone => 'Telefon bilgisi yok';

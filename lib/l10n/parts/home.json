@@ -71,7 +71,7 @@
   "homeSourceBaqarah196Short": {"tr": "Bakara 2/196", "en": "Al-Baqarah 2:196", "ar": "البقرة: 196"},
   "homeNotificationsTitle": {"tr": "Bildirimler", "en": "Notifications", "ar": "الإشعارات"},
   "homeNoNotifications": {"tr": "Henüz bildirim yok.", "en": "No notifications yet.", "ar": "لا توجد إشعارات بعد."},
-  "homeNoNotificationsHint": {"tr": "Rehberinizin duyuruları burada görünecek.", "en": "Your guide's announcements will appear here.", "ar": "ستظهر إعلانات مرشدك هنا."},
+  "homeNoNotificationsHint": {"tr": "Rıhven ve rehberinizin duyuruları burada görünecek.", "en": "Announcements from Rıhven and your guide will appear here.", "ar": "ستظهر هنا إعلانات Rıhven ومرشدك."},
   "homeNotificationsLoadError": {"tr": "Bildirimler yüklenemedi.", "en": "Notifications could not be loaded.", "ar": "تعذّر تحميل الإشعارات."},
   "homeJustNow": {"tr": "Az önce", "en": "Just now", "ar": "الآن"},
   "homeMinutesAgo": {"tr": "{count} dk önce", "en": "{count} min ago", "ar": "منذ {count} د", "placeholders": {"count": {"type": "int"}}},

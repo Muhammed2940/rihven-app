@@ -9,7 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../admin/models/notification_model.dart';
 import '../providers/home_provider.dart';
 
-/// AppBar'daki zilden açılan bildirim kutusu: acente ve rehber duyuruları.
+/// Zilden açılan bildirim kutusu: Rıhven'in genel bildirimleri + acente ve rehber duyuruları.
 /// Açıldığında tüm bildirimler okundu sayılır (okunmamışlar vurgulu kalır).
 class BildirimlerScreen extends StatefulWidget {
   const BildirimlerScreen({super.key});
@@ -102,7 +102,17 @@ class _NotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final personal = (n.userToken ?? '').isNotEmpty;
-    final icon = personal ? Icons.mark_email_unread_rounded : Icons.campaign_rounded;
+    final l = context.l10n;
+    final (IconData icon, String etiket) = n.genel
+        ? switch (n.genelTur) {
+            'guncelleme' => (Icons.system_update_rounded, l.genelBildirimTurGuncelleme),
+            'degisiklik' => (Icons.auto_awesome_rounded, l.genelBildirimTurDegisiklik),
+            'bakim' => (Icons.build_circle_rounded, l.genelBildirimTurBakim),
+            _ => (Icons.campaign_rounded, l.genelBildirimKaynak),
+          }
+        : personal
+        ? (Icons.mark_email_unread_rounded, l.homePersonal)
+        : (Icons.campaign_rounded, l.homeAnnouncement);
     return Container(
       decoration: BoxDecoration(
         color: unread ? AppColors.primaryLight : Colors.white,
@@ -117,7 +127,10 @@ class _NotificationTile extends StatelessWidget {
           Container(
             width: 42,
             height: 42,
-            decoration: BoxDecoration(gradient: AppColors.primaryGradient, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              gradient: n.genel ? AppColors.petrolGradient : AppColors.primaryGradient,
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Icon(icon, color: Colors.white, size: 22),
           ),
           const SizedBox(width: 12),
@@ -147,7 +160,7 @@ class _NotificationTile extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      personal ? context.l10n.homePersonal : context.l10n.homeAnnouncement,
+                      etiket,
                       style: const TextStyle(fontSize: 11.5, color: AppColors.primary, fontWeight: FontWeight.w600),
                     ),
                     const Text('  •  ', style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),

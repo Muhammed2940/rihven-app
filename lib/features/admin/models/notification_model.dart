@@ -11,6 +11,11 @@ class NotificationModel {
   final String? tripId;
   final DateTime? createdAt;
 
+  /// Rıhven merkezinin herkese gönderdiği genel bildirim (`genel_bildirimler`); acente duyurusu değil.
+  /// [genelTur]: 'duyuru' | 'guncelleme' | 'degisiklik' | 'bakim'.
+  final bool genel;
+  final String? genelTur;
+
   const NotificationModel({
     required this.id,
     required this.title,
@@ -19,6 +24,8 @@ class NotificationModel {
     this.agencyId,
     this.tripId,
     this.createdAt,
+    this.genel = false,
+    this.genelTur,
   });
 
   factory NotificationModel.fromMap(String id, Map<String, dynamic> d) => NotificationModel(
@@ -69,5 +76,7 @@ class NotificationModel {
         agencyId: agencyId ?? this.agencyId,
         tripId: tripId,
         createdAt: createdAt,
+        genel: genel,
+        genelTur: genelTur,
       );
 }

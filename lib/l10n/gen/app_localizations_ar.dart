@@ -7481,6 +7481,85 @@ class AppLocalizationsAr extends AppLocalizations {
   String get esnafTxTitle => 'عملية جديدة';
 
   @override
+  String get genelBildirimAudienceNote =>
+      'يظهر في صفحة الإشعارات لجميع المستخدمين (الوكالة والأفراد والزوار)، ويصل كتنبيه لمن يفتح التطبيق.';
+
+  @override
+  String get genelBildirimConfirmBody =>
+      'سيصل هذا الإشعار إلى جميع مستخدمي التطبيق.';
+
+  @override
+  String get genelBildirimConfirmTitle => 'إرسال للجميع؟';
+
+  @override
+  String get genelBildirimDeleteTitle => 'حذف الإشعار؟';
+
+  @override
+  String get genelBildirimFieldBody => 'الرسالة';
+
+  @override
+  String get genelBildirimFieldTitle => 'العنوان';
+
+  @override
+  String get genelBildirimHistory => 'المُرسلة';
+
+  @override
+  String get genelBildirimKaynak => 'Rıhven';
+
+  @override
+  String get genelBildirimModuleDesc => 'إعلانات التحديث والتغيير والصيانة';
+
+  @override
+  String get genelBildirimNew => 'إشعار جديد';
+
+  @override
+  String get genelBildirimSend => 'إرسال للجميع';
+
+  @override
+  String get genelBildirimSendError => 'تعذّر إتمام العملية. تحقق من الاتصال.';
+
+  @override
+  String get genelBildirimSent => 'تم إرسال الإشعار.';
+
+  @override
+  String get genelBildirimSubtitle => 'لجميع مستخدمي التطبيق';
+
+  @override
+  String get genelBildirimTitle => 'إشعار عام';
+
+  @override
+  String get genelBildirimTplBakimBody =>
+      'سيخضع نظامنا للصيانة لفترة قصيرة، وقد لا تعمل بعض الأقسام خلالها. شكرًا لتفهمكم.';
+
+  @override
+  String get genelBildirimTplBakimTitle => 'صيانة مجدولة';
+
+  @override
+  String get genelBildirimTplDegisiklikBody => 'جدّدنا بعض أقسام التطبيق: ';
+
+  @override
+  String get genelBildirimTplDegisiklikTitle => 'الجديد في التطبيق';
+
+  @override
+  String get genelBildirimTplGuncellemeBody =>
+      'صدر إصدار جديد من التطبيق. حدّثه من المتجر لاستخدام الميزات الجديدة.';
+
+  @override
+  String get genelBildirimTplGuncellemeTitle => 'إصدار جديد متاح';
+
+  @override
+  String get genelBildirimTurBakim => 'صيانة';
+
+  @override
+  String get genelBildirimTurDegisiklik => 'جديد';
+
+  @override
+  String get genelBildirimTurDuyuru => 'إعلان';
+
+  @override
+  String get genelBildirimTurGuncelleme => 'تحديث';
+
+  @override
   String get guestAgencyBody =>
       'يعطيك مرشدك معرّف مستخدم وكلمة مرور. اختر \"ضيف\" في شاشة الدخول وأدخلهما.';
 
@@ -8359,7 +8438,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNoNotifications => 'لا توجد إشعارات بعد.';
 
   @override
-  String get homeNoNotificationsHint => 'ستظهر إعلانات مرشدك هنا.';
+  String get homeNoNotificationsHint => 'ستظهر هنا إعلانات Rıhven ومرشدك.';
 
   @override
   String get homeNoPhone => 'لا يوجد رقم هاتف';

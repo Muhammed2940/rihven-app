@@ -1,0 +1,127 @@
+{
+ "genelBildirimTitle": {
+  "tr": "Genel Bildirim",
+  "en": "General Notice",
+  "ar": "إشعار عام"
+ },
+ "genelBildirimSubtitle": {
+  "tr": "Uygulamayı kullanan herkese",
+  "en": "To everyone using the app",
+  "ar": "لجميع مستخدمي التطبيق"
+ },
+ "genelBildirimModuleDesc": {
+  "tr": "Güncelleme, değişiklik, bakım duyurusu",
+  "en": "Update, change and maintenance notices",
+  "ar": "إعلانات التحديث والتغيير والصيانة"
+ },
+ "genelBildirimKaynak": {
+  "tr": "Rıhven",
+  "en": "Rıhven",
+  "ar": "Rıhven"
+ },
+ "genelBildirimTurDuyuru": {
+  "tr": "Duyuru",
+  "en": "Announcement",
+  "ar": "إعلان"
+ },
+ "genelBildirimTurGuncelleme": {
+  "tr": "Güncelleme",
+  "en": "Update",
+  "ar": "تحديث"
+ },
+ "genelBildirimTurDegisiklik": {
+  "tr": "Yenilik",
+  "en": "What's new",
+  "ar": "جديد"
+ },
+ "genelBildirimTurBakim": {
+  "tr": "Bakım",
+  "en": "Maintenance",
+  "ar": "صيانة"
+ },
+ "genelBildirimNew": {
+  "tr": "Yeni bildirim",
+  "en": "New notice",
+  "ar": "إشعار جديد"
+ },
+ "genelBildirimFieldTitle": {
+  "tr": "Başlık",
+  "en": "Title",
+  "ar": "العنوان"
+ },
+ "genelBildirimFieldBody": {
+  "tr": "Mesaj",
+  "en": "Message",
+  "ar": "الرسالة"
+ },
+ "genelBildirimAudienceNote": {
+  "tr": "Acenteli, bireysel ve girişsiz bütün kullanıcıların Bildirimler sayfasına düşer. Uygulaması açık olanlara bildirim olarak da görünür.",
+  "en": "Appears on the Notifications page of every user (agency, individual and guest). Users with the app open also get a notification.",
+  "ar": "يظهر في صفحة الإشعارات لجميع المستخدمين (الوكالة والأفراد والزوار)، ويصل كتنبيه لمن يفتح التطبيق."
+ },
+ "genelBildirimSend": {
+  "tr": "Herkese gönder",
+  "en": "Send to everyone",
+  "ar": "إرسال للجميع"
+ },
+ "genelBildirimConfirmTitle": {
+  "tr": "Herkese gönderilsin mi?",
+  "en": "Send to everyone?",
+  "ar": "إرسال للجميع؟"
+ },
+ "genelBildirimConfirmBody": {
+  "tr": "Bu bildirim uygulamayı kullanan bütün kullanıcılara gider.",
+  "en": "This notice will reach every user of the app.",
+  "ar": "سيصل هذا الإشعار إلى جميع مستخدمي التطبيق."
+ },
+ "genelBildirimSent": {
+  "tr": "Bildirim gönderildi.",
+  "en": "Notice sent.",
+  "ar": "تم إرسال الإشعار."
+ },
+ "genelBildirimSendError": {
+  "tr": "İşlem yapılamadı. Bağlantınızı kontrol edin.",
+  "en": "Could not complete. Check your connection.",
+  "ar": "تعذّر إتمام العملية. تحقق من الاتصال."
+ },
+ "genelBildirimDeleteTitle": {
+  "tr": "Bildirim silinsin mi?",
+  "en": "Delete notice?",
+  "ar": "حذف الإشعار؟"
+ },
+ "genelBildirimHistory": {
+  "tr": "Gönderilenler",
+  "en": "Sent",
+  "ar": "المُرسلة"
+ },
+ "genelBildirimTplGuncellemeTitle": {
+  "tr": "Yeni sürüm yayında",
+  "en": "New version available",
+  "ar": "إصدار جديد متاح"
+ },
+ "genelBildirimTplGuncellemeBody": {
+  "tr": "Uygulamanın yeni sürümü yayınlandı. Mağazadan güncelleyerek yeni özellikleri kullanabilirsiniz.",
+  "en": "A new version of the app is out. Update from the store to use the new features.",
+  "ar": "صدر إصدار جديد من التطبيق. حدّثه من المتجر لاستخدام الميزات الجديدة."
+ },
+ "genelBildirimTplDegisiklikTitle": {
+  "tr": "Uygulamada yenilikler",
+  "en": "What's new in the app",
+  "ar": "الجديد في التطبيق"
+ },
+ "genelBildirimTplDegisiklikBody": {
+  "tr": "Uygulamada bazı bölümleri yeniledik: ",
+  "en": "We have refreshed some parts of the app: ",
+  "ar": "جدّدنا بعض أقسام التطبيق: "
+ },
+ "genelBildirimTplBakimTitle": {
+  "tr": "Planlı bakım",
+  "en": "Scheduled maintenance",
+  "ar": "صيانة مجدولة"
+ },
+ "genelBildirimTplBakimBody": {
+  "tr": "Sistemimiz kısa bir süre bakımda olacak. Bu sırada bazı bölümler çalışmayabilir. Anlayışınız için teşekkür ederiz.",
+  "en": "Our system will be under maintenance for a short time. Some sections may not work meanwhile. Thank you for your understanding.",
+  "ar": "سيخضع نظامنا للصيانة لفترة قصيرة، وقد لا تعمل بعض الأقسام خلالها. شكرًا لتفهمكم."
+ }
+}

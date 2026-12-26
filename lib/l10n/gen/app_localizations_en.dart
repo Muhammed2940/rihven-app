@@ -7507,6 +7507,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get esnafTxTitle => 'New transaction';
 
   @override
+  String get genelBildirimAudienceNote =>
+      'Appears on the Notifications page of every user (agency, individual and guest). Users with the app open also get a notification.';
+
+  @override
+  String get genelBildirimConfirmBody =>
+      'This notice will reach every user of the app.';
+
+  @override
+  String get genelBildirimConfirmTitle => 'Send to everyone?';
+
+  @override
+  String get genelBildirimDeleteTitle => 'Delete notice?';
+
+  @override
+  String get genelBildirimFieldBody => 'Message';
+
+  @override
+  String get genelBildirimFieldTitle => 'Title';
+
+  @override
+  String get genelBildirimHistory => 'Sent';
+
+  @override
+  String get genelBildirimKaynak => 'Rıhven';
+
+  @override
+  String get genelBildirimModuleDesc =>
+      'Update, change and maintenance notices';
+
+  @override
+  String get genelBildirimNew => 'New notice';
+
+  @override
+  String get genelBildirimSend => 'Send to everyone';
+
+  @override
+  String get genelBildirimSendError =>
+      'Could not complete. Check your connection.';
+
+  @override
+  String get genelBildirimSent => 'Notice sent.';
+
+  @override
+  String get genelBildirimSubtitle => 'To everyone using the app';
+
+  @override
+  String get genelBildirimTitle => 'General Notice';
+
+  @override
+  String get genelBildirimTplBakimBody =>
+      'Our system will be under maintenance for a short time. Some sections may not work meanwhile. Thank you for your understanding.';
+
+  @override
+  String get genelBildirimTplBakimTitle => 'Scheduled maintenance';
+
+  @override
+  String get genelBildirimTplDegisiklikBody =>
+      'We have refreshed some parts of the app: ';
+
+  @override
+  String get genelBildirimTplDegisiklikTitle => 'What\'s new in the app';
+
+  @override
+  String get genelBildirimTplGuncellemeBody =>
+      'A new version of the app is out. Update from the store to use the new features.';
+
+  @override
+  String get genelBildirimTplGuncellemeTitle => 'New version available';
+
+  @override
+  String get genelBildirimTurBakim => 'Maintenance';
+
+  @override
+  String get genelBildirimTurDegisiklik => 'What\'s new';
+
+  @override
+  String get genelBildirimTurDuyuru => 'Announcement';
+
+  @override
+  String get genelBildirimTurGuncelleme => 'Update';
+
+  @override
   String get guestAgencyBody =>
       'Your guide gives you a User ID and password. Choose \"Guest\" on the sign-in screen and enter them.';
 
@@ -8396,7 +8478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNoNotificationsHint =>
-      'Your guide\'s announcements will appear here.';
+      'Announcements from Rıhven and your guide will appear here.';
 
   @override
   String get homeNoPhone => 'No phone number';

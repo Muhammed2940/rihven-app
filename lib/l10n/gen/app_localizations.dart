@@ -13406,6 +13406,156 @@ abstract class AppLocalizations {
   /// **'Yeni işlem'**
   String get esnafTxTitle;
 
+  /// No description provided for @genelBildirimAudienceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteli, bireysel ve girişsiz bütün kullanıcıların Bildirimler sayfasına düşer. Uygulaması açık olanlara bildirim olarak da görünür.'**
+  String get genelBildirimAudienceNote;
+
+  /// No description provided for @genelBildirimConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bildirim uygulamayı kullanan bütün kullanıcılara gider.'**
+  String get genelBildirimConfirmBody;
+
+  /// No description provided for @genelBildirimConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkese gönderilsin mi?'**
+  String get genelBildirimConfirmTitle;
+
+  /// No description provided for @genelBildirimDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim silinsin mi?'**
+  String get genelBildirimDeleteTitle;
+
+  /// No description provided for @genelBildirimFieldBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj'**
+  String get genelBildirimFieldBody;
+
+  /// No description provided for @genelBildirimFieldTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlık'**
+  String get genelBildirimFieldTitle;
+
+  /// No description provided for @genelBildirimHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderilenler'**
+  String get genelBildirimHistory;
+
+  /// No description provided for @genelBildirimKaynak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rıhven'**
+  String get genelBildirimKaynak;
+
+  /// No description provided for @genelBildirimModuleDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleme, değişiklik, bakım duyurusu'**
+  String get genelBildirimModuleDesc;
+
+  /// No description provided for @genelBildirimNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bildirim'**
+  String get genelBildirimNew;
+
+  /// No description provided for @genelBildirimSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkese gönder'**
+  String get genelBildirimSend;
+
+  /// No description provided for @genelBildirimSendError.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem yapılamadı. Bağlantınızı kontrol edin.'**
+  String get genelBildirimSendError;
+
+  /// No description provided for @genelBildirimSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim gönderildi.'**
+  String get genelBildirimSent;
+
+  /// No description provided for @genelBildirimSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamayı kullanan herkese'**
+  String get genelBildirimSubtitle;
+
+  /// No description provided for @genelBildirimTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Bildirim'**
+  String get genelBildirimTitle;
+
+  /// No description provided for @genelBildirimTplBakimBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistemimiz kısa bir süre bakımda olacak. Bu sırada bazı bölümler çalışmayabilir. Anlayışınız için teşekkür ederiz.'**
+  String get genelBildirimTplBakimBody;
+
+  /// No description provided for @genelBildirimTplBakimTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlı bakım'**
+  String get genelBildirimTplBakimTitle;
+
+  /// No description provided for @genelBildirimTplDegisiklikBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamada bazı bölümleri yeniledik: '**
+  String get genelBildirimTplDegisiklikBody;
+
+  /// No description provided for @genelBildirimTplDegisiklikTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamada yenilikler'**
+  String get genelBildirimTplDegisiklikTitle;
+
+  /// No description provided for @genelBildirimTplGuncellemeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamanın yeni sürümü yayınlandı. Mağazadan güncelleyerek yeni özellikleri kullanabilirsiniz.'**
+  String get genelBildirimTplGuncellemeBody;
+
+  /// No description provided for @genelBildirimTplGuncellemeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sürüm yayında'**
+  String get genelBildirimTplGuncellemeTitle;
+
+  /// No description provided for @genelBildirimTurBakim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakım'**
+  String get genelBildirimTurBakim;
+
+  /// No description provided for @genelBildirimTurDegisiklik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenilik'**
+  String get genelBildirimTurDegisiklik;
+
+  /// No description provided for @genelBildirimTurDuyuru.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyuru'**
+  String get genelBildirimTurDuyuru;
+
+  /// No description provided for @genelBildirimTurGuncelleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleme'**
+  String get genelBildirimTurGuncelleme;
+
   /// No description provided for @guestAgencyBody.
   ///
   /// In tr, this message translates to:
@@ -14921,7 +15071,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeNoNotificationsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberinizin duyuruları burada görünecek.'**
+  /// **'Rıhven ve rehberinizin duyuruları burada görünecek.'**
   String get homeNoNotificationsHint;
 
   /// No description provided for @homeNoPhone.
