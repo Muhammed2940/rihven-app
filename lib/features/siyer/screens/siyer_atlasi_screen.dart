@@ -91,11 +91,39 @@ class _SiyerAtlasiScreenState extends State<SiyerAtlasiScreen> {
   Future<void> _ac(int index) async {
     await Navigator.of(context).push(
       PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, a, _) => FadeTransition(
-          opacity: a,
-          child: SiyerDurakScreen(veri: _veri!, baslangic: index),
-        ),
+        transitionDuration: const Duration(milliseconds: 650),
+        reverseTransitionDuration: const Duration(milliseconds: 450),
+        pageBuilder: (_, _, _) => SiyerDurakScreen(veri: _veri!, baslangic: index),
+        transitionsBuilder: (_, a, _, child) {
+          final v = _veri!;
+          final donem = v.donemler.firstWhere((d) => d.id == v.duraklar[index].donem);
+          final renkler = SiyerRenk.donem(donem.renk);
+          final e = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
+          // Önce dönem degradesi ekranı kaplar, sonra sayfa onun içinden belirip yerine oturur.
+          final perde = CurvedAnimation(parent: a, curve: const Interval(0.35, 1, curve: Curves.easeInOut));
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: FadeTransition(
+                  opacity: CurvedAnimation(parent: a, curve: const Interval(0, 0.45)),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: renkler,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              FadeTransition(
+                opacity: perde,
+                child: ScaleTransition(scale: Tween(begin: 0.92, end: 1.0).animate(e), child: child),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

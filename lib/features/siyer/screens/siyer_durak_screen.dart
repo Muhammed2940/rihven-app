@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../common/constant/surahs_info.dart';
@@ -51,23 +53,126 @@ class _SiyerDurakScreenState extends State<SiyerDurakScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final duraklar = widget.veri.duraklar;
     return Scaffold(
-      backgroundColor: SiyerRenk.kagit,
-      body: PageView.builder(
-        controller: _pc,
-        itemCount: widget.veri.duraklar.length,
-        // Arapça içerik sağdan sola.
-        itemBuilder: (context, i) => Directionality(
-          textDirection: widget.veri.dil == 'ar' ? TextDirection.rtl : Directionality.of(context),
-          child: _DurakSayfa(
-            durak: widget.veri.duraklar[i],
-            donem: widget.veri.donemler.firstWhere((d) => d.id == widget.veri.duraklar[i].donem),
-            sira: i,
-            toplam: widget.veri.duraklar.length,
-            onTamam: () => _tamamla(i),
-            onOnceki: i == 0
-                ? null
-                : () => _pc.previousPage(duration: const Duration(milliseconds: 500), curve: Curves.easeInOutCubic),
+      backgroundColor: SiyerRenk.gece,
+      body: Stack(
+        children: [
+          // Zemin: iki durağın dönem degradesi kaydırma oranına göre birbirine akar.
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: _pc,
+              builder: (context, _) => DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: _zeminRenkleri(_sayfa()),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const Positioned.fill(child: YildizliGok(adet: 90, tohum: 11)),
+          PageView.builder(
+            controller: _pc,
+            itemCount: duraklar.length,
+            itemBuilder: (context, i) => AnimatedBuilder(
+              animation: _pc,
+              builder: (context, child) => _GecisKatmani(fark: _sayfa() - i, renk: _donem(i).renk, child: child!),
+              // Arapça içerik sağdan sola.
+              child: Directionality(
+                textDirection: widget.veri.dil == 'ar' ? TextDirection.rtl : Directionality.of(context),
+                child: _DurakSayfa(
+                  durak: duraklar[i],
+                  donem: _donem(i),
+                  sira: i,
+                  toplam: duraklar.length,
+                  onTamam: () => _tamamla(i),
+                  onOnceki: i == 0
+                      ? null
+                      : () => _pc.previousPage(duration: const Duration(milliseconds: 650), curve: Curves.easeInOutCubic),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  SiyerDonem _donem(int i) => widget.veri.donemler.firstWhere((d) => d.id == widget.veri.duraklar[i].donem);
+
+  /// Kaydırma sırasında kesirli sayfa; ilk karede (henüz bağlanmamışken) başlangıç sayfası.
+  double _sayfa() {
+    if (_pc.hasClients && _pc.position.haveDimensions) return _pc.page ?? widget.baslangic.toDouble();
+    return widget.baslangic.toDouble();
+  }
+
+  List<Color> _zeminRenkleri(double sayfa) {
+    final son = widget.veri.duraklar.length - 1;
+    final p = sayfa.clamp(0.0, son.toDouble());
+    final a = p.floor();
+    final b = math.min(a + 1, son);
+    final t = Curves.easeInOut.transform(p - a);
+    final ra = SiyerRenk.donem(_donem(a).renk);
+    final rb = SiyerRenk.donem(_donem(b).renk);
+    return [for (var k = 0; k < ra.length; k++) Color.lerp(ra[k], rb[k], t)!];
+  }
+}
+
+/// Bir durak sayfasının geçiş efekti: kenara giderken hafifçe küçülür, köşeleri yuvarlanır,
+/// üstüne dönem renginde bir degrade perde iner; içerik biraz geride kalır (parallax).
+class _GecisKatmani extends StatelessWidget {
+  const _GecisKatmani({required this.fark, required this.renk, required this.child});
+
+  /// Görünen sayfaya göre uzaklık: 0 tam ortada, ±1 tamamen kenarda.
+  final double fark;
+  final String renk;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = fark.clamp(-1.0, 1.0);
+    final m = f.abs();
+    if (m < 0.001) return ColoredBox(color: SiyerRenk.kagit, child: child);
+    final egri = Curves.easeOut.transform(m);
+    final genislik = MediaQuery.sizeOf(context).width;
+    final renkler = SiyerRenk.donem(renk);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    // Sayfa ekrandan çıkarken ters yönde biraz kayar: kaydırmadan daha yavaş gider.
+    final kayma = f * genislik * 0.28 * (rtl ? -1 : 1);
+    // Perdenin koyu ucu, sayfanın gelen komşuya bakan kenarında.
+    final sagdan = (f > 0) != rtl;
+    return Transform.translate(
+      offset: Offset(kayma, 0),
+      child: Transform.scale(
+        scale: 1 - 0.10 * egri,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(28 * egri),
+          child: Stack(
+            fit: StackFit.passthrough,
+            children: [
+              ColoredBox(color: SiyerRenk.kagit, child: child),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: sagdan ? Alignment.centerRight : Alignment.centerLeft,
+                        end: sagdan ? Alignment.centerLeft : Alignment.centerRight,
+                        colors: [
+                          renkler.last.withValues(alpha: 0.85 * egri),
+                          renkler.first.withValues(alpha: 0.55 * egri),
+                          SiyerRenk.altin.withValues(alpha: 0.12 * egri),
+                        ],
+                        stops: const [0, 0.6, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
