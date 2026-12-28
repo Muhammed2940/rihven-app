@@ -1,0 +1,832 @@
+{
+ "_kaynak": "Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler ayrıca belirtilmiştir. Başvuru kaynakları: Diyanet İşleri Başkanlığı, Hac ve Umre İlmihali; İlmihal I (İman ve İbadetler); Mevsılî, el-İhtiyâr li-Ta'lîli'l-Muhtâr (Hanefî); Nevevî, Minhâcü't-Tâlibîn (Şâfiî). Özel durumlarda kafile din görevlisine danışınız. Diyanet Fetva Hattı: 190.",
+ "konular": [
+  {
+   "id": "hac_nedir",
+   "baslik": "Hac Nedir, Kimlere Farzdır?",
+   "alt": "Şartları, farzları ve vacipleri",
+   "ikon": "hac",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Hac, belirli günlerde Arafat'ta vakfe yapmak ve Kâbe'yi tavaf etmek suretiyle yerine getirilen bir ibadettir. İslam'ın beş temel esasından biridir: \"Yoluna gücü yetenlerin Kâbe'yi haccetmesi, Allah'ın insanlar üzerindeki bir hakkıdır\" (Âl-i İmrân 3/97). Ömürde bir defa farzdır; sonrakiler nafiledir."
+    },
+    {
+     "t": "baslik",
+     "m": "Kimlere farzdır?"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Müslüman olmak,",
+      "akıllı ve ergenlik çağına girmiş olmak,",
+      "hür olmak,",
+      "temel ihtiyaçları ve geride bıraktıklarının geçimi dışında yol ve konaklama masraflarını karşılayacak maddi imkâna sahip olmak,",
+      "haccın vaktine (hac aylarına) ulaşmak."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Eda şartları"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Hacca gidebilecek sağlıkta olmak,",
+      "yol güvenliğinin bulunması,",
+      "kadın için yanında eşi veya mahreminin bulunması; günümüzde güvenli, organize kafilelerle gidişte bu konuda Diyanet'in güncel fetvası esas alınır."
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Maddi imkânı olup sağlığı elvermeyen kişi, yerine başkasını gönderebilir (bedel haccı)."
+    },
+    {
+     "t": "baslik",
+     "m": "Haccın farzları"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "İhram: hacca niyet edip telbiye getirmek (haccın şartıdır).",
+      "Arafat vakfesi: 9 Zilhicce öğleden sonra ile bayram sabahı fecir arasında bir an bile olsa Arafat'ta bulunmak.",
+      "Ziyaret (ifâda) tavafı: vakfeden sonra yapılan yedi şavtlık tavaf."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Haccın vacipleri"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Müzdelife vakfesi,",
+      "Safa ile Merve arasında sa'y,",
+      "cemrelere taş atmak,",
+      "tıraş olmak veya saç kısaltmak,",
+      "Mekke dışından gelenler için veda tavafı,",
+      "temettu ve kıran haccı yapanlar için şükür kurbanı ile cemre, kurban ve tıraş arasındaki sıraya uymak."
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Farzlardan biri terk edilirse hac olmaz. Vaciplerden biri özürsüz terk edilirse hac olur ama ceza (dem) gerekir."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde haccın rükünleri ihram, Arafat vakfesi, ziyaret tavafı, sa'y ve tıraştır. Müzdelife'de ve teşrik gecelerinde Mina'da gecelemek vaciptir."
+    },
+    {
+     "t": "baslik",
+     "m": "Hac ayları"
+    },
+    {
+     "t": "p",
+     "m": "Hac ayları Şevval, Zilkade ve Zilhicce'nin ilk on günüdür (Bakara 2/197). Hac ihramına bu aylarda girilir; menâsik ise 8–13 Zilhicce günlerinde yapılır."
+    }
+   ]
+  },
+  {
+   "id": "hac_turleri",
+   "baslik": "Hac Türleri",
+   "alt": "İfrad, temettu, kıran",
+   "ikon": "tur",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Hac, umre ile birlikte yapılıp yapılmamasına göre üç şekilde eda edilir. Türkiye'den giden hacıların büyük çoğunluğu temettu haccı yapar."
+    },
+    {
+     "t": "baslik",
+     "m": "İfrad haccı"
+    },
+    {
+     "t": "p",
+     "m": "Mikatta yalnız hac için ihrama girilir. Mekke'de kudüm tavafı yapılır, ihramdan çıkılmadan Arafat'a gidilir. Kurban kesmek vacip değildir."
+    },
+    {
+     "t": "baslik",
+     "m": "Temettu haccı"
+    },
+    {
+     "t": "p",
+     "m": "Hac aylarında önce umre için ihrama girilir; umre yapıldıktan sonra tıraş olunup ihramdan çıkılır. 8 Zilhicce'de Mekke'de hac için yeniden ihrama girilir. Şükür kurbanı kesmek vaciptir."
+    },
+    {
+     "t": "baslik",
+     "m": "Kıran haccı"
+    },
+    {
+     "t": "p",
+     "m": "Umre ve hac için birlikte niyet edilip tek ihrama girilir. Umre yapılır, ihramdan çıkılmadan hac da tamamlanır. Şükür kurbanı vaciptir."
+    },
+    {
+     "t": "tablo",
+     "basliklar": [
+      "",
+      "İfrad",
+      "Temettu",
+      "Kıran"
+     ],
+     "satirlar": [
+      [
+       "İhram",
+       "1 (yalnız hac)",
+       "2 (önce umre, sonra hac)",
+       "1 (umre ve hac birlikte)"
+      ],
+      [
+       "Arada ihramdan çıkma",
+       "Yok",
+       "Var",
+       "Yok"
+      ],
+      [
+       "Şükür kurbanı",
+       "Gerekmez",
+       "Vacip",
+       "Vacip"
+      ],
+      [
+       "Sa'y sayısı",
+       "1",
+       "2",
+       "2"
+      ],
+      [
+       "Fazilet sırası (Hanefî)",
+       "3",
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Temettu veya kıran yapıp kurban kesme imkânı bulamayan kişi on gün oruç tutar: üçünü hac günlerinde (en geç Arefe gününe kadar), yedisini memleketine dönünce (Bakara 2/196)."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde en faziletli tür ifraddır (aynı yıl umre de yapılırsa); sonra temettu, sonra kıran gelir."
+    }
+   ]
+  },
+  {
+   "id": "mikat_ihram",
+   "baslik": "Mikat ve İhram",
+   "alt": "Nerede, nasıl ihrama girilir",
+   "ikon": "ihram",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Mikat, hac veya umre niyetiyle Mekke'ye gelenlerin ihramsız geçemeyeceği sınırlardır. İhramsız geçen kişi geri dönüp ihrama girmezse ceza (dem) gerekir."
+    },
+    {
+     "t": "baslik",
+     "m": "Mikat yerleri"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Zülhuleyfe (Âbâr-ı Ali): Medine yönünden gelenler.",
+      "Cuhfe (bugün Râbiğ'den ihrama girilir): Türkiye, Suriye ve Mısır yönünden gelenler. Doğrudan Cidde'ye uçanlar uçakta, mikat hizasına gelmeden ihrama girer.",
+      "Karnü'l-menâzil: Taif ve Necid yönünden gelenler.",
+      "Yelemlem: Yemen yönünden gelenler.",
+      "Zâtü ırk: Irak yönünden gelenler."
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Temettu hacısı hac ihramına 8 Zilhicce'de Mekke'de, kaldığı yerden girer; mikata gitmesi gerekmez."
+    },
+    {
+     "t": "baslik",
+     "m": "İhrama giriş adımları"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Tırnaklar kesilir, istenmeyen tüyler alınır; gusül veya abdest alınır.",
+      "Erkekler dikişsiz iki parça ihram örtüsünü (izar ve rida) giyer; kadınlar normal tesettür kıyafetiyle kalır, yüzünü ve ellerini örtmez.",
+      "Mekruh vakit değilse iki rekât ihram namazı kılınır.",
+      "Hac (veya umre) için niyet edilir.",
+      "Telbiye getirilir. Niyet ve telbiye ile ihrama girilmiş olur."
+     ]
+    },
+    {
+     "t": "dua",
+     "ad": "Hac niyeti",
+     "ar": "اَللّٰهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+     "okunus": "Allâhümme innî ürîdü'l-hacce fe yessirhü lî ve tekabbelhü minnî.",
+     "anlam": "Allah'ım! Hac yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "t": "dua",
+     "ad": "Telbiye",
+     "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+     "okunus": "Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+     "anlam": "Buyur Allah'ım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Şüphesiz hamd sana mahsustur; nimet de mülk de senindir. Senin hiçbir ortağın yoktur. (Buhârî, Hac 26; Müslim, Hac 19)"
+    },
+    {
+     "t": "not",
+     "m": "İhrama girmeyi adım adım anlatan ekran ve ihram yasaklarının tam listesi bu rehberin \"İlgili ekranlar\" bölümündedir."
+    },
+    {
+     "t": "baslik",
+     "m": "İhram yasakları (kısaca)"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Eşler arası cinsel ilişki ve buna götüren davranışlar,",
+      "saç, sakal ve vücut tüylerini kesmek, tırnak kesmek,",
+      "koku sürünmek, kokulu sabun kullanmak,",
+      "erkeklerin dikişli elbise giymesi ve başını örtmesi,",
+      "kara hayvanlarını avlamak, Harem bölgesinde bitki koparmak,",
+      "kavga, kötü söz ve günah işlemek."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terviye",
+   "baslik": "8 Zilhicce: Terviye Günü",
+   "alt": "Hac ihramı ve Mina'ya hareket",
+   "ikon": "cadir",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Terviye günü haccın fiilen başladığı gündür. Bir gün önce (7 Zilhicce) Mekke'de hutbe okunur ve hacılar menâsik hakkında bilgilendirilir. Mina, Arafat ve Müzdelife'de kalınacak günler için küçük bir çanta hazırlanır."
+    },
+    {
+     "t": "baslik",
+     "m": "Bu gün yapılanlar"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Temettu hacısı kaldığı yerde gusül alıp hac için ihrama girer; niyet eder ve telbiye getirir.",
+      "İfrad ve kıran hacısı zaten ihramlıdır.",
+      "Hacılar Mina'ya gider; öğle, ikindi, akşam ve yatsı ile ertesi günün sabah namazı Mina'da kılınır.",
+      "Güneş doğduktan sonra Arafat'a hareket edilir."
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Terviye günü Mina'da kalmak sünnettir. Türk kafileleri izdiham nedeniyle çoğu zaman 8 Zilhicce gecesi doğrudan Arafat'a geçer; bu, haccın sıhhatine zarar vermez. Kafile programına uyunuz."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde de Terviye gecesini Mina'da geçirmek sünnettir."
+    },
+    {
+     "t": "baslik",
+     "m": "Yanınıza alın"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Bez çanta, ince battaniye veya şişme yastık,",
+      "su şişesi, kuru yiyecek, hurma,",
+      "şemsiye, ıslak mendil, kokusuz sabun,",
+      "ilaçlarınız, kimlik ve kafile kartı, telefon şarj aleti / powerbank,",
+      "cemre taşları için küçük kese."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arefe",
+   "baslik": "9 Zilhicce: Arefe ve Arafat Vakfesi",
+   "alt": "Haccın en büyük farzı",
+   "ikon": "dag",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Peygamberimiz \"Hac Arafat'tır\" buyurmuştur (Tirmizî, Hac 57). Arafat vakfesini kaçıran kişinin o yılki haccı olmaz. Bu yüzden Arefe günü haccın en önemli günüdür."
+    },
+    {
+     "t": "baslik",
+     "m": "Vakfenin vakti"
+    },
+    {
+     "t": "p",
+     "m": "Arefe günü zevalden (öğle vaktinin girişinden) bayram sabahı fecre kadar Arafat sınırları içinde bir an bile bulunmak farzı yerine getirir. Gündüz vakfeye başlayan kişinin güneş batana kadar Arafat'ta kalması vaciptir."
+    },
+    {
+     "t": "baslik",
+     "m": "Bu gün yapılanlar"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Öğleye kadar dinlenilir, gusül alınır.",
+      "Öğle ve ikindi namazı öğle vaktinde, bir ezan iki kametle birleştirilerek (cem-i takdim) kılınır. Hanefî mezhebinde bunun için namazın hac imamının arkasında cemaatle kılınması şartı aranır; kendi çadırında kılan, her namazı kendi vaktinde kılar.",
+      "Güneş batana kadar ayakta veya oturarak, kıbleye dönülerek dua, zikir, tövbe ve istiğfarla meşgul olunur; telbiye getirilir.",
+      "Güneş battıktan sonra akşam namazı kılınmadan Müzdelife'ye hareket edilir."
+     ]
+    },
+    {
+     "t": "dua",
+     "ad": "Arefe duası",
+     "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
+     "okunus": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "anlam": "Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'na mahsustur. O her şeye kadirdir. Peygamberimiz \"Duaların en hayırlısı Arefe günü yapılan duadır\" buyurmuş ve bu zikri en faziletli söz olarak bildirmiştir (Tirmizî, Deavât 122)."
+    },
+    {
+     "t": "dua",
+     "ad": "Telbiye",
+     "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+     "okunus": "Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+     "anlam": "Buyur Allah'ım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Şüphesiz hamd sana mahsustur; nimet de mülk de senindir. Senin hiçbir ortağın yoktur. (Buhârî, Hac 26; Müslim, Hac 19)"
+    },
+    {
+     "t": "not",
+     "m": "Arafat'ta Cebel-i Rahme'ye çıkmak haccın bir parçası değildir; kalabalık ve sıcakta tehlikeli olabilir. Çadırınızda yaptığınız vakfe aynı değerdedir."
+    },
+    {
+     "t": "not",
+     "m": "Arafat sınırının dışında (örneğin Nemire Camii'nin ön kısmındaki Urene vadisinde) vakfe geçerli değildir. Sınır tabelalarına dikkat ediniz."
+    },
+    {
+     "t": "baslik",
+     "m": "Teşrik tekbirleri"
+    },
+    {
+     "t": "p",
+     "m": "Arefe günü sabah namazından bayramın dördüncü günü ikindi namazına kadar 23 vakit, farz namazlardan sonra teşrik tekbiri getirmek vaciptir."
+    },
+    {
+     "t": "dua",
+     "ad": "Teşrik tekbiri",
+     "ar": "اَللّٰهُ أَكْبَرُ اَللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+     "okunus": "Allâhu ekber Allâhu ekber, lâ ilâhe illallâhu vallâhu ekber, Allâhu ekber ve lillâhi'l-hamd.",
+     "anlam": "Allah en büyüktür, Allah en büyüktür. Allah'tan başka ilah yoktur. Allah en büyüktür; Allah en büyüktür ve hamd Allah'a mahsustur."
+    }
+   ]
+  },
+  {
+   "id": "muzdelife",
+   "baslik": "Müzdelife: Bayram Gecesi",
+   "alt": "Vakfe ve cemre taşları",
+   "ikon": "ay",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Arafat'tan sonra gelinen Müzdelife'de bayram gecesi geçirilir. Kur'an'da \"Arafat'tan akın ettiğinizde Meş'ar-i Haram'ın yanında Allah'ı anın\" buyrulur (Bakara 2/198)."
+    },
+    {
+     "t": "baslik",
+     "m": "Bu gece yapılanlar"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Müzdelife'ye varınca akşam ve yatsı namazları yatsı vaktinde bir ezan bir kametle birleştirilerek (cem-i tehir) kılınır.",
+      "Gece dinlenilir, dua ve zikirle meşgul olunur.",
+      "Cemre taşları toplanır: nohut veya fındık büyüklüğünde 49 taş (13 Zilhicce'de de atılacaksa 70). Birkaç yedek taş almak iyi olur.",
+      "Fecirden sonra sabah namazı erkenden kılınır ve güneş doğmadan önce bir süre vakfe yapılır; dua edilir.",
+      "Güneş doğmadan Mina'ya hareket edilir."
+     ]
+    },
+    {
+     "t": "dua",
+     "ad": "Rabbenâ âtinâ",
+     "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+     "okunus": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhireti haseneten ve kınâ azâbe'n-nâr.",
+     "anlam": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. (Bakara 2/201)"
+    },
+    {
+     "t": "not",
+     "m": "Müzdelife vakfesi Hanefî mezhebinde vaciptir; vakti fecirden güneş doğuşuna kadardır. Yaşlı, hasta, kadın ve çocuk gibi özür sahipleri kalabalıktan korunmak için gece Müzdelife'den ayrılırsa ceza gerekmez."
+    },
+    {
+     "t": "not",
+     "m": "Mina ile Müzdelife arasındaki Muhassir vadisinde vakfe yapılmaz; buradan hızlıca geçilir."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde gece yarısından sonra Müzdelife'de bir an bulunmak vaciptir; terk edilirse dem gerekir."
+    },
+    {
+     "t": "not",
+     "m": "Taşlar Müzdelife'den alınmak zorunda değildir; Mina'dan da toplanabilir. Taşları yıkamak müstehaptır; cemrede atılmış taşlar tekrar kullanılmaz."
+    }
+   ]
+  },
+  {
+   "id": "bayram",
+   "baslik": "10 Zilhicce: Bayramın 1. Günü",
+   "alt": "Cemre, kurban, tıraş, ziyaret tavafı",
+   "ikon": "kurban",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Kurban Bayramı'nın ilk günü haccın en yoğun günüdür. Dört önemli iş yapılır: büyük cemreye taş atmak, kurban kesmek, tıraş olmak ve ziyaret tavafı."
+    },
+    {
+     "t": "baslik",
+     "m": "Sırasıyla yapılanlar"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Akabe (büyük) cemresine yedi taş atılır. İlk taşla birlikte telbiye kesilir. Taşlar başparmak ve şehadet parmağı arasında tutularak tek tek atılır; her taşta \"Bismillâhi Allâhu ekber\" denir.",
+      "Temettu ve kıran hacısı şükür kurbanını keser veya vekâletle kestirir (kurban kuponu).",
+      "Tıraş olunur: erkekler başın en az dörtte birini tıraş eder veya kısaltır; tamamını tıraş etmek daha faziletlidir. Kadınlar saçlarının ucundan parmak boğumu kadar keser.",
+      "Tıraşla ilk tahallül gerçekleşir; eşler arası ilişki dışındaki ihram yasakları kalkar, normal elbiseler giyilebilir.",
+      "Mekke'ye gidilerek ziyaret (ifâda) tavafı yapılır. Daha önce hac sa'yi yapılmadıysa ardından sa'y yapılır.",
+      "Ziyaret tavafıyla ikinci tahallül gerçekleşir ve tüm yasaklar kalkar. Geceyi geçirmek için Mina'ya dönülür."
+     ]
+    },
+    {
+     "t": "dua",
+     "ad": "Cemre atarken",
+     "ar": "بِسْمِ اللّٰهِ، اَللّٰهُ أَكْبَرُ",
+     "okunus": "Bismillâhi, Allâhu ekber.",
+     "anlam": "Allah'ın adıyla. Allah en büyüktür. Her taşta söylenir."
+    },
+    {
+     "t": "dua",
+     "ad": "Kurban keserken",
+     "ar": "بِسْمِ اللّٰهِ، اَللّٰهُ أَكْبَرُ، اَللّٰهُمَّ مِنْكَ وَلَكَ",
+     "okunus": "Bismillâhi, Allâhu ekber. Allâhümme minke ve lek.",
+     "anlam": "Allah'ın adıyla. Allah en büyüktür. Allah'ım! Bu senden (bir nimettir) ve senin içindir. (Ebû Dâvûd, Dahâyâ 4)"
+    },
+    {
+     "t": "not",
+     "m": "Hanefî mezhebinde temettu ve kıran hacısının cemre, kurban ve tıraş sırasına uyması vaciptir; sıra bozulursa dem gerekir. Kurbanın kesildiğinden emin olmadan tıraş olmayınız; kurban kuponunuzdaki saati takip ediniz."
+    },
+    {
+     "t": "not",
+     "m": "Büyük cemreye taş atmanın sünnet vakti güneş doğuşundan zevale kadardır; ertesi gün fecre kadar atmak caizdir. Kalabalık saatlerden kaçınmak için kafilenin bildirdiği saate uyunuz."
+    },
+    {
+     "t": "baslik",
+     "m": "Ziyaret tavafının vakti"
+    },
+    {
+     "t": "p",
+     "m": "Ziyaret tavafı 10 Zilhicce fecrinden itibaren yapılabilir. Hanefî mezhebine göre bayramın üçüncü günü güneş batmadan yapılmalıdır; özürsüz geciktirilirse dem gerekir. Âdet hâlindeki kadın temizlendikten sonra yapar ve gecikme sebebiyle ceza gerekmez."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde cemre, tıraş ve tavaf arasındaki sıra sünnettir; bozulması ceza gerektirmez. Bu üçünden ikisi yapılınca ilk tahallül gerçekleşir."
+    }
+   ]
+  },
+  {
+   "id": "teshrik",
+   "baslik": "11–13 Zilhicce: Teşrik Günleri",
+   "alt": "Üç cemreye taş atma",
+   "ikon": "tas",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Bayramın ikinci, üçüncü ve isteğe bağlı olarak dördüncü günü Mina'da kalınır ve her gün üç cemreye taş atılır."
+    },
+    {
+     "t": "baslik",
+     "m": "Her gün yapılanlar"
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Zevalden (öğle vaktinin girişinden) sonra önce küçük cemreye (Cemre-i Ûlâ) yedi taş atılır; kenara çekilip kıbleye dönülerek dua edilir.",
+      "Sonra orta cemreye (Cemre-i Vüstâ) yedi taş atılır; yine dua edilir.",
+      "Son olarak büyük cemreye (Cemre-i Akabe) yedi taş atılır; burada durup dua edilmez."
+     ]
+    },
+    {
+     "t": "not",
+     "m": "12 Zilhicce günü taşlar atıldıktan sonra güneş batmadan Mina'dan ayrılmak caizdir. Güneş Mina'da batan kişinin 13 Zilhicce günü de üç cemreye taş atması gerekir."
+    },
+    {
+     "t": "not",
+     "m": "Hanefî mezhebine göre 11 ve 12 Zilhicce'de taşlar zevalden sonra atılır. İzdiham ve zaruret hâlinde farklı görüşler bulunduğundan kafile din görevlisinin yönlendirmesine uyunuz."
+    },
+    {
+     "t": "baslik",
+     "m": "Vekâletle taş atma"
+    },
+    {
+     "t": "p",
+     "m": "Hastalık, ileri yaş veya engel nedeniyle cemre alanına gidemeyecek kişi bir vekil tayin edebilir. Vekil her cemrede önce kendi taşlarını, sonra vekâlet verenin taşlarını atar."
+    },
+    {
+     "t": "safii",
+     "m": "Şâfiî mezhebinde teşrik gecelerini Mina'da geçirmek vaciptir."
+    }
+   ]
+  },
+  {
+   "id": "veda",
+   "baslik": "Veda Tavafı",
+   "alt": "Mekke'den ayrılmadan önce",
+   "ikon": "kabe",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Haccını tamamlayıp Mekke'den ayrılacak olan, Mekke dışından gelmiş (âfâkî) hacının son iş olarak veda tavafı yapması vaciptir."
+    },
+    {
+     "t": "adim",
+     "m": [
+      "Ayrılış vaktine yakın, ihramsız ve normal elbiselerle yedi şavt tavaf yapılır.",
+      "Tavaf namazı kılınır, zemzem içilir.",
+      "Mültezemde (Kâbe kapısı ile Hacerülesved arası) imkân varsa dua edilir.",
+      "Kâbe'ye son bir kez bakarak, tekrar gelmeyi niyaz ederek ayrılınır."
+     ]
+    },
+    {
+     "t": "dua",
+     "ad": "Zemzem içerken",
+     "ar": "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ",
+     "okunus": "Allâhümme innî es'elüke ilmen nâfiâ, ve rızkan vâsiâ, ve şifâen min külli dâ'.",
+     "anlam": "Allah'ım! Senden faydalı ilim, geniş rızık ve her derde şifa dilerim. (İbn Abbâs'ın zemzem içerken okuduğu rivayet edilir; Dârekutnî, Hac 238)"
+    },
+    {
+     "t": "not",
+     "m": "Âdet veya lohusalık hâlindeki kadından veda tavafı düşer; ceza gerekmez."
+    },
+    {
+     "t": "not",
+     "m": "Veda tavafından sonra alışveriş gibi işlerle uzun süre oyalanılmaz. Kısa işler ve yolculuk hazırlığı tavafı geçersiz kılmaz."
+    }
+   ]
+  },
+  {
+   "id": "mekanlar",
+   "baslik": "Hac Mekânları",
+   "alt": "Mina, Arafat, Müzdelife, Cemerât",
+   "ikon": "harita",
+   "bloklar": [
+    {
+     "t": "baslik",
+     "m": "Mina"
+    },
+    {
+     "t": "p",
+     "m": "Mekke'ye yaklaşık 7 km uzaklıkta, Harem sınırları içinde, iki dağ arasında bir vadidir. Hac günlerinde çadırlar kentine dönüşür. Teşrik günleri burada geçirilir. Peygamberimizin namaz kıldığı Hayf Mescidi buradadır."
+    },
+    {
+     "t": "baslik",
+     "m": "Arafat"
+    },
+    {
+     "t": "p",
+     "m": "Mekke'ye yaklaşık 22 km uzaklıkta, Harem sınırları dışında geniş bir ovadır. Vakfe burada yapılır. Ortasında Cebel-i Rahme (Rahmet Dağı) bulunur; Peygamberimiz Veda Hutbesi'ni burada irad etmiştir. Arefe günü Nemire Camii'nde hutbe okunur."
+    },
+    {
+     "t": "not",
+     "m": "Nemire Camii'nin kıble tarafındaki ön kısmı Arafat sınırı dışındadır. Vakfeyi mutlaka sınır içinde yapınız."
+    },
+    {
+     "t": "baslik",
+     "m": "Müzdelife"
+    },
+    {
+     "t": "p",
+     "m": "Arafat ile Mina arasında yer alır. Bayram gecesi burada geçirilir. Meş'ar-i Haram Mescidi buradadır. Mina tarafındaki Muhassir vadisi Müzdelife'den sayılmaz."
+    },
+    {
+     "t": "baslik",
+     "m": "Cemerât"
+    },
+    {
+     "t": "p",
+     "m": "Mina'nın Mekke tarafında, Hz. İbrahim'in şeytanı taşladığı yerleri temsil eden üç cemre bulunur: küçük (Ûlâ), orta (Vüstâ) ve büyük (Akabe). Taş atma alanı çok katlı bir köprü olarak düzenlenmiştir; her katın giriş ve çıkışı tek yönlüdür."
+    },
+    {
+     "t": "not",
+     "m": "Cemerât köprüsünde akışa ters yürümeyiniz, yere düşen eşyayı almak için eğilmeyiniz. Kafilenizin size ayırdığı kat ve saate uyunuz."
+    },
+    {
+     "t": "baslik",
+     "m": "Mescid-i Haram ve Mes'â"
+    },
+    {
+     "t": "p",
+     "m": "Ziyaret ve veda tavafları Mescid-i Haram'da yapılır. Safa ile Merve arasındaki sa'y yolu (Mes'â) da Mescid-i Haram'ın içindedir; yoğunlukta üst katlar kullanılabilir."
+    }
+   ]
+  },
+  {
+   "id": "dualar",
+   "baslik": "Hac Duaları",
+   "alt": "Telbiye, Arafat, cemre, kurban",
+   "ikon": "dua",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "Hac boyunca belirli bir duayı ezberlemek şart değildir; her dil ve her sözle dua edilebilir. Aşağıda Peygamberimizden nakledilen ve hac günlerinde çokça okunan dualar yer alır."
+    },
+    {
+     "t": "dua",
+     "ad": "Hac niyeti",
+     "ar": "اَللّٰهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+     "okunus": "Allâhümme innî ürîdü'l-hacce fe yessirhü lî ve tekabbelhü minnî.",
+     "anlam": "Allah'ım! Hac yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "t": "dua",
+     "ad": "Telbiye",
+     "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+     "okunus": "Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+     "anlam": "Buyur Allah'ım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Şüphesiz hamd sana mahsustur; nimet de mülk de senindir. Senin hiçbir ortağın yoktur. (Buhârî, Hac 26; Müslim, Hac 19)"
+    },
+    {
+     "t": "not",
+     "m": "Telbiye ihrama girişten bayram günü büyük cemreye ilk taş atılıncaya kadar sık sık, erkekler sesli, kadınlar kendi duyacakları kadar getirir."
+    },
+    {
+     "t": "dua",
+     "ad": "Arefe duası",
+     "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
+     "okunus": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "anlam": "Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'na mahsustur. O her şeye kadirdir. Peygamberimiz \"Duaların en hayırlısı Arefe günü yapılan duadır\" buyurmuş ve bu zikri en faziletli söz olarak bildirmiştir (Tirmizî, Deavât 122)."
+    },
+    {
+     "t": "dua",
+     "ad": "Rabbenâ âtinâ",
+     "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+     "okunus": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhireti haseneten ve kınâ azâbe'n-nâr.",
+     "anlam": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. (Bakara 2/201)"
+    },
+    {
+     "t": "dua",
+     "ad": "Cemre atarken",
+     "ar": "بِسْمِ اللّٰهِ، اَللّٰهُ أَكْبَرُ",
+     "okunus": "Bismillâhi, Allâhu ekber.",
+     "anlam": "Allah'ın adıyla. Allah en büyüktür. Her taşta söylenir."
+    },
+    {
+     "t": "dua",
+     "ad": "Kurban keserken",
+     "ar": "بِسْمِ اللّٰهِ، اَللّٰهُ أَكْبَرُ، اَللّٰهُمَّ مِنْكَ وَلَكَ",
+     "okunus": "Bismillâhi, Allâhu ekber. Allâhümme minke ve lek.",
+     "anlam": "Allah'ın adıyla. Allah en büyüktür. Allah'ım! Bu senden (bir nimettir) ve senin içindir. (Ebû Dâvûd, Dahâyâ 4)"
+    },
+    {
+     "t": "dua",
+     "ad": "Teşrik tekbiri",
+     "ar": "اَللّٰهُ أَكْبَرُ اَللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+     "okunus": "Allâhu ekber Allâhu ekber, lâ ilâhe illallâhu vallâhu ekber, Allâhu ekber ve lillâhi'l-hamd.",
+     "anlam": "Allah en büyüktür, Allah en büyüktür. Allah'tan başka ilah yoktur. Allah en büyüktür; Allah en büyüktür ve hamd Allah'a mahsustur."
+    },
+    {
+     "t": "dua",
+     "ad": "Zemzem içerken",
+     "ar": "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ",
+     "okunus": "Allâhümme innî es'elüke ilmen nâfiâ, ve rızkan vâsiâ, ve şifâen min külli dâ'.",
+     "anlam": "Allah'ım! Senden faydalı ilim, geniş rızık ve her derde şifa dilerim. (İbn Abbâs'ın zemzem içerken okuduğu rivayet edilir; Dârekutnî, Hac 238)"
+    },
+    {
+     "t": "not",
+     "m": "Tavaf ve sa'y sırasında okunacak dualar uygulamanın Dualar bölümündeki Tavaf ve Sa'y Duaları sayfalarında yer alır."
+    }
+   ]
+  },
+  {
+   "id": "cezalar",
+   "baslik": "Cezalar: Dem, Sadaka, Bedene",
+   "alt": "İhram yasağı ve vacip terki",
+   "ikon": "uyari",
+   "bloklar": [
+    {
+     "t": "p",
+     "m": "İhram yasaklarından biri işlenir veya haccın bir vacibi terk edilirse, durumun ağırlığına göre ceza gerekir. Ceza olarak kesilen hayvan Harem bölgesinde kesilir."
+    },
+    {
+     "t": "tablo",
+     "basliklar": [
+      "Durum",
+      "Gereken"
+     ],
+     "satirlar": [
+      [
+       "Bir uzvun tamamına koku sürmek",
+       "Dem (koyun veya keçi)"
+      ],
+      [
+       "Erkeğin bir gün veya bir gece boyunca dikişli giymesi ya da başını örtmesi",
+       "Dem"
+      ],
+      [
+       "Başın en az dörtte birini tıraş etmek",
+       "Dem"
+      ],
+      [
+       "Bir elin veya ayağın tüm tırnaklarını kesmek",
+       "Dem"
+      ],
+      [
+       "Haccın bir vacibini özürsüz terk etmek",
+       "Dem"
+      ],
+      [
+       "Daha azı: uzvun bir kısmına koku, kısa süreli dikişli giymek, birkaç tırnak",
+       "Sadaka (fitre miktarı)"
+      ],
+      [
+       "Ziyaret tavafını cünüp veya âdetli olarak yapmak",
+       "Bedene (deve veya sığır); temiz olarak iade edilirse düşer"
+      ],
+      [
+       "Vakfeden sonra, ilk tahallülden önce cinsel ilişki",
+       "Bedene"
+      ],
+      [
+       "Arafat vakfesinden önce cinsel ilişki",
+       "Hac bozulur; dem gerekir ve hac kaza edilir"
+      ]
+     ]
+    },
+    {
+     "t": "not",
+     "m": "Hastalık gibi bir özür sebebiyle yasak işlenirse kişi; dem kesmek, üç gün oruç tutmak veya altı fakire birer fitre vermek arasında seçim yapabilir (Bakara 2/196)."
+    },
+    {
+     "t": "baslik",
+     "m": "Arafat vakfesi kaçırılırsa"
+    },
+    {
+     "t": "p",
+     "m": "Arafat vakfesini kaçıran kişinin o yılki haccı olmaz. Umre yaparak ihramdan çıkar ve haccını sonraki bir yıl kaza eder."
+    },
+    {
+     "t": "not",
+     "m": "Ceza gerektiren bir durumla karşılaştığınızda kendi başınıza karar vermeyiniz; kafile din görevlisine danışınız. Diyanet Fetva Hattı: 190."
+    }
+   ]
+  },
+  {
+   "id": "dikkat",
+   "baslik": "Dikkat Edilmesi Gerekenler",
+   "alt": "Sağlık, kalabalık, kadınlar, yaşlılar",
+   "ikon": "kalkan",
+   "bloklar": [
+    {
+     "t": "baslik",
+     "m": "Sıcak ve sağlık"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Hac günlerinde sıcaklık 45 °C'yi geçebilir. Şemsiye kullanın, gün ortasında açık alanda yürümeyin.",
+      "Susamayı beklemeden sık sık su ve zemzem için; ayran, tuzlu kraker gibi tuz kaybını karşılayan yiyecekler tüketin.",
+      "Baş dönmesi, bulantı, şiddetli baş ağrısı sıcak çarpması belirtisi olabilir; gölgeye geçip hemen kafile doktoruna haber verin.",
+      "Düzenli kullandığınız ilaçları ve reçetenizi yanınızda taşıyın; şeker ve tansiyon hastaları ölçüm cihazını yanına almalıdır.",
+      "Ayakkabıların sürtmesine karşı yara bandı bulundurun."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Kalabalık ve kaybolma"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Kafile kartınızı ve bilekliğinizi her an üzerinizde taşıyın.",
+      "Kafilenizden ayrılmayın; buluşma noktasını önceden belirleyin.",
+      "Kaybolursanız telaşlanmayın; kartınızdaki numarayı arayın veya uygulamadaki SOS düğmesini kullanın.",
+      "Kalabalığa karşı yürümeyin; yere düşen bir şeyi almak için eğilmeyin."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Kadınlara özel"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Âdet veya lohusalık hâlindeki kadın tavaf ve namaz dışındaki bütün menâsiki yapar; ihrama girer, Arafat ve Müzdelife'de vakfe yapar, taş atar.",
+      "Ziyaret tavafı temizlendikten sonra yapılır. Temizlenmeden dönmek zorunda kalınırsa, kafile din görevlisine danışılarak zaruret hâline ilişkin görüşe göre hareket edilir.",
+      "Âdeti geciktirmek için doktor kontrolünde ilaç kullanmak caizdir.",
+      "Kadınlar ihramda yüzlerini ve ellerini örtmez; tavafta erkeklerle izdihama girmemeye özen gösterir."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Yaşlı ve engelli hacılar"
+    },
+    {
+     "t": "liste",
+     "m": [
+      "Tavaf ve sa'y tekerlekli sandalye ile yapılabilir; Mescid-i Haram'da bunun için ayrılmış katlar vardır.",
+      "Cemre alanına gidemeyen kişi vekil tayin edebilir.",
+      "Müzdelife'den gece ayrılmak özür sahipleri için cezasız caizdir."
+     ]
+    },
+    {
+     "t": "baslik",
+     "m": "Kurban"
+    },
+    {
+     "t": "p",
+     "m": "Kurbanınızı resmî kurumların kurban kuponuyla kestirin. Kupon üzerindeki kesim saatini takip edin ve kurbanınızın kesildiğinden emin olmadan tıraş olmayın."
+    }
+   ]
+  }
+ ]
+}

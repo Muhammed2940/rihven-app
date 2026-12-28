@@ -7575,6 +7575,110 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guestSupport => 'Teknik destek';
 
   @override
+  String hacArafahDate(String date) {
+    return 'Arefe: $date';
+  }
+
+  @override
+  String get hacBasics => 'Temel Bilgiler';
+
+  @override
+  String get hacCardSub =>
+      'Gün gün aşamalar, dualar, dikkat edilecekler ve hazırlık listesi';
+
+  @override
+  String get hacChecklist => 'Hazırlık Listesi';
+
+  @override
+  String hacChecklistProgress(int done, int total) {
+    return '$done/$total tamamlandı';
+  }
+
+  @override
+  String get hacChecklistReset => 'Listeyi sıfırla';
+
+  @override
+  String get hacDateNote =>
+      'Tarihler Ümmü\'l-Kurâ takvimine göre her yıl otomatik hesaplanır; Suudi Arabistan\'ın hilal ilanına göre bir gün değişebilir.';
+
+  @override
+  String get hacDay10 => 'Bayramın 1. Günü';
+
+  @override
+  String get hacDay10Sub => 'Cemre, kurban, tıraş, ziyaret tavafı';
+
+  @override
+  String get hacDay11 => 'Teşrik Günleri';
+
+  @override
+  String get hacDay11Sub => 'Mina\'da kalış, üç cemreye taş atma';
+
+  @override
+  String get hacDay8 => 'Terviye Günü';
+
+  @override
+  String get hacDay8Sub => 'Hac ihramı, Mina\'ya hareket';
+
+  @override
+  String get hacDay9 => 'Arefe Günü';
+
+  @override
+  String get hacDay9Sub => 'Arafat vakfesi, haccın en büyük farzı';
+
+  @override
+  String hacDaysLeft(int count) {
+    return 'Arefe gününe $count gün kaldı';
+  }
+
+  @override
+  String get hacIntro =>
+      'İhramdan veda tavafına kadar haccın bütün aşamaları. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.';
+
+  @override
+  String get hacNight => 'Bayram Gecesi';
+
+  @override
+  String get hacNightSub => 'Müzdelife vakfesi, cemre taşları';
+
+  @override
+  String get hacRelated => 'İlgili Ekranlar';
+
+  @override
+  String get hacSeasonCardSub =>
+      'Hac mevsimi: aşamalar, dualar ve hazırlık listesi';
+
+  @override
+  String get hacSection => 'Hacı Adayları İçin';
+
+  @override
+  String get hacTimeline => 'Gün Gün Hac';
+
+  @override
+  String get hacTitle => 'Hac Rehberi';
+
+  @override
+  String get hacTodayBadge => 'Bugün';
+
+  @override
+  String hacTodayIs(String day) {
+    return 'Bugün: $day';
+  }
+
+  @override
+  String get hacVeda => 'Ayrılış';
+
+  @override
+  String get hacVedaSub => 'Veda tavafı';
+
+  @override
+  String get hacVedaWhen => 'Mekke\'den ayrılırken';
+
+  @override
+  String hacYear(String year) {
+    return '$year Hac Dönemi';
+  }
+
+  @override
   String get haritaAttribution =>
       '© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.';
 

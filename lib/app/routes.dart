@@ -72,6 +72,7 @@ import '../features/cuma/screens/cuma_duzenle_screen.dart';
 import '../features/simulasyon/screens/rota_simulasyonu_screen.dart';
 import '../features/simulasyon/screens/tavaf_simulasyonu_screen.dart';
 import '../features/ihram/screens/ihrama_girme_screen.dart';
+import '../features/hac/screens/hac_rehberi_screen.dart';
 import '../features/shops/screens/admin_shops_page.dart';
 import '../features/shops/screens/shop_edit_screen.dart';
 import '../features/shops/screens/shops_screen.dart';
@@ -205,6 +206,7 @@ class AppRoutes {
     '/rota-simulasyonu': (_) => const RotaSimulasyonuScreen(),
     '/tavaf-simulasyonu': (_) => const TavafSimulasyonuScreen(),
     '/ihrama-girme': (_) => const IhramaGirmeScreen(),
+    '/hac-rehberi': (_) => const HacRehberiScreen(),
     // Anlaşmalı dükkanlar herkese açık (girişsiz de); indirim kodu ücretli pakette (ShopDetailScreen).
     '/dukkanlar': (_) => const ShopsScreen(),
     '/admin/dukkanlar': (_) => const ShopsAdminPage(),

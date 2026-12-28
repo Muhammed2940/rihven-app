@@ -7626,6 +7626,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestSupport => 'Technical support';
 
   @override
+  String hacArafahDate(String date) {
+    return 'Day of Arafah: $date';
+  }
+
+  @override
+  String get hacBasics => 'Essentials';
+
+  @override
+  String get hacCardSub =>
+      'Day-by-day rites, supplications, cautions and a preparation checklist';
+
+  @override
+  String get hacChecklist => 'Preparation Checklist';
+
+  @override
+  String hacChecklistProgress(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get hacChecklistReset => 'Reset list';
+
+  @override
+  String get hacDateNote =>
+      'Dates are calculated automatically each year from the Umm al-Qura calendar and may shift by a day after Saudi Arabia\'s moon sighting.';
+
+  @override
+  String get hacDay10 => 'First Day of Eid';
+
+  @override
+  String get hacDay10Sub => 'Stoning, sacrifice, shaving, tawaf al-ifadah';
+
+  @override
+  String get hacDay11 => 'Days of Tashriq';
+
+  @override
+  String get hacDay11Sub => 'Staying in Mina, stoning the three pillars';
+
+  @override
+  String get hacDay8 => 'Day of Tarwiyah';
+
+  @override
+  String get hacDay8Sub => 'Hajj ihram, departure to Mina';
+
+  @override
+  String get hacDay9 => 'Day of Arafah';
+
+  @override
+  String get hacDay9Sub => 'Standing at Arafat, the greatest pillar';
+
+  @override
+  String hacDaysLeft(int count) {
+    return '$count days until the Day of Arafah';
+  }
+
+  @override
+  String get hacIntro =>
+      'Every stage of Hajj, from ihram to the farewell tawaf. Rulings follow the Hanafi school; Shafi\'i differences are shown in blue boxes.';
+
+  @override
+  String get hacNight => 'Night of Eid';
+
+  @override
+  String get hacNightSub => 'Muzdalifah, collecting pebbles';
+
+  @override
+  String get hacRelated => 'Related Screens';
+
+  @override
+  String get hacSeasonCardSub =>
+      'Hajj season: rites, supplications and checklist';
+
+  @override
+  String get hacSection => 'For Hajj Pilgrims';
+
+  @override
+  String get hacTimeline => 'Hajj Day by Day';
+
+  @override
+  String get hacTitle => 'Hajj Guide';
+
+  @override
+  String get hacTodayBadge => 'Today';
+
+  @override
+  String hacTodayIs(String day) {
+    return 'Today: $day';
+  }
+
+  @override
+  String get hacVeda => 'Departure';
+
+  @override
+  String get hacVedaSub => 'Farewell tawaf';
+
+  @override
+  String get hacVedaWhen => 'When leaving Makkah';
+
+  @override
+  String hacYear(String year) {
+    return 'Hajj $year';
+  }
+
+  @override
   String get haritaAttribution =>
       '© OpenStreetMap contributors. Map data is available under the ODbL license.';
 

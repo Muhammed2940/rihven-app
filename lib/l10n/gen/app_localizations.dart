@@ -13622,6 +13622,186 @@ abstract class AppLocalizations {
   /// **'Teknik destek'**
   String get guestSupport;
 
+  /// No description provided for @hacArafahDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arefe: {date}'**
+  String hacArafahDate(String date);
+
+  /// No description provided for @hacBasics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temel Bilgiler'**
+  String get hacBasics;
+
+  /// No description provided for @hacCardSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün gün aşamalar, dualar, dikkat edilecekler ve hazırlık listesi'**
+  String get hacCardSub;
+
+  /// No description provided for @hacChecklist.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık Listesi'**
+  String get hacChecklist;
+
+  /// No description provided for @hacChecklistProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} tamamlandı'**
+  String hacChecklistProgress(int done, int total);
+
+  /// No description provided for @hacChecklistReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listeyi sıfırla'**
+  String get hacChecklistReset;
+
+  /// No description provided for @hacDateNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihler Ümmü\'l-Kurâ takvimine göre her yıl otomatik hesaplanır; Suudi Arabistan\'ın hilal ilanına göre bir gün değişebilir.'**
+  String get hacDateNote;
+
+  /// No description provided for @hacDay10.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayramın 1. Günü'**
+  String get hacDay10;
+
+  /// No description provided for @hacDay10Sub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cemre, kurban, tıraş, ziyaret tavafı'**
+  String get hacDay10Sub;
+
+  /// No description provided for @hacDay11.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşrik Günleri'**
+  String get hacDay11;
+
+  /// No description provided for @hacDay11Sub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mina\'da kalış, üç cemreye taş atma'**
+  String get hacDay11Sub;
+
+  /// No description provided for @hacDay8.
+  ///
+  /// In tr, this message translates to:
+  /// **'Terviye Günü'**
+  String get hacDay8;
+
+  /// No description provided for @hacDay8Sub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hac ihramı, Mina\'ya hareket'**
+  String get hacDay8Sub;
+
+  /// No description provided for @hacDay9.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arefe Günü'**
+  String get hacDay9;
+
+  /// No description provided for @hacDay9Sub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arafat vakfesi, haccın en büyük farzı'**
+  String get hacDay9Sub;
+
+  /// No description provided for @hacDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arefe gününe {count} gün kaldı'**
+  String hacDaysLeft(int count);
+
+  /// No description provided for @hacIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhramdan veda tavafına kadar haccın bütün aşamaları. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.'**
+  String get hacIntro;
+
+  /// No description provided for @hacNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayram Gecesi'**
+  String get hacNight;
+
+  /// No description provided for @hacNightSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müzdelife vakfesi, cemre taşları'**
+  String get hacNightSub;
+
+  /// No description provided for @hacRelated.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlgili Ekranlar'**
+  String get hacRelated;
+
+  /// No description provided for @hacSeasonCardSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hac mevsimi: aşamalar, dualar ve hazırlık listesi'**
+  String get hacSeasonCardSub;
+
+  /// No description provided for @hacSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hacı Adayları İçin'**
+  String get hacSection;
+
+  /// No description provided for @hacTimeline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün Gün Hac'**
+  String get hacTimeline;
+
+  /// No description provided for @hacTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hac Rehberi'**
+  String get hacTitle;
+
+  /// No description provided for @hacTodayBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get hacTodayBadge;
+
+  /// No description provided for @hacTodayIs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün: {day}'**
+  String hacTodayIs(String day);
+
+  /// No description provided for @hacVeda.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrılış'**
+  String get hacVeda;
+
+  /// No description provided for @hacVedaSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veda tavafı'**
+  String get hacVedaSub;
+
+  /// No description provided for @hacVedaWhen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke\'den ayrılırken'**
+  String get hacVedaWhen;
+
+  /// No description provided for @hacYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'{year} Hac Dönemi'**
+  String hacYear(String year);
+
   /// No description provided for @haritaAttribution.
   ///
   /// In tr, this message translates to:

@@ -139,6 +139,16 @@ class _DualarState extends State<Dualar> {
                 onTap: () => Navigator.pushNamed(context, '/hatim'),
               ),
 
+            // Hacı adayları
+            InfoSectionLabel(l.hacSection, icon: FlutterIslamicIcons.hadji),
+            DualarMenuRow(
+              icon: FlutterIslamicIcons.solidHadji,
+              title: l.hacTitle,
+              subtitle: l.hacCardSub,
+              tone: DualarTone.gold,
+              onTap: () => Navigator.pushNamed(context, '/hac-rehberi'),
+            ),
+
             // Umre ibadeti rehberleri (Keşfet'ten taşındı)
             InfoSectionLabel(l.ibadetUmrahGuideSection, icon: FlutterIslamicIcons.hadji),
             DualarMenuRow(

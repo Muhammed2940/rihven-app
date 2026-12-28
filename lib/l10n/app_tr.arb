@@ -4249,6 +4249,74 @@
   "guestProfileBody": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.",
   "guestProfileTitle": "Hoş geldiniz",
   "guestSupport": "Teknik destek",
+  "hacArafahDate": "Arefe: {date}",
+  "@hacArafahDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hacBasics": "Temel Bilgiler",
+  "hacCardSub": "Gün gün aşamalar, dualar, dikkat edilecekler ve hazırlık listesi",
+  "hacChecklist": "Hazırlık Listesi",
+  "hacChecklistProgress": "{done}/{total} tamamlandı",
+  "@hacChecklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hacChecklistReset": "Listeyi sıfırla",
+  "hacDateNote": "Tarihler Ümmü'l-Kurâ takvimine göre her yıl otomatik hesaplanır; Suudi Arabistan'ın hilal ilanına göre bir gün değişebilir.",
+  "hacDay10": "Bayramın 1. Günü",
+  "hacDay10Sub": "Cemre, kurban, tıraş, ziyaret tavafı",
+  "hacDay11": "Teşrik Günleri",
+  "hacDay11Sub": "Mina'da kalış, üç cemreye taş atma",
+  "hacDay8": "Terviye Günü",
+  "hacDay8Sub": "Hac ihramı, Mina'ya hareket",
+  "hacDay9": "Arefe Günü",
+  "hacDay9Sub": "Arafat vakfesi, haccın en büyük farzı",
+  "hacDaysLeft": "Arefe gününe {count} gün kaldı",
+  "@hacDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hacIntro": "İhramdan veda tavafına kadar haccın bütün aşamaları. Hükümler Hanefî mezhebine göredir; Şâfiî mezhebinde farklı olan yerler mavi kutuda belirtilmiştir.",
+  "hacNight": "Bayram Gecesi",
+  "hacNightSub": "Müzdelife vakfesi, cemre taşları",
+  "hacRelated": "İlgili Ekranlar",
+  "hacSeasonCardSub": "Hac mevsimi: aşamalar, dualar ve hazırlık listesi",
+  "hacSection": "Hacı Adayları İçin",
+  "hacTimeline": "Gün Gün Hac",
+  "hacTitle": "Hac Rehberi",
+  "hacTodayBadge": "Bugün",
+  "hacTodayIs": "Bugün: {day}",
+  "@hacTodayIs": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hacVeda": "Ayrılış",
+  "hacVedaSub": "Veda tavafı",
+  "hacVedaWhen": "Mekke'den ayrılırken",
+  "hacYear": "{year} Hac Dönemi",
+  "@hacYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "haritaAttribution": "© OpenStreetMap katkıda bulunanlar. Harita verisi ODbL lisansıyla sunulur.",
   "haritaCancel": "İptal",
   "haritaDelete": "Sil",

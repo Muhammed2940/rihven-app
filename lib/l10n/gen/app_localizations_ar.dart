@@ -7597,6 +7597,109 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guestSupport => 'الدعم الفني';
 
   @override
+  String hacArafahDate(String date) {
+    return 'يوم عرفة: $date';
+  }
+
+  @override
+  String get hacBasics => 'أساسيات';
+
+  @override
+  String get hacCardSub =>
+      'المناسك يومًا بيوم والأدعية والتنبيهات وقائمة الاستعداد';
+
+  @override
+  String get hacChecklist => 'قائمة الاستعداد';
+
+  @override
+  String hacChecklistProgress(int done, int total) {
+    return 'تم $done من $total';
+  }
+
+  @override
+  String get hacChecklistReset => 'إعادة تعيين القائمة';
+
+  @override
+  String get hacDateNote =>
+      'تُحسب التواريخ تلقائيًا كل عام وفق تقويم أم القرى، وقد تتغير يومًا بحسب إعلان رؤية الهلال في السعودية.';
+
+  @override
+  String get hacDay10 => 'أول أيام العيد';
+
+  @override
+  String get hacDay10Sub => 'الرمي والنحر والحلق وطواف الإفاضة';
+
+  @override
+  String get hacDay11 => 'أيام التشريق';
+
+  @override
+  String get hacDay11Sub => 'المبيت بمنى ورمي الجمرات الثلاث';
+
+  @override
+  String get hacDay8 => 'يوم التروية';
+
+  @override
+  String get hacDay8Sub => 'الإحرام بالحج والتوجه إلى منى';
+
+  @override
+  String get hacDay9 => 'يوم عرفة';
+
+  @override
+  String get hacDay9Sub => 'الوقوف بعرفة، ركن الحج الأعظم';
+
+  @override
+  String hacDaysLeft(int count) {
+    return 'بقي $count يومًا على يوم عرفة';
+  }
+
+  @override
+  String get hacIntro =>
+      'جميع مراحل الحج من الإحرام إلى طواف الوداع. الأحكام على المذهب الحنفي، وما يختلف فيه الشافعية مبيَّن في المربعات الزرقاء.';
+
+  @override
+  String get hacNight => 'ليلة العيد';
+
+  @override
+  String get hacNightSub => 'المبيت بمزدلفة وجمع الجمار';
+
+  @override
+  String get hacRelated => 'شاشات ذات صلة';
+
+  @override
+  String get hacSeasonCardSub => 'موسم الحج: المناسك والأدعية وقائمة الاستعداد';
+
+  @override
+  String get hacSection => 'لحجاج بيت الله';
+
+  @override
+  String get hacTimeline => 'الحج يومًا بيوم';
+
+  @override
+  String get hacTitle => 'دليل الحج';
+
+  @override
+  String get hacTodayBadge => 'اليوم';
+
+  @override
+  String hacTodayIs(String day) {
+    return 'اليوم: $day';
+  }
+
+  @override
+  String get hacVeda => 'المغادرة';
+
+  @override
+  String get hacVedaSub => 'طواف الوداع';
+
+  @override
+  String get hacVedaWhen => 'عند مغادرة مكة';
+
+  @override
+  String hacYear(String year) {
+    return 'حج $year';
+  }
+
+  @override
   String get haritaAttribution =>
       '© مساهمو OpenStreetMap. بيانات الخريطة متاحة بموجب رخصة ODbL.';
 

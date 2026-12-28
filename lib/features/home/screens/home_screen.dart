@@ -21,6 +21,7 @@ import '../widgets/hava_durumu_card.dart';
 import '../../otelim/widgets/otelim_widgets.dart';
 import '../../haremeyn_canli/screens/haremeyn_canli_screen.dart';
 import '../widgets/quick_action_card.dart';
+import '../../hac/widgets/hac_ana_sayfa_karti.dart';
 import '../../ayet_duvar/services/ayet_duvar_service.dart';
 import '../../mesajlar/data/mesaj_service.dart';
 import '../../vakitler/services/diyanet_vakit_service.dart';
@@ -148,6 +149,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                 const SizedBox(height: 16),
                                 const VakitCamiKisayollari(),
                                 const SizedBox(height: 16),
+                                const HacAnaSayfaKarti(),
                                 QuickActionCard(
                                   icon: Icons.translate_rounded,
                                   title: context.l10n.tercumanTitle,
