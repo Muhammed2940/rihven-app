@@ -4213,6 +4213,186 @@
   "esnafTitle": "Esnaf Paneli",
   "esnafTodaySummary": "Bugünün özeti",
   "esnafTxTitle": "Yeni işlem",
+  "ezanAlarmAddOwn": "Telefonumdan ezan sesi ekle",
+  "ezanAlarmAddOwnSub": "Sevdiğiniz bir hafızın ezan kaydını (MP3) seçin.",
+  "ezanAlarmAdhan": "Ezan sesi",
+  "ezanAlarmAksam": "Akşam",
+  "ezanAlarmAppliedAll": "Ses tüm vakitlere uygulandı.",
+  "ezanAlarmApplyAll": "Bu sesi tüm vakitlere uygula",
+  "ezanAlarmBadgeOff": "KAPALI",
+  "ezanAlarmBadgeOn": "AÇIK",
+  "ezanAlarmBefore": "Vakitten önce",
+  "ezanAlarmBuiltIn": "Uygulamada",
+  "ezanAlarmCardSub": "Beş vakitte ezan sesi ya da bildirim; vakitten önce ve vakit çıkmadan hatırlatma",
+  "ezanAlarmChange": "Değiştir",
+  "ezanAlarmChannelAdhan": "Ezan",
+  "ezanAlarmChannelNotif": "Vakit bildirimleri",
+  "ezanAlarmDelete": "Sesi sil",
+  "ezanAlarmDownloadFailed": "Ses indirilemedi. İnternet bağlantınızı kontrol edin.",
+  "ezanAlarmDownloaded": "İndirildi",
+  "ezanAlarmEnable": "Ezan vakti hatırlatıcısı",
+  "ezanAlarmEnableSub": "Vakit girince seçtiğiniz müezzinin sesiyle ezan ya da normal bildirim. İnternet ve uygulamanın açık olması gerekmez.",
+  "ezanAlarmEnding": "Vakit çıkmadan",
+  "ezanAlarmEndingHint": "Vaktin sonu: sabah için güneşin doğuşu, öğle için ikindi, ikindi için akşam, akşam için yatsı, yatsı için ertesi günün imsakı.",
+  "ezanAlarmFajrBadge": "Sabah ezanı",
+  "ezanAlarmFajrHint": "Sabah ezanında \"es-salâtu hayrun mine'n-nevm\" bulunur; yalnız sabah vakti için seçin.",
+  "ezanAlarmGroupKudus": "Kudüs · Mescid-i Aksâ",
+  "ezanAlarmGroupKuveyt": "Kuveyt",
+  "ezanAlarmGroupMedine": "Medine · Mescid-i Nebevî",
+  "ezanAlarmGroupMekke": "Mekke · Mescid-i Haram",
+  "ezanAlarmGroupMisir": "Mısır",
+  "ezanAlarmGroupOwn": "Benim eklediklerim",
+  "ezanAlarmGroupSuudi": "Suudi Arabistan",
+  "ezanAlarmGroupTurkiye": "Türkiye",
+  "ezanAlarmGroupYemen": "Yemen",
+  "ezanAlarmIkindi": "İkindi",
+  "ezanAlarmIosNote": "Ezan sesiyle hatırlatma şimdilik yalnız Android telefonlarda çalışıyor.",
+  "ezanAlarmLocation": "Vakitler",
+  "ezanAlarmMedine": "Medine-i Münevvere",
+  "ezanAlarmMedineShort": "Medine",
+  "ezanAlarmMekke": "Mekke-i Mükerreme",
+  "ezanAlarmMekkeShort": "Mekke",
+  "ezanAlarmMinutes": "{count} dk",
+  "@ezanAlarmMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ezanAlarmMinutesBefore": "{count} dk önce",
+  "@ezanAlarmMinutesBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ezanAlarmMinutesLeft": "çıkmasına {count} dk",
+  "@ezanAlarmMinutesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ezanAlarmNoTimes": "Vakitler alınamadı. İnternete bağlanıp bu ekranı bir kez açın; vakitler bir ay için saklanır.",
+  "ezanAlarmNone": "Kurulu uyarı yok.",
+  "ezanAlarmNotif": "Bildirim",
+  "ezanAlarmNotifAdhan": "{vakit} ezanı",
+  "@ezanAlarmNotifAdhan": {
+    "placeholders": {
+      "vakit": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmNotifBefore": "{vakit} vaktine {count} dakika kaldı",
+  "@ezanAlarmNotifBefore": {
+    "placeholders": {
+      "vakit": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ezanAlarmNotifBody": "{yer} · {saat}",
+  "@ezanAlarmNotifBody": {
+    "placeholders": {
+      "yer": {
+        "type": "String"
+      },
+      "saat": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmNotifEnding": "{vakit} vaktinin çıkmasına {count} dakika kaldı",
+  "@ezanAlarmNotifEnding": {
+    "placeholders": {
+      "vakit": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ezanAlarmNotifEndingBody": "{yer} · vakit {saat} itibarıyla çıkar",
+  "@ezanAlarmNotifEndingBody": {
+    "placeholders": {
+      "yer": {
+        "type": "String"
+      },
+      "saat": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmNotifEntered": "{vakit} vakti girdi",
+  "@ezanAlarmNotifEntered": {
+    "placeholders": {
+      "vakit": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmOff": "Kapalı",
+  "ezanAlarmOgle": "Öğle",
+  "ezanAlarmOnTime": "Vaktinde",
+  "ezanAlarmPermBattery": "Pil kısıtlamasından muaf",
+  "ezanAlarmPermBatterySub": "Bazı telefonlar arka plandaki alarmları geciktirir; Rıhven'i kısıtlamasız yapın.",
+  "ezanAlarmPermExact": "Tam zamanlı alarm",
+  "ezanAlarmPermExactSub": "Ezanın dakikası dakikasına okunması için gerekli. İzin yoksa birkaç dakika sapabilir ve ezan yerine bildirim gelebilir.",
+  "ezanAlarmPermNotif": "Bildirim izni",
+  "ezanAlarmPermNotifSub": "Bildirimler ve ezan sırasındaki \"Durdur\" düğmesi için.",
+  "ezanAlarmPermTitle": "Zamanında çalması için",
+  "ezanAlarmPickTurkiye": "Türkiye için il ve ilçe seçin",
+  "ezanAlarmPickVoice": "Müezzin seçin",
+  "ezanAlarmPickVoiceFor": "{vakit} için ezan sesi",
+  "@ezanAlarmPickVoiceFor": {
+    "placeholders": {
+      "vakit": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmPreviewFailed": "Ses çalınamadı.",
+  "ezanAlarmRefreshBody": "Kurulu vakitler bitmek üzere. Devam etmesi için Rıhven'i bir kez açın.",
+  "ezanAlarmRefreshTitle": "Ezan hatırlatıcısı",
+  "ezanAlarmSabah": "Sabah",
+  "ezanAlarmShortNote": "Vakit girmeden önceki ve vakit çıkmadan önceki hatırlatmada ezanın yalnız başı (ilk tekbirler) çalar; tam ezan vakit girince okunur.",
+  "ezanAlarmSilentMode": "Telefon sessizdeyken ezan okunmasın",
+  "ezanAlarmSilentModeSub": "Sessiz ya da titreşim modunda yalnız bildirim gelir. Telefonla görüşürken ezan hiç okunmaz.",
+  "ezanAlarmSize": "{mb} MB",
+  "@ezanAlarmSize": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "ezanAlarmSound": "Ses ayarları",
+  "ezanAlarmSourceSa": "Ümmü'l-Kurâ takvimi; cihazda, internetsiz hesaplanır",
+  "ezanAlarmSourceTr": "Diyanet İşleri Başkanlığı vakitleri",
+  "ezanAlarmStop": "Durdur",
+  "ezanAlarmStopNow": "Ezanı durdur",
+  "ezanAlarmTest": "Dene",
+  "ezanAlarmTestBody": "Deneme: hatırlatıcı bu sesle ve bu ses seviyesiyle çalacak.",
+  "ezanAlarmTitle": "Ezan Vakti Hatırlatıcısı",
+  "ezanAlarmToday": "Bugün",
+  "ezanAlarmTomorrow": "Yarın",
+  "ezanAlarmTurkiye": "Türkiye",
+  "ezanAlarmUpcoming": "Sıradaki uyarılar",
+  "ezanAlarmVibrate": "Ezanla birlikte titret",
+  "ezanAlarmVoice": "Ezan sesi",
+  "ezanAlarmVoiceNote": "\"Uygulamada\" işaretli sesler hazır gelir. Diğerleri seçince bir kez indirilir ve sonra internetsiz çalar. Dinlemek için ▶ düğmesine basın.",
+  "ezanAlarmVoiceSource": "Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).",
+  "ezanAlarmVolume": "Ezan ses seviyesi",
+  "ezanAlarmVolumeSub": "Telefonun alarm sesi seviyesine göre",
+  "ezanAlarmYatsi": "Yatsı",
   "genelBildirimAudienceNote": "Acenteli, bireysel ve girişsiz bütün kullanıcıların Bildirimler sayfasına düşer. Uygulaması açık olanlara bildirim olarak da görünür.",
   "genelBildirimConfirmBody": "Bu bildirim uygulamayı kullanan bütün kullanıcılara gider.",
   "genelBildirimConfirmTitle": "Herkese gönderilsin mi?",
@@ -6566,6 +6746,14 @@
   "tercumanDownloadFailed": "Paket indirilemedi. İnternet bağlantınızı kontrol edin.",
   "tercumanFailed": "Çeviri yapılamadı.",
   "tercumanFullscreen": "Büyük göster",
+  "tercumanGenderBadge": "Cinsiyete göre değişir",
+  "tercumanGenderFemale": "Kadın",
+  "tercumanGenderFreeNote": "Serbest çeviride Türkçede cinsiyet ayrımı olmadığı için Arapça sonuç çoğunlukla eril kalıpla çıkar. Kadın kalıbı gereken yerlerde aşağıdaki hazır cümleleri kullanın.",
+  "tercumanGenderMale": "Erkek",
+  "tercumanGenderMe": "Ben",
+  "tercumanGenderOther": "Karşımdaki",
+  "tercumanGenderSub": "Arapçada cümle, konuşanın ve konuştuğunuz kişinin cinsiyetine göre değişir. Hazır cümleler seçiminize göre müzekker (eril) ya da müennes (dişil) kalıpla gösterilir.",
+  "tercumanGenderTitle": "Arapça hitap şekli",
   "tercumanHint": "Çevrilecek metni yazın ya da mikrofona konuşun",
   "tercumanLangAr": "Arapça",
   "tercumanLangEn": "İngilizce",

@@ -7456,6 +7456,319 @@ class AppLocalizationsTr extends AppLocalizations {
   String get esnafTxTitle => 'Yeni işlem';
 
   @override
+  String get ezanAlarmAddOwn => 'Telefonumdan ezan sesi ekle';
+
+  @override
+  String get ezanAlarmAddOwnSub =>
+      'Sevdiğiniz bir hafızın ezan kaydını (MP3) seçin.';
+
+  @override
+  String get ezanAlarmAdhan => 'Ezan sesi';
+
+  @override
+  String get ezanAlarmAksam => 'Akşam';
+
+  @override
+  String get ezanAlarmAppliedAll => 'Ses tüm vakitlere uygulandı.';
+
+  @override
+  String get ezanAlarmApplyAll => 'Bu sesi tüm vakitlere uygula';
+
+  @override
+  String get ezanAlarmBadgeOff => 'KAPALI';
+
+  @override
+  String get ezanAlarmBadgeOn => 'AÇIK';
+
+  @override
+  String get ezanAlarmBefore => 'Vakitten önce';
+
+  @override
+  String get ezanAlarmBuiltIn => 'Uygulamada';
+
+  @override
+  String get ezanAlarmCardSub =>
+      'Beş vakitte ezan sesi ya da bildirim; vakitten önce ve vakit çıkmadan hatırlatma';
+
+  @override
+  String get ezanAlarmChange => 'Değiştir';
+
+  @override
+  String get ezanAlarmChannelAdhan => 'Ezan';
+
+  @override
+  String get ezanAlarmChannelNotif => 'Vakit bildirimleri';
+
+  @override
+  String get ezanAlarmDelete => 'Sesi sil';
+
+  @override
+  String get ezanAlarmDownloadFailed =>
+      'Ses indirilemedi. İnternet bağlantınızı kontrol edin.';
+
+  @override
+  String get ezanAlarmDownloaded => 'İndirildi';
+
+  @override
+  String get ezanAlarmEnable => 'Ezan vakti hatırlatıcısı';
+
+  @override
+  String get ezanAlarmEnableSub =>
+      'Vakit girince seçtiğiniz müezzinin sesiyle ezan ya da normal bildirim. İnternet ve uygulamanın açık olması gerekmez.';
+
+  @override
+  String get ezanAlarmEnding => 'Vakit çıkmadan';
+
+  @override
+  String get ezanAlarmEndingHint =>
+      'Vaktin sonu: sabah için güneşin doğuşu, öğle için ikindi, ikindi için akşam, akşam için yatsı, yatsı için ertesi günün imsakı.';
+
+  @override
+  String get ezanAlarmFajrBadge => 'Sabah ezanı';
+
+  @override
+  String get ezanAlarmFajrHint =>
+      'Sabah ezanında \"es-salâtu hayrun mine\'n-nevm\" bulunur; yalnız sabah vakti için seçin.';
+
+  @override
+  String get ezanAlarmGroupKudus => 'Kudüs · Mescid-i Aksâ';
+
+  @override
+  String get ezanAlarmGroupKuveyt => 'Kuveyt';
+
+  @override
+  String get ezanAlarmGroupMedine => 'Medine · Mescid-i Nebevî';
+
+  @override
+  String get ezanAlarmGroupMekke => 'Mekke · Mescid-i Haram';
+
+  @override
+  String get ezanAlarmGroupMisir => 'Mısır';
+
+  @override
+  String get ezanAlarmGroupOwn => 'Benim eklediklerim';
+
+  @override
+  String get ezanAlarmGroupSuudi => 'Suudi Arabistan';
+
+  @override
+  String get ezanAlarmGroupTurkiye => 'Türkiye';
+
+  @override
+  String get ezanAlarmGroupYemen => 'Yemen';
+
+  @override
+  String get ezanAlarmIkindi => 'İkindi';
+
+  @override
+  String get ezanAlarmIosNote =>
+      'Ezan sesiyle hatırlatma şimdilik yalnız Android telefonlarda çalışıyor.';
+
+  @override
+  String get ezanAlarmLocation => 'Vakitler';
+
+  @override
+  String get ezanAlarmMedine => 'Medine-i Münevvere';
+
+  @override
+  String get ezanAlarmMedineShort => 'Medine';
+
+  @override
+  String get ezanAlarmMekke => 'Mekke-i Mükerreme';
+
+  @override
+  String get ezanAlarmMekkeShort => 'Mekke';
+
+  @override
+  String ezanAlarmMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String ezanAlarmMinutesBefore(int count) {
+    return '$count dk önce';
+  }
+
+  @override
+  String ezanAlarmMinutesLeft(int count) {
+    return 'çıkmasına $count dk';
+  }
+
+  @override
+  String get ezanAlarmNoTimes =>
+      'Vakitler alınamadı. İnternete bağlanıp bu ekranı bir kez açın; vakitler bir ay için saklanır.';
+
+  @override
+  String get ezanAlarmNone => 'Kurulu uyarı yok.';
+
+  @override
+  String get ezanAlarmNotif => 'Bildirim';
+
+  @override
+  String ezanAlarmNotifAdhan(String vakit) {
+    return '$vakit ezanı';
+  }
+
+  @override
+  String ezanAlarmNotifBefore(String vakit, int count) {
+    return '$vakit vaktine $count dakika kaldı';
+  }
+
+  @override
+  String ezanAlarmNotifBody(String yer, String saat) {
+    return '$yer · $saat';
+  }
+
+  @override
+  String ezanAlarmNotifEnding(String vakit, int count) {
+    return '$vakit vaktinin çıkmasına $count dakika kaldı';
+  }
+
+  @override
+  String ezanAlarmNotifEndingBody(String yer, String saat) {
+    return '$yer · vakit $saat itibarıyla çıkar';
+  }
+
+  @override
+  String ezanAlarmNotifEntered(String vakit) {
+    return '$vakit vakti girdi';
+  }
+
+  @override
+  String get ezanAlarmOff => 'Kapalı';
+
+  @override
+  String get ezanAlarmOgle => 'Öğle';
+
+  @override
+  String get ezanAlarmOnTime => 'Vaktinde';
+
+  @override
+  String get ezanAlarmPermBattery => 'Pil kısıtlamasından muaf';
+
+  @override
+  String get ezanAlarmPermBatterySub =>
+      'Bazı telefonlar arka plandaki alarmları geciktirir; Rıhven\'i kısıtlamasız yapın.';
+
+  @override
+  String get ezanAlarmPermExact => 'Tam zamanlı alarm';
+
+  @override
+  String get ezanAlarmPermExactSub =>
+      'Ezanın dakikası dakikasına okunması için gerekli. İzin yoksa birkaç dakika sapabilir ve ezan yerine bildirim gelebilir.';
+
+  @override
+  String get ezanAlarmPermNotif => 'Bildirim izni';
+
+  @override
+  String get ezanAlarmPermNotifSub =>
+      'Bildirimler ve ezan sırasındaki \"Durdur\" düğmesi için.';
+
+  @override
+  String get ezanAlarmPermTitle => 'Zamanında çalması için';
+
+  @override
+  String get ezanAlarmPickTurkiye => 'Türkiye için il ve ilçe seçin';
+
+  @override
+  String get ezanAlarmPickVoice => 'Müezzin seçin';
+
+  @override
+  String ezanAlarmPickVoiceFor(String vakit) {
+    return '$vakit için ezan sesi';
+  }
+
+  @override
+  String get ezanAlarmPreviewFailed => 'Ses çalınamadı.';
+
+  @override
+  String get ezanAlarmRefreshBody =>
+      'Kurulu vakitler bitmek üzere. Devam etmesi için Rıhven\'i bir kez açın.';
+
+  @override
+  String get ezanAlarmRefreshTitle => 'Ezan hatırlatıcısı';
+
+  @override
+  String get ezanAlarmSabah => 'Sabah';
+
+  @override
+  String get ezanAlarmShortNote =>
+      'Vakit girmeden önceki ve vakit çıkmadan önceki hatırlatmada ezanın yalnız başı (ilk tekbirler) çalar; tam ezan vakit girince okunur.';
+
+  @override
+  String get ezanAlarmSilentMode => 'Telefon sessizdeyken ezan okunmasın';
+
+  @override
+  String get ezanAlarmSilentModeSub =>
+      'Sessiz ya da titreşim modunda yalnız bildirim gelir. Telefonla görüşürken ezan hiç okunmaz.';
+
+  @override
+  String ezanAlarmSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get ezanAlarmSound => 'Ses ayarları';
+
+  @override
+  String get ezanAlarmSourceSa =>
+      'Ümmü\'l-Kurâ takvimi; cihazda, internetsiz hesaplanır';
+
+  @override
+  String get ezanAlarmSourceTr => 'Diyanet İşleri Başkanlığı vakitleri';
+
+  @override
+  String get ezanAlarmStop => 'Durdur';
+
+  @override
+  String get ezanAlarmStopNow => 'Ezanı durdur';
+
+  @override
+  String get ezanAlarmTest => 'Dene';
+
+  @override
+  String get ezanAlarmTestBody =>
+      'Deneme: hatırlatıcı bu sesle ve bu ses seviyesiyle çalacak.';
+
+  @override
+  String get ezanAlarmTitle => 'Ezan Vakti Hatırlatıcısı';
+
+  @override
+  String get ezanAlarmToday => 'Bugün';
+
+  @override
+  String get ezanAlarmTomorrow => 'Yarın';
+
+  @override
+  String get ezanAlarmTurkiye => 'Türkiye';
+
+  @override
+  String get ezanAlarmUpcoming => 'Sıradaki uyarılar';
+
+  @override
+  String get ezanAlarmVibrate => 'Ezanla birlikte titret';
+
+  @override
+  String get ezanAlarmVoice => 'Ezan sesi';
+
+  @override
+  String get ezanAlarmVoiceNote =>
+      '\"Uygulamada\" işaretli sesler hazır gelir. Diğerleri seçince bir kez indirilir ve sonra internetsiz çalar. Dinlemek için ▶ düğmesine basın.';
+
+  @override
+  String get ezanAlarmVoiceSource =>
+      'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).';
+
+  @override
+  String get ezanAlarmVolume => 'Ezan ses seviyesi';
+
+  @override
+  String get ezanAlarmVolumeSub => 'Telefonun alarm sesi seviyesine göre';
+
+  @override
+  String get ezanAlarmYatsi => 'Yatsı';
+
+  @override
   String get genelBildirimAudienceNote =>
       'Acenteli, bireysel ve girişsiz bütün kullanıcıların Bildirimler sayfasına düşer. Uygulaması açık olanlara bildirim olarak da görünür.';
 
@@ -11949,6 +12262,32 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tercumanFullscreen => 'Büyük göster';
+
+  @override
+  String get tercumanGenderBadge => 'Cinsiyete göre değişir';
+
+  @override
+  String get tercumanGenderFemale => 'Kadın';
+
+  @override
+  String get tercumanGenderFreeNote =>
+      'Serbest çeviride Türkçede cinsiyet ayrımı olmadığı için Arapça sonuç çoğunlukla eril kalıpla çıkar. Kadın kalıbı gereken yerlerde aşağıdaki hazır cümleleri kullanın.';
+
+  @override
+  String get tercumanGenderMale => 'Erkek';
+
+  @override
+  String get tercumanGenderMe => 'Ben';
+
+  @override
+  String get tercumanGenderOther => 'Karşımdaki';
+
+  @override
+  String get tercumanGenderSub =>
+      'Arapçada cümle, konuşanın ve konuştuğunuz kişinin cinsiyetine göre değişir. Hazır cümleler seçiminize göre müzekker (eril) ya da müennes (dişil) kalıpla gösterilir.';
+
+  @override
+  String get tercumanGenderTitle => 'Arapça hitap şekli';
 
   @override
   String get tercumanHint => 'Çevrilecek metni yazın ya da mikrofona konuşun';

@@ -79,6 +79,11 @@ class _NamazVakitleriScreenState extends State<NamazVakitleriScreen> {
       appBar: AppBar(
         title: Text(l.vakitTitle),
         actions: [
+          IconButton(
+            tooltip: l.ezanAlarmTitle,
+            icon: const Icon(Icons.alarm_rounded),
+            onPressed: () => Navigator.of(context).pushNamed('/ezan-alarmi'),
+          ),
           IconButton(tooltip: l.vakitChange, icon: const Icon(Icons.edit_location_alt_rounded), onPressed: _konumSec),
         ],
       ),

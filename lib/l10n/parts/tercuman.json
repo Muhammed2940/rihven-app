@@ -28,5 +28,13 @@
   "konusmaListening": {"tr": "Dinleniyor…", "en": "Listening…", "ar": "جارٍ الاستماع…"},
   "tercumanNoInternet": {"tr": "Çeviri için internet ya da çeviri paketi gerekiyor.", "en": "Translation needs internet or a translation pack.", "ar": "تحتاج الترجمة إلى الإنترنت أو حزمة ترجمة."},
   "olusturucuTitle": {"tr": "Cümle kur", "en": "Build a sentence", "ar": "كوّن جملة"},
-  "tercumanPhraseSearch": {"tr": "Hazır cümlelerde ara", "en": "Search ready phrases", "ar": "ابحث في العبارات الجاهزة"}
+  "tercumanPhraseSearch": {"tr": "Hazır cümlelerde ara", "en": "Search ready phrases", "ar": "ابحث في العبارات الجاهزة"},
+  "tercumanGenderTitle": {"tr": "Arapça hitap şekli", "en": "Arabic gender forms", "ar": "صيغة التذكير والتأنيث"},
+  "tercumanGenderSub": {"tr": "Arapçada cümle, konuşanın ve konuştuğunuz kişinin cinsiyetine göre değişir. Hazır cümleler seçiminize göre müzekker (eril) ya da müennes (dişil) kalıpla gösterilir.", "en": "In Arabic a sentence changes with the gender of the speaker and of the person addressed. Ready phrases are shown in the masculine or feminine form you choose.", "ar": "تتغير الجملة في العربية بحسب جنس المتكلم والمخاطَب. تُعرض العبارات الجاهزة بصيغة المذكر أو المؤنث بحسب اختيارك."},
+  "tercumanGenderMe": {"tr": "Ben", "en": "I am", "ar": "أنا"},
+  "tercumanGenderOther": {"tr": "Karşımdaki", "en": "Talking to", "ar": "المخاطَب"},
+  "tercumanGenderMale": {"tr": "Erkek", "en": "Male", "ar": "ذكر"},
+  "tercumanGenderFemale": {"tr": "Kadın", "en": "Female", "ar": "أنثى"},
+  "tercumanGenderBadge": {"tr": "Cinsiyete göre değişir", "en": "Changes with gender", "ar": "تتغير بحسب الجنس"},
+  "tercumanGenderFreeNote": {"tr": "Serbest çeviride Türkçede cinsiyet ayrımı olmadığı için Arapça sonuç çoğunlukla eril kalıpla çıkar. Kadın kalıbı gereken yerlerde aşağıdaki hazır cümleleri kullanın.", "en": "Free translation usually comes out in the masculine form, since Turkish has no grammatical gender. Use the ready phrases below where the feminine form is needed.", "ar": "تخرج الترجمة الحرة غالبًا بصيغة المذكر لأن التركية لا تميز الجنس. استخدم العبارات الجاهزة أدناه حين تحتاج صيغة المؤنث."}
 }

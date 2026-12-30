@@ -7507,6 +7507,319 @@ class AppLocalizationsEn extends AppLocalizations {
   String get esnafTxTitle => 'New transaction';
 
   @override
+  String get ezanAlarmAddOwn => 'Add an adhan from my phone';
+
+  @override
+  String get ezanAlarmAddOwnSub => 'Pick an adhan recording (MP3) you like.';
+
+  @override
+  String get ezanAlarmAdhan => 'Adhan';
+
+  @override
+  String get ezanAlarmAksam => 'Maghrib';
+
+  @override
+  String get ezanAlarmAppliedAll => 'Voice applied to all prayers.';
+
+  @override
+  String get ezanAlarmApplyAll => 'Use this voice for all prayers';
+
+  @override
+  String get ezanAlarmBadgeOff => 'OFF';
+
+  @override
+  String get ezanAlarmBadgeOn => 'ON';
+
+  @override
+  String get ezanAlarmBefore => 'Before the time';
+
+  @override
+  String get ezanAlarmBuiltIn => 'Built in';
+
+  @override
+  String get ezanAlarmCardSub =>
+      'Adhan or a notification at the five prayers, plus reminders before and near the end of each time';
+
+  @override
+  String get ezanAlarmChange => 'Change';
+
+  @override
+  String get ezanAlarmChannelAdhan => 'Adhan';
+
+  @override
+  String get ezanAlarmChannelNotif => 'Prayer time notifications';
+
+  @override
+  String get ezanAlarmDelete => 'Delete voice';
+
+  @override
+  String get ezanAlarmDownloadFailed =>
+      'The voice could not be downloaded. Check your internet connection.';
+
+  @override
+  String get ezanAlarmDownloaded => 'Downloaded';
+
+  @override
+  String get ezanAlarmEnable => 'Adhan reminder';
+
+  @override
+  String get ezanAlarmEnableSub =>
+      'When the time comes in, the adhan in the voice you chose or a normal notification. Works without internet and with the app closed.';
+
+  @override
+  String get ezanAlarmEnding => 'Before it ends';
+
+  @override
+  String get ezanAlarmEndingHint =>
+      'End of time: sunrise for Fajr, Asr for Dhuhr, Maghrib for Asr, Isha for Maghrib, next day\'s Fajr for Isha.';
+
+  @override
+  String get ezanAlarmFajrBadge => 'Fajr adhan';
+
+  @override
+  String get ezanAlarmFajrHint =>
+      'The Fajr adhan includes \"as-salatu khayrun mina\'n-nawm\"; choose it for Fajr only.';
+
+  @override
+  String get ezanAlarmGroupKudus => 'Jerusalem · Al-Aqsa';
+
+  @override
+  String get ezanAlarmGroupKuveyt => 'Kuwait';
+
+  @override
+  String get ezanAlarmGroupMedine => 'Madinah · Prophet\'s Mosque';
+
+  @override
+  String get ezanAlarmGroupMekke => 'Makkah · Masjid al-Haram';
+
+  @override
+  String get ezanAlarmGroupMisir => 'Egypt';
+
+  @override
+  String get ezanAlarmGroupOwn => 'Added by me';
+
+  @override
+  String get ezanAlarmGroupSuudi => 'Saudi Arabia';
+
+  @override
+  String get ezanAlarmGroupTurkiye => 'Türkiye';
+
+  @override
+  String get ezanAlarmGroupYemen => 'Yemen';
+
+  @override
+  String get ezanAlarmIkindi => 'Asr';
+
+  @override
+  String get ezanAlarmIosNote =>
+      'Adhan reminders currently work on Android phones only.';
+
+  @override
+  String get ezanAlarmLocation => 'Prayer times';
+
+  @override
+  String get ezanAlarmMedine => 'Madinah';
+
+  @override
+  String get ezanAlarmMedineShort => 'Madinah';
+
+  @override
+  String get ezanAlarmMekke => 'Makkah';
+
+  @override
+  String get ezanAlarmMekkeShort => 'Makkah';
+
+  @override
+  String ezanAlarmMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String ezanAlarmMinutesBefore(int count) {
+    return '$count min before';
+  }
+
+  @override
+  String ezanAlarmMinutesLeft(int count) {
+    return '$count min before end';
+  }
+
+  @override
+  String get ezanAlarmNoTimes =>
+      'Prayer times could not be loaded. Connect to the internet and open this screen once; times are kept for a month.';
+
+  @override
+  String get ezanAlarmNone => 'No reminders set.';
+
+  @override
+  String get ezanAlarmNotif => 'Notification';
+
+  @override
+  String ezanAlarmNotifAdhan(String vakit) {
+    return '$vakit adhan';
+  }
+
+  @override
+  String ezanAlarmNotifBefore(String vakit, int count) {
+    return '$count minutes until $vakit';
+  }
+
+  @override
+  String ezanAlarmNotifBody(String yer, String saat) {
+    return '$yer · $saat';
+  }
+
+  @override
+  String ezanAlarmNotifEnding(String vakit, int count) {
+    return '$vakit time ends in $count minutes';
+  }
+
+  @override
+  String ezanAlarmNotifEndingBody(String yer, String saat) {
+    return '$yer · ends at $saat';
+  }
+
+  @override
+  String ezanAlarmNotifEntered(String vakit) {
+    return 'It is time for $vakit';
+  }
+
+  @override
+  String get ezanAlarmOff => 'Off';
+
+  @override
+  String get ezanAlarmOgle => 'Dhuhr';
+
+  @override
+  String get ezanAlarmOnTime => 'At the time';
+
+  @override
+  String get ezanAlarmPermBattery => 'Battery optimisation off';
+
+  @override
+  String get ezanAlarmPermBatterySub =>
+      'Some phones delay background alarms; set Rıhven to unrestricted.';
+
+  @override
+  String get ezanAlarmPermExact => 'Exact alarms';
+
+  @override
+  String get ezanAlarmPermExactSub =>
+      'Needed for the adhan to play on the minute. Without it the alarm may drift and a notification may come instead of the adhan.';
+
+  @override
+  String get ezanAlarmPermNotif => 'Notification permission';
+
+  @override
+  String get ezanAlarmPermNotifSub =>
+      'For notifications and the Stop button during the adhan.';
+
+  @override
+  String get ezanAlarmPermTitle => 'To sound on time';
+
+  @override
+  String get ezanAlarmPickTurkiye =>
+      'Choose a province and district in Türkiye';
+
+  @override
+  String get ezanAlarmPickVoice => 'Choose a muezzin';
+
+  @override
+  String ezanAlarmPickVoiceFor(String vakit) {
+    return 'Adhan voice for $vakit';
+  }
+
+  @override
+  String get ezanAlarmPreviewFailed => 'Could not play the audio.';
+
+  @override
+  String get ezanAlarmRefreshBody =>
+      'Scheduled times are running out. Open Rıhven once to continue.';
+
+  @override
+  String get ezanAlarmRefreshTitle => 'Adhan reminder';
+
+  @override
+  String get ezanAlarmSabah => 'Fajr';
+
+  @override
+  String get ezanAlarmShortNote =>
+      'For the reminders before the time and before it ends, only the opening takbirs of the adhan play; the full adhan plays when the time comes in.';
+
+  @override
+  String get ezanAlarmSilentMode => 'No adhan when the phone is silent';
+
+  @override
+  String get ezanAlarmSilentModeSub =>
+      'In silent or vibrate mode only a notification arrives. The adhan never plays during a call.';
+
+  @override
+  String ezanAlarmSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get ezanAlarmSound => 'Sound';
+
+  @override
+  String get ezanAlarmSourceSa =>
+      'Umm al-Qura calendar, calculated on the device without internet';
+
+  @override
+  String get ezanAlarmSourceTr =>
+      'Times from the Turkish Presidency of Religious Affairs';
+
+  @override
+  String get ezanAlarmStop => 'Stop';
+
+  @override
+  String get ezanAlarmStopNow => 'Stop adhan';
+
+  @override
+  String get ezanAlarmTest => 'Test';
+
+  @override
+  String get ezanAlarmTestBody => 'Test: the reminder will sound like this.';
+
+  @override
+  String get ezanAlarmTitle => 'Adhan Reminder';
+
+  @override
+  String get ezanAlarmToday => 'Today';
+
+  @override
+  String get ezanAlarmTomorrow => 'Tomorrow';
+
+  @override
+  String get ezanAlarmTurkiye => 'Türkiye';
+
+  @override
+  String get ezanAlarmUpcoming => 'Upcoming reminders';
+
+  @override
+  String get ezanAlarmVibrate => 'Vibrate with the adhan';
+
+  @override
+  String get ezanAlarmVoice => 'Adhan voice';
+
+  @override
+  String get ezanAlarmVoiceNote =>
+      'Voices marked \"Built in\" come with the app. Others are downloaded once when chosen and then play offline. Tap ▶ to listen.';
+
+  @override
+  String get ezanAlarmVoiceSource =>
+      'Adhan recordings: the open Kiwifu/adhan-mp3 archive (GitHub).';
+
+  @override
+  String get ezanAlarmVolume => 'Adhan volume';
+
+  @override
+  String get ezanAlarmVolumeSub => 'Relative to the phone\'s alarm volume';
+
+  @override
+  String get ezanAlarmYatsi => 'Isha';
+
+  @override
   String get genelBildirimAudienceNote =>
       'Appears on the Notifications page of every user (agency, individual and guest). Users with the app open also get a notification.';
 
@@ -12040,6 +12353,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tercumanFullscreen => 'Show large';
+
+  @override
+  String get tercumanGenderBadge => 'Changes with gender';
+
+  @override
+  String get tercumanGenderFemale => 'Female';
+
+  @override
+  String get tercumanGenderFreeNote =>
+      'Free translation usually comes out in the masculine form, since Turkish has no grammatical gender. Use the ready phrases below where the feminine form is needed.';
+
+  @override
+  String get tercumanGenderMale => 'Male';
+
+  @override
+  String get tercumanGenderMe => 'I am';
+
+  @override
+  String get tercumanGenderOther => 'Talking to';
+
+  @override
+  String get tercumanGenderSub =>
+      'In Arabic a sentence changes with the gender of the speaker and of the person addressed. Ready phrases are shown in the masculine or feminine form you choose.';
+
+  @override
+  String get tercumanGenderTitle => 'Arabic gender forms';
 
   @override
   String get tercumanHint =>

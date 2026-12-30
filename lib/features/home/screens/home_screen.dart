@@ -23,6 +23,7 @@ import '../../haremeyn_canli/screens/haremeyn_canli_screen.dart';
 import '../widgets/quick_action_card.dart';
 import '../../hac/widgets/hac_ana_sayfa_karti.dart';
 import '../../ayet_duvar/services/ayet_duvar_service.dart';
+import '../../ezan_alarm/services/ezan_alarm_service.dart';
 import '../../mesajlar/data/mesaj_service.dart';
 import '../../vakitler/services/diyanet_vakit_service.dart';
 import '../../vakitler/widgets/turkiye_vakit_karti.dart';
@@ -66,7 +67,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       final home = context.read<HomeProvider>();
       home.startRates();
       // Vakit ayetleri, Türkiye vakitleri yüklendikten sonra tazelenir.
-      DiyanetVakitService.instance.baslat().then((_) => AyetDuvarService.instance.baslat());
+      DiyanetVakitService.instance.baslat().then((_) async {
+        await AyetDuvarService.instance.baslat();
+        // Ezan hatırlatıcısı: 7 günlük uyarı listesini ileri kaydırır.
+        await EzanAlarmService.instance.baslat();
+      });
       final u = context.read<AppStateProvider>().currentUser;
       home.loadInbox(u);
       // Genel bildirimler: uygulama açıkken yeni geleni yerel bildirimle göster, rozeti yenile.

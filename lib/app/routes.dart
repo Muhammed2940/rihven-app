@@ -97,6 +97,7 @@ import '../common/widgets/login_required.dart';
 import '../features/vakitler/screens/namaz_vakitleri_screen.dart';
 import '../features/cami/screens/yakin_camiler_screen.dart';
 import '../features/ayet_duvar/screens/ayet_duvar_screen.dart';
+import '../features/ezan_alarm/screens/ezan_alarm_screen.dart';
 import '../features/siyer/screens/siyer_atlasi_screen.dart';
 import '../features/mesajlar/screens/sohbetler_screen.dart';
 import '../features/soz_kartlari/screens/soz_kartlari_screen.dart';
@@ -173,6 +174,7 @@ class AppRoutes {
     '/namaz-vakitleri': (_) => const NamazVakitleriScreen(),
     '/yakin-camiler': (_) => const YakinCamilerScreen(),
     '/vakit-ayetleri': (_) => const AyetDuvarScreen(),
+    '/ezan-alarmi': (_) => const EzanAlarmScreen(),
     '/soz-kartlari': (_) => const SozKartlariScreen(),
     '/mesajlar': (_) => const SohbetlerScreen(),
     '/siyer-atlasi': (_) => const SiyerAtlasiScreen(),

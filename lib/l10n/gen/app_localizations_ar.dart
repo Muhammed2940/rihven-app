@@ -7481,6 +7481,316 @@ class AppLocalizationsAr extends AppLocalizations {
   String get esnafTxTitle => 'عملية جديدة';
 
   @override
+  String get ezanAlarmAddOwn => 'أضف أذانًا من هاتفي';
+
+  @override
+  String get ezanAlarmAddOwnSub => 'اختر تسجيل أذان (MP3) تحبه.';
+
+  @override
+  String get ezanAlarmAdhan => 'الأذان';
+
+  @override
+  String get ezanAlarmAksam => 'المغرب';
+
+  @override
+  String get ezanAlarmAppliedAll => 'طُبّق الصوت على كل الصلوات.';
+
+  @override
+  String get ezanAlarmApplyAll => 'استخدم هذا الصوت لكل الصلوات';
+
+  @override
+  String get ezanAlarmBadgeOff => 'متوقف';
+
+  @override
+  String get ezanAlarmBadgeOn => 'مفعّل';
+
+  @override
+  String get ezanAlarmBefore => 'قبل الوقت';
+
+  @override
+  String get ezanAlarmBuiltIn => 'مدمج';
+
+  @override
+  String get ezanAlarmCardSub =>
+      'أذان أو إشعار في الصلوات الخمس، وتذكير قبل الوقت وقبل خروجه';
+
+  @override
+  String get ezanAlarmChange => 'تغيير';
+
+  @override
+  String get ezanAlarmChannelAdhan => 'الأذان';
+
+  @override
+  String get ezanAlarmChannelNotif => 'إشعارات المواقيت';
+
+  @override
+  String get ezanAlarmDelete => 'حذف الصوت';
+
+  @override
+  String get ezanAlarmDownloadFailed =>
+      'تعذّر تنزيل الصوت. تحقّق من اتصال الإنترنت.';
+
+  @override
+  String get ezanAlarmDownloaded => 'تم التنزيل';
+
+  @override
+  String get ezanAlarmEnable => 'منبّه الأذان';
+
+  @override
+  String get ezanAlarmEnableSub =>
+      'عند دخول الوقت يُرفع الأذان بصوت المؤذن الذي اخترته أو يصل إشعار عادي، دون إنترنت ودون فتح التطبيق.';
+
+  @override
+  String get ezanAlarmEnding => 'قبل خروج الوقت';
+
+  @override
+  String get ezanAlarmEndingHint =>
+      'نهاية الوقت: الشروق للفجر، والعصر للظهر، والمغرب للعصر، والعشاء للمغرب، وفجر اليوم التالي للعشاء.';
+
+  @override
+  String get ezanAlarmFajrBadge => 'أذان الفجر';
+
+  @override
+  String get ezanAlarmFajrHint =>
+      'يتضمن أذان الفجر «الصلاة خير من النوم»؛ فاختره للفجر فقط.';
+
+  @override
+  String get ezanAlarmGroupKudus => 'القدس · المسجد الأقصى';
+
+  @override
+  String get ezanAlarmGroupKuveyt => 'الكويت';
+
+  @override
+  String get ezanAlarmGroupMedine => 'المدينة · المسجد النبوي';
+
+  @override
+  String get ezanAlarmGroupMekke => 'مكة · المسجد الحرام';
+
+  @override
+  String get ezanAlarmGroupMisir => 'مصر';
+
+  @override
+  String get ezanAlarmGroupOwn => 'ما أضفته';
+
+  @override
+  String get ezanAlarmGroupSuudi => 'السعودية';
+
+  @override
+  String get ezanAlarmGroupTurkiye => 'تركيا';
+
+  @override
+  String get ezanAlarmGroupYemen => 'اليمن';
+
+  @override
+  String get ezanAlarmIkindi => 'العصر';
+
+  @override
+  String get ezanAlarmIosNote =>
+      'منبّه الأذان يعمل حاليًا على هواتف أندرويد فقط.';
+
+  @override
+  String get ezanAlarmLocation => 'المواقيت';
+
+  @override
+  String get ezanAlarmMedine => 'المدينة المنورة';
+
+  @override
+  String get ezanAlarmMedineShort => 'المدينة';
+
+  @override
+  String get ezanAlarmMekke => 'مكة المكرمة';
+
+  @override
+  String get ezanAlarmMekkeShort => 'مكة';
+
+  @override
+  String ezanAlarmMinutes(int count) {
+    return '$count د';
+  }
+
+  @override
+  String ezanAlarmMinutesBefore(int count) {
+    return 'قبل $count د';
+  }
+
+  @override
+  String ezanAlarmMinutesLeft(int count) {
+    return 'قبل الخروج بـ $count د';
+  }
+
+  @override
+  String get ezanAlarmNoTimes =>
+      'تعذّر تحميل المواقيت. اتصل بالإنترنت وافتح هذه الشاشة مرة، وتُحفظ المواقيت لشهر.';
+
+  @override
+  String get ezanAlarmNone => 'لا توجد تنبيهات.';
+
+  @override
+  String get ezanAlarmNotif => 'إشعار';
+
+  @override
+  String ezanAlarmNotifAdhan(String vakit) {
+    return 'أذان $vakit';
+  }
+
+  @override
+  String ezanAlarmNotifBefore(String vakit, int count) {
+    return 'بقي $count دقيقة على $vakit';
+  }
+
+  @override
+  String ezanAlarmNotifBody(String yer, String saat) {
+    return '$yer · $saat';
+  }
+
+  @override
+  String ezanAlarmNotifEnding(String vakit, int count) {
+    return 'بقي $count دقيقة على خروج وقت $vakit';
+  }
+
+  @override
+  String ezanAlarmNotifEndingBody(String yer, String saat) {
+    return '$yer · يخرج الوقت $saat';
+  }
+
+  @override
+  String ezanAlarmNotifEntered(String vakit) {
+    return 'دخل وقت $vakit';
+  }
+
+  @override
+  String get ezanAlarmOff => 'إيقاف';
+
+  @override
+  String get ezanAlarmOgle => 'الظهر';
+
+  @override
+  String get ezanAlarmOnTime => 'عند دخول الوقت';
+
+  @override
+  String get ezanAlarmPermBattery => 'إيقاف تحسين البطارية';
+
+  @override
+  String get ezanAlarmPermBatterySub =>
+      'بعض الهواتف تؤخر المنبّهات في الخلفية؛ اجعل ريحفن دون قيود.';
+
+  @override
+  String get ezanAlarmPermExact => 'المنبّهات الدقيقة';
+
+  @override
+  String get ezanAlarmPermExactSub =>
+      'لازم ليُرفع الأذان في دقيقته. بدونه قد يتأخر المنبّه ويصل إشعار بدل الأذان.';
+
+  @override
+  String get ezanAlarmPermNotif => 'إذن الإشعارات';
+
+  @override
+  String get ezanAlarmPermNotifSub => 'للإشعارات ولزر الإيقاف أثناء الأذان.';
+
+  @override
+  String get ezanAlarmPermTitle => 'ليعمل في وقته';
+
+  @override
+  String get ezanAlarmPickTurkiye => 'اختر المحافظة والمنطقة في تركيا';
+
+  @override
+  String get ezanAlarmPickVoice => 'اختر المؤذن';
+
+  @override
+  String ezanAlarmPickVoiceFor(String vakit) {
+    return 'صوت أذان $vakit';
+  }
+
+  @override
+  String get ezanAlarmPreviewFailed => 'تعذّر تشغيل الصوت.';
+
+  @override
+  String get ezanAlarmRefreshBody =>
+      'المواقيت المجدولة توشك على الانتهاء. افتح ريحفن مرة للاستمرار.';
+
+  @override
+  String get ezanAlarmRefreshTitle => 'منبّه الأذان';
+
+  @override
+  String get ezanAlarmSabah => 'الفجر';
+
+  @override
+  String get ezanAlarmShortNote =>
+      'في التذكير قبل الوقت وقبل خروجه تُسمع التكبيرات الأولى فقط، ويُرفع الأذان كاملًا عند دخول الوقت.';
+
+  @override
+  String get ezanAlarmSilentMode => 'لا أذان عندما يكون الهاتف صامتًا';
+
+  @override
+  String get ezanAlarmSilentModeSub =>
+      'في الوضع الصامت أو الاهتزاز يصل إشعار فقط، ولا يُرفع الأذان أثناء المكالمة.';
+
+  @override
+  String ezanAlarmSize(String mb) {
+    return '$mb م.ب';
+  }
+
+  @override
+  String get ezanAlarmSound => 'الصوت';
+
+  @override
+  String get ezanAlarmSourceSa => 'تقويم أم القرى، يُحسب على الجهاز دون إنترنت';
+
+  @override
+  String get ezanAlarmSourceTr => 'مواقيت رئاسة الشؤون الدينية التركية';
+
+  @override
+  String get ezanAlarmStop => 'إيقاف';
+
+  @override
+  String get ezanAlarmStopNow => 'إيقاف الأذان';
+
+  @override
+  String get ezanAlarmTest => 'تجربة';
+
+  @override
+  String get ezanAlarmTestBody =>
+      'تجربة: سيعمل المنبّه بهذا الصوت وهذا المستوى.';
+
+  @override
+  String get ezanAlarmTitle => 'منبّه الأذان';
+
+  @override
+  String get ezanAlarmToday => 'اليوم';
+
+  @override
+  String get ezanAlarmTomorrow => 'غدًا';
+
+  @override
+  String get ezanAlarmTurkiye => 'تركيا';
+
+  @override
+  String get ezanAlarmUpcoming => 'التنبيهات القادمة';
+
+  @override
+  String get ezanAlarmVibrate => 'اهتزاز مع الأذان';
+
+  @override
+  String get ezanAlarmVoice => 'صوت الأذان';
+
+  @override
+  String get ezanAlarmVoiceNote =>
+      'الأصوات المعلَّمة \"مدمج\" جاهزة مع التطبيق، والبقية تُنزَّل مرة عند اختيارها ثم تعمل دون إنترنت. اضغط ▶ للاستماع.';
+
+  @override
+  String get ezanAlarmVoiceSource =>
+      'تسجيلات الأذان: أرشيف Kiwifu/adhan-mp3 المفتوح (GitHub).';
+
+  @override
+  String get ezanAlarmVolume => 'مستوى صوت الأذان';
+
+  @override
+  String get ezanAlarmVolumeSub => 'نسبةً إلى مستوى صوت المنبّه في الهاتف';
+
+  @override
+  String get ezanAlarmYatsi => 'العشاء';
+
+  @override
   String get genelBildirimAudienceNote =>
       'يظهر في صفحة الإشعارات لجميع المستخدمين (الوكالة والأفراد والزوار)، ويصل كتنبيه لمن يفتح التطبيق.';
 
@@ -12060,6 +12370,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tercumanFullscreen => 'عرض كبير';
+
+  @override
+  String get tercumanGenderBadge => 'تتغير بحسب الجنس';
+
+  @override
+  String get tercumanGenderFemale => 'أنثى';
+
+  @override
+  String get tercumanGenderFreeNote =>
+      'تخرج الترجمة الحرة غالبًا بصيغة المذكر لأن التركية لا تميز الجنس. استخدم العبارات الجاهزة أدناه حين تحتاج صيغة المؤنث.';
+
+  @override
+  String get tercumanGenderMale => 'ذكر';
+
+  @override
+  String get tercumanGenderMe => 'أنا';
+
+  @override
+  String get tercumanGenderOther => 'المخاطَب';
+
+  @override
+  String get tercumanGenderSub =>
+      'تتغير الجملة في العربية بحسب جنس المتكلم والمخاطَب. تُعرض العبارات الجاهزة بصيغة المذكر أو المؤنث بحسب اختيارك.';
+
+  @override
+  String get tercumanGenderTitle => 'صيغة التذكير والتأنيث';
 
   @override
   String get tercumanHint => 'اكتب النص المراد ترجمته أو تحدّث في الميكروفون';

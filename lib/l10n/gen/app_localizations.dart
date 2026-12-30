@@ -13406,6 +13406,552 @@ abstract class AppLocalizations {
   /// **'Yeni işlem'**
   String get esnafTxTitle;
 
+  /// No description provided for @ezanAlarmAddOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonumdan ezan sesi ekle'**
+  String get ezanAlarmAddOwn;
+
+  /// No description provided for @ezanAlarmAddOwnSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sevdiğiniz bir hafızın ezan kaydını (MP3) seçin.'**
+  String get ezanAlarmAddOwnSub;
+
+  /// No description provided for @ezanAlarmAdhan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan sesi'**
+  String get ezanAlarmAdhan;
+
+  /// No description provided for @ezanAlarmAksam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam'**
+  String get ezanAlarmAksam;
+
+  /// No description provided for @ezanAlarmAppliedAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses tüm vakitlere uygulandı.'**
+  String get ezanAlarmAppliedAll;
+
+  /// No description provided for @ezanAlarmApplyAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sesi tüm vakitlere uygula'**
+  String get ezanAlarmApplyAll;
+
+  /// No description provided for @ezanAlarmBadgeOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAPALI'**
+  String get ezanAlarmBadgeOff;
+
+  /// No description provided for @ezanAlarmBadgeOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'AÇIK'**
+  String get ezanAlarmBadgeOn;
+
+  /// No description provided for @ezanAlarmBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakitten önce'**
+  String get ezanAlarmBefore;
+
+  /// No description provided for @ezanAlarmBuiltIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamada'**
+  String get ezanAlarmBuiltIn;
+
+  /// No description provided for @ezanAlarmCardSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beş vakitte ezan sesi ya da bildirim; vakitten önce ve vakit çıkmadan hatırlatma'**
+  String get ezanAlarmCardSub;
+
+  /// No description provided for @ezanAlarmChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get ezanAlarmChange;
+
+  /// No description provided for @ezanAlarmChannelAdhan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan'**
+  String get ezanAlarmChannelAdhan;
+
+  /// No description provided for @ezanAlarmChannelNotif.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit bildirimleri'**
+  String get ezanAlarmChannelNotif;
+
+  /// No description provided for @ezanAlarmDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesi sil'**
+  String get ezanAlarmDelete;
+
+  /// No description provided for @ezanAlarmDownloadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses indirilemedi. İnternet bağlantınızı kontrol edin.'**
+  String get ezanAlarmDownloadFailed;
+
+  /// No description provided for @ezanAlarmDownloaded.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirildi'**
+  String get ezanAlarmDownloaded;
+
+  /// No description provided for @ezanAlarmEnable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan vakti hatırlatıcısı'**
+  String get ezanAlarmEnable;
+
+  /// No description provided for @ezanAlarmEnableSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit girince seçtiğiniz müezzinin sesiyle ezan ya da normal bildirim. İnternet ve uygulamanın açık olması gerekmez.'**
+  String get ezanAlarmEnableSub;
+
+  /// No description provided for @ezanAlarmEnding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit çıkmadan'**
+  String get ezanAlarmEnding;
+
+  /// No description provided for @ezanAlarmEndingHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vaktin sonu: sabah için güneşin doğuşu, öğle için ikindi, ikindi için akşam, akşam için yatsı, yatsı için ertesi günün imsakı.'**
+  String get ezanAlarmEndingHint;
+
+  /// No description provided for @ezanAlarmFajrBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah ezanı'**
+  String get ezanAlarmFajrBadge;
+
+  /// No description provided for @ezanAlarmFajrHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah ezanında \"es-salâtu hayrun mine\'n-nevm\" bulunur; yalnız sabah vakti için seçin.'**
+  String get ezanAlarmFajrHint;
+
+  /// No description provided for @ezanAlarmGroupKudus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kudüs · Mescid-i Aksâ'**
+  String get ezanAlarmGroupKudus;
+
+  /// No description provided for @ezanAlarmGroupKuveyt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kuveyt'**
+  String get ezanAlarmGroupKuveyt;
+
+  /// No description provided for @ezanAlarmGroupMedine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Medine · Mescid-i Nebevî'**
+  String get ezanAlarmGroupMedine;
+
+  /// No description provided for @ezanAlarmGroupMekke.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke · Mescid-i Haram'**
+  String get ezanAlarmGroupMekke;
+
+  /// No description provided for @ezanAlarmGroupMisir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mısır'**
+  String get ezanAlarmGroupMisir;
+
+  /// No description provided for @ezanAlarmGroupOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benim eklediklerim'**
+  String get ezanAlarmGroupOwn;
+
+  /// No description provided for @ezanAlarmGroupSuudi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Suudi Arabistan'**
+  String get ezanAlarmGroupSuudi;
+
+  /// No description provided for @ezanAlarmGroupTurkiye.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye'**
+  String get ezanAlarmGroupTurkiye;
+
+  /// No description provided for @ezanAlarmGroupYemen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemen'**
+  String get ezanAlarmGroupYemen;
+
+  /// No description provided for @ezanAlarmIkindi.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkindi'**
+  String get ezanAlarmIkindi;
+
+  /// No description provided for @ezanAlarmIosNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan sesiyle hatırlatma şimdilik yalnız Android telefonlarda çalışıyor.'**
+  String get ezanAlarmIosNote;
+
+  /// No description provided for @ezanAlarmLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakitler'**
+  String get ezanAlarmLocation;
+
+  /// No description provided for @ezanAlarmMedine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Medine-i Münevvere'**
+  String get ezanAlarmMedine;
+
+  /// No description provided for @ezanAlarmMedineShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Medine'**
+  String get ezanAlarmMedineShort;
+
+  /// No description provided for @ezanAlarmMekke.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke-i Mükerreme'**
+  String get ezanAlarmMekke;
+
+  /// No description provided for @ezanAlarmMekkeShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekke'**
+  String get ezanAlarmMekkeShort;
+
+  /// No description provided for @ezanAlarmMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk'**
+  String ezanAlarmMinutes(int count);
+
+  /// No description provided for @ezanAlarmMinutesBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk önce'**
+  String ezanAlarmMinutesBefore(int count);
+
+  /// No description provided for @ezanAlarmMinutesLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'çıkmasına {count} dk'**
+  String ezanAlarmMinutesLeft(int count);
+
+  /// No description provided for @ezanAlarmNoTimes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakitler alınamadı. İnternete bağlanıp bu ekranı bir kez açın; vakitler bir ay için saklanır.'**
+  String get ezanAlarmNoTimes;
+
+  /// No description provided for @ezanAlarmNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu uyarı yok.'**
+  String get ezanAlarmNone;
+
+  /// No description provided for @ezanAlarmNotif.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim'**
+  String get ezanAlarmNotif;
+
+  /// No description provided for @ezanAlarmNotifAdhan.
+  ///
+  /// In tr, this message translates to:
+  /// **'{vakit} ezanı'**
+  String ezanAlarmNotifAdhan(String vakit);
+
+  /// No description provided for @ezanAlarmNotifBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{vakit} vaktine {count} dakika kaldı'**
+  String ezanAlarmNotifBefore(String vakit, int count);
+
+  /// No description provided for @ezanAlarmNotifBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{yer} · {saat}'**
+  String ezanAlarmNotifBody(String yer, String saat);
+
+  /// No description provided for @ezanAlarmNotifEnding.
+  ///
+  /// In tr, this message translates to:
+  /// **'{vakit} vaktinin çıkmasına {count} dakika kaldı'**
+  String ezanAlarmNotifEnding(String vakit, int count);
+
+  /// No description provided for @ezanAlarmNotifEndingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{yer} · vakit {saat} itibarıyla çıkar'**
+  String ezanAlarmNotifEndingBody(String yer, String saat);
+
+  /// No description provided for @ezanAlarmNotifEntered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{vakit} vakti girdi'**
+  String ezanAlarmNotifEntered(String vakit);
+
+  /// No description provided for @ezanAlarmOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get ezanAlarmOff;
+
+  /// No description provided for @ezanAlarmOgle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğle'**
+  String get ezanAlarmOgle;
+
+  /// No description provided for @ezanAlarmOnTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vaktinde'**
+  String get ezanAlarmOnTime;
+
+  /// No description provided for @ezanAlarmPermBattery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pil kısıtlamasından muaf'**
+  String get ezanAlarmPermBattery;
+
+  /// No description provided for @ezanAlarmPermBatterySub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı telefonlar arka plandaki alarmları geciktirir; Rıhven\'i kısıtlamasız yapın.'**
+  String get ezanAlarmPermBatterySub;
+
+  /// No description provided for @ezanAlarmPermExact.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam zamanlı alarm'**
+  String get ezanAlarmPermExact;
+
+  /// No description provided for @ezanAlarmPermExactSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezanın dakikası dakikasına okunması için gerekli. İzin yoksa birkaç dakika sapabilir ve ezan yerine bildirim gelebilir.'**
+  String get ezanAlarmPermExactSub;
+
+  /// No description provided for @ezanAlarmPermNotif.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim izni'**
+  String get ezanAlarmPermNotif;
+
+  /// No description provided for @ezanAlarmPermNotifSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler ve ezan sırasındaki \"Durdur\" düğmesi için.'**
+  String get ezanAlarmPermNotifSub;
+
+  /// No description provided for @ezanAlarmPermTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanında çalması için'**
+  String get ezanAlarmPermTitle;
+
+  /// No description provided for @ezanAlarmPickTurkiye.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye için il ve ilçe seçin'**
+  String get ezanAlarmPickTurkiye;
+
+  /// No description provided for @ezanAlarmPickVoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müezzin seçin'**
+  String get ezanAlarmPickVoice;
+
+  /// No description provided for @ezanAlarmPickVoiceFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{vakit} için ezan sesi'**
+  String ezanAlarmPickVoiceFor(String vakit);
+
+  /// No description provided for @ezanAlarmPreviewFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses çalınamadı.'**
+  String get ezanAlarmPreviewFailed;
+
+  /// No description provided for @ezanAlarmRefreshBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu vakitler bitmek üzere. Devam etmesi için Rıhven\'i bir kez açın.'**
+  String get ezanAlarmRefreshBody;
+
+  /// No description provided for @ezanAlarmRefreshTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan hatırlatıcısı'**
+  String get ezanAlarmRefreshTitle;
+
+  /// No description provided for @ezanAlarmSabah.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabah'**
+  String get ezanAlarmSabah;
+
+  /// No description provided for @ezanAlarmShortNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit girmeden önceki ve vakit çıkmadan önceki hatırlatmada ezanın yalnız başı (ilk tekbirler) çalar; tam ezan vakit girince okunur.'**
+  String get ezanAlarmShortNote;
+
+  /// No description provided for @ezanAlarmSilentMode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon sessizdeyken ezan okunmasın'**
+  String get ezanAlarmSilentMode;
+
+  /// No description provided for @ezanAlarmSilentModeSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz ya da titreşim modunda yalnız bildirim gelir. Telefonla görüşürken ezan hiç okunmaz.'**
+  String get ezanAlarmSilentModeSub;
+
+  /// No description provided for @ezanAlarmSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'{mb} MB'**
+  String ezanAlarmSize(String mb);
+
+  /// No description provided for @ezanAlarmSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses ayarları'**
+  String get ezanAlarmSound;
+
+  /// No description provided for @ezanAlarmSourceSa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ümmü\'l-Kurâ takvimi; cihazda, internetsiz hesaplanır'**
+  String get ezanAlarmSourceSa;
+
+  /// No description provided for @ezanAlarmSourceTr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diyanet İşleri Başkanlığı vakitleri'**
+  String get ezanAlarmSourceTr;
+
+  /// No description provided for @ezanAlarmStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur'**
+  String get ezanAlarmStop;
+
+  /// No description provided for @ezanAlarmStopNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezanı durdur'**
+  String get ezanAlarmStopNow;
+
+  /// No description provided for @ezanAlarmTest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dene'**
+  String get ezanAlarmTest;
+
+  /// No description provided for @ezanAlarmTestBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneme: hatırlatıcı bu sesle ve bu ses seviyesiyle çalacak.'**
+  String get ezanAlarmTestBody;
+
+  /// No description provided for @ezanAlarmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan Vakti Hatırlatıcısı'**
+  String get ezanAlarmTitle;
+
+  /// No description provided for @ezanAlarmToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get ezanAlarmToday;
+
+  /// No description provided for @ezanAlarmTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get ezanAlarmTomorrow;
+
+  /// No description provided for @ezanAlarmTurkiye.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye'**
+  String get ezanAlarmTurkiye;
+
+  /// No description provided for @ezanAlarmUpcoming.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki uyarılar'**
+  String get ezanAlarmUpcoming;
+
+  /// No description provided for @ezanAlarmVibrate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezanla birlikte titret'**
+  String get ezanAlarmVibrate;
+
+  /// No description provided for @ezanAlarmVoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan sesi'**
+  String get ezanAlarmVoice;
+
+  /// No description provided for @ezanAlarmVoiceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"Uygulamada\" işaretli sesler hazır gelir. Diğerleri seçince bir kez indirilir ve sonra internetsiz çalar. Dinlemek için ▶ düğmesine basın.'**
+  String get ezanAlarmVoiceNote;
+
+  /// No description provided for @ezanAlarmVoiceSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).'**
+  String get ezanAlarmVoiceSource;
+
+  /// No description provided for @ezanAlarmVolume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan ses seviyesi'**
+  String get ezanAlarmVolume;
+
+  /// No description provided for @ezanAlarmVolumeSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun alarm sesi seviyesine göre'**
+  String get ezanAlarmVolumeSub;
+
+  /// No description provided for @ezanAlarmYatsi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatsı'**
+  String get ezanAlarmYatsi;
+
   /// No description provided for @genelBildirimAudienceNote.
   ///
   /// In tr, this message translates to:
@@ -21409,6 +21955,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Büyük göster'**
   String get tercumanFullscreen;
+
+  /// No description provided for @tercumanGenderBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cinsiyete göre değişir'**
+  String get tercumanGenderBadge;
+
+  /// No description provided for @tercumanGenderFemale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadın'**
+  String get tercumanGenderFemale;
+
+  /// No description provided for @tercumanGenderFreeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest çeviride Türkçede cinsiyet ayrımı olmadığı için Arapça sonuç çoğunlukla eril kalıpla çıkar. Kadın kalıbı gereken yerlerde aşağıdaki hazır cümleleri kullanın.'**
+  String get tercumanGenderFreeNote;
+
+  /// No description provided for @tercumanGenderMale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erkek'**
+  String get tercumanGenderMale;
+
+  /// No description provided for @tercumanGenderMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ben'**
+  String get tercumanGenderMe;
+
+  /// No description provided for @tercumanGenderOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karşımdaki'**
+  String get tercumanGenderOther;
+
+  /// No description provided for @tercumanGenderSub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arapçada cümle, konuşanın ve konuştuğunuz kişinin cinsiyetine göre değişir. Hazır cümleler seçiminize göre müzekker (eril) ya da müennes (dişil) kalıpla gösterilir.'**
+  String get tercumanGenderSub;
+
+  /// No description provided for @tercumanGenderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arapça hitap şekli'**
+  String get tercumanGenderTitle;
 
   /// No description provided for @tercumanHint.
   ///

@@ -76,6 +76,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   archive: ^4.7.1
   battery_plus: ^7.1.2
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:
@@ -96,6 +97,7 @@ flutter:
     - assets/esma/
     - assets/siyer/ses/
     - assets/quran/
+    - assets/ezan/
   fonts:
     # Kur'an metni (OFL 1.1, aliftype/amiri 1.003). Lisans: assets/fonts/amiri_quran/OFL.txt
     - family: AmiriQuran

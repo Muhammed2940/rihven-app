@@ -39,6 +39,14 @@ class VakitCamiKisayollari extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 10),
+        _Kisayol(
+          icon: Icons.campaign_rounded,
+          title: l.ezanAlarmTitle,
+          subtitle: l.ezanAlarmCardSub,
+          color: AppColors.goldDark,
+          onTap: () => Navigator.of(context).pushNamed('/ezan-alarmi'),
+        ),
       ],
     );
   }

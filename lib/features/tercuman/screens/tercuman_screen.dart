@@ -44,13 +44,20 @@ class _TercumanScreenState extends State<TercumanScreen> {
   Nesne _nesne = Nesne.otel;
   String _cumleAra = '';
   Set<String> _fav = {};
+  Cinsiyet _konusan = Cinsiyet.erkek;
+  Cinsiyet _muhatap = Cinsiyet.erkek;
 
   @override
   void initState() {
     super.initState();
     _hazirlikKontrol();
     SharedPreferences.getInstance().then((p) {
-      if (mounted) setState(() => _fav = (p.getStringList('cumle_fav') ?? const []).toSet());
+      if (!mounted) return;
+      setState(() {
+        _fav = (p.getStringList('cumle_fav') ?? const []).toSet();
+        _konusan = p.getString('tercuman_konusan') == 'kadin' ? Cinsiyet.kadin : Cinsiyet.erkek;
+        _muhatap = p.getString('tercuman_muhatap') == 'kadin' ? Cinsiyet.kadin : Cinsiyet.erkek;
+      });
     }).catchError((_) {});
   }
 
@@ -61,6 +68,21 @@ class _TercumanScreenState extends State<TercumanScreen> {
       await p.setStringList('cumle_fav', _fav.toList());
     } catch (_) {}
   }
+
+  Future<void> _cinsiyetSec({Cinsiyet? konusan, Cinsiyet? muhatap}) async {
+    setState(() {
+      if (konusan != null) _konusan = konusan;
+      if (muhatap != null) _muhatap = muhatap;
+    });
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString('tercuman_konusan', _konusan.name);
+      await p.setString('tercuman_muhatap', _muhatap.name);
+    } catch (_) {}
+  }
+
+  /// Hazır cümlenin seçili cinsiyetlere uygun kalıbı.
+  HazirCumle _kalip(HazirCumle c) => c.icin(_konusan, _muhatap);
 
   @override
   void dispose() {
@@ -229,6 +251,11 @@ class _TercumanScreenState extends State<TercumanScreen> {
           _girdiKarti(),
           const SizedBox(height: 10),
           _sonucKarti(),
+          if (_hedef == 'ar' && _sonuc.isNotEmpty && (_konusan == Cinsiyet.kadin || _muhatap == Cinsiyet.kadin))
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: InfoNote(t.tercumanGenderFreeNote, icon: Icons.wc_rounded),
+            ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: () => Navigator.pushNamed(context, '/konusma'),
@@ -236,6 +263,8 @@ class _TercumanScreenState extends State<TercumanScreen> {
             icon: const Icon(Icons.record_voice_over_rounded),
             label: Text(t.konusmaTitle),
           ),
+          InfoSectionLabel(t.tercumanGenderTitle, icon: Icons.wc_rounded),
+          _cinsiyetKarti(),
           InfoSectionLabel(t.olusturucuTitle, icon: Icons.construction_rounded),
           _olusturucu(),
           InfoSectionLabel(t.tercumanPhrases, icon: Icons.format_quote_rounded),
@@ -425,9 +454,10 @@ class _TercumanScreenState extends State<TercumanScreen> {
   List<Widget> _cumleListesi() {
     final hepsi = [for (final k in kHazirCumleler) ...k.cumleler];
     if (_cumleAra.isNotEmpty) {
-      final l = hepsi
-          .where((c) => c.tr.toLowerCase().contains(_cumleAra) || c.okunus.toLowerCase().contains(_cumleAra) || c.ar.contains(_cumleAra))
-          .toList();
+      final l = hepsi.where((c) {
+        final k = _kalip(c);
+        return k.tr.toLowerCase().contains(_cumleAra) || k.okunus.toLowerCase().contains(_cumleAra) || k.ar.contains(_cumleAra);
+      }).toList();
       return [
         InfoCardBox(padding: const EdgeInsets.symmetric(vertical: 4), child: Column(children: [for (final c in l) _cumleSatiri(c)])),
       ];
@@ -440,11 +470,32 @@ class _TercumanScreenState extends State<TercumanScreen> {
     ];
   }
 
-  Widget _cumleSatiri(HazirCumle c) {
+  Widget _cumleSatiri(HazirCumle kaynak) {
+    final c = _kalip(kaynak);
     final fav = _fav.contains(c.tr);
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 12, right: 0),
-      title: Text(c.tr, style: const TextStyle(fontSize: 14, color: AppColors.text)),
+      title: Text.rich(
+        TextSpan(children: [
+          TextSpan(text: c.tr),
+          if (kaynak.cinsiyetli)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: Tooltip(
+                  message: context.l10n.tercumanGenderBadge,
+                  child: Icon(
+                    Icons.wc_rounded,
+                    size: 15,
+                    color: (_konusan == Cinsiyet.kadin || _muhatap == Cinsiyet.kadin) ? AppColors.bordo : AppColors.goldDark,
+                  ),
+                ),
+              ),
+            ),
+        ]),
+        style: const TextStyle(fontSize: 14, color: AppColors.text),
+      ),
       subtitle: Text(c.okunus, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -464,7 +515,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
   Widget _olusturucu() {
     final tablo = kCumleTablosu[_niyet]!;
     if (!tablo.containsKey(_nesne)) _nesne = tablo.keys.first;
-    final c = tablo[_nesne]!;
+    final c = _kalip(tablo[_nesne]!);
     return InfoCardBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -522,6 +573,45 @@ class _TercumanScreenState extends State<TercumanScreen> {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  /// "Ben" ve "Karşımdaki" için erkek/kadın seçimi (hazır cümlelerin Arapça kalıbını belirler).
+  Widget _cinsiyetKarti() {
+    final t = context.l10n;
+    Widget satir(String etiket, Cinsiyet secili, void Function(Cinsiyet) sec) {
+      return Row(
+        children: [
+          SizedBox(
+            width: 92,
+            child: Text(etiket, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.text)),
+          ),
+          Expanded(
+            child: SegmentedButton<Cinsiyet>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: Cinsiyet.erkek, icon: const Icon(Icons.man_rounded), label: Text(t.tercumanGenderMale)),
+                ButtonSegment(value: Cinsiyet.kadin, icon: const Icon(Icons.woman_rounded), label: Text(t.tercumanGenderFemale)),
+              ],
+              selected: {secili},
+              onSelectionChanged: (s) => sec(s.first),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return InfoCardBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t.tercumanGenderSub, style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textMuted)),
+          const SizedBox(height: 12),
+          satir(t.tercumanGenderMe, _konusan, (c) => _cinsiyetSec(konusan: c)),
+          const SizedBox(height: 8),
+          satir(t.tercumanGenderOther, _muhatap, (c) => _cinsiyetSec(muhatap: c)),
         ],
       ),
     );

@@ -14,5 +14,7 @@ class MainActivity : AudioServiceActivity() {
         LocalHotspot.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         // Vakit ayetleri (duvar kâğıdı).
         AyetDuvar.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        // Ezan vakti hatırlatıcısı (bildirim / ezan sesi).
+        EzanAlarm.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 }

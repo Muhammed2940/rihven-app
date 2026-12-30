@@ -113,6 +113,22 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+        <!-- Ezan vakti hatırlatıcısı: uyarı alarmı, açılış ve saat değişimi (EzanAlarm.kt) -->
+        <receiver
+            android:name=".EzanAlarmAlici"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Ezanı okutan ön plan servisi (Durdur düğmeli bildirim) -->
+        <service
+            android:name=".EzanServisi"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- FCM varsayılan bildirim kanalı (LocalNotificationService.channelId ile aynı) -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
