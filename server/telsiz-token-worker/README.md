@@ -1,12 +1,16 @@
 # Umre Rehberim sunucusu (Cloudflare Worker)
 
-İki iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
+Üç iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
 
 1. **`POST /token`**: telsiz (LiveKit) erişim token'ı. Mağaza sürümünde LiveKit gizli anahtarı
    uygulamaya **girmez**.
 2. **`POST /purchase`**: App Store / Google Play satın alma doğrulaması. Doğrulanınca
    `entitlements/{uid}` (paket hakkı) yazılır. Umre/Aile hakkını yalnız bu uç yazabilir
    (Firestore kuralları istemciye kapalı).
+3. **`POST /push/genel`**: süper adminin yazdığı genel bildirimi (`genel_bildirimler/{id}`) FCM ile
+   `genel` konusuna gönderir; uygulaması kapalı olanlara da ulaşır. Bütün uygulamalar (Google/Apple/TC
+   girişi ya da girişsiz) açılışta bu konuya abone olur. Metin istekten alınmaz, belgeden okunur;
+   belgeyi aynı süper admin en fazla 15 dk önce yazmış olmalı (`src/push.js`). Gizli: `FIREBASE_SA_JSON`.
 
 ## Telsiz (`/token`, `src/yetki.js`, `firestore.rules` ile aynı mantık)
 - Kimlik: Firebase ID token (Google'ın açık anahtarlarıyla doğrulanır).

@@ -40,8 +40,11 @@ class ApiGenelBildirimBackend implements GenelBildirimBackend {
   }
 
   @override
-  Future<void> gonder({required String title, required String message, required GenelBildirimTuru tur}) =>
-      _api.post('/genel-bildirimler', body: {'title': title, 'message': message, 'tur': tur.name});
+  Future<bool> gonder({required String title, required String message, required GenelBildirimTuru tur}) async {
+    // Push'u sunucu gönderir (FCM `genel` konusu).
+    await _api.post('/genel-bildirimler', body: {'title': title, 'message': message, 'tur': tur.name});
+    return true;
+  }
 
   @override
   Future<void> sil(String id) => _api.delete('/genel-bildirimler/${Uri.encodeComponent(id)}');

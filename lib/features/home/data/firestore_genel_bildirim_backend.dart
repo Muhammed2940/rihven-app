@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../../common/services/genel_push_service.dart';
 import 'genel_bildirim.dart';
 
 /// Firestore `genel_bildirimler` (herkes okur, yalnız süper admin yazar; firestore.rules).
@@ -20,14 +21,17 @@ class FirestoreGenelBildirimBackend implements GenelBildirimBackend {
       _q(limit).snapshots().map((s) => [for (final d in s.docs) GenelBildirim.fromMap(d.id, d.data())]);
 
   @override
-  Future<void> gonder({required String title, required String message, required GenelBildirimTuru tur}) =>
-      _col.add({
-        'title': title,
-        'message': message,
-        'tur': tur.name,
-        'created_by': FirebaseAuth.instance.currentUser?.uid ?? '',
-        'created_at': FieldValue.serverTimestamp(),
-      });
+  Future<bool> gonder({required String title, required String message, required GenelBildirimTuru tur}) async {
+    final ref = await _col.add({
+      'title': title,
+      'message': message,
+      'tur': tur.name,
+      'created_by': FirebaseAuth.instance.currentUser?.uid ?? '',
+      'created_at': FieldValue.serverTimestamp(),
+    });
+    // Kapalı uygulamalara push (Worker). Olmazsa kayıt yine geçerli.
+    return GenelPushService.gonder(ref.id);
+  }
 
   @override
   Future<void> sil(String id) => _col.doc(id).delete();

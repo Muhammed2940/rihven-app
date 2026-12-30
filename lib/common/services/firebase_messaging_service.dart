@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firebase_init.dart';
+import 'genel_push_service.dart';
 import 'local_notification_service.dart';
 
 /// Uygulama kapalıyken gelen bildirim. Üst düzey (top-level) olmalı.
@@ -32,10 +33,21 @@ class FirebaseApi {
     FirebaseMessaging.onMessage.listen((m) {
       final n = m.notification;
       if (n != null && defaultTargetPlatform == TargetPlatform.android) {
-        LocalNotificationService.show(n.title ?? l10n.appTitle, n.body ?? '', key: 'fcm_${m.messageId}');
+        // Genel bildirim: uygulama açıkken GenelBildirimWatcher da aynı kaydı gösterir; aynı
+        // anahtar verilince ekranda tek bildirim kalır.
+        final genelId = m.data['genel_id'];
+        final key = genelId is String && genelId.isNotEmpty ? 'genel_$genelId' : 'fcm_${m.messageId}';
+        LocalNotificationService.show(n.title ?? l10n.appTitle, n.body ?? '', key: key);
       }
       onForegroundMessage?.call(m);
     });
+    // Genel bildirim (Rıhven merkezinden herkese): giriş türünden bağımsız, girişsiz kullanıcı
+    // dahil herkes abone. Çıkışta kaldırılmaz (NotificationTopicService.unsubscribeAll dokunmaz).
+    try {
+      await _messaging.subscribeToTopic(GenelPushService.topic).timeout(const Duration(seconds: 10));
+    } catch (e) {
+      debugPrint('genel konusuna abone olunamadı: $e');
+    }
   }
 
   Future<String?> getFcmToken() async {

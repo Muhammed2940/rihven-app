@@ -14030,6 +14030,12 @@ abstract class AppLocalizations {
   /// **'Bildirim gönderildi.'**
   String get genelBildirimSent;
 
+  /// No description provided for @genelBildirimSentNoPush.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderildi. Push sunucusuna ulaşılamadığı için şimdilik yalnız uygulaması açık olanlara anında gider; diğerleri uygulamayı açınca görür.'**
+  String get genelBildirimSentNoPush;
+
   /// No description provided for @genelBildirimSubtitle.
   ///
   /// In tr, this message translates to:

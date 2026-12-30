@@ -7832,6 +7832,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get genelBildirimSent => 'تم إرسال الإشعار.';
 
   @override
+  String get genelBildirimSentNoPush =>
+      'تم الإرسال. تعذّر الوصول إلى خادم الإشعارات، فيصل الآن فقط لمن يفتح التطبيق، ويراه الآخرون عند فتحه.';
+
+  @override
   String get genelBildirimSubtitle => 'لجميع مستخدمي التطبيق';
 
   @override

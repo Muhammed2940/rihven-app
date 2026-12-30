@@ -27,7 +27,7 @@ import {
 const tokenCache = new Map();
 
 /** Google hizmet hesabıyla OAuth erişim belirteci (önbellekli). */
-async function googleToken(saJson, scope) {
+export async function googleToken(saJson, scope) {
   const key = scope + '|' + saJson.length;
   const c = tokenCache.get(key);
   if (c && c.exp > Date.now() + 60000) return c.token;

@@ -60,8 +60,8 @@ abstract class GenelBildirimBackend {
   /// Canlı liste (en yeni üstte).
   Stream<List<GenelBildirim>> izle({int limit = 5});
 
-  /// Yalnız süper admin.
-  Future<void> gonder({required String title, required String message, required GenelBildirimTuru tur});
+  /// Yalnız süper admin. Uygulaması kapalı olanlara push da gittiyse true.
+  Future<bool> gonder({required String title, required String message, required GenelBildirimTuru tur});
 
   /// Yalnız süper admin.
   Future<void> sil(String id);

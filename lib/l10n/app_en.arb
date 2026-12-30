@@ -2320,6 +2320,7 @@
   "genelBildirimSend": "Send to everyone",
   "genelBildirimSendError": "Could not complete. Check your connection.",
   "genelBildirimSent": "Notice sent.",
+  "genelBildirimSentNoPush": "Sent. The push server could not be reached, so for now it reaches only people with the app open; others will see it when they open the app.",
   "genelBildirimSubtitle": "To everyone using the app",
   "genelBildirimTitle": "General Notice",
   "genelBildirimTplBakimBody": "Our system will be under maintenance for a short time. Some sections may not work meanwhile. Thank you for your understanding.",

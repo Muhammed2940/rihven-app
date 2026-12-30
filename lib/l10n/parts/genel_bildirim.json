@@ -123,5 +123,6 @@
   "tr": "Sistemimiz kısa bir süre bakımda olacak. Bu sırada bazı bölümler çalışmayabilir. Anlayışınız için teşekkür ederiz.",
   "en": "Our system will be under maintenance for a short time. Some sections may not work meanwhile. Thank you for your understanding.",
   "ar": "سيخضع نظامنا للصيانة لفترة قصيرة، وقد لا تعمل بعض الأقسام خلالها. شكرًا لتفهمكم."
- }
+ },
+  "genelBildirimSentNoPush": {"tr": "Gönderildi. Push sunucusuna ulaşılamadığı için şimdilik yalnız uygulaması açık olanlara anında gider; diğerleri uygulamayı açınca görür.", "en": "Sent. The push server could not be reached, so for now it reaches only people with the app open; others will see it when they open the app.", "ar": "تم الإرسال. تعذّر الوصول إلى خادم الإشعارات، فيصل الآن فقط لمن يفتح التطبيق، ويراه الآخرون عند فتحه."}
 }

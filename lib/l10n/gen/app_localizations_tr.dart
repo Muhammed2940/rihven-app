@@ -7812,6 +7812,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get genelBildirimSent => 'Bildirim gönderildi.';
 
   @override
+  String get genelBildirimSentNoPush =>
+      'Gönderildi. Push sunucusuna ulaşılamadığı için şimdilik yalnız uygulaması açık olanlara anında gider; diğerleri uygulamayı açınca görür.';
+
+  @override
   String get genelBildirimSubtitle => 'Uygulamayı kullanan herkese';
 
   @override

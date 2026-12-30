@@ -4406,6 +4406,7 @@
   "genelBildirimSend": "Herkese gönder",
   "genelBildirimSendError": "İşlem yapılamadı. Bağlantınızı kontrol edin.",
   "genelBildirimSent": "Bildirim gönderildi.",
+  "genelBildirimSentNoPush": "Gönderildi. Push sunucusuna ulaşılamadığı için şimdilik yalnız uygulaması açık olanlara anında gider; diğerleri uygulamayı açınca görür.",
   "genelBildirimSubtitle": "Uygulamayı kullanan herkese",
   "genelBildirimTitle": "Genel Bildirim",
   "genelBildirimTplBakimBody": "Sistemimiz kısa bir süre bakımda olacak. Bu sırada bazı bölümler çalışmayabilir. Anlayışınız için teşekkür ederiz.",

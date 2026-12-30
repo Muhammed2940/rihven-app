@@ -7863,6 +7863,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genelBildirimSent => 'Notice sent.';
 
   @override
+  String get genelBildirimSentNoPush =>
+      'Sent. The push server could not be reached, so for now it reaches only people with the app open; others will see it when they open the app.';
+
+  @override
   String get genelBildirimSubtitle => 'To everyone using the app';
 
   @override

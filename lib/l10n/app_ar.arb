@@ -2320,6 +2320,7 @@
   "genelBildirimSend": "إرسال للجميع",
   "genelBildirimSendError": "تعذّر إتمام العملية. تحقق من الاتصال.",
   "genelBildirimSent": "تم إرسال الإشعار.",
+  "genelBildirimSentNoPush": "تم الإرسال. تعذّر الوصول إلى خادم الإشعارات، فيصل الآن فقط لمن يفتح التطبيق، ويراه الآخرون عند فتحه.",
   "genelBildirimSubtitle": "لجميع مستخدمي التطبيق",
   "genelBildirimTitle": "إشعار عام",
   "genelBildirimTplBakimBody": "سيخضع نظامنا للصيانة لفترة قصيرة، وقد لا تعمل بعض الأقسام خلالها. شكرًا لتفهمكم.",

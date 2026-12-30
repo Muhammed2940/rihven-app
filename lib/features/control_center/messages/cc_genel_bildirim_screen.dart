@@ -91,10 +91,10 @@ class _CcGenelBildirimScreenState extends State<CcGenelBildirimScreen> {
     if (ok != true || !mounted) return;
     setState(() => _sending = true);
     try {
-      await GenelBildirimBackend.instance.gonder(title: title, message: body, tur: _tur);
+      final push = await GenelBildirimBackend.instance.gonder(title: title, message: body, tur: _tur);
       _title.clear();
       _body.clear();
-      GlobalSnackbar.showSuccess(l.genelBildirimSent);
+      GlobalSnackbar.showSuccess(push ? l.genelBildirimSent : l.genelBildirimSentNoPush);
       await _reload();
     } catch (e) {
       GlobalSnackbar.showError(l.genelBildirimSendError);
