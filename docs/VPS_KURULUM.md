@@ -10,7 +10,7 @@ VPS'te Plesk varsa bu belge yerine `server/umre-api/PLESK_KURULUM.md` izlenir.
 Gerekenler:
 - **VPS:** önerilen en az 2 vCPU, 4 GB RAM, 40 GB SSD; Ubuntu 24.04 LTS.
 - **Erişim:** root ya da sudo yetkili bir kullanıcı.
-- **Alan adı:** `api.rihven.app` (A kaydı VPS'in IP adresine).
+- **Alan adı:** `api.rihven.com` (A kaydı VPS'in IP adresine).
 
 > Komutlar VPS'te SSH ile çalışır. Şifre, anahtar ve `config.php` içeriği bu belgeye, git'e ya da sohbete yazılmaz.
 
@@ -79,7 +79,7 @@ cd /var/www/umre-api && sudo -u www-data php bin/migrate.php --status && sudo -u
 ```nginx
 server {
     listen 80;
-    server_name api.rihven.app;
+    server_name api.rihven.com;
     root /var/www/umre-api/public;          # YALNIZ public internete açık
     index index.php;
     client_max_body_size 12m;
@@ -97,8 +97,8 @@ server {
 ```bash
 sudo ln -s /etc/nginx/sites-available/umre-api /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d api.rihven.app --redirect      # Let's Encrypt; yenileme otomatik
-curl -s https://api.rihven.app/v1/health               # {"ok":true}
+sudo certbot --nginx -d api.rihven.com --redirect      # Let's Encrypt; yenileme otomatik
+curl -s https://api.rihven.com/v1/health               # {"ok":true}
 ```
 
 ## 6. Zamanlanmış görevler
@@ -124,7 +124,7 @@ Yedek kişisel veri içerir.
 ## 8. Konumun taşınması (ilk adım)
 
 1. **Veri:** konum yetkisi için kullanıcı, acente, sefer ve rehber atamaları PostgreSQL'de olmalı. `docs/KESME_PROVASI.md` §1'deki prova ve içe aktarma (`fs_export`, `pg_import`, `pg_verify`) yapılır.
-2. **Uygulama derlemesi:** env dosyasına `"API_BASE": "https://api.rihven.app"` ve `"BACKEND_API_FEATURES": "location"` eklenir. Giriş ve diğer özellikler Firebase'de kalır; API Firebase kimlik jetonunu doğrular (`IdTokenVerifier`).
+2. **Uygulama derlemesi:** env dosyasına `"API_BASE": "https://api.rihven.com"` ve `"BACKEND_API_FEATURES": "location"` eklenir. Giriş ve diğer özellikler Firebase'de kalır; API Firebase kimlik jetonunu doğrular (`IdTokenVerifier`).
 3. **Test:** acenteli misafir ve rehberle konum yazma ve haritayı deneyin. Arka plan gönderimi kullanıcı başına 10 sn sınırına takılmamalı.
 4. **Dağıtım:** yeni APK dağıtılır. Eski APK'lar RTDB'ye yazmaya devam eder; geçiş döneminde rehber haritası iki kaynağı da okumalı (bkz. `POSTGRES_GECIS.md`, konum satırı). Bu, geçiş öncesinde kodda kontrol edilecek.
 5. Bu adımdan sonra sırayla diğer özellikler taşınır. SOS ve duyuru push'u API'de zaten var; Worker'a gerek kalmaz.
@@ -133,7 +133,7 @@ Yedek kişisel veri içerir.
 
 - VPS sağlayıcısı, IP adresi, işletim sistemi; Plesk kurulu mu?
 - SSH erişim yöntemi. Şifreyi sohbete yazmayın; komutları kendiniz çalıştırın ya da `!` ile bu oturumda çalıştırın.
-- `rihven.app` DNS paneli: `api` A kaydı.
+- `rihven.com` DNS paneli: `api` A kaydı.
 
 ## 10. KVKK notu
 

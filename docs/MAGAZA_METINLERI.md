@@ -117,7 +117,7 @@ Privacy: your location is processed only when you turn sharing on and is shared 
 
 > **KARAR GEREKİYOR:** koda göre acente kullanıcısında kafile konum paylaşımı varsayılan **açık** (`isSharingEnabled` → `?? true`). Bu cümle göndermeden önce kodla uyumlu hale getirilmeli (bkz. MAGAZA_YAYIN.md › Play veri güvenliği).
 
-Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.app
+Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.com
 
 ## Ekran görüntüsü planı (8 görsel, her birinde 2 ekran + başlık)
 
@@ -132,7 +132,7 @@ Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.app
 
 ## Play Console'a girilenler (25 Aralık 2026)
 - Varsayılan mağaza girişi (tr-TR): ad, kısa ve tam açıklama, 512 simge, 1024x500 tanıtım görseli kaydedildi (taslak).
-- Destek e-postası şimdilik hekzapotsoftwaree@gmail.com (rihven.app e-postası kurulunca info@rihven.app yapılacak).
+- Destek e-postası şimdilik hekzapotsoftwaree@gmail.com (rihven.com e-postası kurulunca info@rihven.com yapılacak).
 - Kategori: Seyahat ve Yerel. Web sitesi: muhammed2940.github.io/rihven.
 - Görseller `build/magaza_gorselleri/` içinde üretildi (git dışı).
 - Eksik: telefon ekran görüntüleri (8 adet, ikişer ekranlı birleşik).

@@ -2530,7 +2530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'Under KVKK Art. 11 you have the right to learn whether your data is processed, request information, correction and deletion, know who it is transferred to, object and claim compensation. Requests: info@rihven.app or hekzapotsoftwaree@gmail.com';
+      'Under KVKK Art. 11 you have the right to learn whether your data is processed, request information, correction and deletion, know who it is transferred to, object and claim compensation. Requests: info@rihven.com or hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'Your Rights Under KVKK:';

@@ -13,7 +13,7 @@
 //     --source http://localhost:8080/styles/osm-bright/{z}/{x}/{y}.png \
 //     --id mekke --name-tr Mekke --name-en Makkah --name-ar "مكة" \
 //     --bounds 21.35,39.75,21.50,39.92 --min-zoom 12 --max-zoom 17 \
-//     --version 1 --base-url https://rihven.app/maps --out ./out [--rate 20]
+//     --version 1 --base-url https://rihven.com/maps --out ./out [--rate 20]
 //
 // Bağımlılık yok: yalnız Node 18+ (fetch) ve sistemdeki `zip` komutu ya da `tar` (bsdtar, -a).
 'use strict';

@@ -4481,7 +4481,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkRightsBody.
   ///
   /// In tr, this message translates to:
-  /// **'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.app veya hekzapotsoftwaree@gmail.com'**
+  /// **'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com'**
   String get authKvkkRightsBody;
 
   /// No description provided for @authKvkkRightsTitle.

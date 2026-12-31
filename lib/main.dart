@@ -33,6 +33,7 @@ import 'features/konaklama/providers/konaklama_provider.dart';
 import 'features/paketler/providers/personal_plan_provider.dart';
 import 'features/arkadas_takibi/providers/arkadas_takibi_provider.dart';
 import 'features/paketler/services/magaza_odeme_service.dart';
+import 'features/dualar/data/dua_gorsel_yedek.dart';
 
 /// Açılış: ekran HEMEN çizilir (logo + "Başlatılıyor..."), servisler arkadan
 /// süre sınırıyla başlatılır. Bir adım hata verirse siyah ekranda kalmak yerine
@@ -40,6 +41,8 @@ import 'features/paketler/services/magaza_odeme_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const _Bootstrap());
+  // Kapanan eski sunucudan inmiş dua görsellerini kurtarmak için (geçici).
+  Future<void>.delayed(const Duration(seconds: 8), DuaGorselYedek.disariKopyala);
 }
 
 /// runApp'ten önce yapılması gereken her şey. Sadece Firebase zorunlu;

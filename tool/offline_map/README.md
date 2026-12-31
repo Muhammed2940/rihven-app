@@ -31,7 +31,7 @@ node tool/offline_map/pack_from_server.js \
   --source http://localhost:8080/styles/osm-bright/{z}/{x}/{y}.png \
   --id mekke --name-tr Mekke --name-en Makkah --name-ar "مكة" \
   --bounds 21.35,39.75,21.50,39.92 --min-zoom 12 --max-zoom 17 \
-  --version 1 --base-url https://rihven.app/maps --out ./out --rate 20
+  --version 1 --base-url https://rihven.com/maps --out ./out --rate 20
 ```
 
 Betik `./out/mekke-v1.zip` ve `./out/mekke-v1.manifest-entry.json` üretir. `--rate`
@@ -55,13 +55,13 @@ Biçim (`schema: 1`):
 
 ```json
 {"schema":1,"packs":[{"id":"mekke","name":{"tr":"Mekke","en":"Makkah","ar":"مكة"},"version":1,
-"bytes":52428800,"url":"https://rihven.app/maps/mekke-v1.zip","sha256":"...",
+"bytes":52428800,"url":"https://rihven.com/maps/mekke-v1.zip","sha256":"...",
 "bounds":[21.35,39.75,21.50,39.92],"minZoom":12,"maxZoom":17,"attribution":"© OpenStreetMap contributors"}]}
 ```
 
 - Betiğin yazdığı girdileri `packs` dizisine ekleyin; yeni sürümde `version` değerini artırın
   (uygulama "Güncelleme var" gösterir).
-- Zip dosyalarını ve `manifest.json` dosyasını statik olarak `https://rihven.app/maps/` altında
+- Zip dosyalarını ve `manifest.json` dosyasını statik olarak `https://rihven.com/maps/` altında
   yayınlayın. Adres, derleme sırasında `--dart-define=OFFLINE_MAP_MANIFEST=https://...` ile
-  değiştirilebilir (varsayılan `https://rihven.app/maps/manifest.json`).
+  değiştirilebilir (varsayılan `https://rihven.com/maps/manifest.json`).
 - Uygulama zip'i `sha256` ile doğrular; uyuşmazsa kurmaz. `https` kullanın.

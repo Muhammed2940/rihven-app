@@ -25,7 +25,7 @@ incelemesinde ve olası bir şikâyette en çok bu metne bakılır.
 | A4 | Hukuki sebep: "kullanıcının **açık rızasına** dayanarak" (tümü) | Hesap/hizmet için doğru sebep sözleşmenin ifasıdır (md. 5/2-c). Her şeyi rızaya bağlamak, rıza geri alınınca hizmetin hukuki dayanağını da kaldırır. | **K** |
 | A5 | "Konum … **zorunludur**" + aynı metinde açık rıza | Zorunlu tutulan şey "özgür irade" ile verilmiş rıza sayılmaz. | **K** |
 | A6 | Onay kutusu: "Aydınlatma Metnini okudum ve **onaylıyorum**", "Reddet / Onaylıyorum" | Aydınlatma bilgilendirmedir, onaylanmaz. Kurul, aydınlatma ile açık rızanın aynı kutuda alınmasını kabul etmiyor. | **K** |
-| A7 | Başvuru adresi `support@rihven.app` | Site `kvkk@umrerehberim.com` ve `destek@umrerehberim.com` diyor. Tek ve çalışan bir adres olmalı. | **K** |
+| A7 | Başvuru adresi `support@rihven.com` | Site `kvkk@umrerehberim.com` ve `destek@umrerehberim.com` diyor. Tek ve çalışan bir adres olmalı. | **K** |
 | A8 | Yurt dışı: "Google Firebase ve **Cloudflare**" | Site metninde Cloudflare yok, LiveKit adı yok. Liste her yerde aynı olmalı. | Ö |
 | A9 | Veriler: T.C. kimlik no, telefon, cinsiyet, yaş | Doğru, ama site metninde cinsiyet ve doğum tarihi yok. | Ö |
 
@@ -163,7 +163,7 @@ yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi d
 1. **Avukat onayı:** metinler hâlâ "TASLAK" rozetli. Özellikle E1 (Full Umre: TÜRSAB/Diyanet), C2 (dini inanç verisi), C6 (VERBİS), C1 (Google ve LiveKit ile KVKK standart sözleşmesi ve Kurum'a 5 iş günü içinde bildirim), E2 (cayma için ayrı onay kutusu gerekir mi).
 2. **Dini inanç rızası ekranı:** metinde ayrı açık rıza olarak yazıldı; uygulamada ayrı rıza ekranı henüz yok. Avukat C2'yi onaylayınca eklenir (aksi hâlde metinden çıkarılır).
 3. **Unvan:** vergi numarası 11 haneli (şahıs işletmesi). TTK md. 41 gereği şahıs işletmesinin ticaret unvanında işletme sahibinin adı ve soyadı bulunur; mali müşavir ile tam unvan teyit edilmeli. Vergi numarası (T.C. kimlik numarası olabileceği için) sitede gösterilmedi.
-4. **Alan adı:** e-postalar ASCII `rihven.com` ile yazıldı. "rıhven" (noktasız ı) alan adı uluslararası alan adıdır (IDN); e-postada sorun çıkarabilir. `rihven.com` ve `rihven.app` alınmalı. Uygulamadaki site adresi `lib/core/config/site_config.dart` (şimdilik GitHub Pages).
+4. **Alan adı:** e-postalar ASCII `rihven.com` ile yazıldı. "rıhven" (noktasız ı) alan adı uluslararası alan adıdır (IDN); e-postada sorun çıkarabilir. `rihven.com` ve `rihven.com` alınmalı. Uygulamadaki site adresi `lib/core/config/site_config.dart` (şimdilik GitHub Pages).
 5. **Mesaj saklama:** metin "hesap ya da içerik silinene kadar" diyor; sohbet silme ve hesap silmede mesajların gerçekten silindiği sunucuda kontrol edilmeli. Crashlytics saklama süresi (90 gün) Firebase konsolunda doğrulanmalı. Başvuru formları için 1 yıllık silme işi yazılmalı.
 6. **Test dönemi:** şu an Firebase (ABD) yalnız test verisiyle kullanılıyor. Herkese açık yayın, sunucuya geçişten **sonra** olmalı; metinler o mimariyi anlatıyor.
 7. Mağaza formları (Play Veri güvenliği, App Store App Privacy) bu metinlerle aynı içerikte doldurulacak.
@@ -171,7 +171,7 @@ yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi d
 ## Yapılacaklar sırası (ilk tur, arşiv)
 
 1. **Sizden bilgi:** şirketin tam unvanı, adresi, vergi dairesi/no, MERSİS; tek KVKK başvuru adresi ve
-   alan adı (rihven.app mı?); sunucunun hangi ülkede olacağı.
+   alan adı (rihven.com mı?); sunucunun hangi ülkede olacağı.
 2. **Avukat kararları:** E1 (Full Umre), C2 (dini inanç verisi), C6 (VERBİS), C1 (standart sözleşme), C7 (acente rolü).
 3. **Biz yazarız** (avukata taslak olarak): aydınlatma metni, gizlilik politikası, açık rıza metinleri
    (konuya göre ayrı), kullanım koşulları; TR, EN, AR. Uygulama içi pencere, onay kutusu, arka plan

@@ -1,7 +1,7 @@
 /// Alan adı ve ondan türeyen adresler. Kurulum: docs/ALAN_ADI_KURULUM.md
 library;
 
-const String kAlanAdi = String.fromEnvironment('ALAN_ADI', defaultValue: 'rihven.app');
+const String kAlanAdi = String.fromEnvironment('ALAN_ADI', defaultValue: 'rihven.com');
 const String kAlanKoken = 'https://$kAlanAdi';
 
 /// Alan adının e-posta yönlendirmesi kurulup denenince `--dart-define=ALAN_EPOSTA=true`
@@ -11,7 +11,7 @@ const String kDestekEposta = kAlanEpostaHazir ? 'support@$kAlanAdi' : 'hekzapots
 const String kBilgiEposta = kAlanEpostaHazir ? 'info@$kAlanAdi' : '';
 
 /// Web sitesi kök adresi (yasal metinler, hesap silme). Site alan adında yayına girince
-/// `--dart-define=SITE_URL=https://rihven.app` ile ya da buradaki varsayılanla değişir.
+/// `--dart-define=SITE_URL=https://rihven.com` ile ya da buradaki varsayılanla değişir.
 const String kSiteUrl = String.fromEnvironment('SITE_URL', defaultValue: 'https://muhammed2940.github.io/rihven');
 
 /// Yasal belge yolları sitedekiyle aynı: `/yasal/BELGE/` (TR), `/en/yasal/BELGE/`, `/ar/yasal/BELGE/`.

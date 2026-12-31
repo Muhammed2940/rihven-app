@@ -2523,7 +2523,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'بموجب المادة 11 يحق لك معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات والتصحيح والحذف، ومعرفة من نُقلت إليهم، والاعتراض والمطالبة بالتعويض. للطلبات: info@rihven.app أو hekzapotsoftwaree@gmail.com';
+      'بموجب المادة 11 يحق لك معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات والتصحيح والحذف، ومعرفة من نُقلت إليهم، والاعتراض والمطالبة بالتعويض. للطلبات: info@rihven.com أو hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'حقوقك بموجب قانون KVKK:';

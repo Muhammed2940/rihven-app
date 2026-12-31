@@ -2508,7 +2508,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.app veya hekzapotsoftwaree@gmail.com';
+      'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'KVKK Kapsamındaki Haklarınız:';

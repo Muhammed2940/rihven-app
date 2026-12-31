@@ -82,7 +82,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 - **Döviz.** Yahoo kaldırıldı; ExchangeRate-API birincil, fawazahmed0 yedek, atıf var. TAMAMLANDI.
 - **K-17 Harita.** OpenStreetMap kuralları için tam User-Agent ve merkezi karo adresi: TAMAMLANDI. Haremeyn bölgesi karolarının kendi sunucudan verilmesi: BLOKE (alan adı / Plesk).
 - **K-19 Dua görselleri.** `hactapot.xyz` KAPALI. 47 görselin 4'ü kurtarılıp uygulamaya gömüldü; Wayback Machine taraması sürüyor. Yedek yok (kullanıcı). Kitapçık (sayfa 15/20/39, yeşil başlık) internette bulunamadı; Diyanet ve 4 başka PDF karşılaştırıldı, eşleşmedi. Son yol: görselleri daha önce indirmiş bir telefondaki uygulama verisi. Aksi halde uygulamanın kendi metinlerinden aynı düzende yeniden üretim: ÇÖZÜLEMEDİ (kısmen).
-- **K-18 rihven.app.** Adresler tek yapılandırmada toplandı, kurulum belgesi `docs/ALAN_ADI_KURULUM.md`: TAMAMLANDI. DNS ve e-posta kurulumu: ONAY BEKLİYOR.
+- **K-18 rihven.com.** Adresler tek yapılandırmada toplandı, kurulum belgesi `docs/ALAN_ADI_KURULUM.md`: TAMAMLANDI. DNS ve e-posta kurulumu: ONAY BEKLİYOR.
 - **KVKK metni.** KARAR (31 Ara): metin aynen kalıyor; veriler İstanbul'daki kendi sunucumuza (PHP + PostgreSQL) taşınacak. Metnin doğru olması için kişisel verilerin TAMAMI taşınmalı; yalnız konumla yetinilirse metin yanlış kalır. Tam kesme: `docs/KESME_PROVASI.md`. Mağaza yayınından önce bitmeli: BLOKE (VPS).
 - **K-15** Türkiye vakitleri için cihaz içi yedek hesap: PLANLI.
 
@@ -117,6 +117,6 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 5. ~~KVKK~~ → metin kalır, veri İstanbul'a taşınır (karar verildi).
 6. ~~Anonimleştirme~~ → uygun (karar verildi).
 7. Dua görselleri için Natro yedeği ya da özgün dosyalar.
-8. Alan adı: Natro ya da Bulutova'dan `rihven.com` alınacak (karar). Kalan: `rihven.app` de alınacak mı, yönlendirilecek Gmail, DNS'i Cloudflare'e taşıma.
+8. Alan adı: Natro ya da Bulutova'dan `rihven.com` alınacak (karar). Uygulama ve metinler `rihven.com`'a çevrildi. Kalan: yönlendirilecek Gmail, DNS'i Cloudflare'e taşıma.
 9. ~~Tercüman~~ → öncelik Türk vatandaşları; tercüman arayüz dilinden bağımsız hep Türkçeden açılır (yapıldı). Dini terim kontrol listesi bekliyor.
 10. App Check ve multicast yetkisi.
