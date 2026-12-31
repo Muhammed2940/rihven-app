@@ -1,13 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { authorize, broadcastIdOf, checkBroadcast, checkGuideTrip, cleanName, resolveRole, ROOT_EMAIL } from '../src/yetki.js';
+import { authorize, broadcastIdOf, checkBroadcast, checkGuideTrip, cleanName, resolveRole, ROOT_EMAIL, ROOT_UID } from '../src/yetki.js';
 
-const pw = (email) => ({ email, firebase: { sign_in_provider: 'password' } });
+const pw = (email, sub = email === ROOT_EMAIL ? ROOT_UID : 'u-' + email) => ({ email, sub, firebase: { sign_in_provider: 'password' } });
 const A = 'demo_agency_hekzapot';
 const room = (agency, trip = 'demo_trip_mekke') => `telsiz_${agency}_${trip}`;
 
 test('rol: kök e-posta süper admin, Google her zaman acentesiz misafir', () => {
   assert.deepEqual(resolveRole(pw(ROOT_EMAIL), null), { role: 'super_admin', agency: '' });
+  // Kök e-postası başka bir uid ile gelirse kök sayılmaz.
+  assert.notEqual(resolveRole(pw(ROOT_EMAIL, 'baskaUid'), null).role, 'super_admin');
   assert.deepEqual(
     resolveRole({ firebase: { sign_in_provider: 'google.com' } }, { user_type: 'yonetici', agency_id: A }),
     { role: 'misafir', agency: '' },

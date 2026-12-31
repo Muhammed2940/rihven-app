@@ -65,7 +65,7 @@ sudo chmod 750 /var/www/umre-api/private
 ```
 
 `config.php` ve servis hesabı yerleştirilir:
-- `private/config.php`: `config.example.php` kopyalanıp şunlar doldurulur: `db_dsn` (`pgsql:host=127.0.0.1;dbname=umre`), `db_user`, `db_pass`, `pepper`, `jwt_keys` (`php bin/jwt_keygen.php`), `push.fcm_project`.
+- `private/config.php`: `config.example.php` kopyalanıp şunlar doldurulur: `db_dsn` (`pgsql:host=127.0.0.1;dbname=umre`), `db_user`, `db_pass`, `pepper`, `jwt_keys` (`php bin/jwt_keygen.php`), `push.fcm_project`, `root_uid` (`dulhBAG4clY2PY2x41kfXclAJij2`).
 - `private/service-account.json`: Firebase hizmet hesabı.
 
 ```bash

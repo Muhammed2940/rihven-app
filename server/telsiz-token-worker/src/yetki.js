@@ -1,6 +1,8 @@
 // Telsiz oda yetkisi: firestore.rules'taki rol/acente mantığının aynısı (saf fonksiyonlar, test edilir).
 
 export const ROOT_EMAIL = '10000000146@umrerehberim.app';
+// Kök hesabın Auth uid'si (firestore.rules isRoot ile aynı). E-posta tek başına yetmez.
+export const ROOT_UID = 'dulhBAG4clY2PY2x41kfXclAJij2';
 const PUBLISHERS = new Set(['super_admin', 'yonetici', 'acente_admin']);
 const GLOBAL = new Set(['super_admin', 'yonetici']);
 
@@ -11,7 +13,7 @@ const GLOBAL = new Set(['super_admin', 'yonetici']);
  */
 export function resolveRole(claims, userDoc) {
   const provider = claims?.firebase?.sign_in_provider ?? '';
-  if (provider === 'password' && claims?.email === ROOT_EMAIL) return { role: 'super_admin', agency: '' };
+  if (provider === 'password' && claims?.email === ROOT_EMAIL && (claims?.sub ?? claims?.user_id) === ROOT_UID) return { role: 'super_admin', agency: '' };
   // Google/Apple: rol her zaman misafir; acente YALNIZ kendi bireysel belgesindeki (acente onaylı
   // katılım). Acentenin açtığı hacı belgesi sosyal token'a acente vermez (hesap bağlama saldırısı).
   if (provider === 'google.com' || provider === 'apple.com') {

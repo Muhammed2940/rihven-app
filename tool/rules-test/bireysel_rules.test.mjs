@@ -259,7 +259,11 @@ const customRoot = () => env.authenticatedContext('cRoot', {
   email: ROOT_EMAIL, firebase: { sign_in_provider: 'custom' },
 }).firestore();
 // Asıl kök: e-posta/şifre oturumu.
-const passwordRoot = () => env.authenticatedContext('pRoot', {
+const passwordRoot = () => env.authenticatedContext('dulhBAG4clY2PY2x41kfXclAJij2', {
+  email: ROOT_EMAIL, firebase: { sign_in_provider: 'password' },
+}).firestore();
+// Kök e-postası + şifreli giriş, ama başka uid: kök sayılmaz (kural uid'ye de bağlı).
+const sahteRoot = () => env.authenticatedContext('sahteKok', {
   email: ROOT_EMAIL, firebase: { sign_in_provider: 'password' },
 }).firestore();
 
@@ -279,6 +283,10 @@ await t('Google + kök e-postası agency_id \'\' seferi okuyamaz', () => assertF
 await t('custom token + kök e-postası acente oluşturamaz', () =>
   assertFails(setDoc(doc(customRoot(), 'agencies', 'cHack'), { name: 'Hack' })));
 await t('custom token + kök e-postası users listeleyemez', () => assertFails(getDocs(collection(customRoot(), 'users'))));
+await t('kök e-postası başka uid ile acente belgesini okuyamaz', () => assertFails(getDoc(doc(sahteRoot(), 'agencies', A))));
+await t('kök e-postası başka uid ile users listeleyemez', () => assertFails(getDocs(collection(sahteRoot(), 'users'))));
+await t('kök e-postası başka uid ile acente oluşturamaz', () =>
+  assertFails(setDoc(doc(sahteRoot(), 'agencies', 'sYeni'), { name: 'Yeni' })));
 await t('şifreli kök acente belgesini okur', () => assertSucceeds(getDoc(doc(passwordRoot(), 'agencies', A))));
 await t('şifreli kök users listeler', () => assertSucceeds(getDocs(collection(passwordRoot(), 'users'))));
 await t('şifreli kök acente oluşturur', () =>

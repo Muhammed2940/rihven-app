@@ -9,11 +9,9 @@ service cloud.firestore {
     // giriş yapıp ilk verileri (kendi users belgesi dahil) yazar; o anda henüz
     // users belgesi olmadığından rolü e-postadan tanınır. Hesap seed tarafından
     // bir kez oluşturulduktan sonra aynı e-postayla kimse yeniden kayıt olamaz.
-    // TODO (GÜVENLİK, kullanıcıdan kök uid gerekli): depo herkese açık ve kök e-postası biliniyor.
-    // Kök uid'si (Firebase konsolu > Authentication > 10000000146@umrerehberim.app > Kullanıcı UID)
-    // belli olunca isRoot()'a `&& request.auth.uid == '<kök uid>'` eklenmeli; aynı şart
-    // database.rules.json'daki kök ifadelerine de yazılmalı (sunucuda config 'root_uid' ile aynı).
-    // O zamana kadar tek koruma kök şifresidir: TC olamaz (server/umre-api/bin/root_password.php).
+    // Kök, e-postayla birlikte Auth uid'sine de bağlıdır (depo herkese açık, e-posta biliniyor).
+    // Aynı uid database.rules.json, Worker (yetki.js ROOT_UID) ve sunucu config 'root_uid' içinde.
+    // Kök şifresi TC olamaz (server/umre-api/bin/root_password.php).
     // Oturumun giriş sağlayıcısı (password / custom / google.com / apple.com). get(): alan yoksa
     // (ör. bazı custom token'lar) kural hata verip tümden reddetmesin.
     function provider() { return request.auth.token.get('firebase', {}).get('sign_in_provider', ''); }
@@ -29,6 +27,7 @@ service cloud.firestore {
       return signedIn()
           && !isSocial()
           && provider() == 'password'
+          && request.auth.uid == 'dulhBAG4clY2PY2x41kfXclAJij2'
           && request.auth.token.get('email', '') == '10000000146@umrerehberim.app';
     }
 
