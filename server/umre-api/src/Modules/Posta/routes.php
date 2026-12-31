@@ -56,9 +56,34 @@ return static function (Router $r, Services $s): void {
         return Json::ok(['ok' => true]);
     }, $cors('POST'));
 
+    // Gönderim: JSON ya da (ek varsa) multipart/form-data: 'veri' = JSON metni, dosyalar 'ek0'..'ek9'.
     $r->post('/v1/admin/posta/gonder', static function (Request $x) use ($svc) {
         $kim = $svc()->caller($x);
+        $ct = strtolower(trim(explode(';', $x->header('content-type'))[0]));
+        $ekler = [];
+        if ($ct === 'multipart/form-data') {
+            $b = json_decode((string)($x->post['veri'] ?? ''), true, 8);
+            if (!is_array($b)) {
+                throw new \UmreApi\ApiException(400, 'invalid_request', 'Geçersiz istek.');
+            }
+            foreach ($x->files as $alan => $f) {
+                if (preg_match('/^ek[0-9]$/D', (string)$alan) !== 1) {
+                    continue;
+                }
+                if ((int)($f['error'] ?? 0) !== UPLOAD_ERR_OK || !is_string($f['tmp_name'] ?? null)) {
+                    throw new \UmreApi\ApiException(400, 'invalid_request', 'Dosya yüklenemedi (çok büyük olabilir): ' . (string)($f['name'] ?? ''));
+                }
+                $ekler[] = ['ad' => (string)($f['name'] ?? 'ek'), 'tur' => (string)($f['type'] ?? ''), 'veri' => (string)file_get_contents($f['tmp_name'])];
+            }
+        } else {
+            $b = Json::body($x);
+        }
+        return Json::ok(['ok' => true] + $svc()->gonder((string)($b['kutu'] ?? ''), $b, $kim, $ekler));
+    }, $cors('POST') + ['body' => 'any']);
+
+    $r->post('/v1/admin/posta/onizleme', static function (Request $x) use ($svc) {
+        $svc()->caller($x);
         $b = Json::body($x);
-        return Json::ok(['ok' => true] + $svc()->gonder((string)($b['kutu'] ?? ''), $b, $kim));
+        return Json::ok(['html' => $svc()->onizleme((string)($b['kutu'] ?? ''), $b)]);
     }, $cors('POST'));
 };

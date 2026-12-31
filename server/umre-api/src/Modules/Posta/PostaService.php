@@ -26,7 +26,7 @@ final class PostaService
     public const SAYFA = 30;
     public const MAKS_ALICI = 20;
     public const MAKS_METIN = 200_000;
-    public const MAKS_EK = 25 * 1024 * 1024;
+    public const MAKS_EK = 10 * 1024 * 1024;
     /** Panelde gösterilen klasörler (Dovecot özel klasörleri). */
     public const KLASORLER = ['INBOX', 'Sent', 'Drafts', 'Junk', 'Trash'];
 
@@ -262,7 +262,7 @@ final class PostaService
      * @param array<string,mixed> $b {kime: string[], cc?: string[], konu, metin, yanit?: {klasor, uid}}
      * @return array{message_id:string,alici:int}
      */
-    public function gonder(string $kutu, array $b, string $kim): array
+    public function gonder(string $kutu, array $b, string $kim, array $ekler = []): array
     {
         $kutu = $this->kutuDogrula($kutu);
         $gonderen = strtolower(trim((string)($b['gonderen'] ?? $kutu)));
@@ -306,7 +306,8 @@ final class PostaService
         }
         $alan = substr((string)strrchr($gonderen, '@'), 1);
         $mid = '<' . bin2hex(random_bytes(12)) . '@' . $alan . '>';
-        $msg = self::ileti($gonderen, $izinli[$gonderen], $kime, $cc, $konu, $metin, $mid, $basliklar, $this->s->clock->now());
+        $imza = $this->imzaVerisi($gonderen, $izinli[$gonderen], $b);
+        $msg = self::ileti($gonderen, $izinli[$gonderen], $kime, $cc, $konu, $metin, $mid, $basliklar, $this->s->clock->now(), $imza, self::ekleriDogrula($ekler));
         $smtp = ['host' => (string)($this->c['smtp_host'] ?? '127.0.0.1'), 'port' => (int)($this->c['smtp_port'] ?? 25), 'secure' => 'none'];
         try {
             (new SmtpMailer($smtp))->sendRaw($gonderen, array_merge($kime, $cc), $msg);
@@ -336,10 +337,8 @@ final class PostaService
     /**
      * @param list<string> $kime @param list<string> $cc @param list<string> $ek
      */
-    public static function ileti(string $from, string $fromAd, array $kime, array $cc, string $konu, string $metin, string $mid, array $ek, int $zaman): string
+    public static function ileti(string $from, string $fromAd, array $kime, array $cc, string $konu, string $metin, string $mid, array $ek, int $zaman, array $imza = [], array $ekler = []): string
     {
-        $metin = str_replace(["\r\n", "\r"], "\n", $metin);
-        $metin = str_replace("\n", "\r\n", $metin);
         $h = [
             'Date: ' . date('r', $zaman),
             'From: ' . SmtpMailer::mailbox($fromAd, $from),
@@ -354,9 +353,182 @@ final class PostaService
             $h[] = $x;
         }
         $h[] = 'MIME-Version: 1.0';
-        $h[] = 'Content-Type: text/plain; charset=UTF-8';
-        $h[] = 'Content-Transfer-Encoding: quoted-printable';
-        return implode("\r\n", $h) . "\r\n\r\n" . quoted_printable_encode($metin);
+        $metin = str_replace(["\r\n", "\r"], "\n", $metin);
+        $duz = $imza !== [] ? rtrim($metin) . "\n\n-- \n" . self::imzaMetin($imza) : $metin;
+        $qp = static fn(string $t) => quoted_printable_encode(str_replace("\n", "\r\n", $t));
+        if ($imza === [] && $ekler === []) {
+            $h[] = 'Content-Type: text/plain; charset=UTF-8';
+            $h[] = 'Content-Transfer-Encoding: quoted-printable';
+            return implode("\r\n", $h) . "\r\n\r\n" . $qp($duz);
+        }
+        $sinirA = 'alt-' . bin2hex(random_bytes(8));
+        $alt = "--$sinirA\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" . $qp($duz) . "\r\n"
+            . "--$sinirA\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" . $qp(self::html($metin, $imza)) . "\r\n"
+            . "--$sinirA--\r\n";
+        if ($ekler === []) {
+            $h[] = 'Content-Type: multipart/alternative; boundary="' . $sinirA . '"';
+            return implode("\r\n", $h) . "\r\n\r\n" . $alt;
+        }
+        $sinirM = 'mix-' . bin2hex(random_bytes(8));
+        $h[] = 'Content-Type: multipart/mixed; boundary="' . $sinirM . '"';
+        $govde = "--$sinirM\r\nContent-Type: multipart/alternative; boundary=\"$sinirA\"\r\n\r\n" . $alt;
+        foreach ($ekler as $e) {
+            $ascii = preg_replace('/[^A-Za-z0-9._-]+/', '_', strtr($e['ad'], ['ç' => 'c', 'Ç' => 'C', 'ğ' => 'g', 'Ğ' => 'G', 'ı' => 'i', 'İ' => 'I', 'ö' => 'o', 'Ö' => 'O', 'ş' => 's', 'Ş' => 'S', 'ü' => 'u', 'Ü' => 'U', ' ' => '_'])) ?? 'ek';
+            $govde .= "--$sinirM\r\nContent-Type: " . $e['tur'] . '; name="' . $ascii . "\"\r\n"
+                . 'Content-Disposition: attachment; filename="' . $ascii . "\"; filename*=UTF-8''" . rawurlencode($e['ad']) . "\r\n"
+                . "Content-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($e['veri']), 76, "\r\n");
+        }
+        $govde .= "--$sinirM--\r\n";
+        return implode("\r\n", $h) . "\r\n\r\n" . $govde;
+    }
+
+    /** Önizleme: yazılan metnin alıcıda görüneceği HTML hâli. @param array<string,mixed> $b */
+    public function onizleme(string $kutu, array $b): string
+    {
+        $kutu = $this->kutuDogrula($kutu);
+        $gonderen = strtolower(trim((string)($b['gonderen'] ?? $kutu)));
+        $izinli = array_column($this->gonderenler($kutu), 'ad', 'adres');
+        if (!isset($izinli[$gonderen])) {
+            $gonderen = $kutu;
+        }
+        $metin = str_replace(["\r\n", "\r", "\0"], ["\n", "\n", ''], mb_substr((string)($b['metin'] ?? ''), 0, 50000));
+        return self::html($metin, $this->imzaVerisi($gonderen, $izinli[$gonderen] ?? $this->ad($kutu), $b));
+    }
+
+    /** @param array<string,mixed> $b @return array<string,string> */
+    private function imzaVerisi(string $gonderen, string $gonderenAd, array $b): array
+    {
+        $temiz = static fn(mixed $v, int $n) => trim(mb_substr(str_replace(["\r", "\n", "\0"], ' ', is_string($v) ? $v : ''), 0, $n));
+        $c = (array)($this->c['imza'] ?? []);
+        $yerel = strtok($gonderen, '@');
+        $varsUnvan = ['destek' => 'Müşteri Destek Ekibi', 'info' => 'Müşteri İlişkileri', 'kvkk' => 'Kişisel Verilerin Korunması Birimi', 'bildirim' => 'Bildirim Servisi'][$yerel] ?? 'Rıhven';
+        return [
+            'ad' => $temiz($b['imza_ad'] ?? '', 80) !== '' ? $temiz($b['imza_ad'], 80) : $gonderenAd,
+            'unvan' => $temiz($b['imza_unvan'] ?? '', 80) !== '' ? $temiz($b['imza_unvan'], 80) : $varsUnvan,
+            'eposta' => $gonderen,
+            'telefon' => (string)($c['telefon'] ?? ''),
+            'web' => (string)($c['web'] ?? 'https://www.rihven.com'),
+            'adres' => (string)($c['adres'] ?? ''),
+            'instagram' => (string)($c['instagram'] ?? ''),
+            'logo' => (string)($c['logo'] ?? 'https://www.rihven.com/img/eposta/rihven-logo.png'),
+            'kvkk' => (string)($c['kvkk_url'] ?? 'https://www.rihven.com/yasal/kvkk/'),
+            'sirket' => (string)($c['sirket'] ?? ''),
+        ];
+    }
+
+    /** @param array<string,string> $i */
+    public static function imzaMetin(array $i): string
+    {
+        $l = [$i['ad'], $i['unvan'], 'Rıhven · Umre Rehberi'];
+        if ($i['telefon'] !== '') {
+            $l[] = 'Tel: ' . $i['telefon'];
+        }
+        $l[] = 'E-posta: ' . $i['eposta'];
+        $l[] = 'Web: ' . $i['web'];
+        if ($i['instagram'] !== '') {
+            $l[] = 'Instagram: @' . ltrim(basename(rtrim($i['instagram'], '/')), '@');
+        }
+        if ($i['adres'] !== '') {
+            $l[] = $i['adres'];
+        }
+        $l[] = '';
+        $l[] = self::GIZLILIK;
+        return implode("\n", $l);
+    }
+
+    public const GIZLILIK = 'Bu e-posta ve ekleri yalnızca alıcısına özeldir ve gizli bilgi içerebilir. Size yanlışlıkla ulaştıysa lütfen gönderene bildirip siliniz. Kişisel verileriniz 6698 sayılı KVKK kapsamında işlenir.';
+
+    /**
+     * Kurumsal HTML e-posta: tablo düzeni + satır içi stiller (Gmail/Outlook uyumlu), 600 px.
+     * Metin kaçışlanır; boş satır paragraf, "> " ile başlayan satırlar alıntı, adresler bağlantı olur.
+     * @param array<string,string> $i
+     */
+    public static function html(string $metin, array $i): string
+    {
+        $e = static fn(string $t) => htmlspecialchars($t, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $bag = static function (string $t) use ($e): string {
+            $t = $e($t);
+            return preg_replace('~(https?://[^\s<]+[^\s<.,;:!?)\]])~u', '<a href="$1" style="color:#235347;text-decoration:underline;">$1</a>', $t) ?? $t;
+        };
+        $govde = '';
+        $bloklar = preg_split("/\n{2,}/", trim($metin)) ?: [];
+        foreach ($bloklar as $blok) {
+            $satirlar = explode("\n", $blok);
+            $alinti = $satirlar !== [] && count(array_filter($satirlar, static fn($x) => str_starts_with(ltrim($x), '>'))) === count($satirlar);
+            if ($alinti) {
+                $ic = implode('<br>', array_map(static fn($x) => $bag(preg_replace('/^\s*>\s?/', '', $x) ?? $x), $satirlar));
+                $govde .= '<blockquote style="margin:0 0 16px;padding:8px 14px;border-left:3px solid #d6dfdb;color:#5b6b66;">' . $ic . '</blockquote>';
+            } else {
+                $govde .= '<p style="margin:0 0 16px;">' . implode('<br>', array_map($bag, $satirlar)) . '</p>';
+            }
+        }
+        if ($i === []) {
+            return '<!DOCTYPE html><html><body>' . $govde . '</body></html>';
+        }
+        $web = $e($i['web']);
+        $webYazi = $e(preg_replace('~^https?://~', '', rtrim($i['web'], '/')) ?? $i['web']);
+        $sat = static fn(string $etiket, string $deger) => '<tr><td style="padding:1px 10px 1px 0;color:#8a6d22;font-size:12px;font-weight:bold;white-space:nowrap;">' . $etiket . '</td><td style="padding:1px 0;font-size:13px;color:#33413d;">' . $deger . '</td></tr>';
+        $iletisim = '';
+        if ($i['telefon'] !== '') {
+            $tel = preg_replace('/[^0-9+]/', '', $i['telefon']) ?? '';
+            $tel = str_starts_with($tel, '0') ? '+90' . substr($tel, 1) : $tel;
+            $iletisim .= $sat('Tel', '<a href="tel:' . $e($tel) . '" style="color:#33413d;text-decoration:none;">' . $e($i['telefon']) . '</a>');
+        }
+        $iletisim .= $sat('E-posta', '<a href="mailto:' . $e($i['eposta']) . '" style="color:#33413d;text-decoration:none;">' . $e($i['eposta']) . '</a>');
+        $iletisim .= $sat('Web', '<a href="' . $web . '" style="color:#235347;text-decoration:none;font-weight:bold;">' . $webYazi . '</a>');
+        if ($i['instagram'] !== '') {
+            $kul = ltrim(basename(rtrim($i['instagram'], '/')), '@');
+            $iletisim .= $sat('Instagram', '<a href="' . $e($i['instagram']) . '" style="color:#235347;text-decoration:none;">@' . $e($kul) . '</a>');
+        }
+        $adres = $i['adres'] !== '' ? '<div style="margin-top:6px;font-size:12px;color:#7a8a85;">' . $e($i['adres']) . '</div>' : '';
+        $imza = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-top:2px solid #b8963e;padding-top:14px;width:100%;">'
+            . '<tr><td style="padding-top:14px;width:76px;vertical-align:top;">'
+            . '<a href="' . $web . '"><img src="' . $e($i['logo']) . '" width="64" height="64" alt="Rıhven" style="display:block;border:0;border-radius:12px;"></a></td>'
+            . '<td style="padding-top:14px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">'
+            . '<div style="font-size:16px;font-weight:bold;color:#0b2b26;">' . $e($i['ad']) . '</div>'
+            . '<div style="font-size:13px;color:#5b6b66;margin:2px 0 8px;">' . $e($i['unvan']) . ' · <span style="color:#235347;font-weight:bold;">Rıhven</span></div>'
+            . '<table role="presentation" cellpadding="0" cellspacing="0" border="0">' . $iletisim . '</table>' . $adres
+            . '</td></tr></table>';
+        $gizlilik = '<p style="margin:18px 0 0;font-size:11px;line-height:1.5;color:#9aa6a2;">' . $e(self::GIZLILIK)
+            . ' <a href="' . $e($i['kvkk']) . '" style="color:#9aa6a2;">Aydınlatma metni</a></p>';
+        return '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+            . '<body style="margin:0;padding:0;background:#f4f6f5;">'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6f5;"><tr><td align="center" style="padding:24px 12px;">'
+            . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;">'
+            . '<tr><td style="background:#0b2b26;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;">'
+            . '<span style="font-size:20px;font-weight:bold;color:#ffffff;letter-spacing:.5px;">Rıhven</span>'
+            . '<span style="font-size:12px;color:#e3bf68;padding-left:10px;">Umre Rehberi</span></td></tr>'
+            . '<tr><td style="padding:28px 32px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2b28;">'
+            . $govde . $imza . $gizlilik
+            . '</td></tr></table></td></tr></table></body></html>';
+    }
+
+    /** Yüklenen ekler: en çok 10 dosya, toplam 10 MB, çalıştırılabilir türler yasak. @return list<array{ad:string,tur:string,veri:string}> */
+    public static function ekleriDogrula(array $ekler): array
+    {
+        if (count($ekler) > 10) {
+            throw new ApiException(400, 'invalid_request', 'En fazla 10 dosya eklenebilir.');
+        }
+        $toplam = 0;
+        $out = [];
+        foreach ($ekler as $e) {
+            $ad = trim(str_replace(["\r", "\n", "\0", '/', '\\'], ' ', (string)($e['ad'] ?? '')));
+            $ad = $ad !== '' ? mb_substr($ad, 0, 150) : 'ek';
+            if (preg_match('/\.(exe|bat|cmd|com|scr|pif|msi|vbs|vbe|js|jse|wsf|wsh|ps1|jar|lnk|hta|cpl|reg)$/i', $ad) === 1) {
+                throw new ApiException(400, 'invalid_request', 'Bu dosya türü güvenlik nedeniyle gönderilemez: ' . $ad);
+            }
+            $veri = (string)($e['veri'] ?? '');
+            $toplam += strlen($veri);
+            if ($toplam > self::MAKS_EK) {
+                throw new ApiException(413, 'payload_too_large', 'Eklerin toplamı en fazla 10 MB olabilir.');
+            }
+            $tur = strtolower((string)($e['tur'] ?? ''));
+            if (preg_match('~^[a-z0-9.+-]+/[a-z0-9.+-]+$~', $tur) !== 1) {
+                $tur = 'application/octet-stream';
+            }
+            $out[] = ['ad' => $ad, 'tur' => $tur, 'veri' => $veri];
+        }
+        return $out;
     }
 
     // ------------------------------------------------------------------ yardımcılar
