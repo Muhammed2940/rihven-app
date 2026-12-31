@@ -1,18 +1,17 @@
-# Rıhven – yeni sürüm
+# RÄ±hven â€“ yeni sÃ¼rÃ¼m
 name: umrerehberim
-description: Rıhven
+description: RÄ±hven
 publish_to: 'none'
-version: 1.0.0+1
-
+version: 1.0.0+2
 environment:
-  sdk: ^3.10.0   # APK Flutter 3.38 / Dart 3.10.7 ile derlenmiş
+  sdk: ^3.10.0   # APK Flutter 3.38 / Dart 3.10.7 ile derlenmiÅŸ
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  # Firebase (sürümler APK'dan kesin olarak okundu)
+  # Firebase (sÃ¼rÃ¼mler APK'dan kesin olarak okundu)
   firebase_core: ^4.3.0
   firebase_auth: any
   cloud_firestore: ^6.1.1
@@ -20,7 +19,7 @@ dependencies:
   firebase_messaging: ^16.1.0
   firebase_crashlytics: ^5.0.6
   cloud_functions: ^6.0.5
-  # Diğer paketler (sürüm bilgisi derlenmiş kodda bulunmuyor)
+  # DiÄŸer paketler (sÃ¼rÃ¼m bilgisi derlenmiÅŸ kodda bulunmuyor)
   provider: any
   get: any
   http: any
@@ -50,19 +49,19 @@ dependencies:
   flutter_foreground_task: ^11.0.3
   flutter_webrtc: ^1.6.3
   dart_jsonwebtoken: ^3.4.1
-  # Kur'an sesli okuma (arka plan + bildirim/kilit ekranı kontrolleri)
+  # Kur'an sesli okuma (arka plan + bildirim/kilit ekranÄ± kontrolleri)
   just_audio: ^0.10.6
   audio_service: ^0.18.19
   flutter_compass: ^0.8.1
   geocoding: ^5.0.1
   qr_flutter: ^4.1.0
-  # Aile Takibi: bağlantı belirteci özeti (sha256) ve paylaşım
+  # Aile Takibi: baÄŸlantÄ± belirteci Ã¶zeti (sha256) ve paylaÅŸÄ±m
   crypto: ^3.0.6
   share_plus: ^13.0.0
   image_picker: ^1.2.4
   mobile_scanner: ^7.5.0
   flutter_tts: ^4.2.5
-  # Bireysel kullanıcı Google girişi (v7 API; Android web client id google-services.json → default_web_client_id)
+  # Bireysel kullanÄ±cÄ± Google giriÅŸi (v7 API; Android web client id google-services.json â†’ default_web_client_id)
   google_sign_in: 7.2.0
   record: ^7.2.0
   flutter_pcm_sound: ^3.3.3
@@ -86,7 +85,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  generate: true # çoklu dil: l10n.yaml → lib/l10n/gen
+  generate: true # Ã§oklu dil: l10n.yaml â†’ lib/l10n/gen
   assets:
     - assets/icons/
     - assets/images/

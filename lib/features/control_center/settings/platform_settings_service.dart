@@ -8,13 +8,13 @@ import '../../../core/utils/firestore_utils.dart';
 import '../../auth/models/user_model.dart';
 import '../shared/audit_log.dart';
 
-/// Uygulamanın derleme numarası. DİKKAT: pubspec.yaml `version: x.y.z+BUILD` içindeki BUILD
-/// ile AYNI olmalı (package_info_plus projede yok). Sürüm yükseltirken ikisini birlikte
-/// güncelle; `derle.ps1` eşit değilse derlemeyi durdurur.
-const int kAppBuildNumber = 1;
+/// UygulamanÄ±n derleme numarasÄ±. DÄ°KKAT: pubspec.yaml `version: x.y.z+BUILD` iÃ§indeki BUILD
+/// ile AYNI olmalÄ± (package_info_plus projede yok). SÃ¼rÃ¼m yÃ¼kseltirken ikisini birlikte
+/// gÃ¼ncelle; `derle.ps1` eÅŸit deÄŸilse derlemeyi durdurur.
+const int kAppBuildNumber = 2;
 
-/// `platform_settings/app`: bakım modu, zorunlu güncelleme ve destek iletişimi.
-/// Okuma herkese (oturumsuz dahil) açıktır; yazma yalnız süper admin.
+/// `platform_settings/app`: bakÄ±m modu, zorunlu gÃ¼ncelleme ve destek iletiÅŸimi.
+/// Okuma herkese (oturumsuz dahil) aÃ§Ä±ktÄ±r; yazma yalnÄ±z sÃ¼per admin.
 class PlatformAppSettings {
   final bool maintenanceMode;
   final String maintenanceMessage;
@@ -76,7 +76,7 @@ class PlatformSettingsService {
 
   CollectionReference<Map<String, dynamic>> get _col => FirebaseFirestore.instance.collection('platform_settings');
 
-  /// API kipi: `GET /v1/public/settings/app` (girişsiz), `GET /v1/settings/{id}`, `PUT /v1/admin/settings/{id}`.
+  /// API kipi: `GET /v1/public/settings/app` (giriÅŸsiz), `GET /v1/settings/{id}`, `PUT /v1/admin/settings/{id}`.
   static bool get _api => BackendConfig.usesApi(BackendFeature.settings);
 
   static Future<Map<String, dynamic>> _apiGet(String id) async {
@@ -87,7 +87,7 @@ class PlatformSettingsService {
   static Future<void> _apiPut(String id, Map<String, dynamic> data) =>
       CcApi.c.put('/admin/settings/$id', body: {'data': data, 'merge': true});
 
-  /// Açılış okuması: hata/zaman aşımında null (engelleme yok).
+  /// AÃ§Ä±lÄ±ÅŸ okumasÄ±: hata/zaman aÅŸÄ±mÄ±nda null (engelleme yok).
   Future<PlatformAppSettings?> fetchApp({Duration timeout = const Duration(seconds: 5)}) async {
     try {
       if (_api) return PlatformAppSettings.fromMap(await _apiGet('app').timeout(timeout));
@@ -98,14 +98,14 @@ class PlatformSettingsService {
     }
   }
 
-  /// Yönetim ekranı okuması (hata fırlatır).
+  /// YÃ¶netim ekranÄ± okumasÄ± (hata fÄ±rlatÄ±r).
   Future<PlatformAppSettings> loadApp() async {
     if (_api) return PlatformAppSettings.fromMap(await _apiGet('app'));
     final snap = await _col.doc('app').get();
     return PlatformAppSettings.fromMap(snap.data() ?? const {});
   }
 
-  /// Ayarları kaydeder; değişen alanlar denetim kaydına yazılır. Değişen alan sayısını döner.
+  /// AyarlarÄ± kaydeder; deÄŸiÅŸen alanlar denetim kaydÄ±na yazÄ±lÄ±r. DeÄŸiÅŸen alan sayÄ±sÄ±nÄ± dÃ¶ner.
   Future<int> saveApp(PlatformAppSettings next, PlatformAppSettings prev, {required UserModel actor}) async {
     final a = prev.toMap(), b = next.toMap();
     final changed = <String, dynamic>{
@@ -113,7 +113,7 @@ class PlatformSettingsService {
         if (a[k] != b[k]) k: {'from': a[k], 'to': b[k]},
     };
     if (_api) {
-      await _apiPut('app', b); // sunucu denetim kaydı yazar
+      await _apiPut('app', b); // sunucu denetim kaydÄ± yazar
       return changed.length;
     }
     await _col.doc('app').set({...b, 'updated_at': FieldValue.serverTimestamp()}, SetOptions(merge: true));
@@ -130,8 +130,8 @@ class PlatformSettingsService {
     return changed.length;
   }
 
-  /// Pasif acente denetimi: yalnız misafir, rehber ve acente adminini etkiler. `is_active == false`
-  /// ise true. Belge okunamazsa/yoksa false (çevrimdışı açılış bozulmasın).
+  /// Pasif acente denetimi: yalnÄ±z misafir, rehber ve acente adminini etkiler. `is_active == false`
+  /// ise true. Belge okunamazsa/yoksa false (Ã§evrimdÄ±ÅŸÄ± aÃ§Ä±lÄ±ÅŸ bozulmasÄ±n).
   static Future<bool> isAgencyInactive(UserModel user) async {
     if (!(user.userType == UserType.misafir || user.isAgencyAdmin || user.isRehber)) return false;
     final id = user.agencyId;
