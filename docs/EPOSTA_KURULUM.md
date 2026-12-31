@@ -76,3 +76,15 @@ TLS'siz AUTH sunulmuyor. IMAPS: doğru şifre giriş + klasörler (Drafts/Sent/J
 DKIM: `opendkim-testkey` iki alan adı için "key OK"; giden posta `d=rihven.com; s=rihven` imzalı.
 API SmtpMailer → info@ teslim (UTF-8 konu, DKIM imzalı). **Dışarıya (Gmail vb.) teslim, Brevo girilmeden test
 edilemedi**; Brevo sonrası mail-tester.com ve Gmail "Orijinali göster" (SPF/DKIM/DMARC PASS) ile denenecek.
+
+## Brevo bağlantısı ve dış teslim testi (31 Aralık 2026)
+
+- Brevo hesabı ücretsiz planda (günde 300 ileti). `rihven.com` Brevo'da **Authenticated**: `brevo-code` TXT, `brevo1._domainkey` ve `brevo2._domainkey` CNAME kayıtları eklendi, DMARC kaydımız aynen kabul edildi.
+- Brevo göndericileri: `Rıhven <bildirim@rihven.com>`, `Rıhven Destek <info@rihven.com>` (doğrulandı).
+- SMTP anahtarı kullanıcı tarafından `/root/posta_brevo.sh` ile girildi; `defer_transports` kaldırıldı.
+- OpenDKIM `Mode v` (yalnız doğrulama) yapıldı. Neden: Brevo iletiyi HTML'e çevirip izleme pikseli eklediği için bizim `rihven` imzamız alıcıda `fail` çıkıyordu. Artık giden ileti yalnız Brevo'nun `d=rihven.com s=brevo1` imzasını taşıyor.
+- **mail-tester.com sonucu (2. test): 7.1/10.** SPF pass, DKIM pass (brevo1, d=rihven.com, hizalı), DMARC pass.
+  - Puan kayıpları bizim alanımızdan değil: Brevo düz metni yalnız-HTML'e çevirip izleme pikseli ekliyor (`HTML_IMAGE_ONLY_12`, `MIME_HTML_ONLY`), Brevo'nun paylaşılan IP'si bir kara listede görünüyor, Return-Path Brevo alanında (`HEADER_FROM_DIFFERENT_DOMAINS`).
+  - İyileştirme: uygulama e-postalarını metni bol, düzgün HTML gövdeyle göndermek; ileride Brevo'da "branded subdomain" (ör. `em.rihven.com`) kurmak.
+- Brevo → internet → MX `mail.rihven.com` döngüsü test edildi: ileti `info@` kutusuna ulaştı, `dkim=pass`.
+- Henüz yapılmayan: gerçek bir Gmail/Outlook kutusuna gönderip "Orijinali göster" ile gelen kutusu/spam kontrolü (kullanıcının kutusu gerekiyor), PTR kaydı (Bulutova destek talebi).

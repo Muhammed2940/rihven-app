@@ -103,6 +103,9 @@ C
 echo "[3] dovecot ayarlandı"
 
 # --- OpenDKIM (kendi imzamız; seçici 'rihven') ---
+# Mode v: Brevo iletiyi yeniden kodlayıp kendi brevo1/brevo2 imzasını attığı için
+# bizim imzamız dışarıda "fail" görünüyordu. Giden imzayı Brevo atar; OpenDKIM yalnız doğrular.
+# Brevo bağlantısı kaldırılır da doğrudan gönderime dönülürse Mode sv yapın.
 mkdir -p /etc/opendkim/keys
 : > /etc/opendkim/KeyTable; : > /etc/opendkim/SigningTable
 for A in $ALANLAR; do
@@ -113,7 +116,7 @@ for A in $ALANLAR; do
 done
 printf '127.0.0.1\n::1\nlocalhost\n' > /etc/opendkim/TrustedHosts
 chown -R opendkim:opendkim /etc/opendkim && chmod 700 /etc/opendkim/keys
-sed -i -e 's/^Mode\s.*/Mode\tsv/' -e 's/^#\?\s*Socket\s.*/Socket\tinet:8891@localhost/' \
+sed -i -e 's/^Mode\s.*/Mode\tv/' -e 's/^#\?\s*Socket\s.*/Socket\tinet:8891@localhost/' \
        -e 's|^#\?\s*KeyTable\s.*|KeyTable\trefile:/etc/opendkim/KeyTable|' \
        -e 's|^#\?\s*SigningTable\s.*|SigningTable\trefile:/etc/opendkim/SigningTable|' \
        -e 's|^#\?\s*ExternalIgnoreList\s.*|ExternalIgnoreList\trefile:/etc/opendkim/TrustedHosts|' \
