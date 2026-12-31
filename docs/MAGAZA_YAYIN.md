@@ -20,7 +20,7 @@ içindeki yarım özellikler gizlenir (`lib/core/config/magaza_config.dart`). Te
 | Yarım içerik (kural 2.1) | Mağaza sürümünde Kıble AR, "acente eşleşme", hazır olmayan diller, E-SIM kutusu gizli. "Çok Yakında" duyuru bölümü kalır. |
 | iOS | iPhone'a özel (iPad kapalı), iOS 15+, izin metinleri, arka plan modları, push + Apple girişi yetkileri, gizlilik bildirimi (`PrivacyInfo.xcprivacy`). |
 | Firebase iOS | iOS uygulaması kayıtlı, `firebase_options.dart` iOS değerleri var. |
-| Derleme | Android: `.\magaza_derle.ps1` ya da Codemagic `android-play`. iOS: Codemagic `ios-appstore` → TestFlight. |
+| Derleme | Android: `.\magaza_derle.ps1` ya da Codemagic `android-play`. iOS: Mac + Xcode (`docs/IOS_MAC_KURULUM.md`) ya da Codemagic `ios-appstore` → TestFlight. |
 | Telsiz anahtarı | Mağaza paketine LiveKit gizli anahtarı **giremez** (derleme betikleri durdurur). Token: `server/telsiz-token-worker` |
 
 ## Sizin yapacaklarınız
@@ -87,7 +87,7 @@ mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
 8. **İnceleme notu ve demo hesaplar**: `docs/APP_REVIEW_NOTLARI.md`.
 
 ### 6. Codemagic (codemagic.com, GitHub ile giriş)
-1. `Muhammed2940/umrerehberim` deposunu ekleyin; yapılandırma `codemagic.yaml`'dan okunur.
+1. `Muhammed2940/rihven-app` deposunu ekleyin; yapılandırma `codemagic.yaml`'dan okunur.
 2. Team settings:
    - *Integrations → App Store Connect*: adı **umre_asc**, 5.5'teki API anahtarı.
    - *Code signing identities → iOS*: "Generate certificate" ile dağıtım sertifikası. Profiller otomatik.
