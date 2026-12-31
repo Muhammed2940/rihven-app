@@ -138,11 +138,7 @@ verisini görmesi uygulamanın beklenen işlevi olarak "hayır" yazıldı (**huk
 
 Cihazda kalan, forma girmeyen veriler: adım sayısı (etkinlik tanıma izni), seçilen ezan sesi dosyası.
 
-**KARAR GEREKİYOR (konum varsayılanı):** kodda acente kullanıcısının kafile konum paylaşımı
-**varsayılan açık** (`background_location_service.dart`, `isSharingEnabled` → `?? true`; konum izni
-verilince kendiliğinden başlar). Aile paylaşımı varsayılan kapalı. Mağaza metinlerindeki "yalnız siz
-açtığınızda" / "off by default" ifadeleriyle uyuşmuyor. Ya kod kapalıya çekilmeli ya da metinler ve
-belirgin açıklama "açık gelir, kapatılabilir" diye düzeltilmeli. Play'e gönderilmeden karar verin.
+**KARAR (31 Aralık 2026): konum paylaşımı varsayılan KAPALI.** `background_location_service.dart` `isSharingEnabled` → `?? false`; kullanıcı ana sayfadaki konum düğmesinden açar. Aile paylaşımı da varsayılan kapalı. Mağaza metinleri ("yalnız siz açtığınızda") ile uyumlu.
 
 ## Play Console durumu (25 Aralık 2026)
 - Uygulama "Rıhven" oluşturuldu (şahsi geliştirici hesabı Hekzapot Software). Paket `com.hekzapot.umrerehberim`, varsayılan dil tr-TR, ücretsiz.

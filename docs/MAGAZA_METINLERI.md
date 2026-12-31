@@ -59,7 +59,7 @@ Dil desteği: Türkçe, İngilizce, Arapça.
 
 Gizlilik: Konumunuz yalnız siz paylaşımı açtığınızda işlenir ve yalnız seçtiğiniz kişilerle paylaşılır. Verileriniz satılmaz, reklam için kullanılmaz. Uygulamada reklam yoktur.
 
-> **KARAR GEREKİYOR:** koda göre acente kullanıcısında kafile konum paylaşımı varsayılan **açık** (`isSharingEnabled` → `?? true`). Bu cümle göndermeden önce kodla uyumlu hale getirilmeli (bkz. MAGAZA_YAYIN.md › Play veri güvenliği).
+> **KARAR (31 Ara):** konum paylaşımı varsayılan kapalı; kod buna göre düzeltildi. Metin olduğu gibi kalır.
 
 Rıhven bir HEKZAPOT SOFTWARE uygulamasıdır. Destek: hekzapotsoftwaree@gmail.com
 
@@ -115,7 +115,7 @@ Languages: Turkish, English, Arabic.
 
 Privacy: your location is processed only when you turn sharing on and is shared only with people you choose. Your data is never sold or used for advertising. There are no ads in the app.
 
-> **KARAR GEREKİYOR:** koda göre acente kullanıcısında kafile konum paylaşımı varsayılan **açık** (`isSharingEnabled` → `?? true`). Bu cümle göndermeden önce kodla uyumlu hale getirilmeli (bkz. MAGAZA_YAYIN.md › Play veri güvenliği).
+> **KARAR (31 Ara):** konum paylaşımı varsayılan kapalı; kod buna göre düzeltildi. Metin olduğu gibi kalır.
 
 Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.com
 
@@ -149,7 +149,7 @@ Videolar `build/magaza_gorselleri/` içinde (git dışı). YouTube'a "Liste dı�
 **Konum izinleri (arka plan konum) açıklaması:**
 Rıhven is used by pilgrims travelling in organised Umrah groups. When the pilgrim turns on "Location sharing" in Profile, the app keeps sending the pilgrim's location to their own tour guide (and family members the user has chosen) even when the app is closed or the screen is off, so a pilgrim who gets lost in the crowds of Mecca or Medina can be found. A prominent disclosure explains this before the permission is requested. Sharing is off by default and can be turned off at any time from the same switch; a persistent notification is shown while it runs.
 
-> **KARAR GEREKİYOR:** koda göre acente kullanıcısında kafile konum paylaşımı varsayılan **açık** (`isSharingEnabled` → `?? true`). Bu cümle göndermeden önce kodla uyumlu hale getirilmeli (bkz. MAGAZA_YAYIN.md › Play veri güvenliği). ("Sharing is off by default")
+> **KARAR (31 Ara):** konum paylaşımı varsayılan kapalı; kod buna göre düzeltildi. Metin olduğu gibi kalır.
 
 **Ön plan – Konum:** Continuous location sharing with the tour guide while the app is in the background, started by the user from Profile > Location sharing, with an ongoing notification and a stop option.
 

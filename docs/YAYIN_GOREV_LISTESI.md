@@ -58,7 +58,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
   - K-6 / Y-28 yerel ağ yayını: iOS'ta kapatıldı (TAMAMLANDI). Apple'dan multicast yetkisi istenmesi: ONAY BEKLİYOR.
   - K-7 / Y-12 arka plan konumu (AppleSettings): TEST BEKLİYOR (Mac).
   - K-22 Info.plist izin metinleri, K-23 gizlilik manifesti, K-24 arka plan modu gerekçeleri: TAMAMLANDI.
-- **Y-10 Konum paylaşımının varsayılanı.** Kodda açık, beyanda kapalı: ONAY BEKLİYOR.
+- **Y-10 Konum paylaşımının varsayılanı.** KARAR: varsayılan kapalı; kod düzeltildi: TAMAMLANDI.
 - **K-2 Mağaza derlemesinde Worker adresi yok:** BLOKE (Worker deploy).
 - **Takvim, dil, yükleme ve hata ekranları:** TAMAMLANDI.
   - K-11 Takvim sekmesi bireysel ve girişsiz kullanıcıda doldu.
@@ -113,7 +113,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 1. Kök şifresinin değiştirilmesi (uid alındı).
 2. Worker deploy erişimi: wrangler, hizmet hesabı JSON'u, yeni LiveKit anahtarı.
 3. ~~Blaze/PHP~~ → PHP (karar verildi). VPS bilgileri: sağlayıcı, IP, Plesk var mı.
-4. Konum paylaşımı varsayılanı (Y-10).
+4. ~~Konum varsayılanı~~ → kapalı (yapıldı).
 5. ~~KVKK~~ → metin kalır, veri İstanbul'a taşınır (karar verildi).
 6. ~~Anonimleştirme~~ → uygun (karar verildi).
 7. Dua görselleri için Natro yedeği ya da özgün dosyalar.

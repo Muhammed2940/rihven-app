@@ -121,7 +121,8 @@ class BackgroundLocationService {
   static Future<bool> isSharingEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.reload();
-    return prefs.getBool(sharingKey) ?? true;
+    // Varsayılan KAPALI (karar 31 Ara 2026; Play beyanı ve mağaza metinleriyle aynı): kullanıcı açar.
+    return prefs.getBool(sharingKey) ?? false;
   }
 
   static Future<bool> isFamilySharingEnabled() async {
