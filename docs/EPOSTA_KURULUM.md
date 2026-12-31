@@ -87,4 +87,5 @@ edilemedi**; Brevo sonrası mail-tester.com ve Gmail "Orijinali göster" (SPF/DK
   - Puan kayıpları bizim alanımızdan değil: Brevo düz metni yalnız-HTML'e çevirip izleme pikseli ekliyor (`HTML_IMAGE_ONLY_12`, `MIME_HTML_ONLY`), Brevo'nun paylaşılan IP'si bir kara listede görünüyor, Return-Path Brevo alanında (`HEADER_FROM_DIFFERENT_DOMAINS`).
   - İyileştirme: uygulama e-postalarını metni bol, düzgün HTML gövdeyle göndermek; ileride Brevo'da "branded subdomain" (ör. `em.rihven.com`) kurmak.
 - Brevo → internet → MX `mail.rihven.com` döngüsü test edildi: ileti `info@` kutusuna ulaştı, `dkim=pass`.
-- Henüz yapılmayan: gerçek bir Gmail/Outlook kutusuna gönderip "Orijinali göster" ile gelen kutusu/spam kontrolü (kullanıcının kutusu gerekiyor), PTR kaydı (Bulutova destek talebi).
+- **Gmail testi (31 Aralık 2026): GEÇTİ.** İleti Gelen Kutusu'na düştü; "Orijinali göster" sayfasında SPF, DKIM ve DMARC PASS (kullanıcı doğruladı).
+- Henüz yapılmayan: Outlook/Hotmail denemesi, PTR kaydı (Bulutova destek talebi), `info@` şifresi, şablon/puan iyileştirme (ayrı "profesyonel e-posta çalışması").
