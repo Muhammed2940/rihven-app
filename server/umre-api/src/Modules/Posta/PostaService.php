@@ -106,7 +106,7 @@ final class PostaService
             } finally {
                 $this->kapat($im);
             }
-            $out[] = ['adres' => $kutu, 'ad' => $this->ad($kutu), 'klasorler' => $kl];
+            $out[] = ['adres' => $kutu, 'ad' => $this->ad($kutu), 'klasorler' => $kl, 'gonderenler' => $this->gonderenler($kutu)];
         }
         return $out;
     }
@@ -265,6 +265,11 @@ final class PostaService
     public function gonder(string $kutu, array $b, string $kim): array
     {
         $kutu = $this->kutuDogrula($kutu);
+        $gonderen = strtolower(trim((string)($b['gonderen'] ?? $kutu)));
+        $izinli = array_column($this->gonderenler($kutu), 'ad', 'adres');
+        if (!isset($izinli[$gonderen])) {
+            throw new ApiException(400, 'invalid_request', 'Bu adresten gönderilemez: ' . mb_substr($gonderen, 0, 80));
+        }
         $kime = self::adresListesi($b['kime'] ?? null, 'Alıcı');
         $cc = isset($b['cc']) ? self::adresListesi($b['cc'], 'Bilgi (CC)', true) : [];
         if (count($kime) + count($cc) > self::MAKS_ALICI) {
@@ -299,12 +304,12 @@ final class PostaService
                 $this->kapat($im);
             }
         }
-        $alan = substr((string)strrchr($kutu, '@'), 1);
+        $alan = substr((string)strrchr($gonderen, '@'), 1);
         $mid = '<' . bin2hex(random_bytes(12)) . '@' . $alan . '>';
-        $msg = self::ileti($kutu, $this->ad($kutu), $kime, $cc, $konu, $metin, $mid, $basliklar, $this->s->clock->now());
+        $msg = self::ileti($gonderen, $izinli[$gonderen], $kime, $cc, $konu, $metin, $mid, $basliklar, $this->s->clock->now());
         $smtp = ['host' => (string)($this->c['smtp_host'] ?? '127.0.0.1'), 'port' => (int)($this->c['smtp_port'] ?? 25), 'secure' => 'none'];
         try {
-            (new SmtpMailer($smtp))->sendRaw($kutu, array_merge($kime, $cc), $msg);
+            (new SmtpMailer($smtp))->sendRaw($gonderen, array_merge($kime, $cc), $msg);
         } catch (\RuntimeException $e) {
             throw new ApiException(502, 'posta_gonderilemedi', 'E-posta gönderilemedi: ' . $e->getMessage());
         }
@@ -322,7 +327,7 @@ final class PostaService
             }
         } catch (\Throwable) {
         }
-        error_log('posta: ' . $kim . ' ' . $kutu . ' -> ' . (count($kime) + count($cc)) . ' alici');
+        error_log('posta: ' . $kim . ' ' . $gonderen . ' -> ' . (count($kime) + count($cc)) . ' alici');
         return ['message_id' => $mid, 'alici' => count($kime) + count($cc)];
     }
 
@@ -378,6 +383,25 @@ final class PostaService
             throw new ApiException(400, 'invalid_request', 'Geçersiz klasör.');
         }
         return $k;
+    }
+
+    /**
+     * Bu kutu adına seçilebilecek gönderen adresleri (config posta.gonderenler: [kutu => [adres => ad]]).
+     * Hepsi bizim alan adımızda olmalı ve yanıtları bu kutuya düşmeli (Postfix takma adları).
+     * @return list<array{adres:string,ad:string}>
+     */
+    private function gonderenler(string $kutu): array
+    {
+        $tum = (array)($this->c['gonderenler'] ?? []);
+        $l = is_array($tum[$kutu] ?? null) ? $tum[$kutu] : [];
+        $out = [['adres' => $kutu, 'ad' => $this->ad($kutu)]];
+        foreach ($l as $adres => $ad) {
+            $adres = strtolower(trim((string)$adres));
+            if ($adres !== $kutu && preg_match('/^[a-z0-9._-]+@(rihven\.com|xn--rhven-n4a\.com)$/D', $adres) === 1) {
+                $out[] = ['adres' => $adres, 'ad' => trim((string)$ad) !== '' ? (string)$ad : 'Rıhven'];
+            }
+        }
+        return $out;
     }
 
     private function ad(string $kutu): string
