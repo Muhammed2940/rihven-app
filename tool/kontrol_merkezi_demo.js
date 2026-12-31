@@ -17,8 +17,8 @@ async function post(url, body, tok) {
   if (!r.ok) throw new Error(`${url.split("?")[0]} ${r.status}: ${t.slice(0, 300)}`);
   return j;
 }
-async function login(tc) {
-  const j = await post(`${IDT}/accounts:signInWithPassword?key=${API_KEY}`, { email: `${tc}@umrerehberim.app`, password: tc, returnSecureToken: true });
+async function login(tc, sifre = tc) {
+  const j = await post(`${IDT}/accounts:signInWithPassword?key=${API_KEY}`, { email: `${tc}@umrerehberim.app`, password: sifre, returnSecureToken: true });
   return { uid: j.localId, tok: j.idToken };
 }
 function val(v) {
@@ -48,7 +48,7 @@ async function exists(tok, path) {
 const randId = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 
 (async () => {
-  const sa = await login("10000000146");
+  const sa = await login("10000000146", await require("./_kimlik_ortak").rootPassword());
   const ahmet = await login("20000000282");
   const ayse = await login("30000000496");
   const day = 86400000, now = Date.now();

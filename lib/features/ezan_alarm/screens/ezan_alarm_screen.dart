@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../common/services/local_notification_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
@@ -89,7 +88,7 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
 
   Future<void> _ac(bool acik) async {
     if (acik) {
-      await LocalNotificationService.requestPermission();
+      await _svc.bildirimIzniIste();
       if (_svc.ayar.value.konum == EzanKonumu.turkiye && DiyanetVakitService.instance.secili.value == null) {
         if (!await _turkiyeSec()) return;
       }
@@ -149,12 +148,26 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
         valueListenable: _svc.ayar,
         builder: (context, ayar, _) {
           final destekli = EzanAlarmService.destekli;
+          final ios = EzanAlarmService.ios;
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
             children: [
               _ustKart(ayar),
               const SizedBox(height: 14),
-              if (!destekli) ...[
+              if (ios) ...[
+                ValueListenableBuilder<bool>(
+                  valueListenable: _svc.caliyor,
+                  builder: (context, caliyor, _) => caliyor
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: FilledButton.icon(
+                            onPressed: _svc.durdur,
+                            icon: const Icon(Icons.stop_rounded),
+                            label: Text(l.ezanAlarmStopNow),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
                 EzanNot(icon: Icons.phone_iphone_rounded, text: l.ezanAlarmIosNote),
                 const SizedBox(height: 14),
               ],
@@ -172,9 +185,12 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
               const SizedBox(height: 16),
               for (final v in NamazVakti.values) ...[_vakitKarti(ayar, v), const SizedBox(height: 10)],
               EzanNot(icon: Icons.info_outline_rounded, text: l.ezanAlarmEndingHint),
-              const SizedBox(height: 16),
-              EzanBaslik(l.ezanAlarmSound, Icons.volume_up_rounded),
-              _sesKarti(ayar),
+              // Ses seviyesi, sessiz mod ve titreşim iOS'ta bildirime ait; uygulama ayarlayamaz.
+              if (!ios) ...[
+                const SizedBox(height: 16),
+                EzanBaslik(l.ezanAlarmSound, Icons.volume_up_rounded),
+                _sesKarti(ayar),
+              ],
               if (destekli && ayar.acik) ...[
                 const SizedBox(height: 16),
                 EzanBaslik(l.ezanAlarmPermTitle, Icons.alarm_on_rounded),
@@ -183,10 +199,11 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
                   alt: l.ezanAlarmPermNotifSub,
                   tamam: _bildirim,
                   onTap: () async {
-                    await LocalNotificationService.requestPermission();
+                    await _svc.bildirimIzniIste(ayarlaraGit: true);
                     await _izinleriOku();
                   },
                 ),
+                if (!ios) ...[
                 _izinSatiri(
                   baslik: l.ezanAlarmPermExact,
                   alt: l.ezanAlarmPermExactSub,
@@ -199,6 +216,7 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
                   tamam: _pilMuaf,
                   onTap: _svc.pilAyarlari,
                 ),
+                ],
               ],
               const SizedBox(height: 16),
               _yaklasanlar(ayar),
@@ -451,7 +469,7 @@ class _EzanAlarmScreenState extends State<EzanAlarmScreen> with WidgetsBindingOb
             dakika: a.cikisDk,
             onDakika: (d) => _vakit(v, a.copyWith(cikisDk: d)),
           ),
-          if (kisaEzan) ...[
+          if (kisaEzan && !EzanAlarmService.ios) ...[
             const SizedBox(height: 10),
             EzanNot(icon: Icons.record_voice_over_outlined, text: context.l10n.ezanAlarmShortNote),
           ],

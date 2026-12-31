@@ -56,8 +56,14 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
     _rehber?.dispose();
     _rehber = null;
     _rehberDili = kod;
-    // Sesli rehber hakkı yoksa TTS hiç başlatılmaz (kilitli kart gösterilir).
-    if (!_rehberHakki()) return;
+    _rehberiKur();
+  }
+
+  /// Sesli rehber hakkı yoksa TTS hiç başlatılmaz. Paket hakkı sayfa açıkken gelirse
+  /// (sunucudan okuma) build yeniden dener.
+  void _rehberiKur() {
+    final yer = _yer, kod = _rehberDili;
+    if (_rehber != null || yer == null || kod == null || !_rehberHakki()) return;
     _rehber = SesliRehberController(metin: yer.anlatim.forCode(kod), dilKodu: ttsDilKodu(kod))..init();
   }
 
@@ -89,6 +95,8 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<PersonalPlanProvider>();
+    _rehberiKur();
     final yer = _yer;
     if (yer == null) {
       return Scaffold(
@@ -106,7 +114,11 @@ class _GeziDetayScreenState extends State<GeziDetayScreen> {
               children: [
                 _cipler(yer),
                 const SizedBox(height: 14),
-                if (_rehber != null) SesliRehberKart(controller: _rehber!) else const _SesliRehberKilitli(),
+                // Satış kapalıyken hakkı olmayana kilitli kart da gösterilmez.
+                if (_rehber != null)
+                  SesliRehberKart(controller: _rehber!)
+                else if (kPaketSatisi)
+                  const _SesliRehberKilitli(),
                 ExpandableInfoCard(
                   icon: Icons.info_outline_rounded,
                   title: GeziMetin.genel.of(context),
@@ -449,10 +461,8 @@ class _SesliRehberKilitli extends StatelessWidget {
                 ],
               ),
             ),
-            if (kPaketSatisi) ...[
-              const SizedBox(width: 8),
-              TextButton(onPressed: () => Navigator.of(context).pushNamed('/paketler'), child: Text(l.paketlerBrowse)),
-            ],
+            const SizedBox(width: 8),
+            TextButton(onPressed: () => Navigator.of(context).pushNamed('/paketler'), child: Text(l.paketlerBrowse)),
           ],
         ),
       ),

@@ -73,7 +73,12 @@ class EsnafAccountService {
       'created_at': FieldValue.serverTimestamp(),
       'updated_at': FieldValue.serverTimestamp(),
     });
-    await AuthAccountService.setRole(uid, role: UserType.esnaf, agencyId: shop.agencyId);
+    // Esnafın RTDB'de yetkisi yok; rol yazılamaması hesap açılışını bozmasın.
+    try {
+      await AuthAccountService.setRole(uid, role: UserType.esnaf, agencyId: shop.agencyId);
+    } catch (e) {
+      debugPrint('Esnaf rolü yazılamadı ($uid): $e');
+    }
   }
 
   Future<void> _removeUser(String uid) async {
@@ -83,7 +88,11 @@ class EsnafAccountService {
       debugPrint('Esnaf users/$uid silinemedi: $e');
       rethrow;
     }
-    await AuthAccountService.removeRole(uid);
+    try {
+      await AuthAccountService.removeRole(uid);
+    } catch (e) {
+      debugPrint('Esnaf rolü silinemedi ($uid): $e');
+    }
   }
 
   /// Hesap açar. [pin] boşsa rastgele üretilir. Dükkanın mevcut kodu tercih edilir.

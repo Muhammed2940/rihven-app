@@ -47,7 +47,7 @@ Kod taramasında bulundu; hiçbiri aydınlatma veya gizlilik metninde yok.
 | B5 | **Crashlytics:** çökme kayıtları Google'a | `firebase_crashlytics` | Ö (genel "hata kayıtları" diye geçiyor; sağlayıcı adı yazılmalı) |
 | B6 | **En yakın cami:** kullanıcının konumu OpenStreetMap Overpass sunucularına (AB) gönderiliyor. Rusya'daki yedek sunucu bu incelemede **koddan çıkarıldı** | `features/cami` | Ö |
 | B7 | Harita karoları: OpenStreetMap (IP ve bakılan bölge) | `flutter_map` | İ |
-| B8 | Hava durumu Open-Meteo; döviz Yahoo Finance / open.er-api; Cuma bilgisi thegatetoharamain; içerik hactapot.xyz | çeşitli | İ (kişisel veri gitmiyorsa "konum gönderilmez" diye yazılabilir) |
+| B8 | Hava durumu **MET Norway** (`api.met.no`; yalnız Mekke/Medine koordinatı ve IP gider, CC BY 4.0, atıf zorunlu). Döviz **ExchangeRate-API** (`open.er-api.com`), yedek **fawazahmed0 exchange-api** (jsDelivr ve Cloudflare Pages üzerinden); kişisel veri gönderilmez, yalnız IP. Cuma bilgisi thegatetoharamain; dua kitabı görselleri uygulama paketinde (dış sunucu yok). Tercüman çevirisi cihazda (**Google ML Kit**): metin cihazdan çıkmaz, dil modeli Google'dan iner (ML Kit'in teşhis/kullanım ölçümleri ayrıca teyit edilmeli); çevrimiçi Google çeviri ucu kaldırıldı | çeşitli | İ (kişisel veri gitmiyor; "konum gönderilmez, yalnız IP" diye yazılabilir) |
 | B9 | **Esnaf:** QR ile indirim, sadakat puanı, harcama geçmişi (cüzdan), kupon, işletme değerlendirmeleri | `features/esnaf`, `cuzdan`, `shops` | **K** |
 | B10 | **Risk incelemesi:** şüpheli işlemlerin otomatik alarmla işaretlenmesi | Kontrol Merkezi › Risk | Ö (md. 11/1-g, "otomatik analiz" hakkı; alarm sonrası insan kararı verildiği yazılmalı) |
 | B11 | **Toplu Hatim:** grup adı/niyet, üyeler; şikâyet ve engelleme | `features/hatim` | Ö |
@@ -190,3 +190,9 @@ kullanıcının konumu artık yalnız AB'deki OpenStreetMap sunucularına gidiyo
 - **Saklama:** `users/{uid}/konaklama/bilgi` ve cihaz önbelleği. Okuyan: kullanıcının kendisi, süper admin, destek. Hesap silmede silinir.
 - **Uygulama içi:** `authKvkkDataBody`, `authKvkkPurposeBody` güncellendi; formda ayrıca bilgilendirme var.
 - **Yapılacak (site, `umrerehberim-web`):** TR/EN/AR aydınlatma ve gizlilik metinlerine aynı veri kategorileri, amaç ve saklama süresi eklenmeli; Play "Veri güvenliği" / App Privacy formu güncellenmeli. Acil durum kişisi üçüncü kişi verisidir (avukata sorulacak). Metin sürümü (`currentKvkkVersion`) yeniden onay ekranı olmadığından artırılmadı.
+
+## Ek (31 Aralık 2026): dış servis değişiklikleri
+
+- Hava durumu Open-Meteo yerine MET Norway; döviz Yahoo Finance yerine ExchangeRate-API ve fawazahmed0; tercüman çevirisi yalnız cihazda (ML Kit). Harita karoları OpenStreetMap'ten (IP ve görüntülenen bölge).
+- **Uygulama içi:** `authKvkkAbroadBody` güncellendi (harita, döviz ve hava servisleri).
+- **Yapılacak (site, `umrerehberim-web`):** TR/EN/AR gizlilik ve aydınlatma metinlerindeki yurt dışı sağlayıcı listesi aynı şekilde güncellenmeli.

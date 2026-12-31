@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firebase_init.dart';
+import '../../features/ezan_alarm/services/ezan_alarm_service.dart';
 import '../../features/sos/sos_open.dart';
 import 'genel_push_service.dart';
 import 'local_notification_service.dart';
@@ -26,7 +27,10 @@ class FirebaseApi {
   /// Ön plan dinleyicisini kurar. Android'de bildirim izni konum izin akışında
   /// (girişten sonra) istenir; iki izin penceresi çakışmasın diye burada istenmez.
   Future<void> initNotifications({void Function(RemoteMessage)? onForegroundMessage}) async {
-    LocalNotificationService.onTap = SosOpen.fromPayload;
+    LocalNotificationService.onTap = (p) {
+      SosOpen.fromPayload(p);
+      EzanAlarmService.fromPayload(p);
+    };
     await LocalNotificationService.init();
     await _listenTaps();
     if (defaultTargetPlatform != TargetPlatform.android) {
@@ -38,10 +42,15 @@ class FirebaseApi {
       if (m.data['kind'] == 'sos') return;
       final n = m.notification;
       if (n != null && defaultTargetPlatform == TargetPlatform.android) {
-        // Genel bildirim: uygulama açıkken GenelBildirimWatcher da aynı kaydı gösterir; aynı
-        // anahtar verilince ekranda tek bildirim kalır.
+        // Genel bildirim ve acente duyurusu: uygulama açıkken GenelBildirimWatcher /
+        // NotificationWatcher da aynı kaydı gösterir; aynı anahtar verilince tek bildirim kalır.
         final genelId = m.data['genel_id'];
-        final key = genelId is String && genelId.isNotEmpty ? 'genel_$genelId' : 'fcm_${m.messageId}';
+        final duyuruId = m.data['notification_id'];
+        final key = genelId is String && genelId.isNotEmpty
+            ? 'genel_$genelId'
+            : duyuruId is String && duyuruId.isNotEmpty
+                ? 'notif_$duyuruId'
+                : 'fcm_${m.messageId}';
         LocalNotificationService.show(n.title ?? l10n.appTitle, n.body ?? '', key: key);
       }
       onForegroundMessage?.call(m);
@@ -64,7 +73,9 @@ class FirebaseApi {
 
     try {
       FirebaseMessaging.onMessageOpenedApp.listen(fromMessage);
-      SosOpen.fromPayload(await LocalNotificationService.launchPayload());
+      final acilis = await LocalNotificationService.launchPayload();
+      SosOpen.fromPayload(acilis);
+      EzanAlarmService.fromPayload(acilis); // iOS ezan bildirimi
       final first = await _messaging.getInitialMessage().timeout(const Duration(seconds: 5));
       if (first != null) fromMessage(first);
     } catch (e) {

@@ -831,6 +831,7 @@
   "adminUserNameMissing": "Ad soyad gerekli",
   "adminUserNameRequired": "Ad Soyad *",
   "adminUserNotFound": "Kişi bulunamadı.",
+  "adminUserRoleWriteFailed": "Kişi kaydedildi ama konum yetkisi yazılamadı. Kişiyi açıp yeniden kaydedin.",
   "adminUserSearchHint": "İsim veya TC ile ara",
   "adminUserTcExists": "Bu TC ile kayıtlı bir hesap zaten var.",
   "adminUserTcLength": "TC 11 haneli olmalı",
@@ -1077,7 +1078,7 @@
   "arkadasHotspotPermission": "Hotspot için konum / yakındaki cihazlar izni gerekli.",
   "arkadasHotspotScanHint": "Hotspot'u açan telefondaki Wi-Fi QR'ını okutun",
   "arkadasIntro": "Rehberden ve kafileden bağımsız olarak eklediğiniz kişilerle konumunuzu karşılıklı paylaşırsınız. İnternet varsa sunucu üzerinden, yoksa Bluetooth ve aynı Wi-Fi ağı üzerinden çalışır. Konumlar şifreli gider.",
-  "arkadasIosNote": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.",
+  "arkadasIosNote": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'unuz diğer telefonlara Bluetooth ile görünmeyebilir; internet üzerinden paylaşım sürer.",
   "arkadasLanBody": "Aynı Wi-Fi ağındaki telefonlar internet olmadan konum paylaşır: otel Wi-Fi'ı, rehberin ya da bir arkadaşın hotspot'u. Bluetooth'tan daha uzak mesafede çalışır.",
   "arkadasLanOff": "Yerel ağ: kapalı",
   "arkadasLanPeers": "Yerel ağ: {count} telefon",
@@ -1089,7 +1090,7 @@
     }
   },
   "arkadasLanTitle": "Yerel ağ (hotspot)",
-  "arkadasLimitAndroid": "Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
+  "arkadasLimitAndroid": "Ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
   "arkadasLimitBattery": "Hareket etmediğinizde tarama ve gönderim seyrekleşir; pil daha az harcanır.",
   "arkadasLimitIos": "iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.",
   "arkadasLimitPrivacy": "Konumlar uçtan uca şifrelidir (AES-256-GCM); sunucu dahil kimse okuyamaz. Geçmiş konum saklanmaz.",
@@ -1429,7 +1430,7 @@
   "authFieldRequired": "Bu alan boş bırakılamaz",
   "authGreeting": "Selamün Aleyküm!",
   "authGuest": "Misafir",
-  "authKvkkAbroadBody": "Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması). Aktarım KVKK md. 9'daki güvencelerle yapılır.",
+  "authKvkkAbroadBody": "Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması ve harita görüntüleme: IP adresi ve bakılan bölge), döviz ve hava durumu servisleri (ExchangeRate-API, jsDelivr, Cloudflare, MET Norway: yalnız IP adresi). Aktarım KVKK md. 9'daki güvencelerle yapılır.",
   "authKvkkAbroadTitle": "Yurt Dışına Veri Aktarımı:",
   "authKvkkAccept": "Okudum",
   "authKvkkCheckbox": "KVKK Aydınlatma Metni'ni okudum",
@@ -1446,7 +1447,7 @@
   "authKvkkPurposeTitle": "İşlenme Amaçları:",
   "authKvkkReject": "Kapat",
   "authKvkkRequired": "Devam etmek için KVKK Aydınlatma Metni'ni okuyun.",
-  "authKvkkRightsBody": "KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com",
+  "authKvkkRightsBody": "KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.app veya hekzapotsoftwaree@gmail.com",
   "authKvkkRightsTitle": "KVKK Kapsamındaki Haklarınız:",
   "authKvkkTitle": "KVKK Aydınlatma Metni",
   "authKvkkTransferBody": "Verileriniz Türkiye'deki sunucularımızda saklanır. Acenteniz ve rehberiniz, konum paylaştığınız kişiler, hizmet sağlayıcılarımız ve talep hâlinde yetkili makamlarla paylaşılır. Verileriniz satılmaz, reklam için kullanılmaz.",
@@ -1509,7 +1510,7 @@
   "ayetDuvarEnable": "Vakit ayetlerini aç",
   "ayetDuvarEnableSub": "Duvar kâğıdın vakit girince kendiliğinden değişir",
   "ayetDuvarIntro": "Her namaz vakti girdiğinde ana ekranına ve kilit ekranına o vakte uygun bir ayet ve görsel yerleşir. Uygulama kapalıyken de çalışır.",
-  "ayetDuvarIosNote": "iPhone'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android'de çalışır.",
+  "ayetDuvarIosNote": "Bu cihazda uygulamalar duvar kâğıdını değiştiremediği için özellik kullanılamıyor.",
   "ayetDuvarLocation": "Vakitler",
   "ayetDuvarLocationNone": "Önce vakitler için konum seç",
   "ayetDuvarNotifBody": "Yeni ayetler hazırlansın diye Rıhven'i bir kez aç.",
@@ -2444,6 +2445,7 @@
   "ccModerDelReqCloseBody": "Kullanıcının hesabını ve verilerini Kullanıcılar ekranından sildiyseniz talebi kapatın.",
   "ccModerDelReqCloseTitle": "Talep kapatılsın mı?",
   "ccModerDelReqClosed": "Talep kapatıldı.",
+  "ccModerDelReqDelete": "Hesabı sil ve kapat",
   "ccModerDelReqEmpty": "Bekleyen silme talebi yok.",
   "ccModerDelReqSubtitle": "Acente hesaplarının silme talepleri (30 gün içinde)",
   "ccModerDelReqTitle": "Hesap Silme Talepleri",
@@ -4246,7 +4248,7 @@
   "ezanAlarmGroupTurkiye": "Türkiye",
   "ezanAlarmGroupYemen": "Yemen",
   "ezanAlarmIkindi": "İkindi",
-  "ezanAlarmIosNote": "Ezan sesiyle hatırlatma şimdilik yalnız Android telefonlarda çalışıyor.",
+  "ezanAlarmIosNote": "iPhone'da vaktinde Mescid-i Nebevî ya da Türkiye ezanının ilk 28 saniyesi bildirim sesi olarak çalar. Seçtiğiniz müezzinin tam ezanını dinlemek için bildirime dokunun. Telefon sessizdeyken ses çıkmaz. Hatırlatmaların sürmesi için uygulamayı birkaç günde bir açın.",
   "ezanAlarmLocation": "Vakitler",
   "ezanAlarmMedine": "Medine-i Münevvere",
   "ezanAlarmMedineShort": "Medine",
@@ -4423,11 +4425,13 @@
   "guestAgencyTitle": "Acenteyle mi geliyorsunuz?",
   "guestContinue": "Giriş yapmadan devam et",
   "guestIndividualBody": "Apple ya da Google hesabınızla birkaç saniyede hesap açın; paketleri satın alıp kendi yolculuk planınızı oluşturun.",
+  "guestIndividualBodyNotr": "Apple ya da Google hesabınızla birkaç saniyede hesap açın ve kendi yolculuk planınızı oluşturun.",
   "guestIndividualTitle": "Bireysel mi gidiyorsunuz?",
   "guestLoginButton": "Giriş Yap",
   "guestLoginRequiredBody": "Acentenizle geldiyseniz rehberinizin verdiği Kullanıcı ID ile, bireysel kullanıcıysanız hesabınızla giriş yapın.",
   "guestLoginRequiredTitle": "Bu özellik için giriş yapın",
   "guestProfileBody": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.",
+  "guestProfileBodyNotr": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz ve Toplu Hatim için giriş yapın.",
   "guestProfileTitle": "Hoş geldiniz",
   "guestSupport": "Teknik destek",
   "hacArafahDate": "Arefe: {date}",
@@ -4955,6 +4959,14 @@
   "homeDeletionRequestBody": "Hesabınız acenteniz tarafından açıldığı için silme işlemini ekibimiz yapar. Talebinizden sonra en geç 30 gün içinde hesabınız ve kişisel verileriniz (ad, konum, yolculuk ve oda bilgileri) silinir ve uygulamaya bu hesapla giremezsiniz.",
   "homeDeletionRequestFailed": "Talep gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.",
   "homeDeletionRequestPending": "Hesap silme talebiniz alındı; en geç 30 gün içinde işlenecek.",
+  "homeDeletionRequestPendingDate": "Hesap silme talebiniz {date} tarihinde alındı. Ekibimiz hesabınızı ve verilerinizi en geç 30 gün içinde siler.",
+  "@homeDeletionRequestPendingDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "homeDeletionRequestSend": "Talep gönder",
   "homeDeletionRequestSent": "Talebiniz alındı. Hesabınız en geç 30 gün içinde silinecek.",
   "homeDeletionRequestTitle": "Hesap silme talebi",
@@ -5115,8 +5127,9 @@
   "homeQuoteRamadanUmrah": "Ramazan ayında yapılan umre, bir hacca denktir.",
   "homeQuoteSafaMarwah": "Şüphesiz Safa ile Merve Allah'ın nişanelerindendir.",
   "homeQuoteUmrahExpiation": "Bir umre, diğer umreye kadar arada işlenen günahlara kefarettir.",
+  "homeRatesAttribution": "Rates By Exchange Rate API",
   "homeRatesError": "Döviz kurları alınamadı. İnternet bağlantınızı kontrol edin.",
-  "homeRatesLive": "Canlı kur",
+  "homeRatesLive": "Günlük kur",
   "homeRefresh": "Yenile",
   "homeRegistrationDate": "Kayıt Tarihi",
   "homeRoom": "Oda {room}",
@@ -5230,6 +5243,78 @@
   "ibadetSection": "İbadet",
   "ibadetTabTitle": "İbadet",
   "ibadetUmrahGuideSection": "Umre İbadeti",
+  "ihramCancel": "Vazgeç",
+  "ihramCompleted": "Tamamlandı",
+  "ihramDemoLocation": "Demo konumu",
+  "ihramDoneHeader": "Hayırlı umreler!",
+  "ihramGettingLocation": "Konum alınıyor…",
+  "ihramGrantLocation": "Konum iznini ver",
+  "ihramKaabaDistance": "Uzaklık kuş uçuşudur, yön kuzeye göredir. Kâbe'ye uzaklık: {distance}.",
+  "@ihramKaabaDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "ihramLabbayk": "Lebbeyk",
+  "ihramLiveLocation": "Canlı konum",
+  "ihramMarkDone": "Tamamlandım",
+  "ihramMiqatDirection": "Mikatın yönü",
+  "ihramNearestMiqat": "En yakın mikat",
+  "ihramNextStop": "Sonraki durak",
+  "ihramNotifySub": "Yaklaşık 50 km kala ve mikatta hatırlatır.",
+  "ihramNotifyTitle": "Mikata yaklaşınca bildir",
+  "ihramNow": "Şimdi",
+  "ihramOpenTawafSim": "Tavaf simülasyonunu aç",
+  "ihramProgress": "{done} / {total} aşama tamamlandı",
+  "@ihramProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ihramReset": "Sıfırla",
+  "ihramResetBody": "Tüm \"Tamamlandım\" işaretleri kaldırılacak.",
+  "ihramResetTitle": "İlerlemeyi sıfırla",
+  "ihramSeeProhibitions": "Tüm ihram yasaklarını gör",
+  "ihramSourceNote": "Bilgiler Diyanet İşleri Başkanlığı Hac ve Umre rehberi esas alınarak hazırlanmıştır. Tereddüt ettiğiniz konuda kafile rehberinize danışın.",
+  "ihramStages": "Aşamalar",
+  "ihramStepHeader": "Adım adım ihrama girin",
+  "ihramTalbiyahCounter": "Telbiye sayacı",
+  "ihramTalbiyahDone": "Telbiyeyi {count} kez söylediniz. Salavat getirip dua edebilirsiniz.",
+  "@ihramTalbiyahDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ihramTalbiyahTap": "Her söyleyişte dokunun ({count} / {total}).",
+  "@ihramTalbiyahTap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ihramTitle": "İhrama Girme",
+  "ihramUnmark": "İşareti kaldır",
+  "ihramYourMiqat": "Bulunduğunuz yönün mikatı: {name}. Uzaklık kuş uçuşudur, yön kuzeye göredir.",
+  "@ihramYourMiqat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ilkSifreCopied": "Kullanıcı ID ve şifre kopyalandı",
   "ilkSifreCopy": "Kopyala",
   "ilkSifreCopyText": "Rıhven giriş bilgileriniz\nKullanıcı ID: {loginId}\nŞifre: {secret}\nİlk girişte şifrenizi değiştirmeniz istenecek.",
@@ -5431,6 +5516,16 @@
   },
   "katilimActiveCodes": "Açık kodlar",
   "katilimAdminBody": "Kendi hesabını açmış umrecilere tek kullanımlık kod verin. Her kod yalnız bir kişi içindir ve seçtiğiniz süre dolunca geçersiz olur. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.",
+  "katilimAdminRemove": "Acenteden çıkar",
+  "katilimAdminRemoveBody": "\"{name}\" acenteden çıkarılacak; sefer, otel ve oda bilgileri kaldırılır. Kişinin kendi hesabı silinmez.",
+  "@katilimAdminRemoveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "katilimAdminRemoved": "Kişi acenteden çıkarıldı",
   "katilimAdminTitle": "Uygulamadan katılanlar",
   "katilimApprove": "Onayla",
   "katilimApproved": "Acenteniz katılımınızı onayladı.",
@@ -5672,6 +5767,28 @@
   "konusmaListening": "Dinleniyor…",
   "konusmaTapToSpeak": "Bas ve konuş",
   "konusmaTitle": "Sesli konuşma",
+  "magazaAddTripDates": "Yolculuk tarihlerinizi ekleyin",
+  "magazaContentLoadFailed": "İçerik yüklenemedi.",
+  "magazaHotelCheckIn": "{city} otel girişi",
+  "@magazaHotelCheckIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "magazaHotelCheckOut": "{city} otel çıkışı",
+  "@magazaHotelCheckOut": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "magazaMyTripDates": "Yolculuk Tarihlerim",
+  "magazaStartFailedBody": "Uygulama açılırken bir sorun oluştu. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+  "magazaTripDeparture": "Gidiş",
+  "magazaTripReturn": "Dönüş",
   "mesajAccept": "Kabul et",
   "mesajActionFailed": "İşlem yapılamadı. İnternet bağlantını kontrol et.",
   "mesajAddFriend": "Kodla arkadaş ekle",
@@ -6643,13 +6760,13 @@
   "telsizHotspotManualTitle": "iPhone: Kişisel Erişim Noktası",
   "telsizHotspotNetwork": "Ağ",
   "telsizHotspotPassword": "Şifre",
-  "telsizHotspotPermission": "Hotspot için \"Yakındaki cihazlar\" (eski Android'de konum) izni gerekli.",
+  "telsizHotspotPermission": "Hotspot için \"Yakındaki cihazlar\" (eski sürümlerde konum) izni gerekli.",
   "telsizHotspotScanBody": "Telefon kamerasıyla okutunca Wi-Fi ağına bağlanırlar. Ya da ağ adı ve şifreyi elle girebilirler.",
   "telsizHotspotScanTitle": "Misafirler bu kodu okutsun",
   "telsizHotspotStart": "Hotspot'u Aç",
   "telsizHotspotStop": "Hotspot'u Kapat",
   "telsizHotspotStoppedBySystem": "Hotspot telefon tarafından kapatıldı.",
-  "telsizHotspotUnsupported": "Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modu için rehberin Android telefonu gerekir.",
+  "telsizHotspotUnsupported": "Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modunu rehberin telefonu başlatmalıdır.",
   "telsizIsTalking": "{name} konuşuyor",
   "@telsizIsTalking": {
     "placeholders": {
@@ -6782,7 +6899,7 @@
   "tercumanCopy": "Kopyala",
   "tercumanDownload": "İndir",
   "tercumanDownloadFailed": "Paket indirilemedi. İnternet bağlantınızı kontrol edin.",
-  "tercumanFailed": "Çeviri yapılamadı.",
+  "tercumanFailed": "Çeviri yapılamadı. Hazır cümleleri kullanabilirsiniz.",
   "tercumanFullscreen": "Büyük göster",
   "tercumanGenderBadge": "Cinsiyete göre değişir",
   "tercumanGenderFemale": "Kadın",
@@ -6792,13 +6909,14 @@
   "tercumanGenderOther": "Karşımdaki",
   "tercumanGenderSub": "Arapçada cümle, konuşanın ve konuştuğunuz kişinin cinsiyetine göre değişir. Hazır cümleler seçiminize göre müzekker (eril) ya da müennes (dişil) kalıpla gösterilir.",
   "tercumanGenderTitle": "Arapça hitap şekli",
+  "tercumanGoogleCredit": "Google ile çevrildi (cihaz içi)",
   "tercumanHint": "Çevrilecek metni yazın ya da mikrofona konuşun",
   "tercumanLangAr": "Arapça",
   "tercumanLangEn": "İngilizce",
   "tercumanLangTr": "Türkçe",
-  "tercumanNoInternet": "Çeviri için internet ya da çeviri paketi gerekiyor.",
+  "tercumanNoInternet": "Çeviri için önce çeviri paketini indirin ya da hazır cümleleri kullanın.",
   "tercumanNoSpeech": "Bu dilde konuşma tanıma için internet bağlantısı gerekiyor.",
-  "tercumanPackNeeded": "İnternet yok. İnternetsiz çeviri için {a} ve {b} paketlerini bir kez indirin (dil başına ~30 MB).",
+  "tercumanPackNeeded": "Çeviri için {a} ve {b} paketlerini bir kez indirin (dil başına ~30 MB). Sonra internetsiz çalışır.",
   "@tercumanPackNeeded": {
     "placeholders": {
       "a": {
@@ -6879,11 +6997,12 @@
   "weatherPartlyCloudy": "Parçalı bulutlu",
   "weatherRain": "Yağmurlu",
   "weatherSnow": "Karlı",
+  "weatherSource": "Veri: MET Norway",
   "weatherThunder": "Gök gürültülü fırtına",
   "weatherTitle": "Hava Durumu",
   "weatherToday": "Bugün",
   "weatherUnavailable": "Hava durumu şu an alınamadı.",
-  "weatherUpdated": "Open-Meteo · {time}",
+  "weatherUpdated": "Son güncelleme {time}",
   "@weatherUpdated": {
     "placeholders": {
       "time": {

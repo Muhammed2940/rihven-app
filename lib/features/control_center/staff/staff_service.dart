@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../common/services/auth_account_service.dart';
 import '../../../common/services/auth_api_service.dart';
@@ -26,6 +27,21 @@ class StaffService {
 
   /// Süper admin bu iki rolü açıp değiştirebilir.
   static const editableTypes = [UserType.destek, UserType.muhasebe];
+
+  /// Son [create] çağrısında hesap açıldı ama RTDB rolü yazılamadı.
+  static bool roleWriteFailed = false;
+
+  /// [AuthAccountService.setRole] hata fırlatır; kişi kaydı yine geçerlidir (giriş bilgisi
+  /// kaybolmasın), çağıran uyarı gösterir.
+  static Future<bool> _writeRole(String uid, String role) async {
+    try {
+      await AuthAccountService.setRole(uid, role: role, agencyId: '');
+      return true;
+    } catch (e) {
+      debugPrint('roles/$uid yazılamadı: $e');
+      return false;
+    }
+  }
 
   static CollectionReference<Map<String, dynamic>> get _users => FirebaseFirestore.instance.collection('users');
 
@@ -56,6 +72,7 @@ class StaffService {
     IssuedCredentials? reuse,
   }) async {
     assert(editableTypes.contains(role));
+    roleWriteFailed = false;
     final existing = await UserRepository.instance.getUserByTc(tc);
     if (existing != null) throw const AccountExistsException();
     if (AuthAccountService.usesApi) return _createApi(name: name, tc: tc, phone: phone, role: role);
@@ -81,7 +98,7 @@ class StaffService {
     } catch (e) {
       throw AccountDocWriteException(issued, e);
     }
-    await AuthAccountService.setRole(uid, role: role, agencyId: '');
+    roleWriteFailed = !await _writeRole(uid, role);
     await AuditLog.write(
       action: AuditAction.userCreate,
       actor: actor,
@@ -129,15 +146,16 @@ class StaffService {
     );
   }
 
-  static Future<void> changeRole({required UserModel actor, required UserModel target, required String role}) async {
+  /// false: rol değişti ama RTDB rolü yazılamadı.
+  static Future<bool> changeRole({required UserModel actor, required UserModel target, required String role}) async {
     assert(editableTypes.contains(role) && editableTypes.contains(target.userType));
     if (AuthAccountService.usesApi) {
       // Sunucu son 15 dk içinde giriş ister (yoksa 401 reauth); geçmişi staff_changes'e yazar.
       await _api.patch('/admin/staff/${Uri.encodeComponent(target.id)}', body: {'user_type': role});
-      return;
+      return true;
     }
     await _users.doc(target.id).update({'user_type': role, 'updated_at': FieldValue.serverTimestamp()});
-    await AuthAccountService.setRole(target.id, role: role, agencyId: '');
+    final roleOk = await _writeRole(target.id, role);
     await AuditLog.write(
       action: AuditAction.roleChange,
       actor: actor,
@@ -146,6 +164,7 @@ class StaffService {
       targetName: target.userName,
       details: {'from': target.userType, 'to': role},
     );
+    return roleOk;
   }
 
   /// `users` belgesini ve RTDB rolünü siler (Auth hesabı istemciden silinemez;
@@ -157,7 +176,12 @@ class StaffService {
       return;
     }
     await _users.doc(target.id).delete();
-    await AuthAccountService.removeRole(target.id);
+    try {
+      await AuthAccountService.removeRole(target.id);
+    } catch (e) {
+      // users belgesi silindi; kalan rol düğümü işlemi geri almaz.
+      debugPrint('roles/${target.id} silinemedi: $e');
+    }
     await AuditLog.write(
       action: AuditAction.userDelete,
       actor: actor,

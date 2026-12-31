@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -148,7 +149,7 @@ class _GeneralInfoScreenState extends State<GeneralInfoScreen> {
           _Bolum(baslik: t.kesfetSectionHaremeyn, icon: FlutterIslamicIcons.kaaba, kartlar: haremeyn),
           _Bolum(baslik: t.kesfetSectionTrip, icon: Icons.flight_takeoff_rounded, kartlar: yolculuk),
           _Bolum(baslik: t.kesfetSectionHelp, icon: Icons.volunteer_activism_rounded, kartlar: yardim),
-          const YakindaBolumu(),
+          if (!kMagazaSurumu) const YakindaBolumu(),
         ],
       ),
     );

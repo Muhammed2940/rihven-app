@@ -11,6 +11,7 @@ import '../../core/utils/auth_utils.dart';
 import '../../features/auth/models/user_model.dart';
 import '../../firebase_options.dart';
 import 'auth_api_service.dart';
+import 'staff_public_service.dart';
 
 /// Bu TC ile kayıtlı (ve hâlâ `users` belgesi olan) bir hesap var.
 class AccountExistsException implements Exception {
@@ -167,25 +168,34 @@ class AuthAccountService {
 
   static DatabaseReference _roleRef(String uid) => FirebaseDatabase.instance.ref('roles/$uid');
 
-  /// roles/{uid} yazar. RTDB yoksa / erişilemezse kişi oluşturmayı engellemez.
-  /// API modunda işlem yok (rol tek kaynak: sunucudaki `users`).
-  static Future<void> setRole(String uid, {required String role, String? agencyId}) async {
-    if (usesApi) return;
-    try {
-      await _roleRef(uid)
-          .set({'role': role, if (agencyId != null && agencyId.isNotEmpty) 'agencyId': agencyId})
-          .timeout(const Duration(seconds: 8));
-    } catch (e) {
-      debugPrint('roles/$uid yazılamadı: $e');
+  static const _roleAttempts = 3;
+
+  /// Geçici hatalarda yeniden dener; son denemenin hatası çağırana gider.
+  static Future<void> _retry(Future<void> Function() write) async {
+    for (var i = 1; ; i++) {
+      try {
+        return await write().timeout(const Duration(seconds: 8));
+      } catch (e) {
+        debugPrint('RTDB roles yazımı ($i/$_roleAttempts): $e');
+        if (i >= _roleAttempts) rethrow;
+        await Future<void>.delayed(Duration(seconds: i));
+      }
     }
   }
 
+  /// roles/{uid} yazar ve personelin açık kartını ([StaffPublicService]) eşitler.
+  /// Rol yazılamazsa HATA FIRLATIR: rol olmadan konum yetkileri çalışmaz.
+  /// API modunda işlem yok (rol tek kaynak: sunucudaki `users`).
+  static Future<void> setRole(String uid, {required String role, String? agencyId}) async {
+    if (usesApi) return;
+    await _retry(() => _roleRef(uid).set({'role': role, if (agencyId != null && agencyId.isNotEmpty) 'agencyId': agencyId}));
+    await StaffPublicService.sync(uid);
+  }
+
+  /// roles/{uid} ve açık kartı siler. Silinemezse HATA FIRLATIR.
   static Future<void> removeRole(String uid) async {
     if (usesApi) return;
-    try {
-      await _roleRef(uid).remove().timeout(const Duration(seconds: 8));
-    } catch (e) {
-      debugPrint('roles/$uid silinemedi: $e');
-    }
+    await StaffPublicService.remove(uid);
+    await _retry(() => _roleRef(uid).remove());
   }
 }

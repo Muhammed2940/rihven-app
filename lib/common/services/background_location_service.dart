@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:geolocator/geolocator.dart';
@@ -31,6 +33,9 @@ String get _notifTitle => l10n.appTitle;
 String get _notifText => l10n.coreLocationSharingNotification;
 
 /// Arka plan konum paylaşımı (Android foreground service, `flutter_background_service`).
+/// iOS'ta ayrı servis isolate'i arka planda sürdürülemediği için aynı [onStart] akışı ana
+/// isolate'te çalışır ([_IosServis]); uygulamayı arka planda `AppleSettings`'li konum akışı tutar.
+/// Kullanıcı uygulamayı tamamen kapatırsa paylaşım durur.
 ///
 /// - main.dart: [configure] (autoStart: false).
 /// - Giriş sonrası AppWrapper: [ensureStarted] → izin akışı → servis başlar.
@@ -59,8 +64,27 @@ class BackgroundLocationService {
 
   static FlutterBackgroundService get _service => FlutterBackgroundService();
 
+  static bool get _ios => !kIsWeb && Platform.isIOS;
+  static _IosServis? _iosServis;
+  static final _iosKonum = StreamController<Map<String, dynamic>?>.broadcast();
+
   /// Servis her konum gönderdiğinde `{latitude, longitude, timestamp}` yayar.
-  static Stream<Map<String, dynamic>?> get updates => _service.on('location');
+  static Stream<Map<String, dynamic>?> get updates => _ios ? _iosKonum.stream : _service.on('location');
+
+  static void _durdur() {
+    if (_ios) {
+      final s = _iosServis;
+      _iosServis = null; // hemen ardından yeniden başlatılabilsin
+      s?.komut('stopService');
+    } else {
+      _service.invoke('stopService');
+    }
+  }
+
+  static void _servisDurdu() {
+    final u = _user;
+    if (u != null) _startMainWatcher(u);
+  }
 
   static Future<void>? _configureFuture;
 
@@ -72,6 +96,7 @@ class BackgroundLocationService {
   static Future<void> _configure() async {
     try {
       await LocalNotificationService.init();
+      if (_ios) return; // servis eklentisi iOS'ta kullanılmaz
       await _service.configure(
         androidConfiguration: AndroidConfiguration(
           onStart: onStart,
@@ -84,13 +109,10 @@ class BackgroundLocationService {
           foregroundServiceNotificationId: notificationId,
           foregroundServiceTypes: [AndroidForegroundType.location],
         ),
-        iosConfiguration: IosConfiguration(autoStart: false, onForeground: onStart),
+        iosConfiguration: IosConfiguration(autoStart: false),
       );
       // Servis kendini durdurursa duyurular ana isolate'te dinlenmeye devam etsin.
-      _service.on('serviceStopped').listen((_) {
-        final u = _user;
-        if (u != null) _startMainWatcher(u);
-      });
+      _service.on('serviceStopped').listen((_) => _servisDurdu());
     } catch (e) {
       debugPrint('BackgroundLocationService.configure: $e');
     }
@@ -125,7 +147,7 @@ class BackgroundLocationService {
       return true;
     }
     await prefs.setBool(familySharingKey, false);
-    _service.invoke('stopService');
+    _durdur();
     await LocationBackend.instance.removePersonalLocation(user.id);
     await TrackingPublicService.clearLocationsFor(user.id, user.userName);
     return false;
@@ -139,6 +161,7 @@ class BackgroundLocationService {
   }
 
   static Future<bool> isRunning() async {
+    if (_ios) return _iosServis != null;
     try {
       return await _service.isRunning();
     } catch (_) {
@@ -208,7 +231,7 @@ class BackgroundLocationService {
       return true;
     }
     await prefs.setBool(sharingKey, false);
-    _service.invoke('stopService');
+    _durdur();
     if (user != null && (user.agencyId ?? '').isNotEmpty) {
       await LocationBackend.instance.removeUserLocation(agencyId: user.agencyId!, uid: user.id);
     }
@@ -221,7 +244,7 @@ class BackgroundLocationService {
     _ensuredFor = null;
     _user = null;
     try {
-      _service.invoke('stopService');
+      _durdur();
     } catch (e) {
       debugPrint('BackgroundLocationService.stop: $e');
     }
@@ -233,7 +256,17 @@ class BackgroundLocationService {
   static Future<void> _start() async {
     try {
       await configure();
-      if (!await isRunning()) await _service.startService();
+      if (await isRunning()) return;
+      if (!_ios) {
+        await _service.startService();
+        return;
+      }
+      final s = _IosServis();
+      _iosServis = s;
+      unawaited(onStart(s).catchError((Object e) {
+        debugPrint('iOS konum servisi: $e');
+        s.stopSelf();
+      }));
     } catch (e) {
       debugPrint('startService: $e');
     }
@@ -257,13 +290,59 @@ class BackgroundLocationService {
   }
 }
 
+/// iOS: [onStart]'ın ana isolate'te beklediği servis arayüzü.
+class _IosServis implements ServiceInstance {
+  final _komutlar = StreamController<String>.broadcast();
+  bool _kapali = false;
+  bool _durIstendi = false;
+
+  void komut(String ad) {
+    if (ad == 'stopService') _durIstendi = true;
+    if (!_kapali) _komutlar.add(ad);
+  }
+
+  @override
+  // [onStart] dinlemeye başlamadan gelen durdurma isteği kaybolmasın.
+  Stream<Map<String, dynamic>?> on(String method) => method == 'stopService' && _durIstendi
+      ? Stream.value(null)
+      : _komutlar.stream.where((k) => k == method).map((_) => null);
+
+  @override
+  void invoke(String method, [Map<String, dynamic>? args]) {
+    if (method == 'location') BackgroundLocationService._iosKonum.add(args);
+    if (method == 'serviceStopped') {
+      if (identical(BackgroundLocationService._iosServis, this)) BackgroundLocationService._iosServis = null;
+      BackgroundLocationService._servisDurdu();
+    }
+  }
+
+  @override
+  Future<void> stopSelf() async {
+    _kapali = true;
+    if (identical(BackgroundLocationService._iosServis, this)) BackgroundLocationService._iosServis = null;
+    await _komutlar.close();
+  }
+}
+
+/// iOS'ta konum akışı arka planda da sürsün (Info.plist: UIBackgroundModes location).
+LocationSettings _konumAyari({required int filtre, required Duration aralik}) => defaultTargetPlatform == TargetPlatform.iOS
+    ? AppleSettings(
+        accuracy: LocationAccuracy.best,
+        distanceFilter: filtre,
+        activityType: ActivityType.otherNavigation,
+        allowBackgroundLocationUpdates: true,
+        showBackgroundLocationIndicator: true,
+        pauseLocationUpdatesAutomatically: false,
+      )
+    : AndroidSettings(accuracy: LocationAccuracy.best, distanceFilter: filtre, intervalDuration: aralik);
+
 // -----------------------------------------------------------------------------
-// Servis isolate'i
+// Servis isolate'i (iOS'ta ana isolate)
 // -----------------------------------------------------------------------------
 
 @pragma('vm:entry-point')
 Future<void> onStart(ServiceInstance service) async {
-  DartPluginRegistrant.ensureInitialized();
+  if (service is! _IosServis) DartPluginRegistrant.ensureInitialized();
   // Servis isolate'i ayrı çalışır: bildirim metinleri için kayıtlı dili yükle.
   try {
     await localeProvider.load().timeout(const Duration(seconds: 5));
@@ -424,6 +503,7 @@ Future<void> onStart(ServiceInstance service) async {
     }
   }
 
+  if (stopped) return; // iOS'ta isolate kapanmaz: durdurulduysa dinleyici kurulmaz
   linksSub = TrackingBackend.instance.watchMine(uid).listen((all) {
     for (final l in all.where((l) => !l.isActive())) {
       TrackingPublicService.remove(l.hash);
@@ -503,11 +583,7 @@ Future<void> onStart(ServiceInstance service) async {
     Position? best;
     final done = Completer<void>();
     final sub = Geolocator.getPositionStream(
-      locationSettings: AndroidSettings(
-        accuracy: LocationAccuracy.best,
-        distanceFilter: 0,
-        intervalDuration: const Duration(seconds: 2),
-      ),
+      locationSettings: _konumAyari(filtre: 0, aralik: const Duration(seconds: 2)),
     ).listen(
       (p) {
         final b = best;
@@ -543,11 +619,7 @@ Future<void> onStart(ServiceInstance service) async {
   void listenStream() {
     if (stopped) return;
     posSub = Geolocator.getPositionStream(
-      locationSettings: AndroidSettings(
-        accuracy: LocationAccuracy.best,
-        distanceFilter: 10,
-        intervalDuration: const Duration(seconds: 20),
-      ),
+      locationSettings: _konumAyari(filtre: 10, aralik: const Duration(seconds: 20)),
     ).listen(
       write,
       onError: (Object e) => debugPrint('Konum akışı hatası: $e'),
@@ -560,6 +632,7 @@ Future<void> onStart(ServiceInstance service) async {
   }
 
   await writeCurrent();
+  if (stopped) return;
   listenStream();
 
   // Konum değişmese de (distanceFilter) en az 2 dakikada bir yaz.

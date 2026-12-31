@@ -4,13 +4,15 @@ import 'package:flutter/foundation.dart';
 import '../../admin/data/agency_repository.dart';
 import '../shared/cc_api.dart';
 import '../../../core/utils/firestore_utils.dart';
+import '../../auth/models/user_model.dart';
 import '../shared/cc_widgets.dart';
 
 /// ANALİZ / BI VERİ KATMANI
 /// Kontrol Merkezi'nin Analiz ve Esnaf Performansı ekranları bu sağlayıcıyı paylaşır.
-/// Veri demo ölçeğinde: `users`, `shops`, `agencies` tamamen; `shop_transactions` ve
-/// `shop_reviews` yalnız (dönem + önceki eşit dönem) aralığında okunur. Tek alanlı
-/// aralık filtresi + aynı alanda sıralama → bileşik indeks gerekmez.
+/// Kota (Spark): kullanıcı belgeleri okunmaz, sayılar `count()` toplamasıyla alınır
+/// (yalnız değerlendirmelerde adı görünecek kişiler okunur). `shops`, `agencies` küçük;
+/// `shop_transactions` ve `shop_reviews` yalnız (dönem + önceki eşit dönem) aralığında.
+/// Tek alanlı aralık filtresi + aynı alanda sıralama → bileşik indeks gerekmez.
 
 /// Hafif işlem kaydı (ham belgeden; kupon alanları eksikse 0).
 class CcTx {
@@ -242,6 +244,48 @@ class CcAnalyticsData {
   double get stickiness => mau == 0 ? 0 : dau / mau * 100;
 }
 
+/// Döneme bağlı olmayan kullanıcı sayıları.
+class CcUserStats {
+  final int total, dau, wau, mau;
+  final Map<String, int> byRole;
+  final Map<String, int> byAgency; // '' = acentesiz
+  final List<int> monthlyNew; // son 12 ay, eskiden yeniye
+  const CcUserStats({
+    this.total = 0,
+    this.dau = 0,
+    this.wau = 0,
+    this.mau = 0,
+    this.byRole = const {},
+    this.byAgency = const {},
+    this.monthlyNew = const [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  });
+
+  /// API kipi: sunucudan gelen listeden istemcide özetlenir.
+  factory CcUserStats.of(List<CcUserLite> users, List<DateTime> months, DateTime now) {
+    int within(Duration d) => users.where((u) => u.lastActiveAt != null && now.difference(u.lastActiveAt!) <= d).length;
+    final byRole = <String, int>{};
+    final byAgency = <String, int>{};
+    final monthly = List<int>.filled(12, 0);
+    for (final u in users) {
+      byRole[u.type] = (byRole[u.type] ?? 0) + 1;
+      byAgency[u.agencyId] = (byAgency[u.agencyId] ?? 0) + 1;
+      final c = u.createdAt;
+      if (c == null) continue;
+      final idx = (c.year - months.first.year) * 12 + c.month - months.first.month;
+      if (idx >= 0 && idx < 12) monthly[idx]++;
+    }
+    return CcUserStats(
+      total: users.length,
+      dau: within(const Duration(hours: 24)),
+      wau: within(const Duration(days: 7)),
+      mau: within(const Duration(days: 30)),
+      byRole: byRole,
+      byAgency: byAgency,
+      monthlyNew: monthly,
+    );
+  }
+}
+
 /// Büyüme yüzdesi (önceki 0 ise null → rozet gösterilmez).
 double? ccGrowth(num current, num previous) {
   if (previous == 0) return null;
@@ -281,7 +325,8 @@ class CcAnalyticsProvider extends ChangeNotifier {
   bool loading = false;
 
   // Döneme bağlı olmayan veriler (yenilemede tazelenir).
-  List<CcUserLite>? _users;
+  List<CcUserLite>? _apiUsers; // yalnız API kipi
+  CcUserStats? _stats; // yalnız Firebase kipi
   List<CcShopLite>? _shops;
   Map<String, String>? _agencies;
 
@@ -298,7 +343,8 @@ class CcAnalyticsProvider extends ChangeNotifier {
   Future<void> load({bool force = false}) async {
     if (force) {
       _cache.clear();
-      _users = null;
+      _apiUsers = null;
+      _stats = null;
       _shops = null;
       _agencies = null;
     }
@@ -341,6 +387,87 @@ class CcAnalyticsProvider extends ChangeNotifier {
     return [for (final d in snap.docs) {...d.data(), '__id': d.id}];
   }
 
+  CollectionReference<Map<String, dynamic>> get _usersCol => _db.collection('users');
+
+  Future<int> _count(Query<Map<String, dynamic>> q) async => (await q.count().get()).count ?? 0;
+
+  /// `created_at` aralığındaki kayıt sayısı ([from] dahil, [to] hariç; ikisi de null = tümü).
+  Future<int> _countCreated(DateTime? from, DateTime? to) {
+    Query<Map<String, dynamic>> q = _usersCol;
+    q = q.where('created_at', isGreaterThanOrEqualTo: Timestamp.fromDate(from ?? DateTime(2000)));
+    if (to != null) q = q.where('created_at', isLessThan: Timestamp.fromDate(to));
+    return _count(q);
+  }
+
+  /// Her sayı ayrı bir toplama sorgusu (1000 eşleşme başına 1 okuma).
+  Future<CcUserStats> _countStats(Iterable<String> agencyIds, List<DateTime> months, DateTime now) async {
+    Future<int> active(Duration d) =>
+        _count(_usersCol.where('last_active_at', isGreaterThanOrEqualTo: Timestamp.fromDate(now.subtract(d))));
+    const roles = [
+      UserType.misafir,
+      UserType.rehber,
+      UserType.acenteAdmin,
+      UserType.yonetici,
+      UserType.superAdmin,
+      UserType.destek,
+      UserType.muhasebe,
+      UserType.esnaf,
+    ];
+    final ids = agencyIds.toList();
+    final head = await Future.wait([
+      _count(_usersCol),
+      active(const Duration(hours: 24)),
+      active(const Duration(days: 7)),
+      active(const Duration(days: 30)),
+    ]);
+    final role = await Future.wait([for (final r in roles) _count(_usersCol.where('user_type', isEqualTo: r))]);
+    final agency = await Future.wait([for (final id in ids) _count(_usersCol.where('agency_id', isEqualTo: id))]);
+    final monthly = await Future.wait([
+      for (final m in months) _countCreated(m, DateTime(m.year, m.month + 1)),
+    ]);
+    final rest = head[0] - agency.fold<int>(0, (a, b) => a + b);
+    return CcUserStats(
+      total: head[0],
+      dau: head[1],
+      wau: head[2],
+      mau: head[3],
+      byRole: {for (var i = 0; i < roles.length; i++) if (role[i] > 0) roles[i]: role[i]},
+      byAgency: {
+        for (var i = 0; i < ids.length; i++) if (agency[i] > 0) ids[i]: agency[i],
+        if (rest > 0) '': rest,
+      },
+      monthlyNew: monthly,
+    );
+  }
+
+  /// Yalnız dükkan ayrıntısında görünen değerlendirme yazarlarının adları (dükkan başına
+  /// son 15, toplamda en çok 300 kişi).
+  Future<Map<String, String>> _reviewerNames(List<Map<String, dynamic>> reviews) async {
+    final perShop = <String, int>{};
+    final uids = <String>{};
+    for (final m in reviews) {
+      final shop = toStr(m['shop_id']);
+      final n = perShop[shop] = (perShop[shop] ?? 0) + 1;
+      final uid = toStr(m['guest_uid']);
+      if (n <= 15 && uid.isNotEmpty && uids.length < 300) uids.add(uid);
+    }
+    final list = uids.toList();
+    final out = <String, String>{};
+    try {
+      for (var i = 0; i < list.length; i += 30) {
+        final s = await _usersCol
+            .where(FieldPath.documentId, whereIn: list.sublist(i, (i + 30).clamp(0, list.length)))
+            .get();
+        for (final d in s.docs) {
+          out[d.id] = toStr(d.data()['user_name']);
+        }
+      }
+    } catch (e) {
+      debugPrint('CcAnalytics adlar: $e');
+    }
+    return out;
+  }
+
   Future<CcAnalyticsData> _compute(CcPeriod p) async {
     final start = p.start;
     final days = _periodDays(p);
@@ -348,15 +475,6 @@ class CcAnalyticsProvider extends ChangeNotifier {
 
     // Kullanıcılar/acenteler okunamazsa (ör. yetki) işlem bölümleri yine çalışsın.
     var usersLoaded = true;
-    final usersF = _users != null
-        ? Future.value(_users!)
-        : (CcApi.on
-                ? CcApi.items('/users', query: {'limit': '5000'}).then((l) => [for (final m in l) CcUserLite.fromMap('${m['id']}', m)])
-                : _db.collection('users').get().then((s) => [for (final d in s.docs) CcUserLite.fromMap(d.id, d.data())]))
-            .catchError((Object e) {
-            usersLoaded = false;
-            return <CcUserLite>[];
-          });
     final agenciesF = _agencies != null
         ? Future.value(_agencies!)
         : (CcApi.on
@@ -371,37 +489,46 @@ class CcAnalyticsProvider extends ChangeNotifier {
     final txF = _ranged('shop_transactions', prevStart);
     final reviewsF = _ranged('shop_reviews', start).catchError((Object e) => <Map<String, dynamic>>[]);
 
-    final users = await usersF;
     final agencies = await agenciesF;
     final shops = await shopsF;
     final txRaw = await txF;
     final reviewsRaw = await reviewsF;
-    if (usersLoaded) _users = users;
     _agencies = agencies;
     _shops = shops;
 
     final now = DateTime.now();
 
     // --- Kullanım ---
-    int within(Duration d) => users.where((u) => u.lastActiveAt != null && now.difference(u.lastActiveAt!) <= d).length;
-    final byRole = <String, int>{};
-    final byAgency = <String, int>{};
-    var newUsers = 0, prevNewUsers = 0;
     final months = [for (var i = 11; i >= 0; i--) DateTime(now.year, now.month - i)];
-    final monthly = List<int>.filled(12, 0);
-    for (final u in users) {
-      byRole[u.type] = (byRole[u.type] ?? 0) + 1;
-      byAgency[u.agencyId] = (byAgency[u.agencyId] ?? 0) + 1;
-      final c = u.createdAt;
-      if (c == null) continue;
-      if (start == null || !c.isBefore(start)) {
-        newUsers++;
-      } else if (prevStart != null && !c.isBefore(prevStart)) {
-        prevNewUsers++;
+    var stats = const CcUserStats();
+    var userNames = <String, String>{};
+    var newUsers = 0, prevNewUsers = 0;
+    try {
+      if (CcApi.on) {
+        final users = _apiUsers ??= [
+          for (final m in await CcApi.items('/users', query: {'limit': '5000'})) CcUserLite.fromMap('${m['id']}', m),
+        ];
+        stats = CcUserStats.of(users, months, now);
+        userNames = {for (final u in users) u.id: u.name};
+        for (final u in users) {
+          final c = u.createdAt;
+          if (c == null) continue;
+          if (start == null || !c.isBefore(start)) {
+            newUsers++;
+          } else if (prevStart != null && !c.isBefore(prevStart)) {
+            prevNewUsers++;
+          }
+        }
+      } else {
+        stats = _stats ??= await _countStats(agencies.keys, months, now);
+        newUsers = await _countCreated(start, null);
+        if (start != null && prevStart != null) prevNewUsers = await _countCreated(prevStart, start);
       }
-      final idx = (c.year - months.first.year) * 12 + c.month - months.first.month;
-      if (idx >= 0 && idx < 12) monthly[idx]++;
+    } catch (e) {
+      debugPrint('CcAnalytics kullanıcılar: $e');
+      usersLoaded = false;
     }
+    if (!CcApi.on) userNames = await _reviewerNames(reviewsRaw);
 
     // --- İşlemler ---
     final txs = [for (final m in txRaw) CcTx.fromMap(m['__id'] as String, m)];
@@ -475,15 +602,15 @@ class CcAnalyticsProvider extends ChangeNotifier {
       start: start,
       prevStart: prevStart,
       loadedAt: now,
-      totalUsers: users.length,
-      dau: within(const Duration(hours: 24)),
-      wau: within(const Duration(days: 7)),
-      mau: within(const Duration(days: 30)),
+      totalUsers: stats.total,
+      dau: stats.dau,
+      wau: stats.wau,
+      mau: stats.mau,
       newUsers: newUsers,
       prevNewUsers: prevNewUsers,
-      usersByRole: byRole,
-      usersByAgency: byAgency,
-      monthlyNewUsers: monthly,
+      usersByRole: stats.byRole,
+      usersByAgency: stats.byAgency,
+      monthlyNewUsers: stats.monthlyNew,
       months: months,
       vol: vol,
       prevVol: prevVol,
@@ -494,7 +621,7 @@ class CcAnalyticsProvider extends ChangeNotifier {
       categoryRevenue: catRevenue,
       shops: perf.values.toList(),
       agencyNames: agencies,
-      userNames: {for (final u in users) u.id: u.name},
+      userNames: userNames,
       usersLoaded: usersLoaded,
     );
   }

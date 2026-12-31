@@ -1,0 +1,72 @@
+{
+  "guestProfileBodyNotr": {
+    "tr": "Dualar, Kur'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz ve Toplu Hatim için giriş yapın.",
+    "en": "You can use prayers, the Quran, the tasbih counter, qibla and information screens without signing in. Sign in for journey details, radio and group khatm.",
+    "ar": "يمكنك استخدام الأدعية والقرآن والمسبحة والقبلة وشاشات المعلومات دون تسجيل الدخول. سجّل الدخول لمعلومات الرحلة واللاسلكي والختمة الجماعية."
+  },
+  "guestIndividualBodyNotr": {
+    "tr": "Apple ya da Google hesabınızla birkaç saniyede hesap açın ve kendi yolculuk planınızı oluşturun.",
+    "en": "Create an account in seconds with your Apple or Google account and build your own journey plan.",
+    "ar": "أنشئ حسابًا خلال ثوانٍ بحساب Apple أو Google وأنشئ خطة رحلتك."
+  },
+  "magazaContentLoadFailed": {
+    "tr": "İçerik yüklenemedi.",
+    "en": "The content could not be loaded.",
+    "ar": "تعذّر تحميل المحتوى."
+  },
+  "magazaStartFailedBody": {
+    "tr": "Uygulama açılırken bir sorun oluştu. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    "en": "Something went wrong while opening the app. Check your internet connection and try again.",
+    "ar": "حدثت مشكلة أثناء فتح التطبيق. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
+  },
+  "magazaMyTripDates": {
+    "tr": "Yolculuk Tarihlerim",
+    "en": "My Trip Dates",
+    "ar": "تواريخ رحلتي"
+  },
+  "magazaAddTripDates": {
+    "tr": "Yolculuk tarihlerinizi ekleyin",
+    "en": "Add your trip dates",
+    "ar": "أضف تواريخ رحلتك"
+  },
+  "magazaTripDeparture": {
+    "tr": "Gidiş",
+    "en": "Departure",
+    "ar": "المغادرة"
+  },
+  "magazaTripReturn": {
+    "tr": "Dönüş",
+    "en": "Return",
+    "ar": "العودة"
+  },
+  "magazaHotelCheckIn": {
+    "tr": "{city} otel girişi",
+    "en": "{city} hotel check-in",
+    "ar": "دخول فندق {city}",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "magazaHotelCheckOut": {
+    "tr": "{city} otel çıkışı",
+    "en": "{city} hotel check-out",
+    "ar": "مغادرة فندق {city}",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDeletionRequestPendingDate": {
+    "tr": "Hesap silme talebiniz {date} tarihinde alındı. Ekibimiz hesabınızı ve verilerinizi en geç 30 gün içinde siler.",
+    "en": "Your account deletion request was received on {date}. Our team deletes your account and data within 30 days.",
+    "ar": "تم استلام طلب حذف حسابك بتاريخ {date}. يحذف فريقنا حسابك وبياناتك خلال 30 يومًا.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

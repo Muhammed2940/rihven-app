@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/ilmihal_veri.dart';
@@ -9,16 +10,39 @@ import '../widgets/ilmihal_bloklari.dart';
 const _mezhepRenk = {'h': Color(0xFF235347), 'm': Color(0xFF8A6A24), 's': Color(0xFF2F6688), 'hb': Color(0xFF6E1823)};
 
 /// 4 Mezhep Fıkhı: mezhepleri tanıtma + konu konu karşılaştırma.
-class MezhepScreen extends StatelessWidget {
+class MezhepScreen extends StatefulWidget {
   const MezhepScreen({super.key});
+
+  @override
+  State<MezhepScreen> createState() => _MezhepScreenState();
+}
+
+class _MezhepScreenState extends State<MezhepScreen> {
+  late Future<MezhepVeri> _veri = MezhepVeri.yukle();
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     return FutureBuilder<MezhepVeri>(
-      future: MezhepVeri.yukle(),
+      future: _veri,
       builder: (context, snap) {
         final v = snap.data;
+        if (snap.hasError && snap.connectionState == ConnectionState.done) {
+          return Scaffold(
+            appBar: AppBar(title: Text(l.ilmihalMezhepTitle)),
+            body: EmptyStateWidget(
+              icon: Icons.error_outline_rounded,
+              message: l.magazaContentLoadFailed,
+              action: ElevatedButton.icon(
+                onPressed: () => setState(() {
+                  _veri = MezhepVeri.yukle();
+                }),
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text(l.commonRetry),
+              ),
+            ),
+          );
+        }
         if (v == null) {
           return Scaffold(
             appBar: AppBar(title: Text(l.ilmihalMezhepTitle)),

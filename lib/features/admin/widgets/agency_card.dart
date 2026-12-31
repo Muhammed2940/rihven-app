@@ -6,10 +6,9 @@ import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/agency_model.dart';
 import '../providers/agency_provider.dart';
-import 'confirm_dialog.dart';
 
-/// Acente kartı: aktif/pasif rozeti + düzenle / aktif-pasif / sil menüsü
-/// (menü yalnız süper admine görünür).
+/// Acente kartı: aktif/pasif rozeti + düzenle / aktif-pasif menüsü
+/// (menü yalnız süper admine görünür). Kalıcı silme yok; pasif acenteye giriş engellenir.
 class AgencyCard extends StatelessWidget {
   final AgencyModel agency;
   final VoidCallback? onTap;
@@ -22,13 +21,6 @@ class AgencyCard extends StatelessWidget {
       await showAgencyFormDialog(context, agency: agency);
     } else if (v == 'toggle') {
       await p.toggleActive(agency);
-    } else if (v == 'delete') {
-      final ok = await showConfirmDialog(
-        context,
-        title: context.l10n.adminAgencyDelete,
-        message: context.l10n.adminAgencyDeleteConfirm(agency.name),
-      );
-      if (ok) await p.deleteAgency(agency.id);
     }
   }
 
@@ -82,13 +74,6 @@ class AgencyCard extends StatelessWidget {
                     child: ListTile(
                       leading: Icon(active ? Icons.pause_circle : Icons.play_circle),
                       title: Text(active ? l.adminMakeInactive : l.adminMakeActive),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'delete',
-                    child: ListTile(
-                      leading: const Icon(Icons.delete, color: AppColors.error),
-                      title: Text(l.commonDelete),
                     ),
                   ),
                 ],

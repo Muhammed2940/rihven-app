@@ -34,12 +34,13 @@ class _HutbeOkuyucuScreenState extends State<HutbeOkuyucuScreen> {
   bool _ceviriGoster = true;
   String? _ceviriBaslik;
   List<String>? _ceviri;
+  bool _cihazda = false; // çeviride ML Kit kullanıldı mı (Google atfı)
   int _ilerleme = 0;
   double _olcek = 1.0;
 
   bool get _ceviriGerekli => _hedef != 'en';
 
-  // v2: çevrimiçi (Google) çeviri + hutbe terimleri; eski ML Kit çevirileri kullanılmaz.
+  // v2 önbelleği: {b: başlık, k: bloklar, c: ML Kit kullanıldı mı}. `c` olmayan eski kayıtlarda atıf gösterilmez.
   String get _cacheKey => 'hutbe_ceviri_v2_${widget.hutbe.link.hashCode}_$_hedef';
 
   @override
@@ -76,12 +77,13 @@ class _HutbeOkuyucuScreenState extends State<HutbeOkuyucuScreen> {
         setState(() {
           _ceviriBaslik = j['b'] as String?;
           _ceviri = (j['k'] as List).cast<String>();
+          _cihazda = j['c'] == true;
           _durum = _Durum.cevrildi;
         });
         return;
       }
     } catch (_) {}
-    // 2) Çevir (internet varsa Google, yoksa cihaz modeli; o da yoksa paketi indir).
+    // 2) Çevir (CeviriMotoru: varsa sunucu, yoksa cihaz modeli; model yoksa paketi indir).
     await _cevir();
   }
 
@@ -101,23 +103,34 @@ class _HutbeOkuyucuScreenState extends State<HutbeOkuyucuScreen> {
       _durum = _Durum.cevriliyor;
       _ilerleme = 0;
       _ceviri = [];
+      _cihazda = false;
     });
     try {
       final m = CeviriMotoru.instance;
-      final baslik = await m.cevir(h.baslik, 'en', _hedef, dini: true);
-      if (mounted) setState(() => _ceviriBaslik = baslik);
+      final ilk = await m.cevirAyrintili(h.baslik, 'en', _hedef, dini: true);
+      final baslik = ilk.metin;
+      var cihazda = ilk.kaynak == CeviriKaynagi.cihaz;
+      if (mounted) {
+        setState(() {
+          _ceviriBaslik = baslik;
+          _cihazda = cihazda;
+        });
+      }
       final sonuc = <String>[];
       for (final b in h.bloklar) {
-        sonuc.add(await m.cevir(b.metin, 'en', _hedef, dini: true));
+        final blok = await m.cevirAyrintili(b.metin, 'en', _hedef, dini: true);
+        sonuc.add(blok.metin);
+        cihazda |= blok.kaynak == CeviriKaynagi.cihaz;
         if (!mounted) return;
         setState(() {
+          _cihazda = cihazda;
           _ceviri = List.of(sonuc);
           _ilerleme = sonuc.length;
         });
       }
       setState(() => _durum = _Durum.cevrildi);
       final p = await SharedPreferences.getInstance();
-      await p.setString(_cacheKey, jsonEncode({'b': baslik, 'k': sonuc}));
+      await p.setString(_cacheKey, jsonEncode({'b': baslik, 'k': sonuc, 'c': cihazda}));
     } on CeviriPaketiYok {
       // İnternet yok ve cihaz modeli yok: paketi indirip tekrar dene (internet gelince).
       if (paketDene && mounted) {
@@ -173,6 +186,11 @@ class _HutbeOkuyucuScreenState extends State<HutbeOkuyucuScreen> {
           Container(height: 2, width: 64, color: AppColors.gold),
           const SizedBox(height: 14),
           if (_ceviriGerekli) _ceviriSeridi(),
+          if (ceviriVar && _cihazda)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(t.tercumanGoogleCredit, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+            ),
           for (var i = 0; i < h.bloklar.length; i++) _blok(h.bloklar[i], ceviriVar && i < _ceviri!.length ? _ceviri![i] : null),
           const SizedBox(height: 20),
           Text(t.hutbeSource, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),

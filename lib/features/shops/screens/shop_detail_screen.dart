@@ -12,6 +12,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../control_center/analytics/shop_view_counter.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
+import '../../paketler/widgets/paket_gate.dart';
 import '../models/shop_model.dart';
 import '../widgets/shop_widgets.dart';
 import 'shop_code_screen.dart';
@@ -38,13 +39,14 @@ class ShopDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = shop;
     final t = context.l10n;
+    final indirim = indirimGirisiGorunur(context);
     // Görüntülenme sayacı (yalnız misafir, oturumda dükkan başına bir kez).
     ShopViewCounter.record(s.id, Provider.of<AppStateProvider>(context, listen: false).currentUser);
     return Scaffold(
       appBar: AppBar(
         title: Text(s.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          IconButton(
+          if (indirim) IconButton(
             tooltip: t.cuzdanTitle,
             icon: const Icon(Icons.account_balance_wallet_rounded),
             onPressed: () => Navigator.of(context).pushNamed('/cuzdan'),
@@ -160,7 +162,7 @@ class ShopDetailScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: !indirim ? null : SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: SizedBox(

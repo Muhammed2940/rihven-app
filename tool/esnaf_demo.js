@@ -67,7 +67,7 @@ function toFields(o) {
 const docName = (col, id) => `${FS_DB}/documents/${col}/${id}`;
 
 async function main() {
-  const root = await ensureAccount(`${ROOT_TC}@umrerehberim.app`, ROOT_TC);
+  const root = await ensureAccount(`${ROOT_TC}@umrerehberim.app`, await require("./_kimlik_ortak").rootPassword());
   const merchant = await ensureAccount(merchantEmail(MERCHANT_CODE), merchantPassword(MERCHANT_PIN));
   const now = new Date();
 

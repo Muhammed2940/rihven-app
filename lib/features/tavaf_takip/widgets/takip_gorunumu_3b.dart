@@ -10,14 +10,20 @@ import 'say_sahnesi.dart';
 import 'tavaf_sahnesi.dart';
 
 enum KameraAcisi {
-  kusbakisi(TakipMetin.kusbakisi, Icons.grid_view_rounded),
-  izometrik(TakipMetin.izometrik, Icons.view_in_ar_rounded),
-  takip(TakipMetin.takip, Icons.navigation_rounded),
-  yandan(TakipMetin.yandan, Icons.panorama_horizontal_rounded);
+  kusbakisi(Icons.grid_view_rounded),
+  izometrik(Icons.view_in_ar_rounded),
+  takip(Icons.navigation_rounded),
+  yandan(Icons.panorama_horizontal_rounded);
 
-  const KameraAcisi(this.ad, this.ikon);
-  final String ad;
+  const KameraAcisi(this.ikon);
   final IconData ikon;
+
+  String get ad => switch (this) {
+        KameraAcisi.kusbakisi => TakipMetin.kusbakisi,
+        KameraAcisi.izometrik => TakipMetin.izometrik,
+        KameraAcisi.takip => TakipMetin.takip,
+        KameraAcisi.yandan => TakipMetin.yandan,
+      };
 }
 
 /// 3B tavaf / sa'y görünümü: kamera açıları (animasyonlu geçiş), parmakla

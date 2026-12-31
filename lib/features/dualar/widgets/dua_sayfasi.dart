@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/config/varlik_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_theme.dart';
@@ -401,8 +402,8 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
           Text(l.dualarImageNotDownloaded, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
           const SizedBox(height: 4),
           Text(l.dualarTextViewOffline, style: AppTextStyles.muted, textAlign: TextAlign.center),
-          const SizedBox(height: 14),
-          Row(
+          if (kDuaIndirmeAcik) const SizedBox(height: 14),
+          if (kDuaIndirmeAcik) Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ElevatedButton.icon(

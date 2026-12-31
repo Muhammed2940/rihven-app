@@ -57,6 +57,9 @@ class _UsersPageState extends State<UsersPage> {
       body: Consumer<AdminProvider>(
         builder: (context, p, _) {
           if (p.isLoading && p.users.isEmpty) return const Center(child: CircularProgressIndicator());
+          if (p.needsAgency) {
+            return EmptyStateWidget(icon: Icons.business_outlined, message: l.rolesSelectAgencyFirst);
+          }
           final list = _filtered(p.users);
           return RefreshIndicator(
             onRefresh: p.refresh,

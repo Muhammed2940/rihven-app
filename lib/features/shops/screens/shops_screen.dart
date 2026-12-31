@@ -8,6 +8,7 @@ import '../../../common/widgets/osm_map.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../paketler/widgets/paket_gate.dart';
 import '../models/shop_model.dart';
 import '../providers/shops_provider.dart';
 import '../widgets/shop_widgets.dart';
@@ -53,13 +54,14 @@ class _ShopsViewState extends State<_ShopsView> {
   Widget build(BuildContext context) {
     final p = context.watch<ShopsProvider>();
     final t = context.l10n;
+    final indirim = indirimGirisiGorunur(context);
     return DefaultTabController(
       length: _cityTabs.length,
       child: Scaffold(
         appBar: AppBar(
           title: Text(t.shopsTitle),
           actions: [
-            IconButton(
+            if (indirim) IconButton(
               tooltip: t.cuzdanTitle,
               icon: const Icon(Icons.account_balance_wallet_rounded),
               onPressed: () => Navigator.of(context).pushNamed('/cuzdan'),
@@ -82,7 +84,8 @@ class _ShopsViewState extends State<_ShopsView> {
         ),
         body: Column(
           children: [
-            _infoBanner(),
+            // İndirim hakkı gösterilmiyorsa QR kod anlatımı da yok.
+            if (indirim) _infoBanner() else const SizedBox(height: 10),
             _searchBar(p),
             _categoryChips(p),
             Expanded(child: _body(p)),

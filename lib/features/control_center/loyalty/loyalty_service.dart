@@ -33,15 +33,31 @@ class GuestPoints {
   int get balance => earned - spent + adjusted;
 }
 
-/// Sadakat ekranının tek seferde okunan verisi. Bakiye formülü
-/// `EsnafService.balanceOf` ile aynıdır (işlem puanları + elle hareketler).
+/// Sadakat ekranının verisi. Bakiye formülü `EsnafService.balanceOf` ile aynıdır
+/// (işlem puanları + elle hareketler). Kota: misafirler sayfa sayfa gelir; işlem ve
+/// hareketler yalnız yüklenen misafirler için okunur, genel sayılar sunucuda toplanır.
 class LoyaltyData {
-  final List<UserModel> guests;
+  final List<UserModel> guests; // yüklenen sayfalar
   final Map<String, String> agencies; // id → ad
-  final List<ShopTransaction> transactions;
-  final List<PointAdjustment> adjustments; // yeniden eskiye
+  final List<ShopTransaction> transactions; // yüklenen misafirlerin
+  final List<PointAdjustment> adjustments; // yüklenen misafirlerin
+  final List<PointAdjustment> recent; // son hareketler, yeniden eskiye
+  final LoyaltyTotals totals;
 
-  LoyaltyData({required this.guests, required this.agencies, required this.transactions, required this.adjustments});
+  /// Sonraki sayfa imleci (null = hepsi yüklendi).
+  final DocumentSnapshot<Map<String, dynamic>>? cursor;
+
+  LoyaltyData({
+    required this.guests,
+    required this.agencies,
+    required this.transactions,
+    required this.adjustments,
+    required this.recent,
+    required this.totals,
+    this.cursor,
+  });
+
+  bool get hasMore => cursor != null;
 
   late final Map<String, List<ShopTransaction>> txByGuest = _group(transactions, (t) => t.guestUid);
   late final Map<String, List<PointAdjustment>> adjByGuest = _group(adjustments, (a) => a.guestUid);
@@ -71,24 +87,22 @@ class LoyaltyData {
     );
   }
 
-  /// Dolaşımdaki toplam puan (tüm misafirlerin bakiyesi).
-  int get circulation {
-    final s = TransactionSummary.of(transactions);
-    return s.pointsBalance + adjustments.fold<int>(0, (a, x) => a + x.points);
-  }
-
-  int get totalEarned => TransactionSummary.of(transactions).pointsEarned;
-  int get totalSpent => TransactionSummary.of(transactions).pointsSpent;
+  int get circulation => totals.earned - totals.spent + totals.adjusted;
+  int get totalEarned => totals.earned;
+  int get totalSpent => totals.spent;
   double get redeemedSar => EsnafConfig.pointsToSar(totalSpent);
+  int get grantedThisMonth => totals.grantedThisMonth;
+}
+
+/// Tüm platformun puan toplamları.
+class LoyaltyTotals {
+  final int earned, spent, adjusted, grantedThisMonth;
+  const LoyaltyTotals({this.earned = 0, this.spent = 0, this.adjusted = 0, this.grantedThisMonth = 0});
 
   /// Bu takvim ayında elle verilen (geri alınmamış, geri alma olmayan) artı puan.
-  int get grantedThisMonth {
-    final now = DateTime.now();
-    final start = DateTime(now.year, now.month);
-    return adjustments
-        .where((a) => a.points > 0 && !a.isRevert && !a.reverted && (a.createdAt == null || !a.createdAt!.isBefore(start)))
-        .fold<int>(0, (s, a) => s + a.points);
-  }
+  static int grantedSince(Iterable<PointAdjustment> list, DateTime start) => list
+      .where((a) => a.points > 0 && !a.isRevert && !a.reverted && (a.createdAt == null || !a.createdAt!.isBefore(start)))
+      .fold<int>(0, (s, a) => s + a.points);
 }
 
 /// Kontrol Merkezi › Sadakat: puan verme/düşme, geri alma, toplu yükleme.
@@ -103,6 +117,14 @@ class LoyaltyService {
   FirebaseFirestore get _db => FirebaseFirestore.instance;
   CollectionReference<Map<String, dynamic>> get _adj => _db.collection('point_adjustments');
 
+  static const pageSize = 50;
+  static const _recentLimit = 100;
+
+  CollectionReference<Map<String, dynamic>> get _users => _db.collection('users');
+  CollectionReference<Map<String, dynamic>> get _tx => _db.collection('shop_transactions');
+
+  static int _byName(UserModel a, UserModel b) => a.userName.toLowerCase().compareTo(b.userName.toLowerCase());
+
   /// API kipi: misafirler, acenteler, işlemler ve puan hareketleri sunucudan; bakiye yine istemcide
   /// özetlenir (ekran aynı kalır). Yazmalar `/v1/point-adjustments*`, denetim kaydı sunucuda.
   Future<LoyaltyData> _apiLoad() async {
@@ -113,30 +135,148 @@ class LoyaltyService {
       CcApi.items('/point-adjustments', query: {'limit': '2000'}),
     ]);
     final users = r[0] as List<UserModel>;
+    final txs = [for (final m in r[2] as List<Map<String, dynamic>>) ShopTransaction.fromMap('${m['id']}', m)];
+    final adj = [for (final m in r[3] as List<Map<String, dynamic>>) PointAdjustment.fromMap('${m['id']}', m)];
+    final sum = TransactionSummary.of(txs);
+    final now = DateTime.now();
     return LoyaltyData(
-      guests: users.where((u) => u.userType == UserType.misafir).toList()
-        ..sort((a, b) => a.userName.toLowerCase().compareTo(b.userName.toLowerCase())),
+      guests: users.where((u) => u.userType == UserType.misafir).toList()..sort(_byName),
       agencies: {for (final a in r[1] as List) a.id as String: a.name as String},
-      transactions: [for (final m in r[2] as List<Map<String, dynamic>>) ShopTransaction.fromMap('${m['id']}', m)],
-      adjustments: [for (final m in r[3] as List<Map<String, dynamic>>) PointAdjustment.fromMap('${m['id']}', m)],
+      transactions: txs,
+      adjustments: adj,
+      recent: adj,
+      totals: LoyaltyTotals(
+        earned: sum.pointsEarned,
+        spent: sum.pointsSpent,
+        adjusted: adj.fold<int>(0, (a, x) => a + x.points),
+        grantedThisMonth: LoyaltyTotals.grantedSince(adj, DateTime(now.year, now.month)),
+      ),
     );
   }
 
-  Future<LoyaltyData> load() async {
+  /// Genel veriler + ilk misafir sayfası.
+  Future<LoyaltyData> load({String agencyId = '', String query = ''}) async {
     if (CcApi.on) return _apiLoad();
-    final results = await Future.wait([
-      _db.collection('users').where('user_type', isEqualTo: UserType.misafir).get(),
+    final results = await Future.wait<Object>([
       _db.collection('agencies').get(),
-      _db.collection('shop_transactions').orderBy('created_at', descending: true).limit(5000).get(),
-      _adj.orderBy('created_at', descending: true).limit(2000).get(),
+      _adj.orderBy('created_at', descending: true).limit(_recentLimit).get(),
+      // İndeks: shop_transactions (status, points_earned, points_spent).
+      _tx.where('status', isEqualTo: 'ok').aggregate(sum('points_earned'), sum('points_spent')).get(),
+      _adj.aggregate(sum('points')).get(),
     ]);
-    return LoyaltyData(
-      guests: results[0].docs.map(UserModel.fromFirestore).toList()
-        ..sort((a, b) => a.userName.toLowerCase().compareTo(b.userName.toLowerCase())),
-      agencies: {for (final d in results[1].docs) d.id: (d.data()['name'] as String?) ?? d.id},
-      transactions: results[2].docs.map(ShopTransaction.fromFirestore).toList(),
-      adjustments: results[3].docs.map(PointAdjustment.fromFirestore).toList(),
+    final recent = (results[1] as QuerySnapshot<Map<String, dynamic>>).docs.map(PointAdjustment.fromFirestore).toList();
+    final txAgg = results[2] as AggregateQuerySnapshot;
+    final adjAgg = results[3] as AggregateQuerySnapshot;
+
+    // Bu ayın hareketleri "son hareketler"e sığmıyorsa ayrıca okunur.
+    final now = DateTime.now();
+    final month = DateTime(now.year, now.month);
+    var thisMonth = recent;
+    if (recent.length == _recentLimit && !(recent.last.createdAt?.isBefore(month) ?? false)) {
+      final s = await _adj.where('created_at', isGreaterThanOrEqualTo: Timestamp.fromDate(month)).limit(2000).get();
+      thisMonth = s.docs.map(PointAdjustment.fromFirestore).toList();
+    }
+
+    final meta = LoyaltyData(
+      guests: const [],
+      agencies: {
+        for (final d in (results[0] as QuerySnapshot<Map<String, dynamic>>).docs)
+          d.id: (d.data()['name'] as String?) ?? d.id,
+      },
+      transactions: const [],
+      adjustments: const [],
+      recent: recent,
+      totals: LoyaltyTotals(
+        earned: (txAgg.getSum('points_earned') ?? 0).round(),
+        spent: (txAgg.getSum('points_spent') ?? 0).round(),
+        adjusted: (adjAgg.getSum('points') ?? 0).round(),
+        grantedThisMonth: LoyaltyTotals.grantedSince(thisMonth, month),
+      ),
     );
+    return guests(meta, agencyId: agencyId, query: query);
+  }
+
+  /// Süzgece göre misafir listesi; genel veriler [base]'den korunur. [append] sonraki sayfayı
+  /// ekler. API kipinde liste zaten tamdır (süzme ekranda).
+  /// İndeks: users (user_type, user_name) ve (agency_id, user_name).
+  Future<LoyaltyData> guests(LoyaltyData base, {String agencyId = '', String query = '', bool append = false}) async {
+    if (CcApi.on) return base;
+    List<UserModel> page;
+    DocumentSnapshot<Map<String, dynamic>>? cursor;
+    if (query.isNotEmpty) {
+      page = await _search(query, agencyId);
+    } else {
+      Query<Map<String, dynamic>> q = _users.where('user_type', isEqualTo: UserType.misafir);
+      if (agencyId.isNotEmpty) q = q.where('agency_id', isEqualTo: agencyId);
+      q = q.orderBy('user_name');
+      if (append && base.cursor != null) q = q.startAfterDocument(base.cursor!);
+      final s = await q.limit(pageSize).get();
+      page = s.docs.map(UserModel.fromFirestore).toList();
+      if (s.docs.length == pageSize) cursor = s.docs.last;
+    }
+
+    // Yalnız bu sayfadaki misafirlerin işlem ve hareketleri (whereIn en çok 30 değer).
+    final txs = <ShopTransaction>[];
+    final adj = <PointAdjustment>[];
+    final ids = [for (final g in page) g.id];
+    await Future.wait([
+      for (var i = 0; i < ids.length; i += 30)
+        () async {
+          final part = ids.sublist(i, (i + 30).clamp(0, ids.length));
+          final r = await Future.wait([
+            _tx.where('guest_uid', whereIn: part).get(),
+            _adj.where('guest_uid', whereIn: part).get(),
+          ]);
+          txs.addAll(r[0].docs.map(ShopTransaction.fromFirestore));
+          adj.addAll(r[1].docs.map(PointAdjustment.fromFirestore));
+        }(),
+    ]);
+    adj.sort((a, b) => (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100)));
+
+    return LoyaltyData(
+      guests: [if (append) ...base.guests, ...page],
+      agencies: base.agencies,
+      transactions: [if (append) ...base.transactions, ...txs],
+      adjustments: [if (append) ...base.adjustments, ...adj],
+      recent: base.recent,
+      totals: base.totals,
+      cursor: cursor,
+    );
+  }
+
+  /// Ad ya da TC ön eki (Firestore'da "içinde geçen" araması yok).
+  Future<List<UserModel>> _search(String query, String agencyId) async {
+    Future<QuerySnapshot<Map<String, dynamic>>> prefix(String field, String v) =>
+        _users.orderBy(field).startAt([v]).endAt(['$v\uf8ff']).limit(pageSize).get();
+    String upper(String s) => s.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
+    String lower(String s) => s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+    final title = query.split(' ').map((w) => w.isEmpty ? w : upper(w[0]) + lower(w.substring(1))).join(' ');
+    final results = await Future.wait([
+      if (RegExp(r'^\d+$').hasMatch(query))
+        prefix('user_tc', query)
+      else
+        for (final v in {query, title, upper(query)}) prefix('user_name', v),
+    ]);
+    final byId = <String, UserModel>{};
+    for (final s in results) {
+      for (final d in s.docs) {
+        byId[d.id] = UserModel.fromFirestore(d);
+      }
+    }
+    return byId.values
+        .where((u) => u.userType == UserType.misafir && (agencyId.isEmpty || u.agencyId == agencyId))
+        .toList()
+      ..sort(_byName);
+  }
+
+  /// Bir acentenin tüm misafirleri (toplu puan; yalnız acente seçilince okunur).
+  Future<List<UserModel>> guestsOfAgency(LoyaltyData data, String agencyId) async {
+    if (CcApi.on) return data.guests.where((g) => g.agencyId == agencyId).toList();
+    final s = await _users
+        .where('user_type', isEqualTo: UserType.misafir)
+        .where('agency_id', isEqualTo: agencyId)
+        .get();
+    return s.docs.map(UserModel.fromFirestore).toList()..sort(_byName);
   }
 
   /// Acentenin seferleri (toplu yüklemede isteğe bağlı filtre).

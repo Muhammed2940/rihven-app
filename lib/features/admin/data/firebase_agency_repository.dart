@@ -29,6 +29,8 @@ class FirebaseAgencyRepository implements AgencyRepository {
   Future<void> updateAgency(String id, Map<String, dynamic> fields) =>
       _col.doc(id).update({...fields, 'updated_at': FieldValue.serverTimestamp()});
 
+  /// Belge SİLİNMEZ: kişiler, seferler ve oteller orfan kalıp erişime devam ederdi.
+  /// Acente pasife alınır; giriş `PlatformSettingsService.isAgencyInactive` ile engellenir.
   @override
-  Future<void> deleteAgency(String id) => _col.doc(id).delete();
+  Future<void> deleteAgency(String id) => updateAgency(id, {'is_active': false});
 }

@@ -139,16 +139,18 @@ class FirebaseFriendBackend implements FriendBackend {
   Future<void> rejectRequest(String requesterUid) => _root.child('friend_requests/$uid/$requesterUid').remove();
 
   @override
-  Future<void> putKey(String toUid, String keyPacketB64) => _root.update({
-        // Bağlantı da yazılır (çevrimdışı kurulan arkadaşlıkta sunucuda henüz yoktur; idempotent).
-        'friend_links/$uid/$toUid': true,
-        'friend_keys/$toUid/$uid': {'p': keyPacketB64, 'updated_at': ServerValue.timestamp},
-      });
+  Future<void> putKey(String toUid, String keyPacketB64) async {
+    // Bağlantı ayrı ve önce yazılır (çevrimdışı kurulan arkadaşlıkta sunucuda henüz yoktur;
+    // idempotent). Anahtarı kural ancak karşı tarafın da bağlantı/istek kaydı varken kabul eder:
+    // o zamana kadar yazım reddedilir ve kuyrukta bekler (FriendSync._permanent).
+    await _root.child('friend_links/$uid/$toUid').set(true);
+    await _root.child('friend_keys/$toUid/$uid').set({'p': keyPacketB64, 'updated_at': ServerValue.timestamp});
+  }
 
   @override
   Future<void> sendMessage(String toUid, String packetB64, {bool unfriend = false}) {
     final id = b64u(FriendCrypto.randomBytes(15));
-    // 'u': ayrılma bildirimi; karşı taraf bizi henüz eklememiş olsa da yazılabilir (kural).
+    // 'u': ayrılma bildirimi işareti (kural diğer mesajlarla aynı şartı ister).
     return _root
         .child('friend_msgs/$toUid/$id')
         .set({'from': uid, 'p': packetB64, 't': ServerValue.timestamp, if (unfriend) 'u': true});

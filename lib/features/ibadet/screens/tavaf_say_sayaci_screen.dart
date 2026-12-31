@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../common/services/location_permission.dart';
+import '../../../core/config/magaza_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
@@ -71,7 +72,7 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text(TakipMetin.izinYok)));
+        ..showSnackBar(SnackBar(content: Text(TakipMetin.izinYok)));
       return;
     }
     await _k.kaynakSec(k);
@@ -135,10 +136,10 @@ class _TavafSaySayaciScreenState extends State<TavafSaySayaciScreen> {
               child: _Secici<TakipKaynagi>(
                 deger: _k.kaynak,
                 kucuk: true,
-                secenekler: const [
+                secenekler: [
                   (TakipKaynagi.elle, TakipMetin.elle, Icons.touch_app_rounded),
                   (TakipKaynagi.gps, TakipMetin.gps, Icons.gps_fixed_rounded),
-                  (TakipKaynagi.demo, TakipMetin.demo, Icons.play_circle_rounded),
+                  if (kDemoKonum) (TakipKaynagi.demo, TakipMetin.demo, Icons.play_circle_rounded),
                 ],
                 onSec: _kaynakSec,
               ),
@@ -250,10 +251,10 @@ class _HerveleUyarisi extends StatelessWidget {
           BoxShadow(color: AppColors.gold.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 3)),
         ],
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.directions_run_rounded, color: AppColors.onAccent),
-          SizedBox(width: 8),
+          const Icon(Icons.directions_run_rounded, color: AppColors.onAccent),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,9 +262,9 @@ class _HerveleUyarisi extends StatelessWidget {
               children: [
                 Text(
                   TakipMetin.herveleBaslik,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.onAccent),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.onAccent),
                 ),
-                Text(TakipMetin.herveleMetin, style: TextStyle(fontSize: 11.5, color: AppColors.onAccent)),
+                Text(TakipMetin.herveleMetin, style: const TextStyle(fontSize: 11.5, color: AppColors.onAccent)),
               ],
             ),
           ),

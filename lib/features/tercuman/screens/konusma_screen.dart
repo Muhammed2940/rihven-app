@@ -35,6 +35,7 @@ class _KonusmaScreenState extends State<KonusmaScreen> {
   final _alt = _Taraf('tr', 'tr-TR', 'tr-TR');
   _Taraf? _dinleyen;
   bool _cevriliyor = false;
+  bool _cihazda = false; // son çeviri ML Kit'ten mi (Google atfı)
   bool _hazir = false;
 
   @override
@@ -103,9 +104,13 @@ class _KonusmaScreenState extends State<KonusmaScreen> {
     final hedef = identical(kaynak, _ust) ? _alt : _ust;
     setState(() => _cevriliyor = true);
     try {
-      final s = await CeviriMotoru.instance.cevir(kaynak.duyulan, kaynak.dil, hedef.dil);
+      final sonuc = await CeviriMotoru.instance.cevirAyrintili(kaynak.duyulan, kaynak.dil, hedef.dil);
+      final s = sonuc.metin;
       if (!mounted) return;
-      setState(() => hedef.ceviri = s);
+      setState(() {
+        hedef.ceviri = s;
+        _cihazda = sonuc.kaynak == CeviriKaynagi.cihaz;
+      });
       final r = await _tts.isLanguageAvailable(hedef.tts);
       if (r == true || r == 1) {
         await _tts.setLanguage(hedef.tts);
@@ -135,7 +140,9 @@ class _KonusmaScreenState extends State<KonusmaScreen> {
             alignment: Alignment.center,
             child: _cevriliyor
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.swap_vert_rounded, color: AppColors.textMuted),
+                : _cihazda
+                    ? Text(t.tercumanGoogleCredit, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted))
+                    : const Icon(Icons.swap_vert_rounded, color: AppColors.textMuted),
           ),
           Expanded(child: _yari(_alt, ust: false)),
         ],

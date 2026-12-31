@@ -6,7 +6,16 @@ import '../../../common/widgets/empty_state_widget.dart';
 import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
+import '../../auth/models/user_model.dart';
 import '../providers/personal_plan_provider.dart';
+
+/// Esnaf indirimi / Harcamalarım girişleri gösterilsin mi: paket satışı açıkken herkese
+/// (hakkı yoksa kilidiyle), kapalıyken yalnız hakkı olana (acente hacısı, paketli bireysel).
+bool indirimGirisiGorunur(BuildContext context) {
+  final user = context.select<AppStateProvider, UserModel?>((a) => a.currentUser);
+  final paketli = context.select<PersonalPlanProvider, bool>((p) => p.canUseDiscounts);
+  return kPaketSatisi || (user != null && (!user.isBireysel || paketli));
+}
 
 /// Ücretli paket özelliği (esnaf indirimi, puan, Harcamalarım) olan bir ekranı sarar:
 /// acente hacısı her zaman görür; bireysel yalnız aktif (onaylı) ücretli paketle.
@@ -31,8 +40,9 @@ class PaketGate extends StatelessWidget {
       appBar: AppBar(title: Text(title(context))),
       body: EmptyStateWidget(
         icon: icon,
-        message: l.paketlerOnlyTitle,
-        subtitle: l.paketlerOnlyBody,
+        // Satış kapalıyken paket adı/satın alma çağrısı gösterilmez.
+        message: kPaketSatisi ? l.paketlerOnlyTitle : l.aileUnavailableTitle,
+        subtitle: kPaketSatisi ? l.paketlerOnlyBody : null,
         action: kPaketSatisi
             ? ElevatedButton.icon(
                 onPressed: () => Navigator.of(context).pushNamed('/paketler'),

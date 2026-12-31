@@ -1307,6 +1307,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminUserNotFound => 'Person not found.';
 
   @override
+  String get adminUserRoleWriteFailed =>
+      'Saved, but the location permission could not be written. Open the person and save again.';
+
+  @override
   String get adminUserSearchHint => 'Search by name or ID';
 
   @override
@@ -1742,7 +1746,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arkadasIosNote =>
-      'On iPhone keep the app open for best results. In the background, Android phones may not see the iPhone over Bluetooth; internet and local network keep working.';
+      'On iPhone keep the app open for best results. In the background, other phones may not see your iPhone over Bluetooth; sharing over the internet keeps working.';
 
   @override
   String get arkadasLanBody =>
@@ -1761,7 +1765,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arkadasLimitAndroid =>
-      'Android: keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.';
+      'Keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.';
 
   @override
   String get arkadasLimitBattery =>
@@ -2468,7 +2472,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkAbroadBody =>
-      'To the extent needed for the service, data is transferred to providers abroad: Google (sign-in, notifications, crash logs, speech recognition), Apple (sign-in, notifications, speech recognition), LiveKit (radio audio, not recorded), OpenStreetMap (mosque search). Transfers are made under the safeguards of KVKK Art. 9.';
+      'To the extent needed for the service, data is transferred to providers abroad: Google (sign-in, notifications, crash logs, speech recognition), Apple (sign-in, notifications, speech recognition), LiveKit (radio audio, not recorded), OpenStreetMap (mosque search and map display: IP address and viewed area), exchange rate and weather services (ExchangeRate-API, jsDelivr, Cloudflare, MET Norway: IP address only). Transfers are made under the safeguards of KVKK Art. 9.';
 
   @override
   String get authKvkkAbroadTitle => 'Transfer of Data Abroad:';
@@ -2526,7 +2530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'Under KVKK Art. 11 you have the right to learn whether your data is processed, request information, correction and deletion, know who it is transferred to, object and claim compensation. Requests: info@rihven.com or hekzapotsoftwaree@gmail.com';
+      'Under KVKK Art. 11 you have the right to learn whether your data is processed, request information, correction and deletion, know who it is transferred to, object and claim compensation. Requests: info@rihven.app or hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'Your Rights Under KVKK:';
@@ -2682,7 +2686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ayetDuvarIosNote =>
-      'On iPhone, apps cannot change the wallpaper. For now this feature works only on Android.';
+      'This feature is not available because apps cannot change the wallpaper on this device.';
 
   @override
   String get ayetDuvarLocation => 'Prayer times';
@@ -4564,6 +4568,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccModerDelReqClosed => 'Request closed.';
+
+  @override
+  String get ccModerDelReqDelete => 'Delete account and close';
 
   @override
   String get ccModerDelReqEmpty => 'No pending deletion requests.';
@@ -7612,7 +7619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ezanAlarmIosNote =>
-      'Adhan reminders currently work on Android phones only.';
+      'On iPhone, the first 28 seconds of the Prophet\'s Mosque or Turkish adhan play as the notification sound at prayer time. Tap the notification to hear the full adhan in the voice you chose. No sound plays when the phone is silent. Open the app every few days so reminders continue.';
 
   @override
   String get ezanAlarmLocation => 'Prayer times';
@@ -7920,6 +7927,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create an account in seconds with your Apple or Google account; buy packages and build your own journey plan.';
 
   @override
+  String get guestIndividualBodyNotr =>
+      'Create an account in seconds with your Apple or Google account and build your own journey plan.';
+
+  @override
   String get guestIndividualTitle => 'Travelling on your own?';
 
   @override
@@ -7935,6 +7946,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guestProfileBody =>
       'You can use prayers, the Quran, the tasbih counter, qibla and information screens without signing in. Sign in for journey details, radio, group khatm and packages.';
+
+  @override
+  String get guestProfileBodyNotr =>
+      'You can use prayers, the Quran, the tasbih counter, qibla and information screens without signing in. Sign in for journey details, radio and group khatm.';
 
   @override
   String get guestProfileTitle => 'Welcome';
@@ -8687,6 +8702,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account deletion request was received and will be processed within 30 days.';
 
   @override
+  String homeDeletionRequestPendingDate(String date) {
+    return 'Your account deletion request was received on $date. Our team deletes your account and data within 30 days.';
+  }
+
+  @override
   String get homeDeletionRequestSend => 'Send request';
 
   @override
@@ -9014,11 +9034,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'An \'umrah is an expiation for the sins committed between it and the next.';
 
   @override
+  String get homeRatesAttribution => 'Rates By Exchange Rate API';
+
+  @override
   String get homeRatesError =>
       'Exchange rates could not be loaded. Check your internet connection.';
 
   @override
-  String get homeRatesLive => 'Live rate';
+  String get homeRatesLive => 'Daily rate';
 
   @override
   String get homeRefresh => 'Refresh';
@@ -9217,6 +9240,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ibadetUmrahGuideSection => 'Umrah Rites';
+
+  @override
+  String get ihramCancel => 'Cancel';
+
+  @override
+  String get ihramCompleted => 'Completed';
+
+  @override
+  String get ihramDemoLocation => 'Demo location';
+
+  @override
+  String get ihramDoneHeader => 'May your Umrah be blessed!';
+
+  @override
+  String get ihramGettingLocation => 'Getting location…';
+
+  @override
+  String get ihramGrantLocation => 'Allow location access';
+
+  @override
+  String ihramKaabaDistance(String distance) {
+    return 'Distance is in a straight line; direction is relative to north. Distance to the Kaaba: $distance.';
+  }
+
+  @override
+  String get ihramLabbayk => 'Labbayk';
+
+  @override
+  String get ihramLiveLocation => 'Live location';
+
+  @override
+  String get ihramMarkDone => 'Done';
+
+  @override
+  String get ihramMiqatDirection => 'Miqat direction';
+
+  @override
+  String get ihramNearestMiqat => 'Nearest Miqat';
+
+  @override
+  String get ihramNextStop => 'Next stop';
+
+  @override
+  String get ihramNotifySub =>
+      'Reminds you about 50 km before and at the Miqat.';
+
+  @override
+  String get ihramNotifyTitle => 'Notify me near the Miqat';
+
+  @override
+  String get ihramNow => 'Now';
+
+  @override
+  String get ihramOpenTawafSim => 'Open the Tawaf simulation';
+
+  @override
+  String ihramProgress(int done, int total) {
+    return '$done / $total stages completed';
+  }
+
+  @override
+  String get ihramReset => 'Reset';
+
+  @override
+  String get ihramResetBody => 'All \"Done\" marks will be removed.';
+
+  @override
+  String get ihramResetTitle => 'Reset progress';
+
+  @override
+  String get ihramSeeProhibitions => 'See all Ihram prohibitions';
+
+  @override
+  String get ihramSourceNote =>
+      'Based on the Hajj and Umrah guide of the Presidency of Religious Affairs of Türkiye (Diyanet). If in doubt, consult your group guide.';
+
+  @override
+  String get ihramStages => 'Stages';
+
+  @override
+  String get ihramStepHeader => 'Enter Ihram step by step';
+
+  @override
+  String get ihramTalbiyahCounter => 'Talbiyah counter';
+
+  @override
+  String ihramTalbiyahDone(int count) {
+    return 'You have said the Talbiyah $count times. You may now send blessings on the Prophet and make supplication.';
+  }
+
+  @override
+  String ihramTalbiyahTap(int count, int total) {
+    return 'Tap each time you say it ($count / $total).';
+  }
+
+  @override
+  String get ihramTitle => 'Entering Ihram';
+
+  @override
+  String get ihramUnmark => 'Remove mark';
+
+  @override
+  String ihramYourMiqat(String name) {
+    return 'Miqat for your direction: $name. Distance is in a straight line; direction is relative to north.';
+  }
 
   @override
   String get ilkSifreCopied => 'User ID and password copied';
@@ -9641,6 +9769,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get katilimAdminBody =>
       'Give single-use codes to pilgrims with their own accounts. Each code is for one person only and expires after the time you choose. Approve requests here, then assign trip and room from Users.';
+
+  @override
+  String get katilimAdminRemove => 'Remove from agency';
+
+  @override
+  String katilimAdminRemoveBody(String name) {
+    return '\"$name\" will be removed from the agency; trip, hotel and room are cleared. Their own account is not deleted.';
+  }
+
+  @override
+  String get katilimAdminRemoved => 'Removed from agency';
 
   @override
   String get katilimAdminTitle => 'Joining from the app';
@@ -10201,6 +10340,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get konusmaTitle => 'Voice conversation';
+
+  @override
+  String get magazaAddTripDates => 'Add your trip dates';
+
+  @override
+  String get magazaContentLoadFailed => 'The content could not be loaded.';
+
+  @override
+  String magazaHotelCheckIn(String city) {
+    return '$city hotel check-in';
+  }
+
+  @override
+  String magazaHotelCheckOut(String city) {
+    return '$city hotel check-out';
+  }
+
+  @override
+  String get magazaMyTripDates => 'My Trip Dates';
+
+  @override
+  String get magazaStartFailedBody =>
+      'Something went wrong while opening the app. Check your internet connection and try again.';
+
+  @override
+  String get magazaTripDeparture => 'Departure';
+
+  @override
+  String get magazaTripReturn => 'Return';
 
   @override
   String get mesajAccept => 'Accept';
@@ -12156,7 +12324,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizHotspotPermission =>
-      'The \"Nearby devices\" permission (location on older Android) is required for the hotspot.';
+      'The \"Nearby devices\" permission (location on older versions) is required for the hotspot.';
 
   @override
   String get telsizHotspotScanBody =>
@@ -12177,7 +12345,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get telsizHotspotUnsupported =>
-      'This device does not support opening a hotspot from the app. Hotspot mode requires the guide\'s Android phone.';
+      'This device does not support opening a hotspot from the app. Hotspot mode has to be started on the guide\'s phone.';
 
   @override
   String telsizIsTalking(String name) {
@@ -12473,7 +12641,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The pack could not be downloaded. Check your connection.';
 
   @override
-  String get tercumanFailed => 'Translation failed.';
+  String get tercumanFailed =>
+      'Translation failed. You can use the ready phrases.';
 
   @override
   String get tercumanFullscreen => 'Show large';
@@ -12505,6 +12674,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tercumanGenderTitle => 'Arabic gender forms';
 
   @override
+  String get tercumanGoogleCredit => 'Translated by Google (on device)';
+
+  @override
   String get tercumanHint =>
       'Type text to translate or speak into the microphone';
 
@@ -12519,7 +12691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tercumanNoInternet =>
-      'Translation needs internet or a translation pack.';
+      'Download the translation pack first, or use the ready phrases.';
 
   @override
   String get tercumanNoSpeech =>
@@ -12527,7 +12699,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tercumanPackNeeded(String a, String b) {
-    return 'No internet. Download the $a and $b packs once for offline translation (~30 MB per language).';
+    return 'Download the $a and $b packs once to translate (~30 MB per language). They then work offline.';
   }
 
   @override
@@ -12675,6 +12847,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherSnow => 'Snow';
 
   @override
+  String get weatherSource => 'Data: MET Norway';
+
+  @override
   String get weatherThunder => 'Thunderstorm';
 
   @override
@@ -12688,7 +12863,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weatherUpdated(String time) {
-    return 'Open-Meteo · $time';
+    return 'Updated $time';
   }
 
   @override

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 
-import '../../../common/widgets/acente_ozelligi_card.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../cuzdan/data/wallet_watcher.dart';
@@ -11,7 +10,7 @@ import '../../home/screens/guest_profil.dart';
 import '../../home/screens/home_screen.dart';
 import '../../home/screens/info_screen.dart';
 import '../../home/screens/profil.dart';
-import '../../home/screens/takvim_screen.dart';
+import '../../home/screens/takvim_sekmesi.dart';
 import '../../sos/widgets/sos_fab.dart';
 import '../widgets/rihven_nav_bar.dart';
 
@@ -39,15 +38,9 @@ class _MainScreenState extends State<MainScreen> {
   static final _screens = <Widget>[
     const HomeScreen(),
     const Dualar(),
-    // Etkinlik takvimi acente özelliğidir; bireysel kullanıcı kibar kart görür.
-    AcenteOzelligiGate(
-      title: (c) => c.l10n.homeProgramCalendar,
-      icon: Icons.calendar_month_rounded,
-      showBack: false,
-      child: const TakvimScreen(),
-    ),
+    // Acenteli: etkinlik takvimi; bireysel ve girişsiz: hicri takvim + kendi tarihleri.
+    const TakvimSekmesi(showBack: false),
     const GeneralInfoScreen(),
-    const _ProfileTab(),
   ];
 
   @override
@@ -58,7 +51,14 @@ class _MainScreenState extends State<MainScreen> {
         if (!didPop) setState(() => _currentIndex = 0);
       },
       child: Scaffold(
-        body: IndexedStack(index: _currentIndex, children: _screens),
+        body: IndexedStack(
+          index: _currentIndex,
+          children: [
+            ..._screens,
+            // TickerMode: sekme görünmüyorken döviz yenilemesi durur.
+            TickerMode(enabled: _currentIndex == _screens.length, child: const _ProfileTab()),
+          ],
+        ),
         // SOS – Kayboldum: yalnız acenteli misafirde görünür (SosFab kendisi gizlenir).
         floatingActionButton: const SosFab(),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,

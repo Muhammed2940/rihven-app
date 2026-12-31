@@ -15,5 +15,6 @@ abstract class AgencyRepository {
 
   Future<void> updateAgency(String id, Map<String, dynamic> fields);
 
+  /// Kalıcı silme yoktur: acente pasife alınır (`is_active: false`).
   Future<void> deleteAgency(String id);
 }

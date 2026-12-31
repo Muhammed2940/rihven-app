@@ -3,14 +3,19 @@
 // POST /purchase  mağaza satın almasını doğrular, paket hakkını yazar (src/odeme.js).
 // POST /push/genel  süper adminin yazdığı genel bildirimi FCM ile herkese gönderir (src/push.js).
 // POST /push/sos  açılan SOS uyarısını rehbere/acenteye FCM ile gönderir (src/sos_push.js).
+// POST /push/duyuru  acente duyurusunu FCM ile gönderir (src/duyuru_push.js).
+// POST /account/delete  hesabı ve bağlı verileri siler (src/account_delete.js).
+// GET  /veri    hava durumu ve kur (kimlik doğrulamasız; Cron Trigger doldurur, src/veri.js).
+// POST /ceviri  Workers AI çeviri (src/ceviri.js).
 // POST /token   Authorization: Bearer <Firebase ID token>   {"room": "...", "name": "..."}
 //   → 200 {"token": "<LiveKit JWT>", "url": "wss://..."}
 //
 // 1. Firebase ID token'ı Google'ın açık anahtarlarıyla doğrular (iss/aud = proje).
 // 2. Kullanıcının rolünü ve acentesini users/{uid} belgesinden okur. Firestore'a kullanıcının
 //    KENDİ token'ıyla gider; kurallar kişinin kendi belgesini okumasına izin verir.
-//    Hizmet hesabı anahtarı gerekmez.
-// 3. Yetki (src/yetki.js): yönetici/rehber kendi acentesinin odasında yayıncı. Misafir dinleyici;
+//    Belge okuması kurallarca reddedilirse (henüz yok) telsiz/{id} hizmet hesabıyla okunur.
+// 3. Yetki (src/yetki.js): yönetici kendi acentesinin odasında, rehber yalnız atandığı seferin
+//    odasında yayıncı. Misafir dinleyici;
 //    rehber ona söz verdiyse (telsiz/{id}.speaker_uid == uid) yalnız mikrofon yayınlayabilir.
 // 4. LiveKit erişim token'ı üretir (HS256, 6 saat). LiveKit gizli anahtarı yalnız burada
 //    (wrangler secret), uygulamaya hiç girmez.
@@ -19,7 +24,11 @@
 // Değişkenler (wrangler.toml): FIREBASE_PROJECT_ID, LIVEKIT_URL
 
 import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
-import { authorize, broadcastIdOf, checkBroadcast, cleanName, resolveRole } from './yetki.js';
+import { authorize, broadcastIdOf, checkBroadcast, checkGuideTrip, cleanName, resolveRole } from './yetki.js';
+import { handleAccountDelete } from './account_delete.js';
+import { handleCeviri } from './ceviri.js';
+import { handleVeri, veriGuncelle } from './veri.js';
+import { handleDuyuruPush } from './duyuru_push.js';
 import { googleToken, handlePurchase } from './odeme.js';
 import { handleGenelPush } from './push.js';
 import { handleSosPush } from './sos_push.js';
@@ -45,10 +54,40 @@ async function firestoreGet(env, idToken, path, raw = false) {
   return out;
 }
 
+const denied = (e) => String(e?.message).endsWith(' 403');
+
+/**
+ * telsiz/{id}. Belge yokken kurallar (resource.data) 403 döner; o zaman hizmet hesabıyla okunur
+ * ki "yok" ile "başka acentenin" ayrılsın (403'ü yok saymak önek çakışmasında oda açardı).
+ */
+async function broadcastDoc(env, idToken, id) {
+  const path = `telsiz/${encodeURIComponent(id)}`;
+  try {
+    return await firestoreGet(env, idToken, path);
+  } catch (e) {
+    if (!denied(e) || !env.FIREBASE_SA_JSON) throw e;
+    const t = await googleToken(env.FIREBASE_SA_JSON, 'https://www.googleapis.com/auth/datastore');
+    return firestoreGet(env, t, path);
+  }
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(veriGuncelle(env));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
-    const yollar = ['/token', '/purchase', '/push/genel', '/push/sos'];
+    if (url.pathname === '/veri') {
+      if (request.method !== 'GET') return json(405, { error: 'method' });
+      try {
+        return await handleVeri(env);
+      } catch (e) {
+        console.error('veri', e.message);
+        return json(502, { error: 'upstream' });
+      }
+    }
+    const yollar = ['/token', '/purchase', '/push/genel', '/push/sos', '/push/duyuru', '/account/delete', '/ceviri'];
     if (!yollar.includes(url.pathname)) return json(404, { error: 'not_found' });
     if (request.method !== 'POST') return json(405, { error: 'method' });
 
@@ -67,6 +106,8 @@ export default {
     }
     const uid = claims.sub;
     if (!uid) return json(401, { error: 'bad_token' });
+
+    if (url.pathname === '/ceviri') return handleCeviri(request, env, { uid, claims });
 
     if (url.pathname === '/purchase') {
       try {
@@ -97,6 +138,26 @@ export default {
       }
     }
 
+    if (url.pathname === '/push/duyuru') {
+      try {
+        const userDoc = await firestoreGet(env, idToken, `users/${encodeURIComponent(uid)}`);
+        const who = resolveRole(claims, userDoc);
+        return await handleDuyuruPush(request, env, { uid, who, idToken, firestoreGet, googleToken });
+      } catch (e) {
+        console.error('push duyuru', e);
+        return json(502, { error: 'upstream' });
+      }
+    }
+
+    if (url.pathname === '/account/delete') {
+      try {
+        return await handleAccountDelete(request, env, { claims, googleToken });
+      } catch (e) {
+        console.error('account delete', e.message);
+        return json(502, { error: 'upstream' });
+      }
+    }
+
     let body;
     try {
       body = await request.json();
@@ -110,9 +171,18 @@ export default {
       const verdict = authorize(who, body?.room);
       if (!verdict.ok) return json(verdict.status, { error: verdict.reason });
 
-      const doc = verdict.needsDocCheck
-        ? await firestoreGet(env, idToken, `telsiz/${encodeURIComponent(broadcastIdOf(body.room))}`)
-        : null;
+      if (verdict.tripId) {
+        let assignment = null;
+        try {
+          assignment = await firestoreGet(env, idToken, `trip_managers/${encodeURIComponent(`${verdict.tripId}_${uid}`)}`);
+        } catch (e) {
+          if (!denied(e)) throw e; // atama yoksa kurallar 403 döner
+        }
+        const trip = checkGuideTrip(verdict, who, assignment);
+        if (!trip.ok) return json(trip.status, { error: trip.reason });
+      }
+
+      const doc = verdict.needsDocCheck ? await broadcastDoc(env, idToken, broadcastIdOf(body.room)) : null;
       const final = checkBroadcast(verdict, who, doc, uid);
       if (!final.ok) return json(final.status, { error: final.reason });
       const canPublish = final.canPublish;

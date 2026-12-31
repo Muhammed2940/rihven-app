@@ -177,19 +177,26 @@ class AcenteKatilimService {
       .map((s) => s.docs.map((d) => KatilimTalebi.fromMap(d.id, d.data())).toList()
         ..sort((a, b) => (a.createdAt ?? DateTime.now()).compareTo(b.createdAt ?? DateTime.now())));
 
+  static const _rtdbSure = Duration(seconds: 15);
+  DatabaseReference get _rtdb => FirebaseDatabase.instanceFor(app: Firebase.app()).ref();
+
   /// Onay: kullanıcı acenteye bağlanır, talep kapanır; konum paylaşımı için RTDB rolü yazılır.
+  /// Rol ÖNCE yazılır (yazılamazsa onay hiç yapılmaz); Firestore hata verirse rol geri alınır.
   Future<void> onayla(KatilimTalebi t, String agencyId) async {
+    final rol = _rtdb.child('roles/${t.uid}');
+    await rol.set({'role': UserType.misafir, 'agencyId': agencyId}).timeout(_rtdbSure);
     final batch = _db.batch()
       ..update(_db.collection('users').doc(t.uid), {
         'agency_id': agencyId,
         'updated_at': FieldValue.serverTimestamp(),
       })
       ..delete(_reqs.doc(t.uid));
-    await batch.commit();
-    await FirebaseDatabase.instanceFor(app: Firebase.app())
-        .ref('roles')
-        .child(t.uid)
-        .set({'role': UserType.misafir, 'agencyId': agencyId});
+    try {
+      await batch.commit();
+    } catch (_) {
+      await rol.remove().timeout(_rtdbSure).catchError((Object _) {});
+      rethrow;
+    }
   }
 
   Future<void> reddet(String uid) => _reqs.doc(uid).delete();
@@ -217,7 +224,11 @@ class AcenteKatilimService {
 
   /// Talep açar ve kodu AYNI yazımda tüketir (tek kullanımlık; kural bunu şart koşar).
   Future<void> talepEt(UserModel u,
-      {required String kod, required String agencyId, required String agencyName, String kodNotu = '', String dil = ''}) {
+      {required String kod, required String agencyId, required String agencyName, String kodNotu = '', String dil = ''}) async {
+    // Önceki acenteden kalmış bir RTDB rolü yeni acentenin onayını engellemesin (varsa silinir).
+    try {
+      await _rtdb.child('roles/${u.id}').remove().timeout(const Duration(seconds: 5));
+    } catch (_) {}
     final batch = _db.batch()
       ..set(_reqs.doc(u.id), {
         'uid': u.id,
@@ -248,15 +259,26 @@ class AcenteKatilimService {
   Stream<String> acentem(String uid) =>
       _db.collection('users').doc(uid).snapshots().map((s) => s.data()?['agency_id'] as String? ?? '');
 
-  /// Acenteden ayrılma: acente ve sefer/otel/oda atamaları temizlenir.
-  Future<void> ayril(String uid) => _db.collection('users').doc(uid).update({
-        'agency_id': '',
-        'mekke_seferi_id': null,
-        'medine_seferi_id': null,
-        'mekke_otel_id': null,
-        'medine_otel_id': null,
-        'mekke_oda_id': null,
-        'medine_oda_id': null,
-        'updated_at': FieldValue.serverTimestamp(),
-      });
+  /// Acenteden ayrılma: önce RTDB konumu ve rolü (eski acente konum görmesin), sonra acente ve
+  /// sefer/otel/oda atamaları temizlenir. RTDB silinemezse ayrılma yapılmaz; Firestore hata
+  /// verirse rol geri yazılamaz (yalnız silme izni var), kullanıcı yeniden dener.
+  Future<void> ayril(String uid) async {
+    final ref = _db.collection('users').doc(uid);
+    final acente = (await ref.get()).data()?['agency_id'] as String? ?? '';
+    // Tek çok yollu yazım: konum kuralı, silinmeden ÖNCEKİ role bakar.
+    await _rtdb.update({
+      if (acente.isNotEmpty) 'locations/$acente/$uid': null,
+      'roles/$uid': null,
+    }).timeout(_rtdbSure);
+    await ref.update({
+      'agency_id': '',
+      'mekke_seferi_id': null,
+      'medine_seferi_id': null,
+      'mekke_otel_id': null,
+      'medine_otel_id': null,
+      'mekke_oda_id': null,
+      'medine_oda_id': null,
+      'updated_at': FieldValue.serverTimestamp(),
+    });
+  }
 }

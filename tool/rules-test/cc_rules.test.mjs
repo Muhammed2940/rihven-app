@@ -56,8 +56,8 @@ async function newToken(uid, agency, coupon = '') {
 function tx(tokenId, over = {}) {
   return {
     token_id: tokenId, shop_id: 'S1', shop_name: 'Dükkan A', shop_agency_id: A, guest_uid: 'g1', guest_name: 'Ayşe D.',
-    guest_agency_id: A, amount_gross: 100, discount_percent: 10, discount_amount: 10, amount_net: 80,
-    payment_method: 'nakit', points_earned: 80, points_spent: 0, commission_percent: 5, cashier_uid: 'm1',
+    guest_agency_id: A, amount_gross: 100, discount_percent: 10, discount_amount: 10, amount_net: 90,
+    payment_method: 'nakit', points_earned: 90, points_spent: 0, commission_percent: 5, cashier_uid: 'm1',
     status: 'ok', note: '', created_at: serverTimestamp(), coupon_id: '', coupon_discount: 0, ...over,
   };
 }

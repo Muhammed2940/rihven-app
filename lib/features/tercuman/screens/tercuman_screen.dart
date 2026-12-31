@@ -9,6 +9,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
+import '../../info_screen/data/l10n_text.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,6 +36,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
   String _kaynak = 'tr';
   String _hedef = 'ar';
   String _sonuc = '';
+  bool _cihazda = false; // sonuç ML Kit'ten mi (Google atfı)
   bool? _hazir;
   bool _indiriliyor = false;
   bool _cevriliyor = false;
@@ -50,6 +52,13 @@ class _TercumanScreenState extends State<TercumanScreen> {
   @override
   void initState() {
     super.initState();
+    // Kaynak dil arayüz diline göre açılır (ar: Arapçadan Türkçeye).
+    final dil = localeProvider.locale.languageCode;
+    if (dil == 'en') _kaynak = 'en';
+    if (dil == 'ar') {
+      _kaynak = 'ar';
+      _hedef = 'tr';
+    }
     _hazirlikKontrol();
     SharedPreferences.getInstance().then((p) {
       if (!mounted) return;
@@ -80,6 +89,11 @@ class _TercumanScreenState extends State<TercumanScreen> {
       await p.setString('tercuman_muhatap', _muhatap.name);
     } catch (_) {}
   }
+
+  String get _lang => Localizations.localeOf(context).languageCode;
+
+  /// Hazır cümlenin altında gösterilen anlam + (Arapça arayüz dışında) okunuş.
+  String _tamMetinAlti(HazirCumle c) => _lang == 'ar' ? c.tr : '${c.metin(_lang)}\n${c.okunus}';
 
   /// Hazır cümlenin seçili cinsiyetlere uygun kalıbı.
   HazirCumle _kalip(HazirCumle c) => c.icin(_konusan, _muhatap);
@@ -127,11 +141,22 @@ class _TercumanScreenState extends State<TercumanScreen> {
     if (metin.isEmpty) return;
     setState(() => _cevriliyor = true);
     try {
-      final s = await CeviriMotoru.instance.cevir(metin.replaceAll(RegExp(r'[ \t]+'), ' '), _kaynak, _hedef);
-      if (mounted && metin == _girdi.text.trim()) setState(() => _sonuc = s);
+      final s = await CeviriMotoru.instance.cevirAyrintili(metin.replaceAll(RegExp(r'[ \t]+'), ' '), _kaynak, _hedef);
+      if (mounted && metin == _girdi.text.trim()) {
+        setState(() {
+          _sonuc = s.metin;
+          _cihazda = s.kaynak == CeviriKaynagi.cihaz;
+        });
+      }
     } on CeviriPaketiYok {
-      if (mounted) setState(() => _hazir = false);
+      if (mounted) {
+        setState(() {
+          _hazir = false;
+          _sonuc = '';
+        });
+      }
     } catch (_) {
+      if (mounted) setState(() => _sonuc = ''); // eski sonuç yeni metnin çevirisi sanılmasın
       GlobalSnackbar.showError(l10n.tercumanFailed);
     } finally {
       if (mounted) setState(() => _cevriliyor = false);
@@ -421,6 +446,8 @@ class _TercumanScreenState extends State<TercumanScreen> {
               ),
             ),
           ),
+          if (_sonuc.isNotEmpty && _cihazda)
+            Text(t.tercumanGoogleCredit, style: const TextStyle(color: Colors.white70, fontSize: 11)),
           if (_sonuc.isNotEmpty)
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -456,7 +483,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
     if (_cumleAra.isNotEmpty) {
       final l = hepsi.where((c) {
         final k = _kalip(c);
-        return k.tr.toLowerCase().contains(_cumleAra) || k.okunus.toLowerCase().contains(_cumleAra) || k.ar.contains(_cumleAra);
+        return k.tr.toLowerCase().contains(_cumleAra) || k.en.toLowerCase().contains(_cumleAra) || k.okunus.toLowerCase().contains(_cumleAra) || k.ar.contains(_cumleAra);
       }).toList();
       return [
         InfoCardBox(padding: const EdgeInsets.symmetric(vertical: 4), child: Column(children: [for (final c in l) _cumleSatiri(c)])),
@@ -465,7 +492,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
     final favs = hepsi.where((c) => _fav.contains(c.tr)).toList();
     return [
       if (favs.isNotEmpty)
-        _kategori(CumleKategorisi(context.l10n.esmaFavorites(favs.length), Icons.star_rounded, favs), acik: true),
+        _kategori(CumleKategorisi(L10nText.same(context.l10n.esmaFavorites(favs.length)), Icons.star_rounded, favs), acik: true),
       for (final k in kHazirCumleler) _kategori(k),
     ];
   }
@@ -477,7 +504,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
       contentPadding: const EdgeInsets.only(left: 12, right: 0),
       title: Text.rich(
         TextSpan(children: [
-          TextSpan(text: c.tr),
+          TextSpan(text: c.metin(_lang)),
           if (kaynak.cinsiyetli)
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
@@ -496,7 +523,8 @@ class _TercumanScreenState extends State<TercumanScreen> {
         ]),
         style: const TextStyle(fontSize: 14, color: AppColors.text),
       ),
-      subtitle: Text(c.okunus, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+      // Arapça arayüzde Latin harfli okunuşa gerek yok.
+      subtitle: _lang == 'ar' ? null : Text(c.okunus, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -507,7 +535,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
           ),
         ],
       ),
-      onTap: () => _tamEkran(c.ar, true, alt: '${c.tr}\n${c.okunus}'),
+      onTap: () => _tamEkran(c.ar, true, alt: _tamMetinAlti(c)),
     );
   }
 
@@ -526,7 +554,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
             children: [
               for (final n in Niyet.values)
                 ChoiceChip(
-                  label: Text(kNiyetAdlari[n]!),
+                  label: Text(kNiyetAdlari[n]!.of(context)),
                   selected: _niyet == n,
                   onSelected: (_) => setState(() => _niyet = n),
                 ),
@@ -540,7 +568,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
               for (final e in kNesneler.entries)
                 FilterChip(
                   avatar: Icon(e.value.$2, size: 18),
-                  label: Text(e.value.$1),
+                  label: Text(e.value.$1.of(context)),
                   selected: _nesne == e.key,
                   onSelected: tablo.containsKey(e.key) ? (_) => setState(() => _nesne = e.key) : null,
                 ),
@@ -549,7 +577,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
           const SizedBox(height: 14),
           InkWell(
             borderRadius: BorderRadius.circular(14),
-            onTap: () => _tamEkran(c.ar, true, alt: '${c.tr}\n${c.okunus}'),
+            onTap: () => _tamEkran(c.ar, true, alt: _tamMetinAlti(c)),
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: AppColors.goldSoft, borderRadius: BorderRadius.circular(14)),
@@ -559,9 +587,10 @@ class _TercumanScreenState extends State<TercumanScreen> {
                       textDirection: TextDirection.rtl,
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontFamily: 'Amiri', fontSize: 28, color: AppColors.emerald900, height: 1.5)),
-                  Text(c.okunus, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.goldDark)),
+                  if (_lang != 'ar')
+                    Text(c.okunus, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.goldDark)),
                   const SizedBox(height: 4),
-                  Text(c.tr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.text)),
+                  Text(c.metin(_lang), textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.text)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -627,7 +656,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
           child: ExpansionTile(
             initiallyExpanded: acik,
             leading: InfoIconBadge(k.ikon, size: 38),
-            title: Text(k.ad, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text)),
+            title: Text(k.ad.of(context), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text)),
             childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
             children: [
               for (final c in k.cumleler) _cumleSatiri(c),

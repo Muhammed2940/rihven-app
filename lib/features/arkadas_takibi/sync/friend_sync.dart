@@ -211,6 +211,8 @@ class FriendSync {
     final msg = '$e'.toLowerCase();
     if (!msg.contains('permission')) return false;
     if (backend.uid.isEmpty) return false; // oturum geçici olarak yok
+    // Anahtar: karşı taraf henüz bağlantısını yazmadıysa reddedilir; arkadaşlık sürdükçe beklet.
+    if (o.kind == 'key') return !engine.friends.values.any((f) => f.uid == o.toUid);
     if (o.kind == 'request') {
       final exp = (o.data['exp'] as num?)?.toInt() ?? 0;
       return DateTime.now().millisecondsSinceEpoch > exp;

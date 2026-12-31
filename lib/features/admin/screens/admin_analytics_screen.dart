@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common/widgets/empty_state_widget.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/admin_provider.dart';
@@ -32,6 +33,9 @@ class _AdminAnalyticsScreenState extends State<AdminAnalyticsScreen> {
       body: Consumer<AdminProvider>(
         builder: (context, p, _) {
           if (p.isLoading && p.users.isEmpty) return const Center(child: CircularProgressIndicator());
+          if (p.needsAgency) {
+            return EmptyStateWidget(icon: Icons.business_outlined, message: context.l10n.rolesSelectAgencyFirst);
+          }
           final labels = [l.adminStatPeople, l.adminStatTrip, l.adminStatHotel, l.adminStatRoom];
           final values = [p.users.length, p.trips.length, p.hotels.length, p.rooms.length];
           final maxY = values.fold<int>(0, (m, v) => v > m ? v : m);

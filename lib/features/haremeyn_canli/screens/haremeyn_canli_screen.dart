@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
+import '../../../core/config/site_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../cuma/data/content_repository.dart';
@@ -244,7 +245,7 @@ class _Oynatici extends StatefulWidget {
 }
 
 class _OynaticiState extends State<_Oynatici> {
-  static const _koken = 'https://rihven.app';
+  static const _koken = kAlanKoken;
 
   late final WebViewController _c;
   bool _yukleniyor = true;

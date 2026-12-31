@@ -14,6 +14,7 @@ import '../../offline_harita/screens/offline_maps_screen.dart';
 import '../../shops/screens/qr_scanner_screen.dart';
 import '../../telsiz/local/hotspot_service.dart';
 import '../providers/arkadas_takibi_provider.dart';
+import '../transport/lan_transport.dart';
 
 /// Arkadaş Takibi ayarları: uyarılar, gruplar, yerel ağ (hotspot), çevrimdışı haritalar,
 /// platform kısıtları ve veri silme.
@@ -70,18 +71,7 @@ class _ArkadasSettingsScreenState extends State<ArkadasSettingsScreen> {
   }
 
   Future<String?> _askText(String title, String initial) async {
-    final c = TextEditingController(text: initial);
-    final r = await showDialog<String>(
-      context: context,
-      builder: (d) => AlertDialog(
-        title: Text(title),
-        content: TextField(controller: c, autofocus: true, maxLength: 30),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(d), child: Text(context.l10n.arkadasCancel)),
-          TextButton(onPressed: () => Navigator.pop(d, c.text.trim()), child: Text(context.l10n.arkadasSave)),
-        ],
-      ),
-    );
+    final r = await showDialog<String>(context: context, builder: (_) => _MetinDialog(title: title, initial: initial));
     return (r == null || r.isEmpty) ? null : r;
   }
 
@@ -202,6 +192,8 @@ class _ArkadasSettingsScreenState extends State<ArkadasSettingsScreen> {
               ],
             ),
           ),
+          // Yerel ağ taşıması iOS'ta kapalı (bkz. LanTransport.destekli).
+          if (LanTransport.destekli) ...[
           SectionHeader(title: l.arkadasLanTitle, icon: Icons.wifi_tethering_rounded),
           InfoCardBox(
             child: Column(
@@ -237,6 +229,7 @@ class _ArkadasSettingsScreenState extends State<ArkadasSettingsScreen> {
               ],
             ),
           ),
+          ],
           SectionHeader(title: l.arkadasMapsTitle, icon: Icons.map_rounded),
           InfoCardBox(
             padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
@@ -270,6 +263,39 @@ class _ArkadasSettingsScreenState extends State<ArkadasSettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Tek satırlık metin sorar. Controller kapanış animasyonu bitince dispose edilir.
+class _MetinDialog extends StatefulWidget {
+  const _MetinDialog({required this.title, required this.initial});
+
+  final String title;
+  final String initial;
+
+  @override
+  State<_MetinDialog> createState() => _MetinDialogState();
+}
+
+class _MetinDialogState extends State<_MetinDialog> {
+  late final _c = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(controller: _c, autofocus: true, maxLength: 30),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.arkadasCancel)),
+        TextButton(onPressed: () => Navigator.pop(context, _c.text.trim()), child: Text(context.l10n.arkadasSave)),
+      ],
     );
   }
 }

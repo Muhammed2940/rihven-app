@@ -63,8 +63,9 @@ class _CcStaffScreenState extends State<CcStaffScreen> {
     if (me == null || role == u.userType) return;
     setState(() => _busy.add(u.id));
     try {
-      await StaffService.changeRole(actor: me, target: u, role: role);
-      GlobalSnackbar.showSuccess(l10n.ccStaffRoleChanged);
+      await StaffService.changeRole(actor: me, target: u, role: role)
+          ? GlobalSnackbar.showSuccess(l10n.ccStaffRoleChanged)
+          : GlobalSnackbar.showError(l10n.adminUserRoleWriteFailed);
       await _reload();
     } catch (e) {
       debugPrint('CcStaff changeRole: $e');
@@ -427,7 +428,9 @@ class _StaffFormState extends State<_StaffForm> {
         reuse: _pending,
       );
       _pending = null;
-      GlobalSnackbar.showSuccess(l10n.ccStaffCreated);
+      StaffService.roleWriteFailed
+          ? GlobalSnackbar.showError(l10n.adminUserRoleWriteFailed)
+          : GlobalSnackbar.showSuccess(l10n.ccStaffCreated);
       if (res.credentials != null && mounted) await showCredentialsSheet(context, res.credentials!);
       if (mounted) Navigator.pop(context, true);
     } on AccountDocWriteException catch (e) {

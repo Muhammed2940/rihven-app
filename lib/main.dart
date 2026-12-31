@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -91,7 +92,20 @@ class _Bootstrap extends StatefulWidget {
 }
 
 class _BootstrapState extends State<_Bootstrap> {
-  late Future<void> _init = _initServices();
+  late Future<void> _init = _baslat();
+
+  /// Açılış hatasının ayrıntısı ekrana değil günlüğe ve Crashlytics'e yazılır.
+  Future<void> _baslat() async {
+    try {
+      await _initServices();
+    } catch (e, st) {
+      debugPrint('Açılış hatası: $e\n$st');
+      if (!kDebugMode && Firebase.apps.isNotEmpty) {
+        unawaited(FirebaseCrashlytics.instance.recordError(e, st, reason: 'acilis'));
+      }
+      rethrow;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,10 +135,10 @@ class _BootstrapState extends State<_Bootstrap> {
                         Text(l10n.coreStartFailed,
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 8),
-                        Text('${snap.error}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
+                        Text(l10n.magazaStartFailedBody, textAlign: TextAlign.center),
                         const SizedBox(height: 16),
                         ElevatedButton(
-                          onPressed: () => setState(() { _init = _initServices(); }),
+                          onPressed: () => setState(() { _init = _baslat(); }),
                           child: Text(l10n.commonRetry),
                         ),
                       ],

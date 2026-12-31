@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E2A000000000000000000100 /* ezan_medine.wav in Resources */ = {isa = PBXBuildFile; fileRef = E2A000000000000000000101 /* ezan_medine.wav */; };
+		E2A000000000000000000110 /* ezan_medine_kisa.wav in Resources */ = {isa = PBXBuildFile; fileRef = E2A000000000000000000111 /* ezan_medine_kisa.wav */; };
+		E2A000000000000000000120 /* ezan_istanbul.wav in Resources */ = {isa = PBXBuildFile; fileRef = E2A000000000000000000121 /* ezan_istanbul.wav */; };
+		E2A000000000000000000130 /* ezan_istanbul_kisa.wav in Resources */ = {isa = PBXBuildFile; fileRef = E2A000000000000000000131 /* ezan_istanbul_kisa.wav */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -43,6 +47,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E2A000000000000000000101 /* ezan_medine.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ezan_medine.wav; sourceTree = "<group>"; };
+		E2A000000000000000000111 /* ezan_medine_kisa.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ezan_medine_kisa.wav; sourceTree = "<group>"; };
+		E2A000000000000000000121 /* ezan_istanbul.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ezan_istanbul.wav; sourceTree = "<group>"; };
+		E2A000000000000000000131 /* ezan_istanbul_kisa.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ezan_istanbul_kisa.wav; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
@@ -120,6 +128,10 @@
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				A1B2C3D4E5F6A7B8C9D0E1F2 /* PrivacyInfo.xcprivacy */,
+				E2A000000000000000000101 /* ezan_medine.wav */,
+				E2A000000000000000000111 /* ezan_medine_kisa.wav */,
+				E2A000000000000000000121 /* ezan_istanbul.wav */,
+				E2A000000000000000000131 /* ezan_istanbul_kisa.wav */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
 				97C147021CF9000F007C117D /* Info.plist */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
@@ -232,6 +244,10 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				A1B2C3D4E5F6A7B8C9D0E1F3 /* PrivacyInfo.xcprivacy in Resources */,
+				E2A000000000000000000100 /* ezan_medine.wav in Resources */,
+				E2A000000000000000000110 /* ezan_medine_kisa.wav in Resources */,
+				E2A000000000000000000120 /* ezan_istanbul.wav in Resources */,
+				E2A000000000000000000130 /* ezan_istanbul_kisa.wav in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

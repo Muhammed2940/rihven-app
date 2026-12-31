@@ -37,29 +37,59 @@ class FirebaseTripRepository implements TripRepository {
   @override
   Future<void> updateTrip(TripModel trip) => _trips.doc(trip.id).update(trip.toFirestore());
 
+  /// Seferi ve ona bağlı her şeyi siler: hacıların atamaları temizlenir; sefer yöneticileri,
+  /// oteller ve odaları, etkinlikler, duyurular ve telsiz durumu silinir. SOS kayıtları
+  /// geçmiş olarak kalır. Sefer belgesi en son silinir (yarıda kalırsa tekrar denenebilir).
   @override
   Future<void> deleteTrip(String tripId, {String? agencyId}) async {
-    await _unlinkUsersFromTrip(tripId, agencyId: agencyId);
-    Query<Map<String, dynamic>> q = _managers.where('trip_id', isEqualTo: tripId);
-    if (agencyId != null) q = q.where('agency_id', isEqualTo: agencyId);
-    for (final d in (await q.get()).docs) {
-      await d.reference.delete();
-    }
-    await _trips.doc(tripId).delete();
-  }
+    // Acente admininin sorguları kurallar gereği agency_id süzgeci içermelidir.
+    Query<Map<String, dynamic>> scoped(Query<Map<String, dynamic>> q) =>
+        agencyId == null ? q : q.where('agency_id', isEqualTo: agencyId);
+    Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> byTrip(String col) async =>
+        (await scoped(_db.collection(col).where('trip_id', isEqualTo: tripId)).get()).docs;
 
-  Future<void> _unlinkUsersFromTrip(String tripId, {String? agencyId}) async {
+    final updates = <DocumentReference<Map<String, dynamic>>, Map<String, dynamic>>{};
     for (final city in ['mekke', 'medine']) {
-      Query<Map<String, dynamic>> q = _users.where('${city}_seferi_id', isEqualTo: tripId);
-      if (agencyId != null) q = q.where('agency_id', isEqualTo: agencyId);
-      for (final d in (await q.get()).docs) {
-        await d.reference.update({
+      final s = await scoped(_users.where('${city}_seferi_id', isEqualTo: tripId)).get();
+      for (final d in s.docs) {
+        (updates[d.reference] ??= {}).addAll({
           '${city}_seferi_id': FieldValue.delete(),
           '${city}_otel_id': FieldValue.delete(),
           '${city}_oda_id': FieldValue.delete(),
         });
       }
     }
+
+    final deletes = <DocumentReference<Map<String, dynamic>>>[];
+    for (final hotel in await byTrip('hotels')) {
+      final rooms = await scoped(_db.collection('rooms').where('hotel_id', isEqualTo: hotel.id)).get();
+      deletes
+        ..addAll(rooms.docs.map((d) => d.reference))
+        ..add(hotel.reference);
+    }
+    for (final col in ['events', 'notifications', 'telsiz', 'trip_managers']) {
+      deletes.addAll((await byTrip(col)).map((d) => d.reference));
+    }
+    deletes.add(_trips.doc(tripId));
+
+    // Batch sınırı 500 yazım.
+    var batch = _db.batch();
+    var count = 0;
+    Future<void> step(void Function(WriteBatch b) write) async {
+      write(batch);
+      if (++count < 400) return;
+      await batch.commit();
+      batch = _db.batch();
+      count = 0;
+    }
+
+    for (final e in updates.entries) {
+      await step((b) => b.update(e.key, e.value));
+    }
+    for (final ref in deletes) {
+      await step((b) => b.delete(ref));
+    }
+    if (count > 0) await batch.commit();
   }
 
   // ---------------------------------------------------------------- sefer yöneticileri
@@ -68,7 +98,10 @@ class FirebaseTripRepository implements TripRepository {
     Query<Map<String, dynamic>> q = _managers.where('trip_id', isEqualTo: tripId);
     if (agencyId != null) q = q.where('agency_id', isEqualTo: agencyId);
     final snap = await q.get();
-    return snap.docs.map((d) => d.get('user_id') as String).toList();
+    return [
+      for (final d in snap.docs)
+        if (d.data()['user_id'] case final String uid) uid,
+    ];
   }
 
   @override
@@ -77,7 +110,9 @@ class FirebaseTripRepository implements TripRepository {
     if (agencyId != null) q = q.where('agency_id', isEqualTo: agencyId);
     final out = <String, List<String>>{};
     for (final d in (await q.get()).docs) {
-      out.putIfAbsent(d.get('trip_id') as String, () => []).add(d.get('user_id') as String);
+      if (d.data() case {'trip_id': final String trip, 'user_id': final String uid}) {
+        out.putIfAbsent(trip, () => []).add(uid);
+      }
     }
     return out;
   }

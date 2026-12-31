@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -47,7 +49,35 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
   String? _role; // null = tüm roller
   bool _bireyselOnly = false;
   String _query = '';
-  late Future<({List<_Row> rows, Map<String, String> agencies})> _future = _load();
+  Timer? _debounce;
+
+  /// Sayfa boyutu (Spark kotası: tüm `users` hiçbir zaman tek seferde okunmaz).
+  static const _pageSize = 50;
+
+  final List<_Row> _rows = [];
+  Map<String, String> _agencies = const {};
+  ({int total, int dau, int mau, int new30})? _counts;
+  DocumentSnapshot<Map<String, dynamic>>? _cursor;
+  List<_Row>? _apiAll; // API kipi: sunucu listesi bir kez alınır, istemcide sayfalanır
+  int _apiShown = _pageSize;
+  bool _hasMore = false;
+  bool _loading = true;
+  bool _failed = false;
+  int _generation = 0; // süzgeç değişince eski yanıtlar atılır
+
+  CollectionReference<Map<String, dynamic>> get _usersCol => FirebaseFirestore.instance.collection('users');
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
 
   static int _byActivity(_Row a, _Row b) {
     final x = a.lastActive, y = b.lastActive;
@@ -57,52 +87,220 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
     return y.compareTo(x);
   }
 
-  Future<({List<_Row> rows, Map<String, String> agencies})> _load() async {
-    if (CcApi.on) {
+  static _Row _rowOf(DocumentSnapshot<Map<String, dynamic>> d) =>
+      _Row(UserModel.fromFirestore(d), toDateTime(d.data()?['last_active_at']));
+
+  Future<int> _count(Query<Map<String, dynamic>> q) async => (await q.count().get()).count ?? 0;
+
+  /// Sayaçlar, acente adları ve ilk sayfa.
+  Future<void> _refresh() async {
+    _apiAll = null;
+    await Future.wait([_loadMeta(), _reload()]);
+  }
+
+  Future<void> _loadMeta() async {
+    if (CcApi.on) return; // API kipinde sayaçlar listeden hesaplanır
+    try {
+      final now = DateTime.now();
+      Timestamp ago(Duration d) => Timestamp.fromDate(now.subtract(d));
+      final agencies = await FirebaseFirestore.instance.collection('agencies').get();
+      final c = await Future.wait([
+        _count(_usersCol),
+        _count(_usersCol.where('last_active_at', isGreaterThanOrEqualTo: ago(const Duration(hours: 24)))),
+        _count(_usersCol.where('last_active_at', isGreaterThanOrEqualTo: ago(const Duration(days: 30)))),
+        _count(_usersCol.where('created_at', isGreaterThan: ago(const Duration(days: 30)))),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _agencies = {for (final d in agencies.docs) d.id: toStr(d.data()['name'], d.id)};
+        _counts = (total: c[0], dau: c[1], mau: c[2], new30: c[3]);
+      });
+    } catch (e) {
+      debugPrint('CcUsers sayaç: $e');
+    }
+  }
+
+  /// Süzgeç/arama değişince listeyi baştan yükler.
+  Future<void> _reload() {
+    _generation++;
+    _cursor = null;
+    _apiShown = _pageSize;
+    setState(() {
+      _rows.clear();
+      _hasMore = false;
+      _failed = false;
+    });
+    return _loadPage();
+  }
+
+  void _setFilter(VoidCallback change) {
+    change();
+    _reload();
+  }
+
+  void _onSearch(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      if (!mounted || v.trim() == _query) return;
+      _setFilter(() => _query = v.trim());
+    });
+  }
+
+  Future<void> _loadPage() async {
+    final gen = _generation;
+    setState(() => _loading = true);
+    try {
+      if (CcApi.on) {
+        await _loadApi(gen);
+      } else if (_query.isNotEmpty) {
+        final found = await _search(_query);
+        if (!mounted || gen != _generation) return;
+        _rows
+          ..clear()
+          ..addAll(found);
+      } else {
+        await _loadFirestorePage(gen);
+      }
+    } catch (e) {
+      debugPrint('CcUsers: $e');
+      if (gen == _generation) _failed = true;
+    } finally {
+      if (mounted && gen == _generation) setState(() => _loading = false);
+    }
+  }
+
+  /// Aktiflik süzgecinde son etkinliğe, "tümü"nde ada göre sıralı bir sayfa.
+  /// İndeksler: users (user_type|account_kind, user_name) ve (…, last_active_at DESC).
+  Future<void> _loadFirestorePage(int gen) async {
+    Query<Map<String, dynamic>> q = _usersCol;
+    if (_role != null) q = q.where('user_type', isEqualTo: _role);
+    if (_bireyselOnly) q = q.where('account_kind', isEqualTo: AccountKind.bireysel);
+    final window = _filterWindow;
+    if (window == null) {
+      q = q.orderBy('user_name');
+    } else {
+      q = q
+          .where('last_active_at', isGreaterThanOrEqualTo: Timestamp.fromDate(DateTime.now().subtract(window)))
+          .orderBy('last_active_at', descending: true);
+    }
+    final cursor = _cursor;
+    if (cursor != null) q = q.startAfterDocument(cursor);
+    final snap = await q.limit(_pageSize).get();
+    if (!mounted || gen != _generation) return;
+    _rows.addAll(snap.docs.map(_rowOf));
+    if (snap.docs.isNotEmpty) _cursor = snap.docs.last;
+    _hasMore = snap.docs.length == _pageSize;
+  }
+
+  Duration? get _filterWindow => switch (_filter) {
+        CcUserFilter.all => null,
+        CcUserFilter.active24 => const Duration(hours: 24),
+        CcUserFilter.active30 => const Duration(days: 30),
+      };
+
+  bool _matchesFilters(_Row r) {
+    final window = _filterWindow;
+    if (_role != null && r.user.userType != _role) return false;
+    if (_bireyselOnly && r.user.accountKind != AccountKind.bireysel) return false;
+    return window == null || _activeWithin(r.lastActive, window);
+  }
+
+  static String _trUpper(String s) => s.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
+  static String _trLower(String s) => s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+
+  /// Sunucu tarafı ön ek araması (Firestore'da "içinde geçen" araması yok): ad, TC, telefon,
+  /// kullanıcı ID, e-posta ve acente adı. Her sorgu en çok [_pageSize] belge okur.
+  Future<List<_Row>> _search(String q) async {
+    Future<QuerySnapshot<Map<String, dynamic>>> prefix(String field, String value) =>
+        _usersCol.orderBy(field).startAt([value]).endAt(['$value\uf8ff']).limit(_pageSize).get();
+
+    final queries = <Future<QuerySnapshot<Map<String, dynamic>>>>[];
+    final digits = q.replaceAll(RegExp(r'[\s()-]'), '');
+    if (q.contains('@')) {
+      queries.add(prefix('email', q.toLowerCase()));
+    } else if (RegExp(r'^\+?\d+$').hasMatch(digits)) {
+      queries.add(prefix('user_tc', digits));
+      queries.add(prefix('login_id', digits));
+      for (final tel in {digits, '0$digits', '+90$digits'}) {
+        queries.add(prefix('user_tel', tel));
+      }
+    } else {
+      final title = q.split(' ').map((w) => w.isEmpty ? w : _trUpper(w[0]) + _trLower(w.substring(1))).join(' ');
+      for (final name in {q, title, _trUpper(q)}) {
+        queries.add(prefix('user_name', name));
+      }
+      queries.add(prefix('email', q.toLowerCase()));
+      final lower = _trLower(q);
+      for (final a in _agencies.entries.where((a) => _trLower(a.value).contains(lower)).take(3)) {
+        queries.add(_usersCol.where('agency_id', isEqualTo: a.key).limit(_pageSize).get());
+      }
+    }
+    final byId = <String, _Row>{};
+    for (final s in await Future.wait(queries)) {
+      for (final d in s.docs) {
+        byId[d.id] = _rowOf(d);
+      }
+    }
+    return byId.values.where(_matchesFilters).toList()..sort(_byActivity);
+  }
+
+  Future<void> _loadApi(int gen) async {
+    var all = _apiAll;
+    if (all == null) {
       final r = await Future.wait<Object>([
         CcApi.items('/users', query: {'limit': '5000'}),
         AgencyRepository.instance.getAgencies(),
       ]);
-      final rows = [
+      all = [
         for (final m in r[0] as List<Map<String, dynamic>>)
           _Row(UserModel.fromMap('${m['id']}', m), toDateTime(m['last_active_at'])),
       ]..sort(_byActivity);
-      return (rows: rows, agencies: {for (final a in r[1] as List<AgencyModel>) a.id: a.name});
+      if (!mounted) return;
+      _apiAll = all;
+      _agencies = {for (final a in r[1] as List<AgencyModel>) a.id: a.name};
+      final now = DateTime.now();
+      _counts = (
+        total: all.length,
+        dau: all.where((r) => _activeWithin(r.lastActive, const Duration(hours: 24))).length,
+        mau: all.where((r) => _activeWithin(r.lastActive, const Duration(days: 30))).length,
+        new30: all.where((r) => r.user.createdAt != null && now.difference(r.user.createdAt!).inDays < 30).length,
+      );
     }
-    final db = FirebaseFirestore.instance;
-    final results = await Future.wait([db.collection('users').get(), db.collection('agencies').get()]);
-    final rows = [
-      for (final d in results[0].docs)
-        _Row(UserModel.fromFirestore(d), toDateTime(d.data()['last_active_at'])),
-    ]..sort(_byActivity);
-    final agencies = {for (final d in results[1].docs) d.id: toStr(d.data()['name'], d.id)};
-    return (rows: rows, agencies: agencies);
-  }
-
-  Future<void> _refresh() async {
-    setState(() { _future = _load(); });
-    await _future;
-  }
-
-  bool _activeWithin(DateTime? d, Duration w) => d != null && DateTime.now().difference(d) <= w;
-
-  List<_Row> _apply(List<_Row> rows, Map<String, String> agencies) {
-    final q = _query.trim().toLowerCase();
-    return rows.where((r) {
-      final u = r.user;
-      if (_role != null && u.userType != _role) return false;
-      if (_bireyselOnly && u.accountKind != AccountKind.bireysel) return false;
-      if (_filter == CcUserFilter.active24 && !_activeWithin(r.lastActive, const Duration(hours: 24))) return false;
-      if (_filter == CcUserFilter.active30 && !_activeWithin(r.lastActive, const Duration(days: 30))) return false;
+    if (gen != _generation) return;
+    final q = _query.toLowerCase();
+    final list = all.where((r) {
+      if (!_matchesFilters(r)) return false;
       if (q.isEmpty) return true;
-      final agency = agencies[u.agencyId] ?? '';
+      final u = r.user;
       return u.userName.toLowerCase().contains(q) ||
           u.userTc.contains(q) ||
           u.userTel.contains(q) ||
           (u.email ?? '').toLowerCase().contains(q) ||
-          agency.toLowerCase().contains(q);
+          (_agencies[u.agencyId] ?? '').toLowerCase().contains(q);
     }).toList();
+    _rows
+      ..clear()
+      ..addAll(list.take(_apiShown));
+    _hasMore = list.length > _apiShown;
   }
+
+  void _loadMore() {
+    if (CcApi.on) _apiShown += _pageSize;
+    _loadPage();
+  }
+
+  bool _activeWithin(DateTime? d, Duration w) => d != null && DateTime.now().difference(d) <= w;
+
+  static const _roles = [
+    UserType.misafir,
+    UserType.rehber,
+    UserType.acenteAdmin,
+    UserType.yonetici,
+    UserType.superAdmin,
+    UserType.destek,
+    UserType.muhasebe,
+    UserType.esnaf,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -110,97 +308,91 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
     final me = context.watch<AppStateProvider>().currentUser;
     if (me == null || !(me.usesControlCenter)) return NoAccessScreen(title: t.ccUsrTitle);
 
-    return FutureBuilder<({List<_Row> rows, Map<String, String> agencies})>(
-      future: _future,
-      builder: (context, snap) {
-        final data = snap.data;
-        final rows = data == null ? const <_Row>[] : _apply(data.rows, data.agencies);
-        final all = data?.rows ?? const <_Row>[];
-        final now = DateTime.now();
-        final roles = <String>{for (final r in all) r.user.userType}.toList()..sort();
-        return CcPage(
-          title: t.ccUsrTitle,
-          subtitle: t.ccUsrSubtitle,
-          onRefresh: _refresh,
-          body: [
-            if (snap.hasError)
-              CcEmpty(icon: Icons.cloud_off_rounded, message: t.ccUsrLoadFailed)
-            else if (data == null)
-              const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))
-            else ...[
-              CcKpiGrid(children: [
-                CcKpiTile(
-                  icon: Icons.groups_rounded,
-                  value: CcFmt.num0(all.length),
-                  label: t.ccUsrTotal,
-                  onTap: () => setState(() => _filter = CcUserFilter.all),
+    final counts = _counts;
+    String num(int? v) => v == null ? '…' : CcFmt.num0(v);
+    return CcPage(
+      title: t.ccUsrTitle,
+      subtitle: t.ccUsrSubtitle,
+      onRefresh: _refresh,
+      body: [
+        CcKpiGrid(children: [
+          CcKpiTile(
+            icon: Icons.groups_rounded,
+            value: num(counts?.total),
+            label: t.ccUsrTotal,
+            onTap: () => _setFilter(() => _filter = CcUserFilter.all),
+          ),
+          CcKpiTile(
+            icon: Icons.bolt_rounded,
+            color: CcColors.info,
+            value: num(counts?.dau),
+            label: t.ccUsrDau,
+            onTap: () => _setFilter(() => _filter = CcUserFilter.active24),
+          ),
+          CcKpiTile(
+            icon: Icons.calendar_month_rounded,
+            color: CcColors.gold,
+            value: num(counts?.mau),
+            label: t.ccUsrMau,
+            onTap: () => _setFilter(() => _filter = CcUserFilter.active30),
+          ),
+          CcKpiTile(
+            icon: Icons.person_add_alt_1_rounded,
+            color: CcColors.ok,
+            value: num(counts?.new30),
+            label: t.ccUsrNew30,
+          ),
+        ]),
+        const SizedBox(height: 4),
+        TextField(
+          onChanged: _onSearch,
+          decoration: InputDecoration(
+            hintText: t.ccUsrSearch,
+            prefixIcon: const Icon(Icons.search),
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+          ),
+        ),
+        const SizedBox(height: 10),
+        _chips([
+          (t.ccUsrAll, _filter == CcUserFilter.all, () => _setFilter(() => _filter = CcUserFilter.all)),
+          (t.ccUsrActive24, _filter == CcUserFilter.active24, () => _setFilter(() => _filter = CcUserFilter.active24)),
+          (t.ccUsrActive30, _filter == CcUserFilter.active30, () => _setFilter(() => _filter = CcUserFilter.active30)),
+        ]),
+        const SizedBox(height: 6),
+        _chips([
+          (t.ccUsrAll, _role == null, () => _setFilter(() => _role = null)),
+          for (final r in _roles) (ccRoleLabel(context, r), _role == r, () => _setFilter(() => _role = r)),
+          (t.ccPkgFilterBireysel, _bireyselOnly, () => _setFilter(() => _bireyselOnly = !_bireyselOnly)),
+        ]),
+        const SizedBox(height: 12),
+        CcSection(
+          title: t.ccUsrCount(_rows.length),
+          child: Column(
+            children: [
+              for (final r in _rows)
+                _UserTile(
+                  row: r,
+                  agencyName: _agencies[r.user.agencyId],
+                  onTap: () => _showDetail(r, _agencies[r.user.agencyId], me),
                 ),
-                CcKpiTile(
-                  icon: Icons.bolt_rounded,
-                  color: CcColors.info,
-                  value: CcFmt.num0(all.where((r) => _activeWithin(r.lastActive, const Duration(hours: 24))).length),
-                  label: t.ccUsrDau,
-                  onTap: () => setState(() => _filter = CcUserFilter.active24),
+              if (_loading)
+                const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+              else if (_failed)
+                CcEmpty(icon: Icons.cloud_off_rounded, message: t.ccUsrLoadFailed)
+              else if (_rows.isEmpty)
+                CcEmpty(icon: Icons.person_search_rounded, message: t.ccUsrEmpty),
+              if (_hasMore && !_loading)
+                TextButton.icon(
+                  onPressed: _loadMore,
+                  icon: const Icon(Icons.expand_more_rounded),
+                  label: Text(t.ccAuditLoadMore),
                 ),
-                CcKpiTile(
-                  icon: Icons.calendar_month_rounded,
-                  color: CcColors.gold,
-                  value: CcFmt.num0(all.where((r) => _activeWithin(r.lastActive, const Duration(days: 30))).length),
-                  label: t.ccUsrMau,
-                  onTap: () => setState(() => _filter = CcUserFilter.active30),
-                ),
-                CcKpiTile(
-                  icon: Icons.person_add_alt_1_rounded,
-                  color: CcColors.ok,
-                  value: CcFmt.num0(all
-                      .where((r) => r.user.createdAt != null && now.difference(r.user.createdAt!).inDays < 30)
-                      .length),
-                  label: t.ccUsrNew30,
-                ),
-              ]),
-              const SizedBox(height: 4),
-              TextField(
-                onChanged: (v) => setState(() => _query = v),
-                decoration: InputDecoration(
-                  hintText: t.ccUsrSearch,
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-                ),
-              ),
-              const SizedBox(height: 10),
-              _chips([
-                (t.ccUsrAll, _filter == CcUserFilter.all, () => setState(() => _filter = CcUserFilter.all)),
-                (t.ccUsrActive24, _filter == CcUserFilter.active24, () => setState(() => _filter = CcUserFilter.active24)),
-                (t.ccUsrActive30, _filter == CcUserFilter.active30, () => setState(() => _filter = CcUserFilter.active30)),
-              ]),
-              const SizedBox(height: 6),
-              _chips([
-                (t.ccUsrAll, _role == null, () => setState(() => _role = null)),
-                for (final r in roles) (ccRoleLabel(context, r), _role == r, () => setState(() => _role = r)),
-                (t.ccPkgFilterBireysel, _bireyselOnly, () => setState(() => _bireyselOnly = !_bireyselOnly)),
-              ]),
-              const SizedBox(height: 12),
-              CcSection(
-                title: t.ccUsrCount(rows.length),
-                child: rows.isEmpty
-                    ? CcEmpty(icon: Icons.person_search_rounded, message: t.ccUsrEmpty)
-                    : Column(
-                        children: [
-                          for (final r in rows)
-                            _UserTile(
-                              row: r,
-                              agencyName: data.agencies[r.user.agencyId],
-                              onTap: () => _showDetail(r, data.agencies[r.user.agencyId], me),
-                            ),
-                        ],
-                      ),
-              ),
             ],
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 

@@ -3,7 +3,6 @@ import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../ilmihal/widgets/ilmihal_bloklari.dart';
 import '../../info_screen/widgets/info_widgets.dart' show InfoSectionLabel;
 import '../data/hac_hazirlik.dart';
 
@@ -53,7 +52,6 @@ class _HacHazirlikScreenState extends State<HacHazirlikScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
-              const IlmihalTurkceNotu(),
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(gradient: AppColors.primaryGradient, borderRadius: BorderRadius.circular(20)),
@@ -82,7 +80,7 @@ class _HacHazirlikScreenState extends State<HacHazirlikScreen> {
                 ),
               ),
               for (final g in kHacHazirlik) ...[
-                InfoSectionLabel(g.baslik, icon: _ikon(g.ikon)),
+                InfoSectionLabel(g.baslik.of(context), icon: _ikon(g.ikon)),
                 for (final m in g.maddeler)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -99,7 +97,7 @@ class _HacHazirlikScreenState extends State<HacHazirlikScreen> {
                           side: const BorderSide(color: AppColors.divider),
                         ),
                         title: Text(
-                          m.metin,
+                          m.metin.of(context),
                           style: TextStyle(
                             fontSize: 15.5,
                             color: s.contains(m.id) ? AppColors.textMuted : AppColors.text,

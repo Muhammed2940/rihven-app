@@ -24,8 +24,16 @@ import '../features/splash/screens/splash_screen.dart';
 /// Giriş/çıkış sonrası navigasyon gerekmez: AppStateProvider.setUser / clear()
 /// çağrıldığında bu widget kendini yeniden kurar. Çıkışta üstte açık sayfalar
 /// varsa önce `Navigator.of(context).popUntil((r) => r.isFirst)` çağrılmalı.
-class AppWrapper extends StatelessWidget {
+class AppWrapper extends StatefulWidget {
   const AppWrapper({super.key});
+
+  @override
+  State<AppWrapper> createState() => _AppWrapperState();
+}
+
+class _AppWrapperState extends State<AppWrapper> {
+  /// Oturum etkilerinin en son çalıştığı kullanıcı (ilk değer hiçbir kullanıcıya eşit değil).
+  String? _sonKullanici = '-';
 
   @override
   Widget build(BuildContext context) {
@@ -34,18 +42,23 @@ class AppWrapper extends StatelessWidget {
         if (splash.isLoading) return const SplashScreen();
         final user = app.currentUser;
         // Konum paylaşımı + duyuru dinleyicisi: oturum açılınca başlar, kapanınca durur.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!context.mounted) return;
-          // Esnaf hesapları konum paylaşmaz.
-          if (user == null || user.isMerchant) {
-            BackgroundLocationService.stop();
-          } else {
-            // Personel/süper admin konum paylaşmaz (canShare false); yalnız duyuru dinleyicisi kurulur.
-            BackgroundLocationService.ensureStarted(context);
-            // DAU/MAU damgası (6 saatte bir, arka planda).
-            ActivityPing.maybePing(user);
-          }
-        });
+        // Yalnız kullanıcı değişince çalışır (her yeniden çizimde değil).
+        final anahtar = user == null ? null : '${user.id}|${user.isMerchant}';
+        if (anahtar != _sonKullanici) {
+          _sonKullanici = anahtar;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!context.mounted) return;
+            // Esnaf hesapları konum paylaşmaz.
+            if (user == null || user.isMerchant) {
+              BackgroundLocationService.stop();
+            } else {
+              // Personel/süper admin konum paylaşmaz (canShare false); yalnız duyuru dinleyicisi kurulur.
+              BackgroundLocationService.ensureStarted(context);
+              // DAU/MAU damgası (6 saatte bir, arka planda).
+              ActivityPing.maybePing(user);
+            }
+          });
+        }
         // Zorunlu güncelleme: herkes için. Bakım: süper admin dışındaki herkes için;
         // süper admin girebilsin diye bakım ekranındaki "Yönetici girişi" giriş ekranını açar.
         // Giriş yapmış süper admin hiçbir kapıya takılmaz (ayarı düzeltebilsin).

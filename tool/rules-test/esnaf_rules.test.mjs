@@ -129,8 +129,18 @@ await t('acente admini B acentesine sefer EKLEYEMEZ', () => assertFails(setDoc(d
 await t('genel yönetici tüm acenteleri listeler', () => assertSucceeds(getDocs(collection(as('mg'), 'agencies'))));
 await t('genel yönetici acente EKLEYEMEZ', () => assertFails(setDoc(doc(as('mg'), 'agencies', 'ag_C'), { name: 'C' })));
 await t('acente admini başka acenteyi OKUYAMAZ', () => assertFails(getDoc(doc(as('a1'), 'agencies', B))));
-await t('misafir acentesinin rehberini (acente admini) okur', () => assertSucceeds(getDoc(doc(as('g1'), 'users', 'a1'))));
+await t('misafir acente adminin users belgesini OKUYAMAZ (staff_public kullanılır)', () => assertFails(getDoc(doc(as('g1'), 'users', 'a1'))));
 await t('misafir B acentesinin kişilerini OKUYAMAZ', () => assertFails(getDoc(doc(as('g1'), 'users', 'gB'))));
+
+console.log('Tutar ve puan sınırları:');
+await t('puan bakiyesi 100000 ile kod açılır', () => assertSucceeds(newToken('g1', A, 100000)));
+await t('puan bakiyesi 100001 REDDEDİLİR', () => assertFails(newToken('g1', A, 100001)));
+const tn = await newToken('g1', A);
+await t('net = brüt olamaz (indirim atlanamaz)', () => assertFails(record('m1', tn, tx({ amount_net: 100 }))));
+await t('net sıfır yazılamaz (komisyon kaçırma)', () => assertFails(record('m1', tn, tx({ amount_net: 0, points_earned: 0 }))));
+await t('2 kuruş sapma REDDEDİLİR', () => assertFails(record('m1', tn, tx({ amount_net: 89.98, points_earned: 89 }))));
+await t('kuruş yuvarlaması KABUL (33,33 - %10 = 30,00)', () => assertSucceeds(record('m1', tn, tx({
+  amount_gross: 33.33, discount_amount: 3.33, amount_net: 30, points_earned: 30 }))));
 
 console.log(`\nSonuç: ${pass} geçti, ${fail} başarısız`);
 await env.cleanup();

@@ -231,7 +231,11 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
               DropdownButtonFormField<String>(
                 initialValue: _agencyId,
                 decoration: InputDecoration(labelText: l.adminAgencyRequired, prefixIcon: const Icon(Icons.business)),
-                items: [for (final a in p.agencies) DropdownMenuItem(value: a.id, child: Text(a.name))],
+                // Pasif acenteye yeni kişi eklenmez.
+                items: [
+                  for (final a in p.agencies)
+                    if (a.isActive || a.id == _agencyId) DropdownMenuItem(value: a.id, child: Text(a.name)),
+                ],
                 onChanged: (v) => setState(() => _agencyId = v),
                 validator: (v) => v == null && !AdminProvider.isAgencyless(_type) ? l.adminUserAgencyRequired : null,
               ),

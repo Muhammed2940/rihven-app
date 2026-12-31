@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/ihram_asamalari.dart';
 
@@ -66,13 +67,13 @@ class _TelbiyeSayaciState extends State<TelbiyeSayaci> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Telbiye sayacı',
-                    style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.text, fontSize: 14)),
+                Text(context.l10n.ihramTalbiyahCounter,
+                    style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.text, fontSize: 14)),
                 const SizedBox(height: 2),
                 Text(
                   tamam
-                      ? 'Telbiyeyi $kTelbiyeHedef kez söylediniz. Salavat getirip dua edebilirsiniz.'
-                      : 'Her söyleyişte dokunun ($_sayi / $kTelbiyeHedef).',
+                      ? context.l10n.ihramTalbiyahDone(kTelbiyeHedef)
+                      : context.l10n.ihramTalbiyahTap(_sayi, kTelbiyeHedef),
                   style: const TextStyle(fontSize: 12.5, height: 1.35, color: AppColors.textMuted),
                 ),
                 const SizedBox(height: 8),
@@ -86,12 +87,12 @@ class _TelbiyeSayaciState extends State<TelbiyeSayaci> {
                           textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                         icon: const Icon(Icons.touch_app_outlined, size: 18),
-                        label: const Text('Lebbeyk'),
+                        label: Text(context.l10n.ihramLabbayk),
                       ),
                     ),
                     const SizedBox(width: 6),
                     IconButton(
-                      tooltip: 'Sıfırla',
+                      tooltip: context.l10n.ihramReset,
                       onPressed: _sayi == 0 ? null : () => setState(() => _sayi = 0),
                       icon: const Icon(Icons.refresh_rounded),
                       color: AppColors.primary,

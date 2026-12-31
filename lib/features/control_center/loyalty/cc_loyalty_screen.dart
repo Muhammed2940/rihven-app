@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -33,6 +35,9 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
   _AdjFilter _adjFilter = _AdjFilter.all;
   int _guestLimit = 25;
   bool _busy = false;
+  bool _loadingGuests = false;
+  Timer? _debounce;
+  int _generation = 0; // süzgeç değişince eski yanıtlar atılır
 
   @override
   void initState() {
@@ -42,14 +47,53 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _search.dispose();
     super.dispose();
   }
 
   Future<void> _reload() {
-    final f = LoyaltyService.instance.load();
+    _generation++;
+    _loadingGuests = false;
+    final f = LoyaltyService.instance.load(agencyId: _agency, query: _search.text.trim());
     setState(() { _future = f; });
     return f.then((_) {}, onError: (_) {});
+  }
+
+  /// Misafir listesini süzgece göre yeniden ya da ([append]) sonraki sayfayla yükler.
+  Future<void> _loadGuests(LoyaltyData base, {bool append = false}) async {
+    final gen = ++_generation;
+    setState(() => _loadingGuests = true);
+    try {
+      final d = await LoyaltyService.instance
+          .guests(base, agencyId: _agency, query: _search.text.trim(), append: append);
+      if (!mounted || gen != _generation) return;
+      setState(() {
+        _future = Future.value(d);
+        if (append) _guestLimit += LoyaltyService.pageSize;
+      });
+    } catch (e) {
+      debugPrint('CcLoyaltyScreen misafirler: $e');
+      if (mounted && gen == _generation) GlobalSnackbar.showError(context.l10n.ccLoyLoadError);
+    } finally {
+      if (mounted && gen == _generation) setState(() => _loadingGuests = false);
+    }
+  }
+
+  void _onSearch(LoyaltyData d) {
+    setState(() => _guestLimit = 25);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      if (mounted) _loadGuests(d);
+    });
+  }
+
+  void _selectAgency(LoyaltyData d, String id) {
+    setState(() {
+      _agency = id;
+      _guestLimit = 25;
+    });
+    _loadGuests(d);
   }
 
   UserModel? get _me => context.read<AppStateProvider>().currentUser;
@@ -330,7 +374,7 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
           children: [
             TextField(
               controller: _search,
-              onChanged: (_) => setState(() => _guestLimit = 25),
+              onChanged: (_) => _onSearch(d),
               decoration: InputDecoration(
                 hintText: l.ccLoySearchHint,
                 prefixIcon: const Icon(Icons.search_rounded),
@@ -338,7 +382,10 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
                     ? null
                     : IconButton(
                         icon: const Icon(Icons.clear_rounded),
-                        onPressed: () => setState(() => _search.clear()),
+                        onPressed: () {
+                          _search.clear();
+                          _onSearch(d);
+                        },
                       ),
                 isDense: true,
                 filled: true,
@@ -352,13 +399,15 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [
-                  _chip(l.ccLoyAllAgencies, _agency.isEmpty, () => setState(() => _agency = '')),
-                  for (final a in agencies) _chip(a.value, _agency == a.key, () => setState(() => _agency = a.key)),
+                  _chip(l.ccLoyAllAgencies, _agency.isEmpty, () => _selectAgency(d, '')),
+                  for (final a in agencies) _chip(a.value, _agency == a.key, () => _selectAgency(d, a.key)),
                 ],
               ),
             ),
             const SizedBox(height: 6),
-            if (shown.isEmpty)
+            if (_loadingGuests)
+              const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator())),
+            if (shown.isEmpty && !_loadingGuests)
               CcEmpty(icon: Icons.person_search_rounded, message: l.ccLoyNoGuests)
             else
               for (final g in shown)
@@ -372,6 +421,12 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
                 onPressed: () => setState(() => _guestLimit += 25),
                 icon: const Icon(Icons.expand_more_rounded),
                 label: Text(l.ccLoyShowMore(list.length - shown.length)),
+              )
+            else if (d.hasMore && !_loadingGuests)
+              TextButton.icon(
+                onPressed: () => _loadGuests(d, append: true),
+                icon: const Icon(Icons.expand_more_rounded),
+                label: Text(l.ccAuditLoadMore),
               ),
           ],
         ),
@@ -395,7 +450,7 @@ class _CcLoyaltyScreenState extends State<CcLoyaltyScreen> {
 
   Widget _feed(LoyaltyData d, {required bool canEdit}) {
     final l = context.l10n;
-    final list = d.adjustments.where((a) {
+    final list = d.recent.where((a) {
       return switch (_adjFilter) {
         _AdjFilter.all => true,
         _AdjFilter.granted => a.points > 0 && !a.isRevert,
@@ -939,6 +994,8 @@ class _BulkDialogState extends State<_BulkDialog> {
   String _tripId = '';
   List<TripModel> _trips = const [];
   bool _tripsLoading = false;
+  List<UserModel> _guests = const [];
+  bool _guestsLoading = false;
   String? _err;
 
   @override
@@ -954,8 +1011,11 @@ class _BulkDialogState extends State<_BulkDialog> {
       _tripId = '';
       _trips = const [];
       _tripsLoading = _agency.isNotEmpty;
+      _guests = const [];
+      _guestsLoading = _agency.isNotEmpty;
     });
     if (_agency.isEmpty) return;
+    unawaited(_loadTargets(_agency));
     try {
       final t = await LoyaltyService.instance.trips(_agency);
       if (mounted && id == _agency) setState(() => _trips = t);
@@ -966,10 +1026,22 @@ class _BulkDialogState extends State<_BulkDialog> {
     }
   }
 
+  Future<void> _loadTargets(String agencyId) async {
+    try {
+      final g = await LoyaltyService.instance.guestsOfAgency(widget.data, agencyId);
+      if (mounted && agencyId == _agency) setState(() => _guests = g);
+    } catch (e) {
+      debugPrint('Misafirler okunamadı: $e');
+    } finally {
+      if (mounted && agencyId == _agency) setState(() => _guestsLoading = false);
+    }
+  }
+
   List<UserModel> get _targets =>
-      _agency.isEmpty ? const [] : LoyaltyService.bulkTargets(widget.data.guests, _agency, tripId: _tripId);
+      _agency.isEmpty ? const [] : LoyaltyService.bulkTargets(_guests, _agency, tripId: _tripId);
 
   void _submit() {
+    if (_guestsLoading) return;
     final l = context.l10n;
     final p = int.tryParse(_points.text.trim()) ?? 0;
     final r = _reason.text.trim();
@@ -1086,8 +1158,10 @@ class _BulkDialogState extends State<_BulkDialog> {
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.commonCancel)),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: CcColors.gold),
-          onPressed: _submit,
-          child: Text(l.ccLoyBulkConfirm(n)),
+          onPressed: _guestsLoading ? null : _submit,
+          child: _guestsLoading
+              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : Text(l.ccLoyBulkConfirm(n)),
         ),
       ],
     );

@@ -105,31 +105,6 @@ class PlatformSettingsService {
     return PlatformAppSettings.fromMap(snap.data() ?? const {});
   }
 
-  Future<bool> loadDemoPayments() async {
-    if (_api) return (await _apiGet('payments'))['demo_payments'] == true;
-    final snap = await _col.doc('payments').get();
-    return snap.data()?['demo_payments'] == true;
-  }
-
-  Future<void> setDemoPayments(bool value, {required UserModel actor, required bool previous}) async {
-    if (_api) {
-      await _apiPut('payments', {'demo_payments': value}); // sunucu denetim kaydı yazar
-      return;
-    }
-    await _col.doc('payments').set({
-      'demo_payments': value,
-      'updated_at': FieldValue.serverTimestamp(),
-    }, SetOptions(merge: true));
-    await AuditLog.write(
-      action: AuditAction.paymentsToggle,
-      actor: actor,
-      targetType: 'platform_settings',
-      targetId: 'payments',
-      targetName: 'demo_payments',
-      details: {'from': previous, 'to': value},
-    );
-  }
-
   /// Ayarları kaydeder; değişen alanlar denetim kaydına yazılır. Değişen alan sayısını döner.
   Future<int> saveApp(PlatformAppSettings next, PlatformAppSettings prev, {required UserModel actor}) async {
     final a = prev.toMap(), b = next.toMap();

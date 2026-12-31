@@ -45,11 +45,11 @@ class NotificationWatcher {
   SosWatcher? _sos;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _sub;
-  final List<StreamSubscription<QuerySnapshot<Map<String, dynamic>>>> _guideSubs = [];
-  final Map<String, List<QueryDocumentSnapshot<Map<String, dynamic>>>> _guideDocs = {};
-  bool _guideStarted = false;
+  final List<StreamSubscription<QuerySnapshot<Map<String, dynamic>>>> _multiSubs = [];
+  final Map<String, List<QueryDocumentSnapshot<Map<String, dynamic>>>> _parts = {};
+  bool _multi = false;
   bool _pushOnly = false;
-  bool get isRunning => _sub != null || _guideStarted || _pushOnly;
+  bool get isRunning => _sub != null || _multi || _pushOnly;
 
   /// `cached_user` JSON'undan (veya Firestore users belgesinden) kurar.
   static NotificationWatcher? fromUserMap(String uid, Map<String, dynamic> u) {
@@ -78,13 +78,22 @@ class NotificationWatcher {
       return;
     }
     if (isGuide) {
-      _guideStarted = true;
+      _multi = true;
       unawaited(_startGuide());
       return;
     }
-    _sub = FirebaseFirestore.instance
-        .collection('notifications')
-        .where('agency_id', isEqualTo: agencyId)
+    final agency = FirebaseFirestore.instance.collection('notifications').where('agency_id', isEqualTo: agencyId);
+    // Yönetim (watchSos) acentenin tüm duyurularını okur. Diğerlerine kural yalnız genel ve kendine
+    // özel duyuruları açar: iki ayrı sorgu (yalnız eşitlik filtresi, bileşik indeks gerekmez).
+    if (!watchSos) {
+      _multi = true;
+      _listenAll({
+        'genel': agency.where('user_token', isNull: true),
+        'kisisel': agency.where('user_token', isEqualTo: uid),
+      });
+      return;
+    }
+    _sub = agency
         .orderBy('created_at', descending: true)
         .limit(5)
         .snapshots()
@@ -96,35 +105,46 @@ class NotificationWatcher {
     _sos = null;
     await _sub?.cancel();
     _sub = null;
-    _guideStarted = false;
+    _multi = false;
     _pushOnly = false;
-    for (final s in _guideSubs) {
+    for (final s in _multiSubs) {
       await s.cancel();
     }
-    _guideSubs.clear();
-    _guideDocs.clear();
+    _multiSubs.clear();
+    _parts.clear();
   }
 
   /// Rehber: her sefer için ayrı sorgu (`agency_id` == acente, `trip_id` == sefer; yalnız eşitlik).
-  /// Tüm seferlerin ilk sonucu gelince birleşik liste işlenir (son görülen zaman ortak).
   Future<void> _startGuide() async {
     try {
       final trips = await RehberScope.tripIds(uid, agencyId);
-      if (!_guideStarted) return;
-      for (final t in trips) {
-        _guideSubs.add(FirebaseFirestore.instance
-            .collection('notifications')
-            .where('agency_id', isEqualTo: agencyId)
-            .where('trip_id', isEqualTo: t)
-            .snapshots()
-            .listen((snap) {
-          _guideDocs[t] = snap.docs;
-          if (_guideDocs.length < trips.length) return;
-          _onDocs([for (final l in _guideDocs.values) ...l]);
-        }, onError: (Object e) => debugPrint('NotificationWatcher (rehber $t): $e')));
-      }
+      if (!_multi) return;
+      _listenAll({
+        for (final t in trips)
+          t: FirebaseFirestore.instance
+              .collection('notifications')
+              .where('agency_id', isEqualTo: agencyId)
+              .where('trip_id', isEqualTo: t),
+      });
     } catch (e) {
       debugPrint('NotificationWatcher rehber seferleri okunamadı: $e');
+    }
+  }
+
+  /// Birden çok sorgu: hepsinin ilk sonucu gelince birleşik liste işlenir (son görülen zaman ortak).
+  /// Hata veren sorgu boş liste sayılır; diğerlerinin bildirimlerini tutmaz.
+  void _listenAll(Map<String, Query<Map<String, dynamic>>> queries) {
+    void sonuc(String key, List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) {
+      _parts[key] = docs;
+      if (_parts.length < queries.length) return;
+      _onDocs([for (final l in _parts.values) ...l]);
+    }
+
+    for (final e in queries.entries) {
+      _multiSubs.add(e.value.snapshots().listen((snap) => sonuc(e.key, snap.docs), onError: (Object err) {
+        debugPrint('NotificationWatcher (${e.key}): $err');
+        sonuc(e.key, const []);
+      }));
     }
   }
 

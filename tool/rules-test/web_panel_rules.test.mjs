@@ -2,7 +2,7 @@
 // acente yetkilisinin kendi ücret/borç kayıtlarını okuması, muhasebe kaydı silme. Yerel öykünücü.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, serverTimestamp, writeBatch } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, serverTimestamp, writeBatch, Timestamp } from 'firebase/firestore';
 
 const env = await initializeTestEnvironment({
   projectId: 'demo-webpanel',
@@ -28,7 +28,10 @@ await admin(async (db) => {
   await setDoc(doc(db, 'agencies', 'A'), { name: 'A' });
   await setDoc(doc(db, 'agencies', 'B'), { name: 'B' });
   const ts = new Date();
-  await setDoc(doc(db, 'ilk_sifreler', 'h2'), { agency_id: 'A', user_type: 'misafir', login_id: '1234568', sifre: 'Abc12345', created_at: ts });
+  const son = Timestamp.fromMillis(Date.now() + 3 * 86400000);
+  await setDoc(doc(db, 'ilk_sifreler', 'h2'), { agency_id: 'A', user_type: 'misafir', login_id: '1234568', sifre: 'Abc12345', created_at: ts, expires_at: son });
+  await setDoc(doc(db, 'ilk_sifreler', 'eski'), { agency_id: 'A', user_type: 'misafir', login_id: '1000001', sifre: 'Eski12345', created_at: ts, expires_at: Timestamp.fromMillis(Date.now() - 1000) });
+  await setDoc(doc(db, 'ilk_sifreler', 'suresiz'), { agency_id: 'A', user_type: 'misafir', login_id: '1000002', sifre: 'Eski12345', created_at: ts });
   await setDoc(doc(db, 'ilk_sifreler', 'agA2'), { agency_id: 'A', user_type: 'acente_admin', login_id: '2000002', sifre: 'Yetkili123', created_at: ts });
   await setDoc(doc(db, 'ilk_sifreler', 'hB'), { agency_id: 'B', user_type: 'misafir', login_id: '7654321', sifre: 'Bbb12345', created_at: ts });
   await setDoc(doc(db, 'acente_ucretleri', 'A'), { donem: 'aylik', tutar: 500000, kisi_basi: 25000, duzenleyen_uid: 'sa', zaman: ts });
@@ -49,7 +52,8 @@ async function t(name, fn) {
 const ok = (n, p) => t(n, () => assertSucceeds(p()));
 const no = (n, p) => t(n, () => assertFails(p()));
 const S = (db, id) => doc(db, 'ilk_sifreler', id);
-const sifre = (o = {}) => ({ agency_id: 'A', user_type: 'misafir', login_id: '1234567', sifre: 'Xy123456', created_at: st(), ...o });
+const gun = (n) => Timestamp.fromMillis(Date.now() + n * 86400000);
+const sifre = (o = {}) => ({ agency_id: 'A', user_type: 'misafir', login_id: '1234567', sifre: 'Xy123456', created_at: st(), expires_at: gun(6), ...o });
 
 // ---- ilk_sifreler
 await ok('ilk_sifre: acente yetkilisi kendi hacısına yazar', () => setDoc(S(as('agA'), 'h1'), sifre()));
@@ -67,7 +71,14 @@ await no('ilk_sifre: kısa şifre', () => setDoc(S(as('agA'), 'h1'), sifre({ sif
 await no('ilk_sifre: hacı kendisi yazamaz', () => setDoc(S(as('h1'), 'h1'), sifre()));
 await no('ilk_sifre: muhasebe yazamaz', () => setDoc(S(as('mh'), 'h1'), sifre()));
 await ok('ilk_sifre: acente yetkilisi kendi hacısınınkini okur', () => getDoc(S(as('agA'), 'h2')));
-await ok('ilk_sifre: acente yetkilisi listeler (acente + tür süzgeciyle)', () => getDocs(query(collection(as('agA'), 'ilk_sifreler'), where('agency_id', '==', 'A'), where('user_type', 'in', ['misafir', 'rehber']))));
+await ok('ilk_sifre: acente yetkilisi listeler (acente + tür süzgeciyle)', () => getDocs(query(collection(as('agA'), 'ilk_sifreler'), where('agency_id', '==', 'A'), where('user_type', 'in', ['misafir', 'rehber']), where('expires_at', '>', gun(1 / 288)))));
+await no('ilk_sifre: süre süzgeçsiz liste reddedilir', () => getDocs(query(collection(as('agA'), 'ilk_sifreler'), where('agency_id', '==', 'A'), where('user_type', 'in', ['misafir', 'rehber']))));
+await no('ilk_sifre: süresi geçmiş okunamaz (süper admin dahil)', () => getDoc(S(as('sa'), 'eski')));
+await no('ilk_sifre: süresiz eski belge okunamaz', () => getDoc(S(as('agA'), 'suresiz')));
+await ok('ilk_sifre: süresi geçmiş silinebilir', () => deleteDoc(S(as('agA'), 'eski')));
+await no('ilk_sifre: expires_at zorunlu', () => { const d = sifre(); delete d.expires_at; return setDoc(S(as('agA'), 'h1'), d); });
+await no('ilk_sifre: 7 günden uzun süre olmaz', () => setDoc(S(as('agA'), 'h1'), sifre({ expires_at: gun(8) })));
+await no('ilk_sifre: geçmiş süre olmaz', () => setDoc(S(as('agA'), 'h1'), sifre({ expires_at: gun(-1) })));
 await no('ilk_sifre: tür süzgeçsiz liste reddedilir', () => getDocs(query(collection(as('agA'), 'ilk_sifreler'), where('agency_id', '==', 'A'))));
 await no('ilk_sifre: acente yetkilisi diğer yetkilininkini okuyamaz', () => getDoc(S(as('agA'), 'agA2')));
 await no('ilk_sifre: başka acenteninkini okuyamaz', () => getDoc(S(as('agA'), 'hB')));

@@ -330,7 +330,7 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 500));
         expect(tester.takeException(), isNull);
-        expect(find.text(d.yer), findsWidgets);
+        expect(find.text(d.yer.forCode('en')), findsWidgets);
       }
     });
   });

@@ -68,7 +68,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final home = context.read<HomeProvider>();
-      home.startRates();
       // Vakit ayetleri, Türkiye vakitleri yüklendikten sonra tazelenir.
       DiyanetVakitService.instance.baslat().then((_) async {
         await AyetDuvarService.instance.baslat();

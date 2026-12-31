@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../data/takip_metinleri.dart';
@@ -32,17 +33,17 @@ Future<void> takipAyarlariniGoster(BuildContext context, TavafTakipKontrolcu k) 
                 decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(4)),
               ),
             ),
-            const InfoSectionLabel(TakipMetin.ayarlar, icon: Icons.tune_rounded),
-            InfoCardBox(
+            InfoSectionLabel(TakipMetin.ayarlar, icon: Icons.tune_rounded),
+            if (kDemoKonum) InfoCardBox(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(TakipMetin.demoHizi,
-                      style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                  Text(TakipMetin.demoHizi,
+                      style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
                   const SizedBox(height: 8),
                   DemoHizSecici(secili: k.demoHizi, onSec: k.demoHiziAyarla),
                   const SizedBox(height: 8),
-                  const Text(TakipMetin.demoAciklama, style: TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
+                  Text(TakipMetin.demoAciklama, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
                 ],
               ),
             ),
@@ -52,9 +53,9 @@ Future<void> takipAyarlariniGoster(BuildContext context, TavafTakipKontrolcu k) 
                 children: [
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(TakipMetin.dogrulukEsigi,
-                            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
+                            style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
                       ),
                       InfoChip('±${k.dogrulukEsigi.round()} m', strong: true),
                     ],
@@ -77,12 +78,12 @@ Future<void> takipAyarlariniGoster(BuildContext context, TavafTakipKontrolcu k) 
                 contentPadding: EdgeInsets.zero,
                 value: k.titresim,
                 onChanged: k.titresimAyarla,
-                title: const Text(TakipMetin.titresim, style: TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: const Text(TakipMetin.titresimAciklama, style: TextStyle(fontSize: 12.5)),
+                title: Text(TakipMetin.titresim, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(TakipMetin.titresimAciklama, style: const TextStyle(fontSize: 12.5)),
               ),
             ),
-            const InfoSectionLabel(TakipMetin.nasilCalisir, icon: Icons.help_outline_rounded),
-            const InfoNote(TakipMetin.nasilCalisirMetin),
+            InfoSectionLabel(TakipMetin.nasilCalisir, icon: Icons.help_outline_rounded),
+            InfoNote(TakipMetin.nasilCalisirMetin),
           ],
         ),
       ),

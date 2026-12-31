@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -36,8 +37,9 @@ class _SohbetlerScreenState extends State<SohbetlerScreen> {
     final l = context.l10n;
     final u = context.watch<AppStateProvider>().currentUser;
     final ag = u?.agencyId ?? '';
-    // Misafir (girişsiz) ve esnaf mesajlaşamaz.
-    if (u == null || u.isMerchant) {
+    if (u == null) return LoginRequiredScreen(title: l.mesajTitle, icon: Icons.forum_outlined);
+    // Esnaf mesajlaşamaz.
+    if (u.isMerchant) {
       return Scaffold(
         appBar: AppBar(title: Text(l.mesajTitle)),
         body: MesajBos(icon: Icons.forum_outlined, text: l.mesajNoAgency),

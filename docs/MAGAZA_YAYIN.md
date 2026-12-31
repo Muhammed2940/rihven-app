@@ -56,9 +56,7 @@ mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
    - *Arka planda konum*: Aile takibi ve rehberin grubu bulması. Kısa bir ekran videosu isteniyor.
    - *Ön plan hizmeti türleri*: mikrofon (telsiz yayını), medya oynatma (telsiz dinleme, Kur'an),
      konum (konum paylaşımı).
-   - *Veri güvenliği*: konum, ad, e-posta, telefon, kullanıcı kimliği, satın alma geçmişi,
-     kullanıcı içeriği (hatim adı/niyeti), çökme kayıtları; şifreli aktarım; hesap silme var
-     (uygulama içinde + web sayfası).
+   - *Veri güvenliği*: aşağıdaki "Play veri güvenliği formu" bölümüne göre doldurulur.
    - *Hedef kitle*: 18+. *Reklam*: yok.
 6. **Hizmet hesabı** (Codemagic yüklemesi + sunucunun satın alma doğrulaması, aynı hesap olabilir):
    Google Cloud'da hizmet hesabı açılır, JSON anahtarı indirilir; Play Console → *Kullanıcılar ve
@@ -107,6 +105,44 @@ mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
   (bu bilgisayarda Mac yok). Hata çıkarsa kaydı (log) bana verin.
 - Satın alma akışı gerçek mağazada **denenmedi** (ürünler henüz tanımlı değil). Sunucu tarafı
   Apple/Google/Firestore taklidiyle 20 testle doğrulandı.
+
+## Play veri güvenliği formu (koda göre, 31 Aralık 2026)
+
+Genel cevaplar: veri toplanıyor **evet**; aktarımda şifreleme **evet** (internet trafiği HTTPS/TLS;
+yerel ağ/Bluetooth modlarını ayrıca teyit edin); silme talebi **evet** (bireysel: uygulama içinde anında;
+acente hesabı: silme talebi, 30 gün) + web sayfası; reklam ve izleme **yok**; veri satışı yok.
+
+"Paylaşılıyor" sütunu Play tanımına göredir: Firebase (Google), LiveKit ve Cloudflare hizmet sağlayıcıdır,
+kullanıcının kendi başlattığı gönderimler de "paylaşım" sayılmaz. Acente ve rehberin kendi kafilesinin
+verisini görmesi uygulamanın beklenen işlevi olarak "hayır" yazıldı (**hukuken teyit edilmeli**).
+
+| Play veri türü | Uygulamadaki karşılığı | Toplanıyor | Paylaşılıyor | Zorunlu / isteğe bağlı | Amaç |
+|---|---|---|---|---|---|
+| Ad | `users.user_name` | Evet | Hayır | Zorunlu (hesap açılırsa) | Hesap, uygulama işlevi |
+| E-posta | Google/Apple ile giriş | Evet | Hayır | Bireyselde zorunlu | Hesap |
+| Telefon | `users.user_tel`, konaklama telefonu | Evet | Hayır | İsteğe bağlı | Uygulama işlevi (iletişim) |
+| Kullanıcı kimlikleri | Auth uid, kullanıcı ID (`login_id`) | Evet | Hayır | Zorunlu (hesap açılırsa) | Hesap |
+| Diğer bilgiler: **TC kimlik no** | `users.user_tc` (acente/yönetim hesabı açarken girer) | Evet | Hayır | Acente hesabında zorunlu; bireyselde yok | Hesap yönetimi, kimlik eşleme |
+| Diğer bilgiler: **doğum tarihi** | `users.dogum_tarihi` | Evet | Hayır | İsteğe bağlı | Kafile yönetimi |
+| Diğer bilgiler: **cinsiyet** | `users.cinsiyet` | Evet | Hayır | İsteğe bağlı | Kafile yönetimi (oda atama) |
+| Diğer bilgiler: **acil durum kişisi, konaklama** | `users/{uid}/konaklama/bilgi` (şehir/ülke, acil kişi adı ve telefonu, seyahat tarihleri, otel, oda); süper admin ve destek görür | Evet | Hayır | İsteğe bağlı | Uygulama işlevi, destek |
+| Kesin / yaklaşık konum | Kafile konum paylaşımı, Aile Takibi (bağlantıyı alan görür), Arkadaş Takibi (uçtan uca şifreli), SOS, sohbette konum, cami araması (koordinat OpenStreetMap Overpass'a gider) | Evet (arka planda da) | Hayır (kullanıcı başlatır) | İsteğe bağlı (aşağıdaki KARAR notu) | Uygulama işlevi, güvenlik |
+| Ses kayıtları | Telsiz: canlı aktarım (LiveKit ya da yerel ağ), **saklanmaz**. Konuşma tanıma (tercüman, ayet dinleme) cihazın ses tanıma hizmetini kullanır | Evet (geçici işlenir) | Hayır | İsteğe bağlı | Uygulama işlevi |
+| Diğer uygulama içi mesajlar | `sohbetler/*/mesajlar`, acente-merkez mesajları, internetsiz (Bluetooth/yerel ağ) mesaj | Evet | Hayır | İsteğe bağlı | Uygulama işlevi |
+| Kullanıcı içeriği | Toplu Hatim adı/niyeti, şikayetler, dükkan değerlendirmesi | Evet | Hayır | İsteğe bağlı | Uygulama işlevi, moderasyon |
+| Fotoğraflar | Dükkan logosu (yalnız esnaf/yönetim seçer). QR tarama kamerası görüntü kaydetmez | Evet | Hayır (logo uygulamada herkese görünür) | İsteğe bağlı | Uygulama işlevi |
+| Uygulama etkinliği | `users.last_active_at` (son etkinlik zamanı), mağaza görüntülenme sayacı (kişiye bağlı değil) | Evet | Hayır | Zorunlu | Analiz |
+| Cihaz veya diğer kimlikler | FCM bildirim jetonu (`users.fcm_token`) | Evet | Hayır | Bildirim açıksa | Bildirim gönderme |
+| Kilitlenme kayıtları, teşhis | Firebase Crashlytics | Evet | Hayır | Zorunlu | Uygulama kararlılığı |
+| Satın alma geçmişi | `purchases`, `entitlements`, dükkan alışveriş ve puan kayıtları | Evet | Hayır | İsteğe bağlı (mağaza sürümünde paket satışı kapalı) | Uygulama işlevi |
+
+Cihazda kalan, forma girmeyen veriler: adım sayısı (etkinlik tanıma izni), seçilen ezan sesi dosyası.
+
+**KARAR GEREKİYOR (konum varsayılanı):** kodda acente kullanıcısının kafile konum paylaşımı
+**varsayılan açık** (`background_location_service.dart`, `isSharingEnabled` → `?? true`; konum izni
+verilince kendiliğinden başlar). Aile paylaşımı varsayılan kapalı. Mağaza metinlerindeki "yalnız siz
+açtığınızda" / "off by default" ifadeleriyle uyuşmuyor. Ya kod kapalıya çekilmeli ya da metinler ve
+belirgin açıklama "açık gelir, kapatılabilir" diye düzeltilmeli. Play'e gönderilmeden karar verin.
 
 ## Play Console durumu (25 Aralık 2026)
 - Uygulama "Rıhven" oluşturuldu (şahsi geliştirici hesabı Hekzapot Software). Paket `com.hekzapot.umrerehberim`, varsayılan dil tr-TR, ücretsiz.

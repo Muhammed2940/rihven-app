@@ -1,9 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'account_delete_service.dart';
 import '../../core/backend/api_client.dart';
 import '../../core/backend/realtime_hub.dart';
 import '../../features/auth/data/api_auth_service.dart';
 import '../../features/auth/models/user_model.dart';
+
+/// Bekleyen talep; [tarih] henüz sunucudan gelmediyse null.
+typedef SilmeTalebiDurumu = ({DateTime? tarih});
 
 /// Hesap silme talebi (App Store 5.1.1(v)): acentenin açtığı hesaplar (Kullanıcı ID ile giren
 /// misafir, acente admini) kullanıcı tarafından doğrudan silinemez (Auth hesabını yalnız yönetim
@@ -20,12 +24,17 @@ class SilmeTalebiService {
 
   static bool get _api => ApiAuthService.enabled;
 
-  Stream<bool> talepVarMi(String uid) => _api
-      ? RealtimeHub.instance.refreshing<bool>(
-          ['user:$uid'],
-          () async => (await ApiClient.instance.getMap('/me/deletion-request'))['request'] != null,
-        )
-      : _col.doc(uid).snapshots().map((s) => s.exists);
+  /// Kullanıcının bekleyen talebi; yoksa null.
+  Stream<SilmeTalebiDurumu?> talepDurumu(String uid) => _api
+      ? RealtimeHub.instance.refreshing<SilmeTalebiDurumu?>(['user:$uid'], () async {
+          final r = (await ApiClient.instance.getMap('/me/deletion-request'))['request'];
+          return r == null ? null : (tarih: r is Map ? DateTime.tryParse('${r['created_at']}') : null);
+        })
+      : _col.doc(uid).snapshots().map((s) {
+          if (!s.exists) return null;
+          final t = s.data()?['created_at'];
+          return (tarih: t is Timestamp ? t.toDate() : null);
+        });
 
   Future<void> talepEt(UserModel u) async {
     if (_api) {
@@ -53,6 +62,15 @@ class SilmeTalebiService {
     final s = await _col.orderBy('created_at').limit(300).get();
     return s.docs.map((d) => {...d.data(), 'id': d.id}).toList();
   }
+
+  /// Yönetim (süper admin / genel yönetici): hesabı Worker ile siler ve talebi kapatır.
+  /// Yalnız [hesapSilinebilir] iken çağrılır.
+  Future<void> hesabiSilVeKapat(String uid) async {
+    await AccountDeleteService.sil(uid);
+    await kapat(uid);
+  }
+
+  bool get hesapSilinebilir => !_api && AccountDeleteService.kullanilabilir;
 
   /// Yönetim: hesap silindikten sonra talebi kapatır.
   Future<void> kapat(String uid) =>

@@ -9,9 +9,11 @@ service cloud.firestore {
     // giriş yapıp ilk verileri (kendi users belgesi dahil) yazar; o anda henüz
     // users belgesi olmadığından rolü e-postadan tanınır. Hesap seed tarafından
     // bir kez oluşturulduktan sonra aynı e-postayla kimse yeniden kayıt olamaz.
-    // TODO root uid: kök hesabın uid'si belli olunca e-posta yerine
-    // request.auth.uid == '<kök uid>' kullanılmalı (sunucuda config 'root_uid' ile aynı).
-    // E-posta eşleşmesi şimdilik seed/bootstrap için korunuyor.
+    // TODO (GÜVENLİK, kullanıcıdan kök uid gerekli): depo herkese açık ve kök e-postası biliniyor.
+    // Kök uid'si (Firebase konsolu > Authentication > 10000000146@umrerehberim.app > Kullanıcı UID)
+    // belli olunca isRoot()'a `&& request.auth.uid == '<kök uid>'` eklenmeli; aynı şart
+    // database.rules.json'daki kök ifadelerine de yazılmalı (sunucuda config 'root_uid' ile aynı).
+    // O zamana kadar tek koruma kök şifresidir: TC olamaz (server/umre-api/bin/root_password.php).
     // Oturumun giriş sağlayıcısı (password / custom / google.com / apple.com). get(): alan yoksa
     // (ör. bazı custom token'lar) kural hata verip tümden reddetmesin.
     function provider() { return request.auth.token.get('firebase', {}).get('sign_in_provider', ''); }
@@ -49,7 +51,17 @@ service cloud.firestore {
     }
     // Acentesi olan kullanıcı mı? Boş acente ('' = bireysel kullanıcı, platform personeli)
     // HİÇBİR "aynı acente" karşılaştırmasında eşleşmemeli; tüm acente kontrolleri bunu ister.
-    function hasAgency() { return agency() != ''; }
+    // Pasife alınan acente (agencies/{id}.is_active == false; acente silinmez): hasAgency() false
+    // olur, acente kapsamlı her okuma/yazma kapanır. Kişi kendi users belgesini ve acente belgesini
+    // okumaya devam eder ("acenteniz pasif" mesajı için).
+    function agencyActive(id) {
+      let p = /databases/$(database)/documents/agencies/$(id);
+      return !exists(p) || get(p).data.get('is_active', true) != false;
+    }
+    function hasAgency() {
+      let a = agency();
+      return a != '' && agencyActive(a);
+    }
 
     // ROLLER
     //   super_admin  : her şey (acente ekle/sil, anlaşmalı dükkan, esnaf, esnaf raporu)
@@ -83,7 +95,7 @@ service cloud.firestore {
     // Atama: trip_managers/{tripId}_{rehberUid} (SABİT kimlik; agency_id rehberin acentesi olmalı)
     // ya da hacı belgesinde rehber_uid. Rehber, myAgency() ile açılan acente okumalarının
     // genel koleksiyon kuralında DIŞINDADIR (aşağıdaki /{col}/{id}).
-    function isRehber() { return signedIn() && role() == 'rehber'; }
+    function isRehber() { return signedIn() && role() == 'rehber' && hasAgency(); }
     function tmPath(t) { return /databases/$(database)/documents/trip_managers/$(t + '_' + request.auth.uid); }
     // Rehber bu sefere atanmış mı? Belge, rehberin KENDİ acentesinin yazdığı belge olmalı
     // (başka acentenin admini sabit kimlikli belge açsa bile yetki doğmaz).
@@ -98,10 +110,11 @@ service cloud.firestore {
     // aynı acente; liste sorgusu where agency_id == <acente> ve where rehber_uid == <uid> içermeli).
     function rehberSeesUser(d) {
       let ag = agency();
-      return isRehber() && ag != ''
+      // Atama belgesi tek başına yetmez: okunan hacı da rehberin acentesinde olmalı.
+      return isRehber() && ag != '' && d.get('agency_id', '') == ag
           && (tripOf(d.get('mekke_seferi_id', ''), ag)
               || tripOf(d.get('medine_seferi_id', ''), ag)
-              || (d.get('rehber_uid', '') == request.auth.uid && d.get('agency_id', '') == ag));
+              || d.get('rehber_uid', '') == request.auth.uid);
     }
     // Rehberin yazabileceği sefere bağlı belge (events, notifications): kendi acentesi + atandığı sefer.
     function rehberTripDoc(d) {
@@ -117,9 +130,8 @@ service cloud.firestore {
 
     // Kullanıcılar:
     // - herkes kendini; genel adminler herkesi; acente admini kendi acentesini görür.
-    // - misafir, Rehber İletişim için kendi acentesindeki rehberin (acente_admin/yonetici) belgesini
-    //   YALNIZ tek tek (get, id trip_managers'tan) okur; LİSTELEYEMEZ (personelin login_id/user_tc
-    //   alanları toplu dökülmesin). Alan bazlı gizleme kurallarla yapılamaz; ayrıntı tool/AUTH_SEMA.md.
+    // - misafir yalnız KENDİ users belgesini okur (personel belgesinde TC, doğum tarihi, fcm_token var).
+    //   Rehber/personel adı ve telefonu için staff_public/{uid} kullanılır (aşağıda).
     // Oluşturma/düzenleme/silme:
     // - süper admin: her tür
     // - yönetici (genel): misafir, acente_admin ve rehber, her acentede
@@ -143,7 +155,7 @@ service cloud.firestore {
       allow get: if signedIn() && (request.auth.uid == uid
                     || isGlobal() || isSupport() || isFinance()
                     || (isAgencyAdmin() && hasAgency() && resource.data.agency_id == agency())
-                    || (myAgency(resource.data) && resource.data.user_type in ['acente_admin', 'yonetici', 'rehber'])
+                    || (resource.data.user_type in ['acente_admin', 'yonetici', 'rehber'] && myAgency(resource.data) && isRehber())
                     || rehberSeesUser(resource.data));
       // Rehber listeleri: where mekke_seferi_id == X / where medine_seferi_id == X (X atandığı sefer)
       // ya da where agency_id == <acente> + where rehber_uid == <kendi uid>.
@@ -193,9 +205,9 @@ service cloud.firestore {
       // olan BİREYSEL (acentesiz) belgeye yalnız agency_id yazar (sefer/otel atamaları sonra).
       function linkApproveOk(uid) {
         let r = /databases/$(database)/documents/agency_link_requests/$(uid);
-        return isAgencyAdmin() && hasAgency()
-            && resource.data.get('account_kind', '') == 'bireysel'
+        return resource.data.get('account_kind', '') == 'bireysel'
             && resource.data.get('agency_id', '') == ''
+            && isAgencyAdmin() && hasAgency()
             && changed().hasOnly(['agency_id', 'updated_at'])
             && request.resource.data.agency_id == agency()
             && exists(r) && get(r).data.agency_id == agency();
@@ -214,6 +226,25 @@ service cloud.firestore {
 
       // Not: bireysel dal ilk sırada; users belgesi henüz yokken rol çözümü (me()) hata verir,
       // "||" içinde hata veren dal, diğer dal doğruysa sonucu bozmaz.
+      // Acente admini: kendi acentesindeki misafir/rehber. Ayrı dal ve users belgesi BİR kez okunur
+      // (role()/agency() tekrar tekrar çağrılırsa kural 1000 ifade sınırını aşıyor).
+      function agencyAdminUpdateOk(uid) {
+        let m = me();
+        let a = m.get('agency_id', '');
+        return !isSocial() && m.get('user_type', '') == 'acente_admin'
+            && a != '' && resource.data.agency_id == a && request.resource.data.agency_id == a
+            && agencyActive(a)
+            && !changed().hasAny(['login_id', 'auth_migrated', 'account_kind'])
+            && (request.auth.uid != uid || !changed().hasAny(['user_type', 'shop_id']))
+            && agencyManagedType(resource.data.user_type)
+            && agencyManagedType(request.resource.data.user_type)
+            // Acenteye katılmış bireysel (Google/Apple) hesabın kimlik ve kişisel alanları acentenin
+            // değil: yalnız sefer/otel/oda ve rehber ataması.
+            && (resource.data.get('account_kind', '') != 'bireysel'
+                || changed().hasOnly(['mekke_seferi_id', 'medine_seferi_id', 'mekke_otel_id', 'medine_otel_id',
+                                      'mekke_oda_id', 'medine_oda_id', 'rehber_uid', 'updated_at']));
+      }
+
       // PHP kurulunca kaldır: ara modda (Firebase kimlik modu) login_id eklemesi.
       function loginIdBackfillOk(uid) {
         let d = request.resource.data;
@@ -253,19 +284,14 @@ service cloud.firestore {
                     || (signedIn() && bireyselSelfUpdateOk(uid))
                     || (signedIn() && linkApproveOk(uid))
                     || (signedIn() && unlinkOk(uid))
+                    || (signedIn() && agencyAdminUpdateOk(uid))
                     || ((!changed().hasAny(['login_id', 'auth_migrated']) || loginIdBackfillOk(uid))
                         && (request.auth.uid != uid || isRoot() || !changed().hasAny(['user_type', 'agency_id', 'shop_id', 'account_kind']))
                         && (isSuper() || !changed().hasAny(['account_kind']))
                         && (isSuper()
                             || (isManager()
                                 && guestOrAgencyAdmin(resource.data.user_type)
-                                && guestOrAgencyAdmin(request.resource.data.user_type))
-                            || (isAgencyAdmin()
-                                && hasAgency()
-                                && resource.data.agency_id == agency()
-                                && agencyManagedType(resource.data.user_type)
-                                && request.resource.data.agency_id == agency()
-                                && agencyManagedType(request.resource.data.user_type))));
+                                && guestOrAgencyAdmin(request.resource.data.user_type))));
 
       // Bireysel kendi hesabını siler (mağaza şartı); acente hacısı kendini silemez.
       allow delete: if (signedIn() && request.auth.uid == uid
@@ -277,6 +303,30 @@ service cloud.firestore {
                         // Acenteye katılmış bireysel kullanıcının KENDİ hesabını acente silemez
                         // (yalnız acenteden çıkarır: unlinkOk).
                         && resource.data.get('account_kind', '') != 'bireysel');
+    }
+
+    // Personelin misafire açık kartı (ad, telefon, acente). Belge users/{uid} ile birebir aynı olmalı;
+    // personelin kendisi ya da onu yönetebilen admin yazar, aynı acentedekiler okur.
+    match /staff_public/{uid} {
+      function kaynakKisi() { return getAfter(/databases/$(database)/documents/users/$(uid)).data; }
+      function kartOk() {
+        let d = request.resource.data;
+        let u = kaynakKisi();
+        return d.keys().hasOnly(['user_name', 'user_tel', 'agency_id', 'updated_at'])
+            && d.keys().hasAll(['user_name', 'user_tel', 'agency_id', 'updated_at'])
+            && u.user_type in ['acente_admin', 'rehber', 'yonetici']
+            && d.user_name == u.get('user_name', '')
+            && d.user_tel == u.get('user_tel', '')
+            && d.agency_id == u.get('agency_id', '')
+            && d.updated_at == request.time;
+      }
+      allow get: if signedIn() && (resource == null || request.auth.uid == uid
+                    || isGlobal() || isSupport() || myAgency(resource.data));
+      allow list: if signedIn() && (isGlobal() || isSupport() || myAgency(resource.data));
+      allow create, update: if signedIn() && kartOk()
+                    && (request.auth.uid == uid || sameAgency(kaynakKisi()));
+      allow delete: if signedIn() && (request.auth.uid == uid || isGlobal()
+                    || (resource != null && sameAgency(resource.data)));
     }
 
     // Bireysel kullanıcının kendi girdiği profil/konaklama/acil durum kişisi
@@ -320,6 +370,7 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if signedIn() && sameAgency(resource.data);
       allow create: if sameAgency(request.resource.data)
+                    && agencyActive(request.resource.data.agency_id)
                     && code.matches('^[A-HJ-NP-Z2-9]{6}$')
                     && request.resource.data.keys().hasOnly(['agency_id', 'agency_name', 'created_at',
                                                               'expires_at', 'note'])
@@ -346,6 +397,7 @@ service cloud.firestore {
     function linkCodeOk(d) {
       let c = get(/databases/$(database)/documents/agency_codes/$(d.code)).data;
       return c.agency_id == d.agency_id
+          && agencyActive(d.agency_id)
           && c.get('expires_at', request.time) > request.time
           && d.get('code_note', '') == c.get('note', '')
           && !existsAfter(/databases/$(database)/documents/agency_codes/$(d.code));
@@ -419,8 +471,11 @@ service cloud.firestore {
       }
       function ilkSifreBelgesi(d) {
         let u = /databases/$(database)/documents/users/$(uid);
-        return d.keys().hasOnly(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at'])
-          && d.keys().hasAll(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at'])
+        return d.keys().hasOnly(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at', 'expires_at'])
+          && d.keys().hasAll(['agency_id', 'user_type', 'login_id', 'sifre', 'created_at', 'expires_at'])
+          // Şifre en çok 7 gün saklanır.
+          && d.expires_at is timestamp && d.expires_at > request.time
+          && d.expires_at <= request.time + duration.value(7, 'd')
           && d.agency_id is string && d.user_type is string
           && d.login_id is string && d.login_id.matches('^([1-9][0-9]{6}|[A-Z]{2}[0-9]{6})$')
           && d.sifre is string && d.sifre.size() >= 6 && d.sifre.size() <= 64
@@ -429,7 +484,11 @@ service cloud.firestore {
           && get(u).data.get('user_type', '') == d.user_type
           && get(u).data.get('login_id', '') == d.login_id;
       }
-      allow read, delete: if isGlobal() || ilkSifreAcente(resource.data);
+      // Süresi geçmiş (ya da süresiz eski) belge okunamaz, yalnız silinebilir. Liste sorgusu
+      // where('expires_at', '>', <şimdi + saat payı>) içermeli.
+      allow read: if (isGlobal() || ilkSifreAcente(resource.data))
+                    && resource.data.get('expires_at', request.time) > request.time;
+      allow delete: if isGlobal() || ilkSifreAcente(resource.data);
       allow create, update: if (isGlobal() || ilkSifreAcente(request.resource.data)) && ilkSifreBelgesi(request.resource.data);
     }
     match /auth_secrets/{id}  { allow read, write: if false; }
@@ -438,7 +497,7 @@ service cloud.firestore {
 
     // Acente ekleme/silme/düzenleme yalnız süper admin.
     match /agencies/{id} {
-      allow read: if signedIn() && (isGlobal() || isSupport() || isFinance() || (hasAgency() && agency() == id));
+      allow read: if signedIn() && (isGlobal() || isSupport() || isFinance() || (id != '' && agency() == id));
       allow write: if isSuper();
     }
 
@@ -476,23 +535,44 @@ service cloud.firestore {
     // yalnız oluşturma (atandığı sefer). Diğerleri yok.
     function rehberReads(col, id, d) {
       let ag = agency();
-      return isRehber() && ag != '' && (
-          (col == 'trips' && tripOf(id, ag) && d.get('agency_id', '') == ag)
+      // Her dalda okunan belge rehberin acentesinde olmalı.
+      return isRehber() && ag != '' && d.get('agency_id', '') == ag && (
+          (col == 'trips' && tripOf(id, ag))
           || (col == 'hotels' && tripOf(d.get('trip_id', ''), ag))
           || (col == 'rooms'
               && tripOf(get(/databases/$(database)/documents/hotels/$(d.hotel_id)).data.get('trip_id', ''), ag))
-          || (col == 'events' && (tripOf(d.get('trip_id', ''), ag)
-                                  || (d.agency_id == ag && d.trip_id == null)))
-          || (col in ['notifications', 'currencies'] && d.agency_id == ag)
+          || (col == 'events' && (tripOf(d.get('trip_id', ''), ag) || d.trip_id == null))
+          || col in ['notifications', 'currencies']
           || (col == 'trip_managers' && d.get('user_id', '') == request.auth.uid));
     }
     match /{col}/{id} {
+      // Kişiye özel duyuru (user_token dolu) yalnız hedefine ve personele açık. Misafir iki ayrı sorgu
+      // yapar: where user_token == null ve where user_token == <kendi uid>.
+      // Alan doğrudan okunur: get('user_token', null) süzgeçsiz liste sorgusunda null sayılıp sızdırır.
+      // (Tüm yazanlar user_token'ı yazar; genel duyuruda null.)
+      function duyuruBanaAcik(d) {
+        return d.user_token == null || d.user_token == request.auth.uid;
+      }
+      // Sefer ataması: sabit kimlik ({tripId}_{uid}) ve sefer aynı acentenin olmalı.
+      function atamaOk(d) {
+        return id == d.trip_id + '_' + d.user_id
+            && getAfter(/databases/$(database)/documents/trips/$(d.trip_id)).data.agency_id == d.agency_id;
+      }
       allow read: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
-                     && (isGlobal() || (myAgency(resource.data) && !isRehber()) || rehberReads(col, id, resource.data));
+                     && (isGlobal()
+                         || (myAgency(resource.data) && !isRehber()
+                             && (col != 'notifications' || isAgencyAdmin() || duyuruBanaAcik(resource.data)))
+                         || rehberReads(col, id, resource.data));
       allow create: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
+                     && (col != 'trip_managers' || atamaOk(request.resource.data))
+                     // Worker /push/duyuru created_by'a güvenir: varsa yazanın kendisi (web paneli göndermeyebilir).
+                     && (col != 'notifications'
+                         || request.resource.data.get('created_by', request.auth.uid) == request.auth.uid)
                      && (sameAgency(request.resource.data)
                          || (col in ['events', 'notifications'] && rehberTripDoc(request.resource.data)));
       allow update: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
+                     && (col != 'trip_managers' || atamaOk(request.resource.data))
+                     && (col != 'notifications' || !changed().hasAny(['created_by']))
                      && ((sameAgency(resource.data) && sameAgency(request.resource.data))
                          || (col == 'events' && rehberTripDoc(resource.data) && rehberTripDoc(request.resource.data)));
       allow delete: if col in ['trips','hotels','rooms','events','currencies','notifications','trip_managers']
@@ -572,7 +652,9 @@ service cloud.firestore {
                     && request.resource.data.created_at == request.time
                     && request.resource.data.used == false
                     && request.resource.data.points_available is int
-                    && request.resource.data.points_available >= 0;
+                    && request.resource.data.points_available >= 0
+                    // Bakiye kurallarda hesaplanamaz (toplama yok): yalnız üst sınır.
+                    && request.resource.data.points_available <= 100000;
       allow get: if signedIn() && (resource.data.guest_uid == request.auth.uid || isMerchant());
       allow list: if signedIn() && resource.data.guest_uid == request.auth.uid;
       // Esnaf kodu yalnız aynı batch'te işlem kaydını açarken "kullanıldı" yapar.
@@ -615,6 +697,7 @@ service cloud.firestore {
                     && request.resource.data.amount_gross <= 20000
                     && request.resource.data.amount_net >= 0
                     && request.resource.data.amount_net <= request.resource.data.amount_gross
+                    && netOk(request.resource.data)
                     && request.resource.data.points_spent is int
                     && request.resource.data.points_spent >= 0
                     && request.resource.data.points_spent <= tok().points_available
@@ -626,6 +709,13 @@ service cloud.firestore {
                     && ((request.resource.data.get('coupon_id', '') == ''
                          && request.resource.data.get('coupon_discount', 0) == 0)
                         || couponOk(request.resource.data));
+
+      // Ödenecek = brüt - dükkan indirimi - kupon (EsnafService.calculate ile aynı). İstemci her
+      // adımda kuruşa yuvarladığı için 1 kuruş (+ kayan nokta payı) tolerans.
+      function netOk(d) {
+        let beklenen = d.amount_gross * (100 - d.discount_percent) / 100.0 - d.get('coupon_discount', 0);
+        return math.abs(d.amount_net - (beklenen > 0 ? beklenen : 0)) <= 0.0101;
+      }
 
       // Kupon geçerliliği: aktif, tarih aralığında, acente/dükkan uygun, alt limit,
       // kullanım sınırı, indirim tavanı; aynı batch'te misafir başına tek kullanım kaydı.
@@ -815,6 +905,7 @@ service cloud.firestore {
     // Oturumu olan herkes kendi adına şikayet açar; yalnız süper admin okur ve kapatır (siler).
     match /reports/{id} {
       allow create: if signedIn()
+                    && exists(/databases/$(database)/documents/users/$(request.auth.uid))
                     && request.resource.data.keys().hasOnly(['type', 'target_id', 'target_name', 'target_owner_uid',
                                                               'reason', 'note', 'reporter_uid', 'created_at'])
                     && request.resource.data.keys().hasAll(['type', 'target_id', 'reason', 'reporter_uid', 'created_at'])
@@ -970,13 +1061,13 @@ service cloud.firestore {
       // Aynı acentenin personeli (acente admini, genel admin, ya da acentesi aynı rehber).
       // Sefer/kişi kapsamı aranmaz: çevrimdışı SOS'u kim aldıysa o taşır.
       function sosAgencyStaff(d) {
-        return sameAgency(d) || (isRehber() && agency() != '' && agency() == d.agency_id);
+        return sameAgency(d) || (isRehber() && agency() == d.agency_id);
       }
       // Personel aracılığı: çevrimdışı hacının SOS'unu internetli rehber / acente admini açar.
       function sosRelayCreateOk() {
         let d = request.resource.data;
         return (isAgencyAdmin() || isRehber())
-            && agency() != ''
+            && hasAgency()
             && d.keys().hasOnly(['uid', 'agency_id', 'user_name', 'user_tel', 'trip_id', 'trip_name',
                                  'hotel_name', 'status', 'latitude', 'longitude', 'accuracy',
                                  'location_at', 'created_at', 'updated_at', 'sos_type', 'battery',
@@ -1038,9 +1129,9 @@ service cloud.firestore {
       function sosRehberOk(d) {
         let ag = agency();
         return isRehber() && ag != ''
+            && d.agency_id == ag
             && (tripOf(d.get('trip_id', ''), ag)
-                || (d.agency_id == ag
-                    && get(/databases/$(database)/documents/users/$(d.uid)).data.get('rehber_uid', '') == request.auth.uid));
+                || get(/databases/$(database)/documents/users/$(d.uid)).data.get('rehber_uid', '') == request.auth.uid);
       }
       // Rehber / acente admini / genel admin: "gördüm" (status active) ya da "çözüldü".
       function sosStaffUpdateOk() {
@@ -1073,8 +1164,8 @@ service cloud.firestore {
     // Acentenin SOS anahtarı (base64 32 bayt). Acentedeki herkes okur: paketi bu anahtarla
     // şifreler/çözer. İlk açan kazanır (create yalnız belge yokken); güncelleme yok.
     match /agency_secrets/{agencyId} {
-      allow read: if signedIn() && (agency() == agencyId || isSuper());
-      allow create: if signedIn() && agency() == agencyId
+      allow read: if signedIn() && ((hasAgency() && agency() == agencyId) || isSuper());
+      allow create: if signedIn() && hasAgency() && agency() == agencyId
           && request.resource.data.keys().hasOnly(['sos_key', 'created_by', 'created_at'])
           && request.resource.data.keys().hasAll(['sos_key', 'created_by', 'created_at'])
           && request.resource.data.sos_key is string
@@ -1137,7 +1228,7 @@ service cloud.firestore {
       // (acente_admin ve muhasebe başka acentenin özel grubunu OKUYAMAZ.)
       function hgCanRead(d) {
         return d.is_public == true
-            || (agency() != '' && d.agency_id == agency())
+            || (hasAgency() && d.agency_id == agency())
             || request.auth.uid in d.members
             || isGlobal()
             || isSupport();
@@ -1239,7 +1330,7 @@ service cloud.firestore {
           && hgNew().member_count == hgNew().members.size()
           && hgRejoinOk()
           && hgEvent('join')
-          && (hgOld().is_public == true || (agency() != '' && hgOld().agency_id == agency()));
+          && (hgOld().is_public == true || (hasAgency() && hgOld().agency_id == agency()));
       }
 
       // Ayrıl: yalnız kendi uid'si çıkar; sahip ayrılamaz. holds dokunulmaz
@@ -1493,6 +1584,7 @@ service cloud.firestore {
     // cami_bilgi_onerileri: giriş yapmış kullanıcı öneri bırakır; genel admin okur, uygular, siler.
     match /cami_bilgi_onerileri/{id} {
       allow create: if signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && request.resource.data.keys().hasOnly(camiBilgiAlanlari().concat(['cami_id', 'cami_adi', 'lat', 'lng', 'uid', 'created_at']))
         && camiBilgiOk(request.resource.data)
         && request.resource.data.cami_id is string && request.resource.data.cami_id.size() <= 40
@@ -1751,7 +1843,8 @@ service cloud.firestore {
           && d.duzenleyen_uid == request.auth.uid
           && d.zaman == request.time;
       }
-      allow read: if webMuhasebe() || (isAgencyAdmin() && hasAgency() && agency() == id);
+      // Pasif acente de ücretini ve borcunu görür.
+      allow read: if webMuhasebe() || (isAgencyAdmin() && agency() != '' && agency() == id);
       allow create, update: if isSuper() && webMuhasebe() && muhasebeAcente(id) && ucretBelgesi(request.resource.data);
     }
 
@@ -1779,7 +1872,7 @@ service cloud.firestore {
       }
       // Acente yetkilisi yalnız kendi acentesinin borç/tahsilat kayıtlarını okur (sorgu acente_id + tur süzgeci içermeli).
       allow read: if webMuhasebe()
-          || (isAgencyAdmin() && hasAgency() && resource.data.acente_id == agency()
+          || (isAgencyAdmin() && agency() != '' && resource.data.acente_id == agency()
               && resource.data.tur in ['acente_borcu', 'acente_tahsilati']);
       allow delete: if webMuhasebe();
       allow create: if webMuhasebe() && yeniHareket(request.resource.data)

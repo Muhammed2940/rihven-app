@@ -13,6 +13,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'users', 'sa'), { user_type: 'super_admin', agency_id: '' });
   await setDoc(doc(db, 'users', 'a1'), { user_type: 'acente_admin', agency_id: 'A' });
   await setDoc(doc(db, 'users', 'g1'), { user_type: 'misafir', agency_id: 'A' });
+  for (const b of ['b1', 'b2']) await setDoc(doc(db, 'users', b), { user_type: 'misafir', agency_id: '', account_kind: 'bireysel' });
   await setDoc(doc(db, 'reports', 'r0'), { type: 'hatim_group', target_id: 'G', reason: 'diger', reporter_uid: 'g1' });
 });
 const as = (uid, provider = 'password') => env.authenticatedContext(uid, { email: `${uid}@x.test`, firebase: { sign_in_provider: provider } }).firestore();
@@ -35,6 +36,7 @@ await t('notsuz ve adsız da olur', () => {
   return assertSucceeds(addDoc(col(as('g1')), r));
 });
 await t('oturumsuz şikayet edemez', () => assertFails(addDoc(col(env.unauthenticatedContext().firestore()), rep('x'))));
+await t('users belgesi olmayan Auth hesabı şikayet edemez', () => assertFails(addDoc(col(as('hayalet')), rep('hayalet'))));
 await t('başkası adına şikayet edemez', () => assertFails(addDoc(col(as('g1')), rep('baskasi'))));
 await t('bilinmeyen sebep olmaz', () => assertFails(addDoc(col(as('g1')), rep('g1', { reason: 'spam2' }))));
 await t('bilinmeyen tür olmaz', () => assertFails(addDoc(col(as('g1')), rep('g1', { type: 'user' }))));

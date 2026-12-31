@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/servis_config.dart';
 import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/offline_harita/data/offline_map_store.dart';
@@ -22,10 +23,12 @@ class OsmMap {
     // İlk kullanımda tembel başlatma; hazır olana dek karolar ağdan gelir.
     unawaited(OfflineMapStore.instance.init().catchError((Object e) => debugPrint('OfflineMapStore: $e')));
     return TileLayer(
-      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      urlTemplate: kKaroUrl,
       userAgentPackageName: 'com.hekzapot.umrerehberim',
       maxZoom: 19,
-      tileProvider: OfflineTileProvider(),
+      // OSM karo politikası: ayırt edici User-Agent. Karo önbelleği flutter_map'in yerleşik
+      // sağlayıcısında: sunucu başlıklarına uyar, başlık yoksa 7 gün saklar.
+      tileProvider: OfflineTileProvider(headers: {'User-Agent': kUserAgent}),
     );
   }
 

@@ -92,7 +92,7 @@ await t('acente admini başka alanı değiştirir (login_id aynı kalınca serbe
 await t('misafir fcm_token yazar', () => assertSucceeds(updateDoc(doc(as('g1'), 'users', 'g1'), { fcm_token: 'x', updated_at: serverTimestamp() })));
 
 console.log('misafir personel belgesi:');
-await t('misafir rehberinin belgesini tek tek okur (Rehber İletişim)', () => assertSucceeds(getDoc(doc(as('g1'), 'users', 'a1'))));
+await t('misafir rehberinin users belgesini OKUYAMAZ (staff_public kullanılır)', () => assertFails(getDoc(doc(as('g1'), 'users', 'a1'))));
 await t('misafir acentesinin kişilerini LİSTELEYEMEZ', () =>
   assertFails(getDocs(query(collection(as('g1'), 'users'), where('agency_id', '==', A)))));
 await t('misafir personeli LİSTELEYEMEZ (user_type filtresiyle de)', () =>

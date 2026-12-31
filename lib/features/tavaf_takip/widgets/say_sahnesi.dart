@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../data/takip_konumlari.dart';
+import '../data/takip_metinleri.dart';
 import '../services/takip_mantigi.dart';
 import 'sahne_3b.dart';
 import 'tavaf_sahnesi.dart';
@@ -76,10 +77,10 @@ Sahne3B saySahnesiOlustur() {
   final etiketler = <Etiket3B>[
     Etiket3B(p(-10, 0, 5), 'Safa', anahtar: 'safa', oncelik: 3),
     Etiket3B(p(L + 9, 0, 4), 'Merve', anahtar: 'merve', oncelik: 3),
-    Etiket3B(p(g.yesilBas, 0, 9), 'Yeşil ışık', anahtar: 'yesil'),
-    Etiket3B(p(g.yesilSon, 0, 9), 'Yeşil ışık', anahtar: 'yesil'),
+    Etiket3B(p(g.yesilBas, 0, 9), TakipMetin.etYesil, anahtar: 'yesil'),
+    Etiket3B(p(g.yesilSon, 0, 9), TakipMetin.etYesil, anahtar: 'yesil'),
     Etiket3B(p((g.yesilBas + g.yesilSon) / 2, 0, 1), 'Hervele', anahtar: 'yesil'),
-    Etiket3B(v3(hg.merkez, HaremKonumlari.kabeYuksekligi + 3), 'Kâbe'),
+    Etiket3B(v3(hg.merkez, HaremKonumlari.kabeYuksekligi + 3), TakipMetin.etKabe),
     Etiket3B(p(L / 2, 0, 0.5), '${L.round()} m'),
   ];
 

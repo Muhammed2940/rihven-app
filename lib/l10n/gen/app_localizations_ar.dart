@@ -1311,6 +1311,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminUserNotFound => 'لم يتم العثور على الشخص.';
 
   @override
+  String get adminUserRoleWriteFailed =>
+      'تم الحفظ، لكن تعذر كتابة إذن الموقع. افتح الشخص واحفظ مرة أخرى.';
+
+  @override
   String get adminUserSearchHint => 'ابحث بالاسم أو رقم الهوية';
 
   @override
@@ -1738,7 +1742,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arkadasIosNote =>
-      'على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى هواتف أندرويد جهاز iPhone عبر البلوتوث؛ يستمر الإنترنت والشبكة المحلية.';
+      'على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى الهواتف الأخرى جهازك عبر البلوتوث؛ وتستمر المشاركة عبر الإنترنت.';
 
   @override
   String get arkadasLanBody =>
@@ -1757,7 +1761,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arkadasLimitAndroid =>
-      'أندرويد: يعمل والشاشة مغلقة عبر إشعار دائم. إذا أوقفه توفير البطارية اختر \"غير مقيد\".';
+      'يستمر بالعمل والشاشة مطفأة عبر إشعار دائم. إذا أوقفه موفر البطارية فاختر «غير مقيد» من إعدادات البطارية.';
 
   @override
   String get arkadasLimitBattery =>
@@ -2461,7 +2465,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkAbroadBody =>
-      'تُنقل البيانات بالقدر اللازم للخدمة إلى مزوّدين في الخارج: Google (الدخول، الإشعارات، سجلات الأعطال، التعرف على الكلام)، Apple (الدخول، الإشعارات، التعرف على الكلام)، LiveKit (صوت اللاسلكي، لا يُسجَّل)، OpenStreetMap (البحث عن المساجد). يتم النقل وفق ضمانات المادة 9 من القانون.';
+      'تُنقل البيانات بالقدر اللازم للخدمة إلى مزوّدين في الخارج: Google (الدخول، الإشعارات، سجلات الأعطال، التعرف على الكلام)، Apple (الدخول، الإشعارات، التعرف على الكلام)، LiveKit (صوت اللاسلكي، لا يُسجَّل)، OpenStreetMap (البحث عن المساجد وعرض الخريطة: عنوان IP والمنطقة المعروضة)، خدمات أسعار الصرف والطقس (ExchangeRate-API وjsDelivr وCloudflare وMET Norway: عنوان IP فقط). يتم النقل وفق ضمانات المادة 9 من القانون.';
 
   @override
   String get authKvkkAbroadTitle => 'نقل البيانات إلى خارج البلاد:';
@@ -2519,7 +2523,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkRightsBody =>
-      'بموجب المادة 11 يحق لك معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات والتصحيح والحذف، ومعرفة من نُقلت إليهم، والاعتراض والمطالبة بالتعويض. للطلبات: info@rihven.com أو hekzapotsoftwaree@gmail.com';
+      'بموجب المادة 11 يحق لك معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات والتصحيح والحذف، ومعرفة من نُقلت إليهم، والاعتراض والمطالبة بالتعويض. للطلبات: info@rihven.app أو hekzapotsoftwaree@gmail.com';
 
   @override
   String get authKvkkRightsTitle => 'حقوقك بموجب قانون KVKK:';
@@ -2674,7 +2678,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ayetDuvarIosNote =>
-      'لا تستطيع التطبيقات تغيير الخلفية على iPhone. تعمل هذه الميزة حاليًا على Android فقط.';
+      'هذه الميزة غير متاحة لأن التطبيقات لا تستطيع تغيير الخلفية على هذا الجهاز.';
 
   @override
   String get ayetDuvarLocation => 'المواقيت';
@@ -4543,6 +4547,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccModerDelReqClosed => 'تم إغلاق الطلب.';
+
+  @override
+  String get ccModerDelReqDelete => 'احذف الحساب وأغلق الطلب';
 
   @override
   String get ccModerDelReqEmpty => 'لا توجد طلبات حذف معلقة.';
@@ -7586,7 +7593,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ezanAlarmIosNote =>
-      'منبّه الأذان يعمل حاليًا على هواتف أندرويد فقط.';
+      'على iPhone تُشغَّل عند دخول الوقت أول 28 ثانية من أذان المسجد النبوي أو الأذان التركي كصوت للإشعار. اضغط على الإشعار لسماع الأذان كاملًا بصوت المؤذن الذي اخترته. لا يصدر صوت والهاتف صامت. افتح التطبيق كل بضعة أيام لتستمر التنبيهات.';
 
   @override
   String get ezanAlarmLocation => 'المواقيت';
@@ -7888,6 +7895,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'أنشئ حسابًا خلال ثوانٍ بحساب Apple أو Google؛ واشترِ الباقات وأنشئ خطة رحلتك.';
 
   @override
+  String get guestIndividualBodyNotr =>
+      'أنشئ حسابًا خلال ثوانٍ بحساب Apple أو Google وأنشئ خطة رحلتك.';
+
+  @override
   String get guestIndividualTitle => 'هل تسافر بمفردك؟';
 
   @override
@@ -7903,6 +7914,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guestProfileBody =>
       'يمكنك استخدام الأدعية والقرآن والمسبحة والقبلة وشاشات المعلومات دون تسجيل الدخول. سجّل الدخول لمعلومات الرحلة واللاسلكي والختمة الجماعية والباقات.';
+
+  @override
+  String get guestProfileBodyNotr =>
+      'يمكنك استخدام الأدعية والقرآن والمسبحة والقبلة وشاشات المعلومات دون تسجيل الدخول. سجّل الدخول لمعلومات الرحلة واللاسلكي والختمة الجماعية.';
 
   @override
   String get guestProfileTitle => 'أهلًا بك';
@@ -8645,6 +8660,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم استلام طلب حذف حسابك وسيُعالج خلال 30 يومًا.';
 
   @override
+  String homeDeletionRequestPendingDate(String date) {
+    return 'تم استلام طلب حذف حسابك بتاريخ $date. يحذف فريقنا حسابك وبياناتك خلال 30 يومًا.';
+  }
+
+  @override
   String get homeDeletionRequestSend => 'إرسال الطلب';
 
   @override
@@ -8968,11 +8988,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeQuoteUmrahExpiation => 'العمرة إلى العمرة كفارة لما بينهما';
 
   @override
+  String get homeRatesAttribution => 'Rates By Exchange Rate API';
+
+  @override
   String get homeRatesError =>
       'تعذّر جلب أسعار الصرف. تحقق من اتصالك بالإنترنت.';
 
   @override
-  String get homeRatesLive => 'سعر مباشر';
+  String get homeRatesLive => 'السعر اليومي';
 
   @override
   String get homeRefresh => 'تحديث';
@@ -9206,6 +9229,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ibadetUmrahGuideSection => 'مناسك العمرة';
+
+  @override
+  String get ihramCancel => 'إلغاء';
+
+  @override
+  String get ihramCompleted => 'مكتمل';
+
+  @override
+  String get ihramDemoLocation => 'موقع تجريبي';
+
+  @override
+  String get ihramDoneHeader => 'عمرة مباركة!';
+
+  @override
+  String get ihramGettingLocation => 'جارٍ تحديد الموقع…';
+
+  @override
+  String get ihramGrantLocation => 'السماح بالوصول إلى الموقع';
+
+  @override
+  String ihramKaabaDistance(String distance) {
+    return 'المسافة بخط مستقيم، والاتجاه بالنسبة إلى الشمال. البعد عن الكعبة: $distance.';
+  }
+
+  @override
+  String get ihramLabbayk => 'لبيك';
+
+  @override
+  String get ihramLiveLocation => 'الموقع الحالي';
+
+  @override
+  String get ihramMarkDone => 'أتممت';
+
+  @override
+  String get ihramMiqatDirection => 'اتجاه الميقات';
+
+  @override
+  String get ihramNearestMiqat => 'أقرب ميقات';
+
+  @override
+  String get ihramNextStop => 'المحطة التالية';
+
+  @override
+  String get ihramNotifySub => 'يذكّرك قبل نحو 50 كم وعند الميقات.';
+
+  @override
+  String get ihramNotifyTitle => 'نبّهني عند الاقتراب من الميقات';
+
+  @override
+  String get ihramNow => 'الآن';
+
+  @override
+  String get ihramOpenTawafSim => 'فتح محاكاة الطواف';
+
+  @override
+  String ihramProgress(int done, int total) {
+    return 'اكتملت $done من $total مراحل';
+  }
+
+  @override
+  String get ihramReset => 'إعادة تعيين';
+
+  @override
+  String get ihramResetBody => 'ستُزال جميع علامات «أتممت».';
+
+  @override
+  String get ihramResetTitle => 'إعادة تعيين التقدم';
+
+  @override
+  String get ihramSeeProhibitions => 'عرض جميع محظورات الإحرام';
+
+  @override
+  String get ihramSourceNote =>
+      'أُعدت المعلومات استنادًا إلى دليل الحج والعمرة الصادر عن رئاسة الشؤون الدينية التركية. وفيما يُشكل عليك استشر مرشد الحملة.';
+
+  @override
+  String get ihramStages => 'المراحل';
+
+  @override
+  String get ihramStepHeader => 'ادخل في الإحرام خطوة بخطوة';
+
+  @override
+  String get ihramTalbiyahCounter => 'عداد التلبية';
+
+  @override
+  String ihramTalbiyahDone(int count) {
+    return 'لبّيت $count مرات. يمكنك الآن الصلاة على النبي ﷺ والدعاء.';
+  }
+
+  @override
+  String ihramTalbiyahTap(int count, int total) {
+    return 'المس بعد كل تلبية ($count / $total).';
+  }
+
+  @override
+  String get ihramTitle => 'الدخول في الإحرام';
+
+  @override
+  String get ihramUnmark => 'إزالة العلامة';
+
+  @override
+  String ihramYourMiqat(String name) {
+    return 'ميقات جهتك: $name. المسافة بخط مستقيم، والاتجاه بالنسبة إلى الشمال.';
+  }
 
   @override
   String get ilkSifreCopied => 'تم نسخ معرف المستخدم وكلمة المرور';
@@ -9636,6 +9763,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get katilimAdminBody =>
       'أعطِ المعتمرين أصحاب الحسابات الشخصية رموزًا للاستخدام مرة واحدة. كل رمز لشخص واحد فقط وينتهي بعد المدة التي تختارها. وافق على الطلبات هنا، ثم عيّن الرحلة والغرفة من المستخدمين.';
+
+  @override
+  String get katilimAdminRemove => 'إزالة من الوكالة';
+
+  @override
+  String katilimAdminRemoveBody(String name) {
+    return 'ستتم إزالة \"$name\" من الوكالة مع معلومات الرحلة والفندق والغرفة. لن يُحذف حسابه الشخصي.';
+  }
+
+  @override
+  String get katilimAdminRemoved => 'تمت الإزالة من الوكالة';
 
   @override
   String get katilimAdminTitle => 'المنضمون من التطبيق';
@@ -10202,6 +10340,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get konusmaTitle => 'محادثة صوتية';
+
+  @override
+  String get magazaAddTripDates => 'أضف تواريخ رحلتك';
+
+  @override
+  String get magazaContentLoadFailed => 'تعذّر تحميل المحتوى.';
+
+  @override
+  String magazaHotelCheckIn(String city) {
+    return 'دخول فندق $city';
+  }
+
+  @override
+  String magazaHotelCheckOut(String city) {
+    return 'مغادرة فندق $city';
+  }
+
+  @override
+  String get magazaMyTripDates => 'تواريخ رحلتي';
+
+  @override
+  String get magazaStartFailedBody =>
+      'حدثت مشكلة أثناء فتح التطبيق. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get magazaTripDeparture => 'المغادرة';
+
+  @override
+  String get magazaTripReturn => 'العودة';
 
   @override
   String get mesajAccept => 'قبول';
@@ -12178,7 +12345,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizHotspotPermission =>
-      'يلزم إذن \"الأجهزة المجاورة\" (الموقع في إصدارات Android الأقدم) لنقطة الاتصال.';
+      'يلزم إذن \"الأجهزة المجاورة\" (الموقع في الإصدارات الأقدم) لنقطة الاتصال.';
 
   @override
   String get telsizHotspotScanBody =>
@@ -12198,7 +12365,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get telsizHotspotUnsupported =>
-      'هذا الجهاز لا يدعم فتح نقطة اتصال من التطبيق. يتطلب وضع نقطة الاتصال هاتف Android للمرشد.';
+      'لا يدعم هذا الجهاز فتح نقطة اتصال من التطبيق. يجب بدء وضع نقطة الاتصال من هاتف المرشد.';
 
   @override
   String telsizIsTalking(String name) {
@@ -12489,7 +12656,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tercumanDownloadFailed => 'تعذّر تنزيل الحزمة. تحقّق من الاتصال.';
 
   @override
-  String get tercumanFailed => 'تعذّرت الترجمة.';
+  String get tercumanFailed =>
+      'تعذّرت الترجمة. يمكنك استخدام العبارات الجاهزة.';
 
   @override
   String get tercumanFullscreen => 'عرض كبير';
@@ -12521,6 +12689,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tercumanGenderTitle => 'صيغة التذكير والتأنيث';
 
   @override
+  String get tercumanGoogleCredit => 'تمت الترجمة بواسطة Google (على الجهاز)';
+
+  @override
   String get tercumanHint => 'اكتب النص المراد ترجمته أو تحدّث في الميكروفون';
 
   @override
@@ -12533,7 +12704,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tercumanLangTr => 'التركية';
 
   @override
-  String get tercumanNoInternet => 'تحتاج الترجمة إلى الإنترنت أو حزمة ترجمة.';
+  String get tercumanNoInternet =>
+      'نزّل حزمة الترجمة أولًا أو استخدم العبارات الجاهزة.';
 
   @override
   String get tercumanNoSpeech =>
@@ -12541,7 +12713,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tercumanPackNeeded(String a, String b) {
-    return 'لا يوجد إنترنت. نزّل حزمتي $a و$b مرة واحدة للترجمة دون إنترنت (~30 ميغابايت لكل لغة).';
+    return 'نزّل حزمتي $a و$b مرة واحدة للترجمة (~30 ميغابايت لكل لغة)، ثم تعمل دون إنترنت.';
   }
 
   @override
@@ -12684,6 +12856,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get weatherSnow => 'ثلجي';
 
   @override
+  String get weatherSource => 'البيانات: MET Norway';
+
+  @override
   String get weatherThunder => 'عاصفة رعدية';
 
   @override
@@ -12697,7 +12872,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String weatherUpdated(String time) {
-    return 'Open-Meteo · $time';
+    return 'آخر تحديث $time';
   }
 
   @override

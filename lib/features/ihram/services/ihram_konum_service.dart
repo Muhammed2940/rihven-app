@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../info_screen/data/l10n_text.dart';
 import '../../info_screen/data/mikat_data.dart';
 import '../../simulasyon/data/umre_adimlari.dart';
 import '../data/ihram_asamalari.dart';
@@ -124,9 +125,18 @@ class IhramKonumService {
 
   /// Yön derecesini Türkçe pusula adına çevirir.
   static String yonAdi(double derece) {
-    const adlar = ['Kuzey', 'Kuzeydoğu', 'Doğu', 'Güneydoğu', 'Güney', 'Güneybatı', 'Batı', 'Kuzeybatı'];
+    const adlar = [
+      L10nText(tr: 'Kuzey', en: 'North', ar: 'الشمال'),
+      L10nText(tr: 'Kuzeydoğu', en: 'Northeast', ar: 'الشمال الشرقي'),
+      L10nText(tr: 'Doğu', en: 'East', ar: 'الشرق'),
+      L10nText(tr: 'Güneydoğu', en: 'Southeast', ar: 'الجنوب الشرقي'),
+      L10nText(tr: 'Güney', en: 'South', ar: 'الجنوب'),
+      L10nText(tr: 'Güneybatı', en: 'Southwest', ar: 'الجنوب الغربي'),
+      L10nText(tr: 'Batı', en: 'West', ar: 'الغرب'),
+      L10nText(tr: 'Kuzeybatı', en: 'Northwest', ar: 'الشمال الغربي'),
+    ];
     final i = ((derece % 360) / 45).round() % 8;
-    return adlar[i];
+    return adlar[i].current;
   }
 
   /// "850 m", "12,4 km", "2.410 km".

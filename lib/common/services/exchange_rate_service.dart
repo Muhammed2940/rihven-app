@@ -36,21 +36,43 @@ class LiveRates {
   final DateTime updatedAt;
   final String source;
 
-  const LiveRates({required this.tryRates, required this.sarRates, required this.updatedAt, required this.source});
+  /// Kurlar ExchangeRate-API'den geldiyse ekranda atıf zorunlu.
+  final bool needsAttribution;
+
+  const LiveRates({
+    required this.tryRates,
+    required this.sarRates,
+    required this.updatedAt,
+    required this.source,
+    this.needsAttribution = false,
+  });
 }
 
-/// Canlı döviz kurları. Sunucu/anahtar gerekmez.
+/// Günlük döviz kurları. Sunucu/anahtar gerekmez.
 ///
-/// 1. Yahoo Finance (piyasa verisi, dakikalık): USDTRY, EURTRY, GBPTRY, USDSAR.
-///    SAR/TRY Yahoo'da yok; USDTRY / USDSAR çapraz kurundan hesaplanır.
-/// 2. Yedek: ExchangeRate-API açık uç noktası (günlük, USD bazlı).
-/// Son başarılı sonuç SharedPreferences'ta saklanır (çevrimdışı gösterim).
+/// 1. ExchangeRate-API açık erişim (günlük, USD bazlı; ticari kullanım serbest, atıf zorunlu,
+///    saatte birden sık istek atılmaz).
+/// 2. Yedek: fawazahmed0 exchange-api (CC0): jsDelivr, o da olmazsa Cloudflare adresi.
+/// Günlük değişim, fawazahmed0'ın son iki günlük dosyasından hesaplanır (aynı kaynak içinde).
+/// SAR/TRY = USD/TRY ÷ USD/SAR. Son başarılı sonuç SharedPreferences'ta saklanır ve en az
+/// 60 dakika yeniden istek atılmaz (çevrimdışı gösterim de bundan).
 class ExchangeRateService {
-  ExchangeRateService._();
+  ExchangeRateService._({http.Client? client, DateTime Function()? clock})
+      : _client = client ?? http.Client(),
+        _now = clock ?? DateTime.now;
   static final instance = ExchangeRateService._();
 
+  @visibleForTesting
+  ExchangeRateService.test({required http.Client client, required DateTime Function() clock})
+      : this._(client: client, clock: clock);
+
+  final http.Client _client;
+  final DateTime Function() _now;
+
   static const _cacheKey = 'cached_live_rates';
-  static const _ua = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) RIHVEN'};
+  static const _erTryKey = 'live_rates_er_try'; // son ExchangeRate-API denemesi
+  static const _minInterval = Duration(minutes: 60);
+  static const _headers = {'User-Agent': 'RIHVEN'};
   static const _timeout = Duration(seconds: 10);
 
   static const _flags = {
@@ -62,21 +84,52 @@ class ExchangeRateService {
   };
 
   Future<LiveRates> fetch() async {
-    LiveRates? result;
-    try {
-      result = await _fromYahoo();
-    } catch (e) {
-      debugPrint('Yahoo döviz hatası: $e');
-    }
-    if (result == null) {
+    final p = await SharedPreferences.getInstance();
+    final now = _now();
+    bool recent(int? ms) =>
+        ms != null && now.difference(DateTime.fromMillisecondsSinceEpoch(ms)).abs() < _minInterval;
+
+    final fresh = await _read(p);
+    if (fresh != null && recent(fresh.fetched)) return fresh.rates(cached: false);
+
+    ({Map<String, double> usd, DateTime time})? current;
+    var fromEr = false;
+    ({Map<String, double> usd, DateTime time})? daily;
+    if (!recent(p.getInt(_erTryKey))) {
+      await p.setInt(_erTryKey, now.millisecondsSinceEpoch);
       try {
-        result = await _fromExchangeRateApi();
+        current = await _fromExchangeRateApi();
+        fromEr = true;
       } catch (e) {
         debugPrint('ExchangeRate-API hatası: $e');
       }
     }
-    if (result != null) {
-      unawaited(_save(result));
+    try {
+      daily = await _fromCurrencyApi('latest');
+    } catch (e) {
+      debugPrint('Yedek döviz hatası: $e');
+    }
+    current ??= daily;
+
+    if (current != null) {
+      var changes = const <String, double?>{};
+      if (daily != null) {
+        try {
+          final d = daily.time;
+          final prev = await _fromCurrencyApi(_ymd(DateTime.utc(d.year, d.month, d.day - 1)));
+          changes = _changes(daily.usd, prev.usd);
+        } catch (e) {
+          debugPrint('Dünkü kur alınamadı: $e');
+        }
+      }
+      final result = _build(
+        usd: current.usd,
+        changes: changes,
+        updatedAt: current.time,
+        source: fromEr ? 'ExchangeRate-API (${l10n.coreRatesDaily})' : 'Currency API (${l10n.coreRatesDaily})',
+        needsAttribution: fromEr,
+      );
+      await _save(p, result, now);
       return result;
     }
     final cached = await loadCached();
@@ -84,86 +137,89 @@ class ExchangeRateService {
     throw Exception(l10n.coreRatesFetchFailed);
   }
 
-  // ------------------------------------------------------------------ Yahoo
-  Future<(double price, double? prev, DateTime time)> _yahoo(String symbol) async {
-    final uri = Uri.parse('https://query1.finance.yahoo.com/v8/finance/chart/$symbol?interval=1d&range=5d');
-    final res = await http.get(uri, headers: _ua).timeout(_timeout);
-    if (res.statusCode != 200) throw Exception('$symbol HTTP ${res.statusCode}');
-    final meta = (jsonDecode(res.body)['chart']['result'] as List).first['meta'] as Map<String, dynamic>;
-    final price = (meta['regularMarketPrice'] as num).toDouble();
-    final prev = (meta['chartPreviousClose'] as num?)?.toDouble();
-    final t = DateTime.fromMillisecondsSinceEpoch(((meta['regularMarketTime'] as num?) ?? 0).toInt() * 1000);
-    return (price, prev, t);
-  }
-
-  Future<LiveRates> _fromYahoo() async {
-    final r = await Future.wait([
-      _yahoo('USDTRY=X'),
-      _yahoo('EURTRY=X'),
-      _yahoo('GBPTRY=X'),
-      _yahoo('USDSAR=X'),
-    ]);
-    final (usdTry, usdTryPrev, t1) = r[0];
-    final (eurTry, eurTryPrev, _) = r[1];
-    final (gbpTry, gbpTryPrev, _) = r[2];
-    final (usdSar, _, _) = r[3];
-
-    double? pct(double now, double? prev) => (prev == null || prev == 0) ? null : (now - prev) / prev * 100;
-    final sarTry = usdTry / usdSar;
-    // Riyal dolara sabit (≈3,75) olduğundan SAR/TRY değişimi USD/TRY değişimine eşittir.
-    final sarTryPct = pct(usdTry, usdTryPrev);
-
-    return _build(
-      tryValues: {'USD': usdTry, 'EUR': eurTry, 'GBP': gbpTry, 'SAR': sarTry},
-      tryChanges: {'USD': pct(usdTry, usdTryPrev), 'EUR': pct(eurTry, eurTryPrev), 'GBP': pct(gbpTry, gbpTryPrev), 'SAR': sarTryPct},
-      sarTry: sarTry,
-      updatedAt: t1.year > 2000 ? t1 : DateTime.now(),
-      source: 'Yahoo Finance',
-    );
-  }
-
-  // ------------------------------------------------------------------ Yedek
-  Future<LiveRates> _fromExchangeRateApi() async {
-    final res = await http.get(Uri.parse('https://open.er-api.com/v6/latest/USD'), headers: _ua).timeout(_timeout);
+  Future<Map<String, dynamic>> _getJson(String url) async {
+    final res = await _client.get(Uri.parse(url), headers: _headers).timeout(_timeout);
     if (res.statusCode != 200) throw Exception('HTTP ${res.statusCode}');
-    final j = jsonDecode(res.body) as Map<String, dynamic>;
-    final rates = (j['rates'] as Map).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
-    final usdTry = rates['TRY']!, usdSar = rates['SAR']!;
-    double toTry(String c) => usdTry / rates[c]!; // 1 c = ? TRY
-    final sarTry = usdTry / usdSar;
+    return jsonDecode(res.body) as Map<String, dynamic>;
+  }
+
+  /// 1 USD = ? (yalnız kullanılan kodlar; eksik ya da sıfır olan varsa hata).
+  static Map<String, double> _pick(Map<dynamic, dynamic> rates, String Function(String) key) => {
+        for (final c in ['TRY', 'SAR', 'EUR', 'GBP'])
+          c: switch (rates[key(c)]) {
+            final num v when v > 0 => v.toDouble(),
+            _ => throw FormatException('kur yok: $c'),
+          },
+      };
+
+  // ------------------------------------------------------------------ ExchangeRate-API
+  Future<({Map<String, double> usd, DateTime time})> _fromExchangeRateApi() async {
+    final j = await _getJson('https://open.er-api.com/v6/latest/USD');
     final ts = (j['time_last_update_unix'] as num?)?.toInt();
-    return _build(
-      tryValues: {'USD': usdTry, 'EUR': toTry('EUR'), 'GBP': toTry('GBP'), 'SAR': sarTry},
-      tryChanges: const {},
-      sarTry: sarTry,
-      updatedAt: ts == null ? DateTime.now() : DateTime.fromMillisecondsSinceEpoch(ts * 1000),
-      source: 'ExchangeRate-API (${l10n.coreRatesDaily})',
+    return (
+      usd: _pick(j['rates'] as Map, (c) => c),
+      time: ts == null ? _now() : DateTime.fromMillisecondsSinceEpoch(ts * 1000),
     );
+  }
+
+  // ------------------------------------------------------------------ Yedek (fawazahmed0)
+  /// [tag]: 'latest' ya da 'yyyy-mm-dd'.
+  Future<({Map<String, double> usd, DateTime time})> _fromCurrencyApi(String tag) async {
+    Map<String, dynamic> j;
+    try {
+      j = await _getJson('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@$tag/v1/currencies/usd.json');
+    } catch (_) {
+      j = await _getJson('https://$tag.currency-api.pages.dev/v1/currencies/usd.json');
+    }
+    return (
+      usd: _pick(j['usd'] as Map, (c) => c.toLowerCase()),
+      time: DateTime.tryParse('${j['date']}') ?? _now(),
+    );
+  }
+
+  static String _ymd(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// TRY karşılıklarının yüzde değişimi.
+  static Map<String, double?> _changes(Map<String, double> now, Map<String, double> prev) {
+    double tryOf(Map<String, double> m, String c) => c == 'USD' ? m['TRY']! : m['TRY']! / m[c]!;
+    return {
+      for (final c in ['USD', 'EUR', 'GBP', 'SAR']) c: (tryOf(now, c) / tryOf(prev, c) - 1) * 100,
+    };
   }
 
   // ------------------------------------------------------------------ ortak
   LiveRates _build({
-    required Map<String, double> tryValues,
-    required Map<String, double?> tryChanges,
-    required double sarTry,
+    required Map<String, double> usd,
+    required Map<String, double?> changes,
     required DateTime updatedAt,
     required String source,
+    required bool needsAttribution,
   }) {
     LiveRate rate(String code, double v, double? ch) =>
         LiveRate(code: code, flag: _flags[code]!, value: v, changePct: ch);
 
-    final tryRates = [for (final c in ['USD', 'EUR', 'GBP', 'SAR']) rate(c, tryValues[c]!, tryChanges[c])];
+    final usdTry = usd['TRY']!;
+    final sarTry = usdTry / usd['SAR']!;
+    double toTry(String c) => c == 'USD' ? usdTry : (c == 'SAR' ? sarTry : usdTry / usd[c]!);
+
+    final tryRates = [for (final c in ['USD', 'EUR', 'GBP', 'SAR']) rate(c, toTry(c), changes[c])];
     // SAR karşılıkları: 1 döviz = (dövizTRY / sarTRY) SAR. TL için 100 ₺ yerine 1 ₺ gösterilir.
     final sarRates = [
-      for (final c in ['USD', 'EUR', 'GBP']) rate(c, tryValues[c]! / sarTry, null),
+      for (final c in ['USD', 'EUR', 'GBP']) rate(c, toTry(c) / sarTry, null),
       rate('TRY', 1 / sarTry, null),
     ];
-    return LiveRates(tryRates: tryRates, sarRates: sarRates, updatedAt: updatedAt, source: source);
+    return LiveRates(
+      tryRates: tryRates,
+      sarRates: sarRates,
+      updatedAt: updatedAt,
+      source: source,
+      needsAttribution: needsAttribution,
+    );
   }
 
-  Future<void> _save(LiveRates r) async {
+  Future<void> _save(SharedPreferences p, LiveRates r, DateTime fetched) async {
     try {
-      final p = await SharedPreferences.getInstance();
       List<Map<String, dynamic>> enc(List<LiveRate> l) =>
           [for (final x in l) {'code': x.code, 'value': x.value, 'change': x.changePct}];
       await p.setString(
@@ -173,6 +229,8 @@ class ExchangeRateService {
           'sar': enc(r.sarRates),
           'updated': r.updatedAt.millisecondsSinceEpoch,
           'source': r.source,
+          'attribution': r.needsAttribution,
+          'fetched': fetched.millisecondsSinceEpoch,
         }),
       );
     } catch (e) {
@@ -180,9 +238,8 @@ class ExchangeRateService {
     }
   }
 
-  Future<LiveRates?> loadCached() async {
+  Future<({int? fetched, LiveRates Function({required bool cached}) rates})?> _read(SharedPreferences p) async {
     try {
-      final p = await SharedPreferences.getInstance();
       final s = p.getString(_cacheKey);
       if (s == null) return null;
       final j = jsonDecode(s) as Map<String, dynamic>;
@@ -195,14 +252,23 @@ class ExchangeRateService {
                 changePct: (x['change'] as num?)?.toDouble(),
               ),
           ];
-      return LiveRates(
-        tryRates: dec(j['try'] as List),
-        sarRates: dec(j['sar'] as List),
-        updatedAt: DateTime.fromMillisecondsSinceEpoch(j['updated'] as int),
-        source: '${j['source']} • ${l10n.coreRatesCached}',
+      final tryRates = dec(j['try'] as List), sarRates = dec(j['sar'] as List);
+      final updatedAt = DateTime.fromMillisecondsSinceEpoch(j['updated'] as int);
+      return (
+        fetched: j['fetched'] as int?,
+        rates: ({required bool cached}) => LiveRates(
+              tryRates: tryRates,
+              sarRates: sarRates,
+              updatedAt: updatedAt,
+              source: cached ? '${j['source']} • ${l10n.coreRatesCached}' : '${j['source']}',
+              needsAttribution: j['attribution'] == true,
+            ),
       );
     } catch (_) {
       return null;
     }
   }
+
+  Future<LiveRates?> loadCached() async =>
+      (await _read(await SharedPreferences.getInstance()))?.rates(cached: true);
 }

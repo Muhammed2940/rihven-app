@@ -200,14 +200,14 @@ function askHidden(question) {
   });
 }
 
-/** Kök süper admin şifresi: UMRE_KOK_SIFRE ortam değişkeni, yoksa (terminalse) sorulur, o da boşsa TC. */
+/** Kök süper admin şifresi: UMRE_KOK_SIFRE ortam değişkeni, yoksa (terminalse) sorulur. TC yedeği YOK. */
 async function rootPassword() {
   if (process.env.UMRE_KOK_SIFRE) return process.env.UMRE_KOK_SIFRE;
   if (process.stdin.isTTY) {
-    const a = await askHidden("Kök süper admin şifresi (boş bırakılırsa ilk kurulumdaki TC denenir): ");
+    const a = await askHidden("Kök süper admin şifresi: ");
     if (a) return a;
   }
-  return ROOT_TC;
+  throw new Error("Kök süper admin şifresi gerekli: UMRE_KOK_SIFRE ortam değişkenini ayarlayın.");
 }
 
 module.exports = {

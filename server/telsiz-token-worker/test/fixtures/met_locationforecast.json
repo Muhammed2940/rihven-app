@@ -1,0 +1,195 @@
+{
+ "type": "Feature",
+ "properties": {
+  "timeseries": [
+   {
+    "time": "2026-12-31T06:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 22.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0,
+       "ultraviolet_index_clear_sky": 3.0
+      }
+     },
+     "next_1_hours": {
+      "summary": {
+       "symbol_code": "clearsky_day"
+      },
+      "details": {}
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "fair_day"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2026-12-31T09:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 28.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0,
+       "ultraviolet_index_clear_sky": 7.0
+      }
+     },
+     "next_1_hours": {
+      "summary": {
+       "symbol_code": "partlycloudy_day"
+      },
+      "details": {}
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "partlycloudy_day"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2026-12-31T12:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 30.5,
+       "relative_humidity": 40,
+       "wind_speed": 5.0,
+       "ultraviolet_index_clear_sky": 4.0
+      }
+     },
+     "next_1_hours": {
+      "summary": {
+       "symbol_code": "cloudy"
+      },
+      "details": {}
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "cloudy"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2026-12-31T20:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 21.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0,
+       "ultraviolet_index_clear_sky": 0.0
+      }
+     },
+     "next_1_hours": {
+      "summary": {
+       "symbol_code": "clearsky_night"
+      },
+      "details": {}
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "clearsky_night"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2026-12-31T23:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 18.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0
+      }
+     },
+     "next_1_hours": {
+      "summary": {
+       "symbol_code": "clearsky_night"
+      },
+      "details": {}
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "clearsky_night"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2027-01-01T06:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 23.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0,
+       "ultraviolet_index_clear_sky": 5.0
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "lightrainshowers_day"
+      },
+      "details": {
+       "air_temperature_max": 29.0,
+       "air_temperature_min": 19.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2027-01-01T18:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 22.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "rain"
+      },
+      "details": {
+       "air_temperature_max": 50.0,
+       "air_temperature_min": -9.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2027-01-02T06:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 20.0,
+       "relative_humidity": 40,
+       "wind_speed": 5.0
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "heavyrainandthunder"
+      },
+      "details": {
+       "air_temperature_max": 26.0,
+       "air_temperature_min": 17.0
+      }
+     }
+    }
+   }
+  ]
+ }
+}

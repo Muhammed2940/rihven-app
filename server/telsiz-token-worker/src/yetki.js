@@ -44,8 +44,24 @@ export function authorize({ role, agency }, room) {
     return { ok: false, status: 403, reason: 'other_agency' };
   }
   if (PUBLISHERS.has(role)) return { ok: true, canPublish: true, needsSpeakerCheck: false, needsDocCheck: true };
+  if (role === 'rehber') {
+    // Rehber yalnız atandığı seferin odasında yayıncı ([checkGuideTrip]); acente geneli oda kapalı.
+    const tripId = bid.slice(agency.length + 1);
+    if (tripId === 'all') return { ok: false, status: 403, reason: 'not_assigned' };
+    return { ok: true, canPublish: true, needsSpeakerCheck: false, needsDocCheck: true, tripId };
+  }
   if (role === 'misafir') return { ok: true, canPublish: false, needsSpeakerCheck: true, needsDocCheck: true };
   return { ok: false, status: 403, reason: 'role' };
+}
+
+/**
+ * Rehber (verdict.tripId dolu): trip_managers/{sefer}_{uid} belgesi olmalı ve rehberin kendi
+ * acentesinin yazdığı belge olmalı (firestore.rules tripOf ile aynı).
+ */
+export function checkGuideTrip(verdict, { agency }, assignment) {
+  if (!verdict.tripId) return { ok: true };
+  if (!assignment || assignment.agency_id !== agency) return { ok: false, status: 403, reason: 'not_assigned' };
+  return { ok: true };
 }
 
 /**

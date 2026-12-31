@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/config/magaza_config.dart';
 import '../../acente_katilim/screens/acente_katil_screen.dart';
+import '../../aile_takibi/providers/aile_takibi_provider.dart';
 import '../../../common/widgets/change_secret_tile.dart';
 import '../../../common/widgets/language_picker.dart';
 import '../../../common/widgets/yasal_metinler_tile.dart';
@@ -24,7 +25,7 @@ import '../../paketler/providers/personal_plan_provider.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
 import '../providers/home_provider.dart';
 import '../widgets/basliklar.dart';
-import '../widgets/doviz_kurlari.dart';
+import '../widgets/doviz_bolumu.dart';
 import '../widgets/location_button.dart';
 import '../widgets/quick_action_card.dart';
 import '../../otelim/services/otelim_service.dart';
@@ -55,10 +56,6 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
     _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
     _controller.forward();
     _scroll.addListener(() => _kaydi.value = _scroll.offset > 8);
-    // Döviz kartı burada: ana sayfa açılmadıysa da kurlar yüklensin (tekrar çağrı zararsız).
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<HomeProvider>().startRates();
-    });
   }
 
   @override
@@ -352,7 +349,7 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                               hotel: app.medineHotel,
                               room: app.medineOda,
                             ),
-                            ..._dovizBolumu(),
+                            const DovizBolumu(),
                             SectionHeader(title: l.profilSectionSettings, icon: Icons.tune_rounded),
                             const LanguageSettingTile(),
                             // Yeni giriş: PIN'imi değiştir / Şifremi değiştir (AUTH_API kapalıyken pasif).
@@ -391,20 +388,26 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
                           ] else ...[
                             // Acenteye bağlı hesap: silme talebi (yönetim siler).
                             const SizedBox(height: 10),
-                            StreamBuilder<bool>(
-                              stream: SilmeTalebiService.instance.talepVarMi(user.id),
-                              builder: (context, snap) => snap.data == true
-                                  ? Text(
-                                      l.homeDeletionRequestPending,
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
-                                    )
-                                  : TextButton.icon(
-                                      onPressed: () => _requestDeletion(user),
-                                      style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                                      icon: const Icon(Icons.person_remove_outlined),
-                                      label: Text(l.homeDeletionRequest),
-                                    ),
+                            StreamBuilder<SilmeTalebiDurumu?>(
+                              stream: SilmeTalebiService.instance.talepDurumu(user.id),
+                              builder: (context, snap) {
+                                final talep = snap.data;
+                                if (talep != null) {
+                                  return Text(
+                                    talep.tarih == null
+                                        ? l.homeDeletionRequestPending
+                                        : l.homeDeletionRequestPendingDate(_formatDate(talep.tarih)),
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textMuted),
+                                  );
+                                }
+                                return TextButton.icon(
+                                  onPressed: () => _requestDeletion(user),
+                                  style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                                  icon: const Icon(Icons.person_remove_outlined),
+                                  label: Text(l.homeDeletionRequest),
+                                );
+                              },
                             ),
                           ],
                         ],
@@ -565,20 +568,6 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
     );
   }
 
-  /// Canlı döviz kurları (ana sayfadan taşındı).
-  List<Widget> _dovizBolumu() {
-    final home = context.watch<HomeProvider>();
-    return [
-      SectionHeader(title: context.l10n.homeSectionCurrency, icon: Icons.currency_exchange_rounded),
-      LiveCurrencyCard(
-        rates: home.rates,
-        loading: home.ratesLoading,
-        error: home.ratesError,
-        onRefresh: home.loadRates,
-      ),
-    ];
-  }
-
   /// "Otel Bilgilerim": her otel için ad, adres, oda, tarih, telefon ve Götür/Ara/Taksi kartı.
   List<Widget> _otelBilgilerim() {
     final oteller = otellerim(context);
@@ -595,6 +584,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
     final l = context.l10n;
     // Konaklama girilince otel kartları yenilensin.
     context.watch<KonaklamaProvider>().loadFor(user.id);
+    // Aile Takibi girişi paket durumuna bağlı.
+    context.watch<PersonalPlanProvider>();
     return [
       _bilgiKutusu(l.homePersonalInfo, Icons.badge_rounded, [
         (Icons.mail_outline_rounded, l.bireyselEmail, _orDash(user.email)),
@@ -620,7 +611,8 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
             onTap: () => Navigator.of(context).pushNamed('/paketler'),
           ),
         _otelimeGoturCard(),
-        _aileTakibiCard(),
+        // Satış kapalıyken yalnız hakkı olana (panelden atanan paket).
+        if (kPaketSatisi || AileTakibiProvider.hasRight(user)) _aileTakibiCard(),
         _arkadasTakibiCard(),
       ]),
       // Harcamalarım ve Puanlarım: aktif ücretli pakette.
@@ -647,7 +639,7 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
               )
             : const SizedBox.shrink(),
       ),
-      ..._dovizBolumu(),
+      const DovizBolumu(),
       SectionHeader(title: l.profilSectionSettings, icon: Icons.tune_rounded),
       const LanguageSettingTile(),
       SectionHeader(title: l.homeLocationTracking, icon: Icons.location_on_rounded),

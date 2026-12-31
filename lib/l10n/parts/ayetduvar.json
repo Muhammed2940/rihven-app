@@ -175,9 +175,9 @@
   "ar": "جارٍ تجهيز الآيات…"
  },
  "ayetDuvarIosNote": {
-  "tr": "iPhone'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android'de çalışır.",
-  "en": "On iPhone, apps cannot change the wallpaper. For now this feature works only on Android.",
-  "ar": "لا تستطيع التطبيقات تغيير الخلفية على iPhone. تعمل هذه الميزة حاليًا على Android فقط."
+  "tr": "Bu cihazda uygulamalar duvar kâğıdını değiştiremediği için özellik kullanılamıyor.",
+  "en": "This feature is not available because apps cannot change the wallpaper on this device.",
+  "ar": "هذه الميزة غير متاحة لأن التطبيقات لا تستطيع تغيير الخلفية على هذا الجهاز."
  },
  "ayetDuvarNotifTitle": {
   "tr": "Vakit ayetleri bitmek üzere",

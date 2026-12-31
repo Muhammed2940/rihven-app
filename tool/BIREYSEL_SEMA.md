@@ -55,7 +55,6 @@
 ## Paketler (demo ödeme, 23 Kasım 2026)
 - Paketler: Ücretsiz, Umre (349,99 TL, 30 gün), Aile/Arkadaş (799,99 TL, 6 kişi, 30 gün), Full Umre (1.500 $, 10 gün; uçak, vize, otel, yemek, ulaşım, eSIM). Ekran: `lib/features/paketler/`.
 - Hak: `entitlements/{uid}` = `{paket: umre|aile|full, status: active|pending_approval, paid_until, source, updated_at}`. Kurallar esnaf indirimini buna göre açar (`paidBireysel()`: Google + acentesiz + `status == 'active'` + `paid_until > now`).
-- Demo: `platform_settings/payments.demo_payments == true` iken bireysel kendi hakkını yazar/siler (source 'demo', en çok 31 gün; Umre/Aile `active`, Full yalnız `pending_approval`). Anahtar: `node tool/demo_odeme.js ac|kapat`. **PayTR bağlanınca kapatılır**; hak yalnız sunucu (PayTR bildirimi doğrulanınca) yazar.
 - Full paket: Kontrol Merkezi → Paket Onayları'nda süper admin tarihleri (mekke_start/end, medine_start/end, otel adları) girip onaylar → `status: 'active'`, `paket: 'full'`, `paid_until` = son çıkış + 2 gün. Kullanıcı Full'deyken başka paket alamaz/ücretsize dönemez (iletişim). Demo anahtarı: Kontrol Merkezi → Platform Ayarları (betik de çalışır).
 - Ücretsiz: anlaşmalı dükkan listesi (agency_id 'all'). Aktif paket: indirim QR kodu (`shop_tokens.agency_id == ''`), yalnız 'all' dükkanlarda işlem; puan ve Harcamalarım. Boş acente, agency_id'si boş dükkan/kuponla eşleşmez.
 - Mekke/Medine tarih ve otel bilgisi yalnız cihazda (`personal_plan_<uid>`), çıkışta silinir. Testler: `tool/rules-test/paket_rules.test.mjs`.

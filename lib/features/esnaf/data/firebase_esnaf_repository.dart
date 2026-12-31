@@ -47,7 +47,8 @@ class FirebaseEsnafRepository implements EsnafRepository {
       agencyId: guest.agencyId ?? '',
       agencyName: agencyName,
       tripName: tripName,
-      pointsAvailable: pointsAvailable < 0 ? 0 : pointsAvailable,
+      // Kural üst sınırı (firestore.rules shop_tokens).
+      pointsAvailable: pointsAvailable.clamp(0, 100000),
       couponId: couponId,
     );
     await ref.set(token.toCreateMap());

@@ -20,8 +20,21 @@ class GuideAssignmentService {
 
   static String _path(String rehberUid, String guestUid) => 'guide_assignments/$rehberUid/$guestUid';
 
+  static Future<void> _retry(Future<void> Function() write) async {
+    for (var i = 1; ; i++) {
+      try {
+        return await write().timeout(const Duration(seconds: 8));
+      } catch (e) {
+        debugPrint('guide_assignments yazımı ($i/3): $e');
+        if (i >= 3) rethrow;
+        await Future<void>.delayed(Duration(seconds: i));
+      }
+    }
+  }
+
   /// [before] ve [after]: hacı uid → o hacıyı gören rehber uid'leri. Farkı tek çok yollu
-  /// güncellemeyle yazar (eklenen → true, çıkan → null). RTDB erişilemezse işlemi bozmaz.
+  /// güncellemeyle yazar (eklenen → true, çıkan → null). Yazılamazsa (yeniden denemeden sonra)
+  /// HATA FIRLATIR: sessiz geçilirse eski rehber konumu görmeye devam eder.
   static Future<void> applyDiff(Map<String, Set<String>> before, Map<String, Set<String>> after) async {
     if (_serverSide) return;
     final updates = <String, Object?>{};
@@ -36,20 +49,12 @@ class GuideAssignmentService {
       }
     }
     if (updates.isEmpty) return;
-    try {
-      await _root.update(updates);
-    } catch (e) {
-      debugPrint('guide_assignments yazılamadı: $e');
-    }
+    await _retry(() => _root.update(updates));
   }
 
   /// Rehber silindi ya da rolü değişti: tüm atamalarını kaldırır.
   static Future<void> removeGuide(String rehberUid) async {
     if (_serverSide) return;
-    try {
-      await _root.child('guide_assignments/$rehberUid').remove();
-    } catch (e) {
-      debugPrint('guide_assignments/$rehberUid silinemedi: $e');
-    }
+    await _retry(() => _root.child('guide_assignments/$rehberUid').remove());
   }
 }

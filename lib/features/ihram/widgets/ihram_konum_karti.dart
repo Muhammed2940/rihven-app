@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../data/ihram_asamalari.dart';
+import '../../../core/config/magaza_config.dart';
 import '../services/ihram_konum_service.dart';
 
 /// Konum kaynağı.
@@ -46,7 +48,8 @@ class IhramKonumKarti extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SegmentedButton<IhramKonumKaynagi>(
+          // Mağaza sürümünde yalnız canlı konum: seçici gizli.
+          if (kDemoKonum) SegmentedButton<IhramKonumKaynagi>(
             showSelectedIcon: false,
             style: SegmentedButton.styleFrom(
               selectedBackgroundColor: AppColors.mint,
@@ -54,9 +57,9 @@ class IhramKonumKarti extends StatelessWidget {
               foregroundColor: AppColors.textMuted,
               side: const BorderSide(color: AppColors.divider),
             ),
-            segments: const [
-              ButtonSegment(value: IhramKonumKaynagi.canli, icon: Icon(Icons.my_location_rounded, size: 18), label: Text('Canlı konum')),
-              ButtonSegment(value: IhramKonumKaynagi.demo, icon: Icon(Icons.slideshow_rounded, size: 18), label: Text('Demo konumu')),
+            segments: [
+              ButtonSegment(value: IhramKonumKaynagi.canli, icon: const Icon(Icons.my_location_rounded, size: 18), label: Text(context.l10n.ihramLiveLocation)),
+              ButtonSegment(value: IhramKonumKaynagi.demo, icon: const Icon(Icons.slideshow_rounded, size: 18), label: Text(context.l10n.ihramDemoLocation)),
             ],
             selected: {kaynak},
             onSelectionChanged: (s) => onKaynak(s.first),
@@ -69,20 +72,20 @@ class IhramKonumKarti extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onIzinIste,
               icon: const Icon(Icons.location_on_outlined, size: 18),
-              label: const Text('Konum iznini ver'),
+              label: Text(context.l10n.ihramGrantLocation),
             ),
           ],
           if (sonuc != null) ...[
             const SizedBox(height: 12),
             _MikatBilgisi(sonuc: sonuc!),
-            if (sonuc!.ucakta) ...[const SizedBox(height: 8), const InfoNote(kUcaktaUyari, warning: true, icon: Icons.flight_rounded)],
+            if (sonuc!.ucakta) ...[const SizedBox(height: 8), InfoNote(kUcaktaUyari.of(context), warning: true, icon: Icons.flight_rounded)],
             if (durum == IhramKonumDurumu.gecti && !niyetTamam) ...[
               const SizedBox(height: 8),
               InfoNote(mikatGecmeUyarisi.of(context), warning: true),
             ],
             if (durum == IhramKonumDurumu.harem && sonuc!.mescidiHaramYakin) ...[
               const SizedBox(height: 8),
-              const InfoNote(kMescidiHaramYakin, icon: Icons.mosque_outlined),
+              InfoNote(kMescidiHaramYakin.of(context), icon: Icons.mosque_outlined),
             ],
           ],
           const SizedBox(height: 4),
@@ -91,10 +94,10 @@ class IhramKonumKarti extends StatelessWidget {
             dense: true,
             value: bildirimAcik,
             onChanged: onBildirim,
-            title: const Text('Mikata yaklaşınca bildir',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
-            subtitle: const Text('Yaklaşık 50 km kala ve mikatta hatırlatır.',
-                style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+            title: Text(context.l10n.ihramNotifyTitle,
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
+            subtitle: Text(context.l10n.ihramNotifySub,
+                style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
           ),
         ],
       ),
@@ -143,10 +146,10 @@ class _DurumSeridi extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(yukleniyor ? 'Konum alınıyor…' : metin.baslik,
+                Text(yukleniyor ? context.l10n.ihramGettingLocation : metin.baslik.of(context),
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: vurgu)),
                 const SizedBox(height: 3),
-                Text(metin.aciklama, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.text)),
+                Text(metin.aciklama.of(context), style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.text)),
               ],
             ),
           ),
@@ -172,7 +175,7 @@ class _MikatBilgisi extends StatelessWidget {
           children: [
             Expanded(
               child: _Kutucuk(
-                ust: 'En yakın mikat',
+                ust: context.l10n.ihramNearestMiqat,
                 deger: sonuc.enYakin.name.of(context),
                 alt: IhramKonumService.mesafeYazisi(sonuc.enYakinMesafe),
                 ikon: const Icon(Icons.flag_outlined, color: AppColors.primary, size: 20),
@@ -181,7 +184,7 @@ class _MikatBilgisi extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: _Kutucuk(
-                ust: 'Mikatın yönü',
+                ust: context.l10n.ihramMiqatDirection,
                 deger: yonAdi,
                 alt: '${sonuc.yon.round()}°',
                 ikon: AnimatedRotation(
@@ -196,8 +199,8 @@ class _MikatBilgisi extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           farkli
-              ? 'Bulunduğunuz yönün mikatı: ${sonuc.ilgiliMikat.name.of(context)}. Uzaklık kuş uçuşudur, yön kuzeye göredir.'
-              : 'Uzaklık kuş uçuşudur, yön kuzeye göredir. Kâbe\'ye uzaklık: ${IhramKonumService.mesafeYazisi(sonuc.kabeMesafe)}.',
+              ? context.l10n.ihramYourMiqat(sonuc.ilgiliMikat.name.of(context))
+              : context.l10n.ihramKaabaDistance(IhramKonumService.mesafeYazisi(sonuc.kabeMesafe)),
           style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.35),
         ),
       ],
@@ -278,7 +281,7 @@ class DemoKonumSecici extends StatelessWidget {
                 onSelected: (_) => onSec(i),
                 showCheckmark: false,
                 avatar: Icon(k.ikon, size: 18, color: sec ? AppColors.onAccent : AppColors.primary),
-                label: Text(k.ad),
+                label: Text(k.ad.of(context)),
                 labelStyle: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: sec ? AppColors.onAccent : AppColors.primaryDark,
@@ -296,14 +299,14 @@ class DemoKonumSecici extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                '${d.ad}: ${d.aciklama}',
+                '${d.ad.of(context)}: ${d.aciklama.of(context)}',
                 style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
               ),
             ),
             TextButton.icon(
               onPressed: () => onSec((secili + 1) % kDemoKonumlari.length),
               icon: const Icon(Icons.skip_next_rounded, size: 20),
-              label: const Text('Sonraki durak'),
+              label: Text(context.l10n.ihramNextStop),
             ),
           ],
         ),

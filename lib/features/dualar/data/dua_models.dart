@@ -20,8 +20,10 @@ class DuaMetni {
     this.arapca,
     required this.okunus,
     this.okunusEn,
+    this.okunusAr,
     required this.anlam,
     this.anlamEn,
+    this.anlamAr,
     this.kaynak,
     this.kaynakEn,
     this.kaynakAr,
@@ -38,11 +40,17 @@ class DuaMetni {
   /// İngilizce transliterasyon.
   final String? okunusEn;
 
+  /// Yalnız okunuş alanı bir uygulama notu olduğunda (dua okunuşu değil) doldurulur.
+  final String? okunusAr;
+
   /// Türkçe anlam.
   final String anlam;
 
   /// İngilizce anlam (ayetlerde Sahih International).
   final String? anlamEn;
+
+  /// Yalnız anlam alanı bir açıklama notu olduğunda doldurulur.
+  final String? anlamAr;
 
   /// Kaynak, ör. "Bakara 2/201" / "Al-Baqarah 2:201" / "البقرة ٢٠١".
   final String? kaynak;
@@ -50,8 +58,8 @@ class DuaMetni {
   final String? kaynakAr;
 
   String? baslikFor(String lang) => _pick(lang, baslik, baslikEn, baslikAr, fallbackTr: true);
-  String? okunusFor(String lang) => _pick(lang, okunus, okunusEn, null);
-  String? anlamFor(String lang) => _pick(lang, anlam, anlamEn, null);
+  String? okunusFor(String lang) => _pick(lang, okunus, okunusEn, okunusAr);
+  String? anlamFor(String lang) => _pick(lang, anlam, anlamEn, anlamAr);
   String? kaynakFor(String lang) => _pick(lang, kaynak, kaynakEn, kaynakAr, fallbackTr: true);
 }
 

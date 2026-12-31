@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../../core/utils/global_snackbar.dart';
 import '../../admin/widgets/no_access_screen.dart';
+import '../shared/audit_log.dart';
 import '../shared/cc_widgets.dart';
 
 /// Kontrol Merkezi › Hesap Silme Talepleri (App Store 5.1.1(v)). Acenteye bağlı kullanıcıların
@@ -54,6 +55,40 @@ class _CcDeletionRequestsScreenState extends State<CcDeletionRequestsScreen> {
     } catch (e) {
       debugPrint('CcDeletionRequestsScreen: $e');
       GlobalSnackbar.showError(l.ccModerDeleteError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Worker ile hesabı ve verileri siler, sonra talebi kapatır. Geri alınamaz: onay ister.
+  Future<void> _sil(String uid, String name) async {
+    final l = context.l10n;
+    final me = context.read<AppStateProvider>().currentUser;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.ccModerDelReqDelete),
+        content: Text(l.adminUserDeleteConfirm(name)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.commonCancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: CcColors.danger),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.ccModerDelReqDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await SilmeTalebiService.instance.hesabiSilVeKapat(uid);
+      AuditLog.write(action: AuditAction.userDelete, actor: me, targetType: 'user', targetId: uid, targetName: '');
+      GlobalSnackbar.showSuccess(l.adminUserDeleted);
+      if (mounted) _reload();
+    } catch (e) {
+      debugPrint('CcDeletionRequestsScreen: $e');
+      GlobalSnackbar.showError(l.adminUserDeleteFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -108,9 +143,20 @@ class _CcDeletionRequestsScreenState extends State<CcDeletionRequestsScreen> {
                               ],
                             ),
                           ),
-                          TextButton(
-                            onPressed: _busy ? null : () => _kapat(r['id'] as String),
-                            child: Text(l.ccModerDelReqClose),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              if (u.isGlobalAdmin && SilmeTalebiService.instance.hesapSilinebilir)
+                                TextButton(
+                                  style: TextButton.styleFrom(foregroundColor: CcColors.danger),
+                                  onPressed: _busy ? null : () => _sil(r['id'] as String, '${r['user_name'] ?? ''}'),
+                                  child: Text(l.ccModerDelReqDelete),
+                                ),
+                              TextButton(
+                                onPressed: _busy ? null : () => _kapat(r['id'] as String),
+                                child: Text(l.ccModerDelReqClose),
+                              ),
+                            ],
                           ),
                         ],
                       ),

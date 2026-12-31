@@ -4,7 +4,7 @@
  *
  * Sadece Node 18+ `fetch` ile Firebase REST API'leri kullanılır:
  *   1) Kök süper admin (TC 10000000146, e-posta <tc>@umrerehberim.app) olarak giriş, idToken.
- *      Şifre: UMRE_KOK_SIFRE ortam değişkeni, yoksa sorulur, boşsa TC (ilk kurulum: hesap açılır).
+ *      Şifre: UMRE_KOK_SIFRE ortam değişkeni, yoksa sorulur; zorunlu (ilk kurulumda hesap bu şifreyle açılır).
  *      Kökün sabit Kullanıcı ID'si 1000146 (login_ids/1000146 ve users.login_id yazılır).
  *   2) Diğer demo kullanıcılar Firebase kimlik modunda (Kullanıcı ID + şifre): users belgesi TC ile
  *      bulunursa uid ve login_id oradan alınır (hesaba dokunulmaz, şifre değişmez); yoksa
@@ -357,7 +357,8 @@ function buildData(uids = {}, loginIds = {}) {
 
   // Rehber her iki seferin yöneticisi
   for (const tripId of [TRIP_MEKKE, TRIP_MEDINE]) {
-    put("trip_managers", `demo_tm_${tripId}_demo_yonetici`, {
+    // Kural sabit kimlik ister: {tripId}_{uid}.
+    put("trip_managers", `${tripId}_${uidOf("demo_yonetici")}`, {
       trip_id: tripId, user_id: uidOf("demo_yonetici"), agency_id: AGENCY_ID, created_at: now,
     });
   }
@@ -509,7 +510,7 @@ async function ensureRootAccount(password) {
   if (!m.startsWith("EMAIL_EXISTS")) throw new Error(`accounts:signUp (kök): ${m}`);
   r = await postJson(`${IDT}/accounts:signInWithPassword?key=${API_KEY}`, body);
   if (!r.ok) {
-    throw new Error(`Kök girişi başarısız (${errMsg(r)}). Kök şifresi TC değilse UMRE_KOK_SIFRE ortam değişkenini ayarlayın.`);
+    throw new Error(`Kök girişi başarısız (${errMsg(r)}). UMRE_KOK_SIFRE ortam değişkenini kontrol edin.`);
   }
   return { uid: r.json.localId, idToken: r.json.idToken, created: false };
 }

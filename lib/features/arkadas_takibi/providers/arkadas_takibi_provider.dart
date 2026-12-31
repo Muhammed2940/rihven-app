@@ -46,7 +46,7 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
   })  : engine = engine ?? FriendEngine(),
         _backendOverride = backend,
         _ble = transports == null ? BleTransport() : null,
-        _lan = transports == null ? LanTransport() : null {
+        _lan = transports == null && LanTransport.destekli ? LanTransport() : null {
     sos = SosMesh(engine: this.engine, storage: sosStorage);
     sos.onOwnPacket = () {
       for (final t in _transports) {
@@ -57,7 +57,7 @@ class ArkadasTakibiProvider extends ChangeNotifier with WidgetsBindingObserver i
     _sosSub = sos.events.listen(_onSosEvent);
     // Uygulamadaki tek örnek: SOS düğmesi internetsiz yolu bu katmandan kullanır.
     if (transports == null) SosController.instance.friends = this;
-    _transports = transports ?? [_ble!, _lan!];
+    _transports = transports ?? [_ble!, ?_lan];
     _lan?.hubHasNew = () => this.engine.relay.hasNewFor(LanTransport.broadcastPeer);
     _lan?.onRefresh = () => this.engine.relay.forgetPeer(LanTransport.broadcastPeer);
     for (final t in _transports) {

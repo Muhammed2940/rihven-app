@@ -19,6 +19,10 @@ class LanTransport implements MeshTransport {
   LanTransport({this.port = defaultPort, HotspotService? hotspot}) : _hotspot = hotspot ?? HotspotService.instance;
 
   static const int defaultPort = 47803;
+
+  /// iOS'ta UDP yayını `com.apple.developer.networking.multicast` yetkisi ister (Apple'a ayrıca
+  /// başvurulur). Yetki alınana kadar iPhone'da yalnız Bluetooth ve internet kullanılır.
+  static bool get destekli => !kIsWeb && !Platform.isIOS;
   final int port;
   final HotspotService _hotspot;
 

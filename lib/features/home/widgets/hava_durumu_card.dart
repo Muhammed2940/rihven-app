@@ -24,13 +24,13 @@ class _HavaDurumuCardState extends State<HavaDurumuCard> {
     _yukle();
   }
 
-  Future<void> _yukle({bool zorla = false}) async {
+  Future<void> _yukle() async {
     if (_hava == null) {
       final ob = await HavaDurumuService.onbellek();
       if (mounted && ob != null) setState(() => _hava = ob);
     }
     setState(() => _yukleniyor = true);
-    final h = await HavaDurumuService.getir(zorla: zorla);
+    final h = await HavaDurumuService.getir();
     if (!mounted) return;
     setState(() {
       _hava = h ?? _hava;
@@ -87,14 +87,14 @@ class _HavaDurumuCardState extends State<HavaDurumuCard> {
                   children: [
                     Expanded(
                       child: Text(
-                        h == null ? '' : t.weatherUpdated(DateFormat('HH:mm').format(h.cekildi)),
+                        h == null ? '' : '${t.weatherSource} · ${t.weatherUpdated(_saat(context, h.cekildi))}',
                         style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
                       ),
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
                       tooltip: t.homeRefresh,
-                      onPressed: _yukleniyor ? null : () => _yukle(zorla: true),
+                      onPressed: _yukleniyor ? null : _yukle,
                       icon: const Icon(Icons.refresh_rounded, size: 20, color: AppColors.textMuted),
                     ),
                     if (h != null)
@@ -107,6 +107,12 @@ class _HavaDurumuCardState extends State<HavaDurumuCard> {
         ),
       ),
     );
+  }
+
+  /// Bugünse yalnız saat; eski (çevrimdışı) veride gün de gösterilir.
+  String _saat(BuildContext context, DateTime t) {
+    final bugun = DateUtils.isSameDay(t, DateTime.now());
+    return DateFormat(bugun ? 'HH:mm' : 'd MMM HH:mm', Localizations.localeOf(context).toLanguageTag()).format(t);
   }
 
   void _tahminGoster(BuildContext context, HavaDurumu h) {
@@ -235,7 +241,7 @@ class _TahminSayfasi extends StatelessWidget {
     if (gunler.isEmpty) return const [];
     final enSicak = gunler.map((g) => g.max).reduce((a, b) => a > b ? a : b);
     final enSoguk = gunler.map((g) => g.min).reduce((a, b) => a < b ? a : b);
-    final enUv = gunler.map((g) => g.uv).reduce((a, b) => a > b ? a : b);
+    final enUv = gunler.map((g) => g.uv ?? 0).reduce((a, b) => a > b ? a : b);
     return [
       if (enSicak >= 38) (Icons.local_drink_rounded, t.weatherHeatTip),
       if (enUv >= 8) (Icons.wb_sunny_rounded, t.weatherUvTip),
@@ -303,7 +309,7 @@ class _TahminSayfasi extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        t.weatherUv(g.uv.round().toString()),
+                        g.uv == null ? '' : t.weatherUv(g.uv!.round().toString()),
                         style: const TextStyle(fontSize: 11.5, color: AppColors.goldDark, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: 10),

@@ -31,7 +31,7 @@ import '../features/home/screens/home_screen.dart';
 import '../features/home/screens/info_screen.dart';
 import '../features/home/screens/profil.dart';
 import '../features/home/screens/rehber_iletisim.dart';
-import '../features/home/screens/takvim_screen.dart';
+import '../features/home/screens/takvim_sekmesi.dart';
 import '../features/paketler/screens/paketler_screen.dart';
 import '../features/konaklama/screens/konaklama_screen.dart';
 import '../features/paketler/widgets/paket_gate.dart';
@@ -120,11 +120,7 @@ class AppRoutes {
     '/cevrimdisi-haritalar': (_) => const OfflineMapsScreen(),
     '/info': (_) => const GeneralInfoScreen(),
     // Acente özellikleri: bireysel kullanıcıya AcenteOzelligiGate kibar kartı gösterir.
-    '/takvim': (_) => AcenteOzelligiGate(
-      title: (c) => c.l10n.homeProgramCalendar,
-      icon: Icons.calendar_month_rounded,
-      child: const TakvimScreen(),
-    ),
+    '/takvim': (_) => const TakvimSekmesi(),
     '/gezilecek-yerler': (_) => const GezilecekYerlerScreen(),
     '/admin': (_) => const AdminDashboardScreen(),
     '/admin/analytics': (_) => const AdminAnalyticsScreen(),

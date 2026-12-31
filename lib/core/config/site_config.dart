@@ -1,4 +1,16 @@
-/// Web sitesi kök adresi (yasal metinler, hesap silme). Alan adı (rihven.app) alınınca
+/// Alan adı ve ondan türeyen adresler. Kurulum: docs/ALAN_ADI_KURULUM.md
+library;
+
+const String kAlanAdi = String.fromEnvironment('ALAN_ADI', defaultValue: 'rihven.app');
+const String kAlanKoken = 'https://$kAlanAdi';
+
+/// Alan adının e-posta yönlendirmesi kurulup denenince `--dart-define=ALAN_EPOSTA=true`
+/// (ya da varsayılan true). O zamana dek çalışan adres gösterilir.
+const bool kAlanEpostaHazir = bool.fromEnvironment('ALAN_EPOSTA');
+const String kDestekEposta = kAlanEpostaHazir ? 'support@$kAlanAdi' : 'hekzapotsoftwaree@gmail.com';
+const String kBilgiEposta = kAlanEpostaHazir ? 'info@$kAlanAdi' : '';
+
+/// Web sitesi kök adresi (yasal metinler, hesap silme). Site alan adında yayına girince
 /// `--dart-define=SITE_URL=https://rihven.app` ile ya da buradaki varsayılanla değişir.
 const String kSiteUrl = String.fromEnvironment('SITE_URL', defaultValue: 'https://muhammed2940.github.io/rihven');
 

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common/services/exchange_rate_service.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// Canlı döviz kartı: "₺ Türkiye" ve "﷼ Suudi Arabistan" sekmeleri.
-/// Veri HomeProvider.rates'ten gelir (Yahoo Finance, yedek ExchangeRate-API).
+/// Veri HomeProvider.rates'ten gelir (ExchangeRate-API, yedek fawazahmed0 exchange-api).
 class LiveCurrencyCard extends StatefulWidget {
   final LiveRates? rates;
   final bool loading;
@@ -55,6 +56,7 @@ class _LiveCurrencyCardState extends State<LiveCurrencyCard> {
             ],
           const SizedBox(height: 4),
           _footer(r),
+          if (r != null && r.needsAttribution) _attribution(),
         ],
       ),
     );
@@ -174,6 +176,19 @@ class _LiveCurrencyCardState extends State<LiveCurrencyCard> {
       ),
     );
   }
+
+  /// ExchangeRate-API kullanım şartı: kurların yanında atıf bağlantısı.
+  Widget _attribution() => InkWell(
+        onTap: () => launchUrl(Uri.parse('https://www.exchangerate-api.com'), mode: LaunchMode.externalApplication),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+          child: Text(
+            context.l10n.homeRatesAttribution,
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(fontSize: 11, color: AppColors.textMuted, decoration: TextDecoration.underline),
+          ),
+        ),
+      );
 
   Widget _footer(LiveRates? r) {
     final when = r == null ? '' : DateFormat('d MMM HH:mm').format(r.updatedAt.toLocal());

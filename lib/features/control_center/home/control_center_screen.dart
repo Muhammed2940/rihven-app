@@ -150,7 +150,8 @@ class _ControlCenterScreenState extends State<ControlCenterScreen> {
       return (sum: (agg.getSum('amount_net') ?? 0).toDouble(), count: agg.count ?? 0);
     } catch (e) {
       debugPrint('ControlCenter hacim toplaması, istemci yedeği: $e');
-      final snap = await base.get();
+      // Kota: yedek yolda en çok 5000 belge okunur.
+      final snap = await base.limit(5000).get();
       var total = 0.0;
       var n = 0;
       for (final d in snap.docs) {

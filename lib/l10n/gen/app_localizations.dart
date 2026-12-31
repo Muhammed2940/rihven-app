@@ -2390,6 +2390,12 @@ abstract class AppLocalizations {
   /// **'Kişi bulunamadı.'**
   String get adminUserNotFound;
 
+  /// No description provided for @adminUserRoleWriteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi kaydedildi ama konum yetkisi yazılamadı. Kişiyi açıp yeniden kaydedin.'**
+  String get adminUserRoleWriteFailed;
+
   /// No description provided for @adminUserSearchHint.
   ///
   /// In tr, this message translates to:
@@ -3119,7 +3125,7 @@ abstract class AppLocalizations {
   /// No description provided for @arkadasIosNote.
   ///
   /// In tr, this message translates to:
-  /// **'iPhone\'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone\'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.'**
+  /// **'iPhone\'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone\'unuz diğer telefonlara Bluetooth ile görünmeyebilir; internet üzerinden paylaşım sürer.'**
   String get arkadasIosNote;
 
   /// No description provided for @arkadasLanBody.
@@ -3149,7 +3155,7 @@ abstract class AppLocalizations {
   /// No description provided for @arkadasLimitAndroid.
   ///
   /// In tr, this message translates to:
-  /// **'Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.'**
+  /// **'Ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.'**
   String get arkadasLimitAndroid;
 
   /// No description provided for @arkadasLimitBattery.
@@ -4373,7 +4379,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkAbroadBody.
   ///
   /// In tr, this message translates to:
-  /// **'Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması). Aktarım KVKK md. 9\'daki güvencelerle yapılır.'**
+  /// **'Hizmetin çalışması için gerekli ölçüde yurt dışındaki sağlayıcılara aktarılır: Google (giriş, bildirim, çökme kayıtları, konuşma tanıma), Apple (giriş, bildirim, konuşma tanıma), LiveKit (telsiz sesi, kaydedilmez), OpenStreetMap (cami araması ve harita görüntüleme: IP adresi ve bakılan bölge), döviz ve hava durumu servisleri (ExchangeRate-API, jsDelivr, Cloudflare, MET Norway: yalnız IP adresi). Aktarım KVKK md. 9\'daki güvencelerle yapılır.'**
   String get authKvkkAbroadBody;
 
   /// No description provided for @authKvkkAbroadTitle.
@@ -4475,7 +4481,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkRightsBody.
   ///
   /// In tr, this message translates to:
-  /// **'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.com veya hekzapotsoftwaree@gmail.com'**
+  /// **'KVKK md. 11 kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, aktarılan kişileri bilme, itiraz ve zararın giderilmesini isteme haklarınız vardır. Başvuru: info@rihven.app veya hekzapotsoftwaree@gmail.com'**
   String get authKvkkRightsBody;
 
   /// No description provided for @authKvkkRightsTitle.
@@ -4751,7 +4757,7 @@ abstract class AppLocalizations {
   /// No description provided for @ayetDuvarIosNote.
   ///
   /// In tr, this message translates to:
-  /// **'iPhone\'da uygulamalar duvar kâğıdını değiştiremez. Bu özellik şimdilik yalnız Android\'de çalışır.'**
+  /// **'Bu cihazda uygulamalar duvar kâğıdını değiştiremediği için özellik kullanılamıyor.'**
   String get ayetDuvarIosNote;
 
   /// No description provided for @ayetDuvarLocation.
@@ -8221,6 +8227,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Talep kapatıldı.'**
   String get ccModerDelReqClosed;
+
+  /// No description provided for @ccModerDelReqDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabı sil ve kapat'**
+  String get ccModerDelReqDelete;
 
   /// No description provided for @ccModerDelReqEmpty.
   ///
@@ -13607,7 +13619,7 @@ abstract class AppLocalizations {
   /// No description provided for @ezanAlarmIosNote.
   ///
   /// In tr, this message translates to:
-  /// **'Ezan sesiyle hatırlatma şimdilik yalnız Android telefonlarda çalışıyor.'**
+  /// **'iPhone\'da vaktinde Mescid-i Nebevî ya da Türkiye ezanının ilk 28 saniyesi bildirim sesi olarak çalar. Seçtiğiniz müezzinin tam ezanını dinlemek için bildirime dokunun. Telefon sessizdeyken ses çıkmaz. Hatırlatmaların sürmesi için uygulamayı birkaç günde bir açın.'**
   String get ezanAlarmIosNote;
 
   /// No description provided for @ezanAlarmLocation.
@@ -14132,6 +14144,12 @@ abstract class AppLocalizations {
   /// **'Apple ya da Google hesabınızla birkaç saniyede hesap açın; paketleri satın alıp kendi yolculuk planınızı oluşturun.'**
   String get guestIndividualBody;
 
+  /// No description provided for @guestIndividualBodyNotr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple ya da Google hesabınızla birkaç saniyede hesap açın ve kendi yolculuk planınızı oluşturun.'**
+  String get guestIndividualBodyNotr;
+
   /// No description provided for @guestIndividualTitle.
   ///
   /// In tr, this message translates to:
@@ -14161,6 +14179,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Dualar, Kur\'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz, Toplu Hatim ve paketler için giriş yapın.'**
   String get guestProfileBody;
+
+  /// No description provided for @guestProfileBodyNotr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dualar, Kur\'an, zikirmatik, kıble ve bilgi ekranlarını giriş yapmadan kullanabilirsiniz. Yolculuk bilgileri, telsiz ve Toplu Hatim için giriş yapın.'**
+  String get guestProfileBodyNotr;
 
   /// No description provided for @guestProfileTitle.
   ///
@@ -15428,6 +15452,12 @@ abstract class AppLocalizations {
   /// **'Hesap silme talebiniz alındı; en geç 30 gün içinde işlenecek.'**
   String get homeDeletionRequestPending;
 
+  /// No description provided for @homeDeletionRequestPendingDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap silme talebiniz {date} tarihinde alındı. Ekibimiz hesabınızı ve verilerinizi en geç 30 gün içinde siler.'**
+  String homeDeletionRequestPendingDate(String date);
+
   /// No description provided for @homeDeletionRequestSend.
   ///
   /// In tr, this message translates to:
@@ -16016,6 +16046,12 @@ abstract class AppLocalizations {
   /// **'Bir umre, diğer umreye kadar arada işlenen günahlara kefarettir.'**
   String get homeQuoteUmrahExpiation;
 
+  /// No description provided for @homeRatesAttribution.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rates By Exchange Rate API'**
+  String get homeRatesAttribution;
+
   /// No description provided for @homeRatesError.
   ///
   /// In tr, this message translates to:
@@ -16025,7 +16061,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeRatesLive.
   ///
   /// In tr, this message translates to:
-  /// **'Canlı kur'**
+  /// **'Günlük kur'**
   String get homeRatesLive;
 
   /// No description provided for @homeRefresh.
@@ -16393,6 +16429,192 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Umre İbadeti'**
   String get ibadetUmrahGuideSection;
+
+  /// No description provided for @ihramCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get ihramCancel;
+
+  /// No description provided for @ihramCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get ihramCompleted;
+
+  /// No description provided for @ihramDemoLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Demo konumu'**
+  String get ihramDemoLocation;
+
+  /// No description provided for @ihramDoneHeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayırlı umreler!'**
+  String get ihramDoneHeader;
+
+  /// No description provided for @ihramGettingLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum alınıyor…'**
+  String get ihramGettingLocation;
+
+  /// No description provided for @ihramGrantLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum iznini ver'**
+  String get ihramGrantLocation;
+
+  /// No description provided for @ihramKaabaDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzaklık kuş uçuşudur, yön kuzeye göredir. Kâbe\'ye uzaklık: {distance}.'**
+  String ihramKaabaDistance(String distance);
+
+  /// No description provided for @ihramLabbayk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lebbeyk'**
+  String get ihramLabbayk;
+
+  /// No description provided for @ihramLiveLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canlı konum'**
+  String get ihramLiveLocation;
+
+  /// No description provided for @ihramMarkDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandım'**
+  String get ihramMarkDone;
+
+  /// No description provided for @ihramMiqatDirection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikatın yönü'**
+  String get ihramMiqatDirection;
+
+  /// No description provided for @ihramNearestMiqat.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yakın mikat'**
+  String get ihramNearestMiqat;
+
+  /// No description provided for @ihramNextStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki durak'**
+  String get ihramNextStop;
+
+  /// No description provided for @ihramNotifySub.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşık 50 km kala ve mikatta hatırlatır.'**
+  String get ihramNotifySub;
+
+  /// No description provided for @ihramNotifyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mikata yaklaşınca bildir'**
+  String get ihramNotifyTitle;
+
+  /// No description provided for @ihramNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi'**
+  String get ihramNow;
+
+  /// No description provided for @ihramOpenTawafSim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tavaf simülasyonunu aç'**
+  String get ihramOpenTawafSim;
+
+  /// No description provided for @ihramProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} aşama tamamlandı'**
+  String ihramProgress(int done, int total);
+
+  /// No description provided for @ihramReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get ihramReset;
+
+  /// No description provided for @ihramResetBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm \"Tamamlandım\" işaretleri kaldırılacak.'**
+  String get ihramResetBody;
+
+  /// No description provided for @ihramResetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlerlemeyi sıfırla'**
+  String get ihramResetTitle;
+
+  /// No description provided for @ihramSeeProhibitions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ihram yasaklarını gör'**
+  String get ihramSeeProhibitions;
+
+  /// No description provided for @ihramSourceNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgiler Diyanet İşleri Başkanlığı Hac ve Umre rehberi esas alınarak hazırlanmıştır. Tereddüt ettiğiniz konuda kafile rehberinize danışın.'**
+  String get ihramSourceNote;
+
+  /// No description provided for @ihramStages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşamalar'**
+  String get ihramStages;
+
+  /// No description provided for @ihramStepHeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adım ihrama girin'**
+  String get ihramStepHeader;
+
+  /// No description provided for @ihramTalbiyahCounter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telbiye sayacı'**
+  String get ihramTalbiyahCounter;
+
+  /// No description provided for @ihramTalbiyahDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telbiyeyi {count} kez söylediniz. Salavat getirip dua edebilirsiniz.'**
+  String ihramTalbiyahDone(int count);
+
+  /// No description provided for @ihramTalbiyahTap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her söyleyişte dokunun ({count} / {total}).'**
+  String ihramTalbiyahTap(int count, int total);
+
+  /// No description provided for @ihramTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhrama Girme'**
+  String get ihramTitle;
+
+  /// No description provided for @ihramUnmark.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşareti kaldır'**
+  String get ihramUnmark;
+
+  /// No description provided for @ihramYourMiqat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulunduğunuz yönün mikatı: {name}. Uzaklık kuş uçuşudur, yön kuzeye göredir.'**
+  String ihramYourMiqat(String name);
 
   /// No description provided for @ilkSifreCopied.
   ///
@@ -17143,6 +17365,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kendi hesabını açmış umrecilere tek kullanımlık kod verin. Her kod yalnız bir kişi içindir ve seçtiğiniz süre dolunca geçersiz olur. Talepleri buradan onaylayın, sonra Kullanıcılar ekranından sefer ve oda atayın.'**
   String get katilimAdminBody;
+
+  /// No description provided for @katilimAdminRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acenteden çıkar'**
+  String get katilimAdminRemove;
+
+  /// No description provided for @katilimAdminRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" acenteden çıkarılacak; sefer, otel ve oda bilgileri kaldırılır. Kişinin kendi hesabı silinmez.'**
+  String katilimAdminRemoveBody(String name);
+
+  /// No description provided for @katilimAdminRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi acenteden çıkarıldı'**
+  String get katilimAdminRemoved;
 
   /// No description provided for @katilimAdminTitle.
   ///
@@ -18127,6 +18367,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sesli konuşma'**
   String get konusmaTitle;
+
+  /// No description provided for @magazaAddTripDates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk tarihlerinizi ekleyin'**
+  String get magazaAddTripDates;
+
+  /// No description provided for @magazaContentLoadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçerik yüklenemedi.'**
+  String get magazaContentLoadFailed;
+
+  /// No description provided for @magazaHotelCheckIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{city} otel girişi'**
+  String magazaHotelCheckIn(String city);
+
+  /// No description provided for @magazaHotelCheckOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'{city} otel çıkışı'**
+  String magazaHotelCheckOut(String city);
+
+  /// No description provided for @magazaMyTripDates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk Tarihlerim'**
+  String get magazaMyTripDates;
+
+  /// No description provided for @magazaStartFailedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama açılırken bir sorun oluştu. İnternet bağlantınızı kontrol edip tekrar deneyin.'**
+  String get magazaStartFailedBody;
+
+  /// No description provided for @magazaTripDeparture.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gidiş'**
+  String get magazaTripDeparture;
+
+  /// No description provided for @magazaTripReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüş'**
+  String get magazaTripReturn;
 
   /// No description provided for @mesajAccept.
   ///
@@ -21611,7 +21899,7 @@ abstract class AppLocalizations {
   /// No description provided for @telsizHotspotPermission.
   ///
   /// In tr, this message translates to:
-  /// **'Hotspot için \"Yakındaki cihazlar\" (eski Android\'de konum) izni gerekli.'**
+  /// **'Hotspot için \"Yakındaki cihazlar\" (eski sürümlerde konum) izni gerekli.'**
   String get telsizHotspotPermission;
 
   /// No description provided for @telsizHotspotScanBody.
@@ -21647,7 +21935,7 @@ abstract class AppLocalizations {
   /// No description provided for @telsizHotspotUnsupported.
   ///
   /// In tr, this message translates to:
-  /// **'Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modu için rehberin Android telefonu gerekir.'**
+  /// **'Bu cihaz uygulama içinden hotspot açmayı desteklemiyor. Hotspot modunu rehberin telefonu başlatmalıdır.'**
   String get telsizHotspotUnsupported;
 
   /// No description provided for @telsizIsTalking.
@@ -22175,7 +22463,7 @@ abstract class AppLocalizations {
   /// No description provided for @tercumanFailed.
   ///
   /// In tr, this message translates to:
-  /// **'Çeviri yapılamadı.'**
+  /// **'Çeviri yapılamadı. Hazır cümleleri kullanabilirsiniz.'**
   String get tercumanFailed;
 
   /// No description provided for @tercumanFullscreen.
@@ -22232,6 +22520,12 @@ abstract class AppLocalizations {
   /// **'Arapça hitap şekli'**
   String get tercumanGenderTitle;
 
+  /// No description provided for @tercumanGoogleCredit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google ile çevrildi (cihaz içi)'**
+  String get tercumanGoogleCredit;
+
   /// No description provided for @tercumanHint.
   ///
   /// In tr, this message translates to:
@@ -22259,7 +22553,7 @@ abstract class AppLocalizations {
   /// No description provided for @tercumanNoInternet.
   ///
   /// In tr, this message translates to:
-  /// **'Çeviri için internet ya da çeviri paketi gerekiyor.'**
+  /// **'Çeviri için önce çeviri paketini indirin ya da hazır cümleleri kullanın.'**
   String get tercumanNoInternet;
 
   /// No description provided for @tercumanNoSpeech.
@@ -22271,7 +22565,7 @@ abstract class AppLocalizations {
   /// No description provided for @tercumanPackNeeded.
   ///
   /// In tr, this message translates to:
-  /// **'İnternet yok. İnternetsiz çeviri için {a} ve {b} paketlerini bir kez indirin (dil başına ~30 MB).'**
+  /// **'Çeviri için {a} ve {b} paketlerini bir kez indirin (dil başına ~30 MB). Sonra internetsiz çalışır.'**
   String tercumanPackNeeded(String a, String b);
 
   /// No description provided for @tercumanPhraseSearch.
@@ -22526,6 +22820,12 @@ abstract class AppLocalizations {
   /// **'Karlı'**
   String get weatherSnow;
 
+  /// No description provided for @weatherSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri: MET Norway'**
+  String get weatherSource;
+
   /// No description provided for @weatherThunder.
   ///
   /// In tr, this message translates to:
@@ -22553,7 +22853,7 @@ abstract class AppLocalizations {
   /// No description provided for @weatherUpdated.
   ///
   /// In tr, this message translates to:
-  /// **'Open-Meteo · {time}'**
+  /// **'Son güncelleme {time}'**
   String weatherUpdated(String time);
 
   /// No description provided for @weatherUv.

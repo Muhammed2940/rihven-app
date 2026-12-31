@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import {
   doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, query, where, serverTimestamp, Timestamp,
-  getCountFromServer, deleteField,
+  getCountFromServer, deleteField, writeBatch,
 } from 'firebase/firestore';
 import { ref, set, get, update, remove } from 'firebase/database';
 
@@ -83,15 +83,15 @@ await t('başka seferin hacısını OKUYAMAZ', () => assertFails(getDoc(doc(R(),
 await t('eski rastgele kimlikli atama yetki VERMEZ', () => assertFails(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripX']))));
 await t('başka acentenin hacısını OKUYAMAZ (rehber_uid olsa da)', () => assertFails(getDoc(doc(R(), 'users', 'gB'))));
 await t('başka acentenin yazdığı sabit atama yetki VERMEZ', () => assertFails(getDoc(doc(R(), 'users', 'gBM'))));
-await t('liste: where mekke_seferi_id == atandığı sefer', () => assertSucceeds(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripM']))));
-await t('liste: where medine_seferi_id == atandığı sefer', () => assertSucceeds(getDocs(q(R(), 'users', ['medine_seferi_id', 'tripM']))));
+await t('liste: where mekke_seferi_id (acente süzgeçsiz) RED', () => assertFails(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripM']))));
+await t('liste: where medine_seferi_id (acente süzgeçsiz) RED', () => assertFails(getDocs(q(R(), 'users', ['medine_seferi_id', 'tripM']))));
 await t('liste: where agency_id + rehber_uid == kendisi', () => assertSucceeds(getDocs(q(R(), 'users', ['agency_id', A], ['rehber_uid', 'rh']))));
 await t('liste: yalnız rehber_uid (acente filtresiz) RED', () => assertFails(getDocs(q(R(), 'users', ['rehber_uid', 'rh']))));
 await t('liste: acentenin tüm hacıları RED', () => assertFails(getDocs(q(R(), 'users', ['agency_id', A]))));
 await t('liste: atanmadığı sefer RED', () => assertFails(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripX']))));
 await t('liste: başka acentenin seferi RED', () => assertFails(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripB']))));
 await t('atamasız rehber hiçbir hacıyı OKUYAMAZ', () => assertFails(getDoc(doc(as('rh2'), 'users', 'g1'))));
-await t('misafir kendi acentesinin rehberini (get) okur', () => assertSucceeds(getDoc(doc(as('g1'), 'users', 'rh'))));
+await t('misafir rehberin users belgesini OKUYAMAZ', () => assertFails(getDoc(doc(as('g1'), 'users', 'rh'))));
 await t('başka acentenin misafiri rehberi OKUYAMAZ', () => assertFails(getDoc(doc(as('gB'), 'users', 'rh'))));
 
 console.log('--- users: rehber yazma');
@@ -127,17 +127,17 @@ await t('rehber başka seferi OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'trip
 await t('rehber başka acentenin seferini OKUYAMAZ (sabit atama olsa da)', () => assertFails(getDoc(doc(R(), 'trips', 'tripB'))));
 await t('rehber acente seferlerini LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'trips', ['agency_id', A]))));
 await t('rehber sefer YAZAMAZ', () => assertFails(updateDoc(doc(R(), 'trips', 'tripM'), { name: 'x' })));
-await t('rehber otelleri listeler (where trip_id == atandığı)', () => assertSucceeds(getDocs(q(R(), 'hotels', ['trip_id', 'tripM']))));
+await t('rehber otelleri acente süzgeçsiz LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'hotels', ['trip_id', 'tripM']))));
 await t('rehber başka seferin otellerini LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'hotels', ['trip_id', 'tripX']))));
 await t('rehber acente otellerini LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'hotels', ['agency_id', A]))));
 await t('rehber başka seferin otelini OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'hotels', 'hX'))));
 await t('rehber otel YAZAMAZ', () => assertFails(updateDoc(doc(R(), 'hotels', 'hM'), { name: 'x' })));
 await t('rehber odayı okur', () => assertSucceeds(getDoc(doc(R(), 'rooms', 'rM1'))));
-await t('rehber odaları listeler (where hotel_id)', () => assertSucceeds(getDocs(q(R(), 'rooms', ['hotel_id', 'hM']))));
+await t('rehber odaları listeler (where agency_id + hotel_id)', () => assertSucceeds(getDocs(q(R(), 'rooms', ['agency_id', A], ['hotel_id', 'hM']))));
 await t('rehber başka seferin odasını OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'rooms', 'rX1'))));
 await t('rehber başka otelin odalarını LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'rooms', ['hotel_id', 'hX']))));
 await t('rehber oda YAZAMAZ', () => assertFails(updateDoc(doc(R(), 'rooms', 'rM1'), { note: 'x' })));
-await t('rehber kendi atamalarını listeler', () => assertSucceeds(getDocs(q(R(), 'trip_managers', ['user_id', 'rh']))));
+await t('rehber kendi atamalarını listeler (user_id + agency_id)', () => assertSucceeds(getDocs(q(R(), 'trip_managers', ['user_id', 'rh'], ['agency_id', A]))));
 await t('rehber acentenin atamalarını LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'trip_managers', ['agency_id', A]))));
 await t('rehber kendini sefere ATAYAMAZ', () => assertFails(setDoc(doc(R(), 'trip_managers', 'tripX_rh'),
   { id: 'tripX_rh', trip_id: 'tripX', user_id: 'rh', agency_id: A, created_at: serverTimestamp() })));
@@ -146,7 +146,7 @@ await t('rehber döviz YAZAMAZ', () => assertFails(updateDoc(doc(R(), 'currencie
 
 console.log('--- events');
 const evNew = (trip, over = {}) => ({ title: 'Yeni', trip_id: trip, agency_id: A, date: ts, time: '09:00', duration: 30, ...over });
-await t('rehber etkinlikleri listeler (where trip_id)', () => assertSucceeds(getDocs(q(R(), 'events', ['trip_id', 'tripM']))));
+await t('rehber etkinlikleri listeler (where agency_id + trip_id)', () => assertSucceeds(getDocs(q(R(), 'events', ['agency_id', A], ['trip_id', 'tripM']))));
 await t('rehber acente geneli etkinlikleri listeler (trip_id == null)', () => assertSucceeds(getDocs(q(R(), 'events', ['agency_id', A], ['trip_id', null]))));
 await t('rehber başka seferin etkinliklerini LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'events', ['trip_id', 'tripX']))));
 await t('rehber tüm acente etkinliklerini LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'events', ['agency_id', A]))));
@@ -173,7 +173,7 @@ await t('rehber duyuru SİLEMEZ', () => assertFails(deleteDoc(doc(R(), 'notifica
 
 console.log('--- sos_alerts');
 await t('rehber kendi seferinin uyarısını okur', () => assertSucceeds(getDoc(doc(R(), 'sos_alerts', 'sM'))));
-await t('rehber kendi seferinin uyarılarını listeler (where trip_id)', () => assertSucceeds(getDocs(q(R(), 'sos_alerts', ['trip_id', 'tripM'], ['status', 'active']))));
+await t('rehber kendi seferinin uyarılarını listeler (agency_id + trip_id)', () => assertSucceeds(getDocs(q(R(), 'sos_alerts', ['agency_id', A], ['trip_id', 'tripM'], ['status', 'active']))));
 await t('rehber rehber_uid ile bağlı hacının uyarısını okur', () => assertSucceeds(getDoc(doc(R(), 'sos_alerts', 's3'))));
 await t('rehber başka seferin uyarısını OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'sos_alerts', 'sX'))));
 await t('rehber acente uyarılarını LİSTELEYEMEZ', () => assertFails(getDocs(q(R(), 'sos_alerts', ['agency_id', A]))));
@@ -221,7 +221,7 @@ await t('atama silinince rehber OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'us
 await t('acente_admin acentenin tüm atamalarını listeler', () => assertSucceeds(getDocs(q(AA(), 'trip_managers', ['agency_id', A]))));
 await t('misafir acente seferlerini listeler', () => assertSucceeds(getDocs(q(as('g1'), 'trips', ['agency_id', A]))));
 await t('misafir acente etkinliklerini listeler', () => assertSucceeds(getDocs(q(as('g1'), 'events', ['agency_id', A]))));
-await t('misafir acente duyurularını listeler', () => assertSucceeds(getDocs(q(as('g1'), 'notifications', ['agency_id', A]))));
+await t('misafir genel duyuruları listeler', () => assertSucceeds(getDocs(q(as('g1'), 'notifications', ['agency_id', A], ['user_token', null]))));
 await t('misafir başka hacıyı OKUYAMAZ', () => assertFails(getDoc(doc(as('g1'), 'users', 'g2'))));
 await t('misafir etkinlik YAZAMAZ', () => assertFails(setDoc(doc(as('g1'), 'events', 'yeniE9'), evNew('tripM'))));
 await t('acente_admin acente SOS listesini okur', () => assertSucceeds(getDocs(q(AA(), 'sos_alerts', ['agency_id', A]))));
@@ -264,7 +264,111 @@ await t('10 bağlı hacının uyarısında "gördüm"', () => assertSucceeds(upd
 await t('10 bağlı hacının uyarısında "çözüldü"', () => assertSucceeds(updateDoc(doc(R(), 'sos_alerts', 'q10b'),
   { status: 'resolved', resolved_by: 'rh', resolved_by_name: 'Rehber A', resolved_at: serverTimestamp(), resolution: 'resolved', updated_at: serverTimestamp() })));
 await t('acente_admin hacının rehber_uid alanını siler', () => assertSucceeds(updateDoc(doc(as('aa'), 'users', 'g2'), { rehber_uid: deleteField() })));
-await t('misafir seferinin rehberinin belgesini okur', () => assertSucceeds(getDoc(doc(as('g1'), 'users', 'rh'))));
+await t('rehber acente admininin belgesini okur (personel)', () => assertSucceeds(getDoc(doc(R(), 'users', 'aa'))));
+
+console.log('--- acente sınırı: B verisi rehber A\'nın seferine bağlansa bile kapalı');
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  const s = (c, id, d) => setDoc(doc(db, c, id), d);
+  await s('users', 'gSizinti', { user_type: 'misafir', agency_id: B, user_name: 'S', mekke_seferi_id: 'tripM' });
+  await s('hotels', 'hB', { name: 'B Otel', trip_id: 'tripM', agency_id: B });
+  await s('rooms', 'rB', { hotel_id: 'hM', room_number: '9', agency_id: B });
+  await s('events', 'eB', { title: 'B', trip_id: 'tripM', agency_id: B, date: ts, time: '10:00', duration: 60 });
+  await s('sos_alerts', 'sBM', { uid: 'gSizinti', agency_id: B, trip_id: 'tripM', status: 'active', created_at: ts, updated_at: ts });
+  await s('users', 'brk', { user_type: 'misafir', agency_id: A, account_kind: 'bireysel', user_name: 'Bireysel', user_tel: '1' });
+  await s('notifications', 'nP', { title: 'P', message: 'x', user_token: 'g1', agency_id: A, created_at: ts });
+});
+await t('B hacısı okunamaz', () => assertFails(getDoc(doc(R(), 'users', 'gSizinti'))));
+await t('sefer sorgusu acente süzgeçsiz reddedilir', () => assertFails(getDocs(q(R(), 'users', ['mekke_seferi_id', 'tripM']))));
+await t('B oteli okunamaz', () => assertFails(getDoc(doc(R(), 'hotels', 'hB'))));
+await t('B odası okunamaz', () => assertFails(getDoc(doc(R(), 'rooms', 'rB'))));
+await t('B etkinliği okunamaz', () => assertFails(getDoc(doc(R(), 'events', 'eB'))));
+await t('B SOS uyarısı okunamaz', () => assertFails(getDoc(doc(R(), 'sos_alerts', 'sBM'))));
+const tmYaz = (kim, id, trip, user, ag) => setDoc(doc(as(kim), 'trip_managers', id),
+  { id, trip_id: trip, user_id: user, agency_id: ag, created_at: serverTimestamp() });
+await t('atama kimliği sefer_kullanıcı olmalı', () => assertFails(tmYaz('aa', 'rastgele', 'tripD', 'rh', A)));
+await t('başka acentenin seferine atama YAZILAMAZ', () => assertFails(tmYaz('aa', 'tripB_rh2', 'tripB', 'rh2', A)));
+await t('olmayan sefere atama YAZILAMAZ', () => assertFails(tmYaz('aa', 'yok_rh2', 'yok', 'rh2', A)));
+await t('süper admin de sefer/acente uyuşmazlığı yazamaz', () => assertFails(tmYaz('sa', 'tripB_rh2', 'tripB', 'rh2', A)));
+await t('kendi seferine sabit kimlikle atama yazılır', () => assertSucceeds(tmYaz('aa', 'tripD_rh2', 'tripD', 'rh2', A)));
+
+console.log('--- katılmış bireysel: acente admini yalnız atama yazar');
+const brk = (kim, d) => updateDoc(doc(as(kim), 'users', 'brk'), d);
+await t('sefer/otel/oda atar', () => assertSucceeds(brk('aa', { mekke_seferi_id: 'tripM', mekke_otel_id: 'hM', mekke_oda_id: 'rM1', updated_at: serverTimestamp() })));
+await t('rehber atar', () => assertSucceeds(brk('aa', { rehber_uid: 'rh', updated_at: serverTimestamp() })));
+for (const [alan, deger] of [['user_name', 'X'], ['user_tel', '9'], ['user_tc', '2'], ['user_type', 'rehber'], ['account_kind', 'acente']])
+  await t(`acente admini ${alan} DEĞİŞTİREMEZ`, () => assertFails(brk('aa', { [alan]: deger })));
+await t('süper admin değiştirebilir', () => assertSucceeds(brk('sa', { user_name: 'Y' })));
+
+console.log('--- kişiye özel duyuru');
+const G1 = () => as('g1');
+await t('hedef misafir okur', () => assertSucceeds(getDoc(doc(G1(), 'notifications', 'nP'))));
+await t('başka misafir OKUYAMAZ', () => assertFails(getDoc(doc(as('g2'), 'notifications', 'nP'))));
+await t('misafir süzgeçsiz acente listesi alamaz', () => assertFails(getDocs(q(as('g2'), 'notifications', ['agency_id', A]))));
+await t('misafir genel sorgusu', () => assertSucceeds(getDocs(q(as('g2'), 'notifications', ['agency_id', A], ['user_token', null]))));
+await t('misafir kendine özel sorgusu', () => assertSucceeds(getDocs(q(G1(), 'notifications', ['agency_id', A], ['user_token', 'g1']))));
+await t('başkasına özel sorgu reddedilir', () => assertFails(getDocs(q(as('g2'), 'notifications', ['agency_id', A], ['user_token', 'g1']))));
+await t('acente admini hepsini listeler', () => assertSucceeds(getDocs(q(as('aa'), 'notifications', ['agency_id', A]))));
+await t('rehber (personel) okur', () => assertSucceeds(getDoc(doc(R(), 'notifications', 'nP'))));
+
+console.log('--- staff_public');
+const kart = (kim, uid, over = {}) => setDoc(doc(as(kim), 'staff_public', uid),
+  { user_name: 'Admin A', user_tel: '', agency_id: A, updated_at: serverTimestamp(), ...over });
+await t('personel kendi kartını yazar', () => assertSucceeds(kart('aa', 'aa')));
+await t('admin kendi acentesindeki rehberin kartını yazar', () => assertSucceeds(kart('aa', 'rh', { user_name: 'Rehber A' })));
+await t('users ile uyuşmayan ad yazılamaz', () => assertFails(kart('aa', 'aa', { user_name: 'Sahte' })));
+await t('fazladan alan (user_tc) yazılamaz', () => assertFails(kart('aa', 'aa', { user_tc: '1' })));
+await t('misafir için kart yazılamaz', () => assertFails(kart('aa', 'g1', { user_name: 'Ayşe' })));
+await t('misafir kart yazamaz', () => assertFails(kart('g1', 'rh', { user_name: 'Rehber A' })));
+await t('başka acentenin admini yazamaz', () => assertFails(kart('aB', 'aa')));
+await t('aynı acentenin misafiri okur', () => assertSucceeds(getDoc(doc(G1(), 'staff_public', 'rh'))));
+await t('aynı acentenin misafiri listeler', () => assertSucceeds(getDocs(q(G1(), 'staff_public', ['agency_id', A]))));
+await t('başka acentenin misafiri OKUYAMAZ', () => assertFails(getDoc(doc(as('gB'), 'staff_public', 'rh'))));
+await t('oturumsuz OKUYAMAZ', () => assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), 'staff_public', 'rh'))));
+await t('misafir kartı silemez', () => assertFails(deleteDoc(doc(G1(), 'staff_public', 'rh'))));
+await t('admin kartı siler', () => assertSucceeds(deleteDoc(doc(as('aa'), 'staff_public', 'rh'))));
+
+console.log('--- duyuru yazarı (created_by)');
+const dy = (kim, id, over = {}) => setDoc(doc(as(kim), 'notifications', id),
+  { title: 't', message: 'm', user_token: null, agency_id: A, created_at: serverTimestamp(), ...over });
+await t('created_by kendisi', () => assertSucceeds(dy('aa', 'cb1', { created_by: 'aa' })));
+await t('created_by yok (web paneli)', () => assertSucceeds(dy('aa', 'cb2')));
+await t('created_by başkası REDDEDİLİR', () => assertFails(dy('aa', 'cb3', { created_by: 'rh' })));
+await t('rehber başkası adına duyuru yazamaz', () => assertFails(dy('rh', 'cb4', { trip_id: 'tripM', created_by: 'aa' })));
+await t('created_by sonradan değiştirilemez', () => assertFails(updateDoc(doc(as('aa'), 'notifications', 'cb1'), { created_by: 'rh' })));
+
+console.log('--- pasif acente (is_active = false)');
+const aktiflik = (v) => env.withSecurityRulesDisabled((ctx) => updateDoc(doc(ctx.firestore(), 'agencies', A), { is_active: v }));
+await aktiflik(false);
+await t('misafir kendi users belgesini okur', () => assertSucceeds(getDoc(doc(as('g1'), 'users', 'g1'))));
+await t('misafir acente belgesini okur', () => assertSucceeds(getDoc(doc(as('g1'), 'agencies', A))));
+await t('admin acente belgesini okur', () => assertSucceeds(getDoc(doc(as('aa'), 'agencies', A))));
+await t('misafir seferleri OKUYAMAZ', () => assertFails(getDocs(q(as('g1'), 'trips', ['agency_id', A]))));
+await t('misafir duyuruları OKUYAMAZ', () => assertFails(getDocs(q(as('g1'), 'notifications', ['agency_id', A], ['user_token', null]))));
+await t('misafir staff_public OKUYAMAZ', () => assertFails(getDocs(q(as('g1'), 'staff_public', ['agency_id', A]))));
+await t('admin hacıları LİSTELEYEMEZ', () => assertFails(getDocs(q(as('aa'), 'users', ['agency_id', A]))));
+await t('admin sefer YAZAMAZ', () => assertFails(setDoc(doc(as('aa'), 'trips', 'pasifT'), { name: 'x', agency_id: A })));
+await t('admin duyuru YAZAMAZ', () => assertFails(dy('aa', 'cb5')));
+await t('rehber hacıyı OKUYAMAZ', () => assertFails(getDoc(doc(R(), 'users', 'g1'))));
+await t('rehber etkinlik YAZAMAZ', () => assertFails(setDoc(doc(R(), 'events', 'pasifE'), evNew('tripM'))));
+await t('misafir SOS AÇAMAZ', () => assertFails(setDoc(doc(as('g1'), 'sos_alerts', 'pasifS'),
+  { uid: 'g1', agency_id: A, status: 'active', created_at: serverTimestamp(), updated_at: serverTimestamp() })));
+await t('pasif acenteye katılım kodu açılamaz (süper admin dahil)', () => assertFails(setDoc(doc(as('sa'), 'agency_codes', 'PASYFM'),
+  { agency_id: A, agency_name: 'A', created_at: serverTimestamp(), expires_at: Timestamp.fromMillis(Date.now() + 86400000) })));
+await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'users', 'bir2'), { user_type: 'misafir', account_kind: 'bireysel', agency_id: '' }));
+const talep = () => {
+  const db = env.authenticatedContext('bir2', { email: 'b@x.test', email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore();
+  const b = writeBatch(db);
+  b.set(doc(db, 'agency_link_requests', 'bir2'), { uid: 'bir2', agency_id: A, agency_name: 'Acente A', code: 'ABCDEF',
+    user_name: 'B', email: 'b@x.test', created_at: serverTimestamp() });
+  b.delete(doc(db, 'agency_codes', 'ABCDEF'));
+  return b.commit();
+};
+await t('pasif acenteye katılım talebi açılamaz', () => assertFails(talep()));
+await t('genel yönetici pasif acentenin verisini yönetir', () => assertSucceeds(getDocs(q(as('yon'), 'trips', ['agency_id', A]))));
+await aktiflik(true);
+await t('yeniden aktifken misafir seferleri okur', () => assertSucceeds(getDocs(q(as('g1'), 'trips', ['agency_id', A]))));
+await t('yeniden aktifken katılım talebi açılır', () => assertSucceeds(talep()));
 
 console.log('--- telsiz (rehber yalnız kendi seferi)');
 const tz = (trip, over = {}) => ({ agency_id: A, trip_id: trip, live: true, speaker_uid: '', speaker_name: '', ...over });
@@ -356,6 +460,13 @@ await t('acente_admin guide_assignments/{R} düğümüne toptan YAZAMAZ (yalnız
 await t('başka acentenin admini guide_assignments/{R} SİLEMEZ', () => assertFails(set(ref(rdb('aB'), 'guide_assignments/rh2'), null)));
 await t('rehber kendi guide_assignments düğümünü SİLEMEZ', () => assertFails(set(ref(rdb('rhB'), 'guide_assignments/rhB'), null)));
 await t('genel yönetici guide_assignments/{R} siler', () => assertSucceeds(set(ref(rdb('yon'), 'guide_assignments/rhB'), null)));
+
+console.log('--- RTDB: acenteden ayrılma (kendi rolünü ve konumunu silme)');
+await t('başkası rolü SİLEMEZ', () => assertFails(remove(ref(rdb('g2'), 'roles/g1'))));
+await t('kullanıcı kendi rolünü DEĞİŞTİREMEZ', () => assertFails(set(ref(rdb('g1'), 'roles/g1'), { role: 'misafir', agencyId: B })));
+await t('tek yazımda konum + rol silinir', () => assertSucceeds(update(ref(rdb('g1')), { [`locations/${A}/g1`]: null, 'roles/g1': null })));
+await t('ayrıldıktan sonra konum yazamaz', () => assertFails(set(ref(rdb('g1'), `locations/${A}/g1`), loc())));
+await t('rolü olmayanın boş silmesi hata vermez', () => assertSucceeds(remove(ref(rdb('g1'), 'roles/g1'))));
 
 console.log(`\nRehber: ${pass} geçti, ${fail} hata`);
 await env.cleanup();

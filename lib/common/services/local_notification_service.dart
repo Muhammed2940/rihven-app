@@ -109,7 +109,12 @@ class LocalNotificationService {
   /// (iki isolate aynı duyuruyu gösterse bile ekranda tek bildirim kalır).
   static Future<void> show(String title, String body, {String? key}) async {
     await init();
-    final id = (key ?? '$title|$body|${DateTime.now().millisecondsSinceEpoch}').hashCode & 0x7fffffff;
+    // Acente duyurusu (`notif_<id>`): push'un Android etiketiyle (`duyuru_<id>`, kimlik 0) aynı,
+    // arka planda gelen push ile yerel bildirim üst üste gelmez.
+    final tag = defaultTargetPlatform == TargetPlatform.android && (key?.startsWith('notif_') ?? false)
+        ? 'duyuru_${key!.substring('notif_'.length)}'
+        : null;
+    final id = tag != null ? 0 : (key ?? '$title|$body|${DateTime.now().millisecondsSinceEpoch}').hashCode & 0x7fffffff;
     try {
       await plugin.show(
         id: id,
@@ -122,6 +127,7 @@ class LocalNotificationService {
             importance: Importance.high,
             priority: Priority.high,
             styleInformation: BigTextStyleInformation(body),
+            tag: tag,
           ),
           iOS: const DarwinNotificationDetails(),
         ),

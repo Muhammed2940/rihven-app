@@ -77,5 +77,6 @@
   "ccModerDelReqClosed": {"tr": "Talep kapatıldı.", "en": "Request closed.", "ar": "تم إغلاق الطلب."},
   "ccPrayerManual": {"tr": "Bu gün elle düzeltilmiş. Otomatik hesaba dönmek için aşağıdaki düğmeyi kullanın.", "en": "This day has a manual correction. Use the button below to return to automatic calculation.", "ar": "هذا اليوم مصحَّح يدويًا. استخدم الزر أدناه للعودة إلى الحساب التلقائي."},
   "ccPrayerReset": {"tr": "Otomatiğe dön", "en": "Back to automatic", "ar": "العودة إلى التلقائي"},
-  "ccPrayerResetDone": {"tr": "Bu gün yeniden otomatik hesaplanıyor", "en": "This day is calculated automatically again", "ar": "يُحسب هذا اليوم تلقائيًا من جديد"}
+  "ccPrayerResetDone": {"tr": "Bu gün yeniden otomatik hesaplanıyor", "en": "This day is calculated automatically again", "ar": "يُحسب هذا اليوم تلقائيًا من جديد"},
+  "ccModerDelReqDelete": {"tr": "Hesabı sil ve kapat", "en": "Delete account and close", "ar": "احذف الحساب وأغلق الطلب"}
 }

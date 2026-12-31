@@ -27,7 +27,7 @@ class KonumDuaKarti extends StatelessWidget {
         alignment: Alignment.topCenter,
         children: [...previous, ?current],
       ),
-      child: dua == null ? _bos() : _kart(dua!),
+      child: dua == null ? _bos() : _kart(context, dua!),
     );
   }
 
@@ -41,19 +41,19 @@ class KonumDuaKarti extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: kInfoCardShadow,
       ),
-      child: const Row(
+      child: Row(
         children: [
-          InfoIconBadge(Icons.place_rounded, size: 38),
-          SizedBox(width: 12),
+          const InfoIconBadge(Icons.place_rounded, size: 38),
+          const SizedBox(width: 12),
           Expanded(
-            child: Text(TakipMetin.konumDuasiYok, style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.35)),
+            child: Text(TakipMetin.konumDuasiYok, style: const TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.35)),
           ),
         ],
       ),
     );
   }
 
-  Widget _kart(KonumDuasi d) {
+  Widget _kart(BuildContext context, KonumDuasi d) {
     return Container(
       key: ValueKey(d.id),
       margin: const EdgeInsets.only(bottom: 12),
@@ -83,10 +83,10 @@ class KonumDuaKarti extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(d.yer,
+                  child: Text(d.yer.of(context),
                       style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
                 ),
-                const InfoChip(TakipMetin.konumaGore, icon: Icons.my_location_rounded, strong: true),
+                InfoChip(TakipMetin.konumaGore, icon: Icons.my_location_rounded, strong: true),
               ],
             ),
           ),
@@ -95,7 +95,7 @@ class KonumDuaKarti extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (d.aciklama != null) InfoNote(d.aciklama!, warning: d.hervele),
+                if (d.aciklama != null) InfoNote(d.aciklama!.of(context), warning: d.hervele),
                 for (final (i, m) in d.dualar.indexed) ...[
                   if (i > 0) const Divider(height: 22),
                   TakipDuaMetni(dua: m, arapcaBoyut: 21),
@@ -149,9 +149,9 @@ class _SavtDuaKartiState extends State<SavtDuaKarti> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(TakipMetin.savtDuasi,
-                          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.goldDark)),
-                      Text(b.title,
+                      Text(TakipMetin.savtDuasi,
+                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.goldDark)),
+                      Text(b.titleFor(Localizations.localeOf(context).languageCode),
                           style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.text)),
                     ],
                   ),
@@ -171,9 +171,9 @@ class _SavtDuaKartiState extends State<SavtDuaKarti> {
                 ],
               ],
             ),
-            if (b.aciklama != null && i == 0) ...[
+            if (b.aciklamaFor(Localizations.localeOf(context).languageCode) != null && i == 0) ...[
               const SizedBox(height: 6),
-              Text(b.aciklama!, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.4)),
+              Text(b.aciklamaFor(Localizations.localeOf(context).languageCode)!, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.4)),
             ],
             if (n > 0) ...[
               const SizedBox(height: 10),
@@ -186,8 +186,7 @@ class _SavtDuaKartiState extends State<SavtDuaKarti> {
   }
 }
 
-/// Arapça (Amiri), Türkçe okunuş, anlam ve kaynakla tek dua.
-/// Ekran Türkçe olduğundan uygulama dilinden bağımsız Türkçe alanlar gösterilir.
+/// Arapça (Amiri), okunuş, anlam ve kaynakla tek dua (uygulama diline göre).
 class TakipDuaMetni extends StatelessWidget {
   const TakipDuaMetni({super.key, required this.dua, this.arapcaBoyut = 22});
 
@@ -196,11 +195,14 @@ class TakipDuaMetni extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final baslik = dua.baslikFor(lang), okunus = dua.okunusFor(lang);
+    final anlam = dua.anlamFor(lang), kaynak = dua.kaynakFor(lang);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (dua.baslik != null) ...[
-          Text(dua.baslik!, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 13)),
+        if (baslik != null) ...[
+          Text(baslik, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
         ],
         if (dua.arapca != null)
@@ -216,14 +218,18 @@ class TakipDuaMetni extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: 8),
-        Text(dua.okunus,
-            style: const TextStyle(color: AppColors.text, fontSize: 14, fontStyle: FontStyle.italic, height: 1.4)),
-        const SizedBox(height: 4),
-        Text(dua.anlam, style: const TextStyle(color: AppColors.textMuted, fontSize: 13, height: 1.4)),
-        if (dua.kaynak != null) ...[
+        if (okunus != null) ...[
+          const SizedBox(height: 8),
+          Text(okunus,
+              style: const TextStyle(color: AppColors.text, fontSize: 14, fontStyle: FontStyle.italic, height: 1.4)),
+        ],
+        if (anlam != null) ...[
           const SizedBox(height: 4),
-          Text(dua.kaynak!, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
+          Text(anlam, style: const TextStyle(color: AppColors.textMuted, fontSize: 13, height: 1.4)),
+        ],
+        if (kaynak != null) ...[
+          const SizedBox(height: 4),
+          Text(kaynak, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
         ],
       ],
     );

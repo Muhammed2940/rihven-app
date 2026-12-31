@@ -132,6 +132,8 @@ class VakitAyetiAfisi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Duvar kâğıdı değiştirilemeyen platformda (iOS) giriş gösterilmez.
+    if (!AyetDuvarService.destekli) return const SizedBox.shrink();
     final l = context.l10n;
     final dil = Localizations.localeOf(context).languageCode;
     final svc = AyetDuvarService.instance;

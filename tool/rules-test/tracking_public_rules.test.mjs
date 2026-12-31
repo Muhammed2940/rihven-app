@@ -10,6 +10,9 @@ const env = await initializeTestEnvironment({
   database: { rules: readFileSync('../../database.rules.json', 'utf8'), host: '127.0.0.1', port: 9000 },
 });
 await env.clearDatabase();
+// Şifre hesapları gerçekte olduğu gibi kayıtlı (roles/{uid} var).
+await env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), 'roles'),
+  { g1: { role: 'misafir', agencyId: 'A' }, x9: { role: 'misafir', agencyId: 'A' } }));
 
 let pass = 0, fail = 0;
 async function t(name, fn) {
@@ -46,6 +49,8 @@ await t('başkası SİLEMEZ', () => assertFails(remove(ref(db('x9'), P))));
 await t('başkası alan GÜNCELLEYEMEZ', () => assertFails(update(ref(db('x9'), P), { lat: 0 })));
 await t('başkası adına (owner sahte) yeni düğüm AÇAMAZ', () =>
   assertFails(set(ref(db('x9'), `tracking_public/${createHash('sha256').update('t3').digest('hex')}`), node('g1'))));
+await t('rolsüz (kendi kendine açılmış) şifre hesabı YAZAMAZ', () =>
+  assertFails(set(ref(db('sahte'), `tracking_public/${createHash('sha256').update('t5').digest('hex')}`), node('sahte'))));
 await t('oturumsuz YAZAMAZ', () => assertFails(set(ref(anon(), `tracking_public/${createHash('sha256').update('t4').digest('hex')}`), node('anon'))));
 await t('owner değiştirilemez', () => assertFails(set(ref(db('g1'), P), node('x9'))));
 await t('yarım konum (lat var, updated_at yok) OLMAZ', () => { const n = node('g1'); delete n.updated_at; return assertFails(set(ref(db('g1'), P), n)); });

@@ -1,12 +1,15 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../common/services/account_delete_service.dart';
 import '../../../common/services/auth_account_service.dart';
 import '../../../common/services/auth_api_service.dart';
 import '../../../common/services/guide_assignment_service.dart';
+import '../../../common/services/staff_public_service.dart';
 import '../../../core/config/auth_api_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/utils/global_snackbar.dart';
+import '../../acente_katilim/data/acente_katilim_service.dart';
 import '../../auth/models/user_model.dart';
 import '../../control_center/shared/audit_log.dart';
 import '../../rehber/rehber_strings.dart';
@@ -24,7 +27,8 @@ import '../../auth/data/user_repository.dart';
 ///
 /// Acente admini yalnızca kendi acentesini görür ([agencyId] = currentUser.agencyId).
 /// Genel adminler (süper admin, yönetici) bir acenteyi "Yönet" dediğinde
-/// [overrideAgencyId] dolar; boşsa tüm verileri görür.
+/// [overrideAgencyId] dolar; boşsa yalnız acente listesi yüklenir ([needsAgency]): tüm
+/// kişi/sefer/otel/odayı çekmek Spark günlük okuma kotasını tüketiyordu.
 class AdminProvider extends ChangeNotifier {
   AdminProvider();
 
@@ -46,6 +50,9 @@ class AdminProvider extends ChangeNotifier {
   String? _loadedKey;
   final Set<String> _savingUsers = {};
 
+  /// roles/{uid} yazımı başarısız olanlar: kişi yeniden kaydedilince tekrar denenir.
+  final Set<String> _rolePending = {};
+
   UserModel? get currentUser => _currentUser;
   bool get isSuperAdmin => _currentUser?.isSuperAdmin ?? false;
 
@@ -59,6 +66,9 @@ class AdminProvider extends ChangeNotifier {
     if (u != null && u.isAgencyAdmin) return u.agencyId;
     return overrideAgencyId ?? u?.agencyId;
   }
+
+  /// Kişi/sefer verisi için önce acente seçilmeli (acentesiz genel admin).
+  bool get needsAgency => isGlobalAdmin && agencyId == null;
 
   /// Giriş yapan adminin açabileceği kişi türleri (firestore.rules ile aynı).
   List<String> get creatableUserTypes {
@@ -96,6 +106,11 @@ class AdminProvider extends ChangeNotifier {
     return false;
   }
 
+  /// Acenteye kendi Google/Apple hesabıyla katılmış kişi: acente hesabı silemez, yalnız
+  /// acenteden çıkarır (firestore.rules `unlinkOk`). Süper admin silebilir.
+  bool onlyUnlink(UserModel target) =>
+      !isSuperAdmin && target.isKisiselHesap && (target.agencyId ?? '').isNotEmpty;
+
   /// Acentesiz açılan türler: genel yönetici ve platform personeli (destek, muhasebe).
   static bool isAgencyless(String userType) =>
       userType == UserType.yonetici || userType == UserType.destek || userType == UserType.muhasebe;
@@ -127,19 +142,7 @@ class AdminProvider extends ChangeNotifier {
       if (isGlobalAdmin) {
         agencies = await AgencyRepository.instance.getAgencies();
       }
-      if (a == null && isGlobalAdmin) {
-        final r = await Future.wait([
-          UserRepository.instance.getAllUsers(),
-          TripRepository.instance.getTrips(),
-          HotelRepository.instance.getHotels(),
-          RoomRepository.instance.getRooms(),
-        ]);
-        users = r[0] as List<UserModel>;
-        trips = r[1] as List<TripModel>;
-        hotels = r[2] as List<HotelModel>;
-        rooms = r[3] as List<RoomModel>;
-        tripManagers = await TripRepository.instance.getAllTripManagers();
-      } else if (a != null) {
+      if (a != null) {
         final r = await Future.wait([
           UserRepository.instance.getUsersByAgency(a),
           TripRepository.instance.getTripsByAgency(a),
@@ -219,6 +222,29 @@ class AdminProvider extends ChangeNotifier {
   void _setSaving(bool v) {
     isSaving = v;
     notifyListeners();
+  }
+
+  // ------------------------------------------------------------ RTDB roles
+  /// [AuthAccountService.setRole] hata fırlatır; kişi kaydı yine geçerlidir, çağıran uyarı gösterir.
+  Future<bool> _writeRole(String uid, String role, String? agency) async {
+    try {
+      await AuthAccountService.setRole(uid, role: role, agencyId: agency);
+      _rolePending.remove(uid);
+      return true;
+    } catch (e) {
+      debugPrint('roles/$uid yazılamadı: $e');
+      _rolePending.add(uid);
+      return false;
+    }
+  }
+
+  /// Silinen / çıkarılan kişinin roles/{uid} düğümü; hata işlemi geri almaz.
+  Future<void> _removeRole(String uid) async {
+    try {
+      await AuthAccountService.removeRole(uid);
+    } catch (e) {
+      debugPrint('roles/$uid silinemedi: $e');
+    }
   }
 
   // ------------------------------------------------------------ rehber ataması (RTDB aynası)
@@ -580,7 +606,7 @@ class AdminProvider extends ChangeNotifier {
       }
       _pendingAccount = null;
       issuedDocWriteFailed = false;
-      await AuthAccountService.setRole(id, role: userType, agencyId: a);
+      final roleOk = await _writeRole(id, userType, a);
       if (agencyId == null || a == agencyId) {
         final created = UserModel.fromMap(id, {...user.toJson(), 'created_at': DateTime.now().toIso8601String()});
         users = [...users, created]..sort(_compareUsers);
@@ -594,7 +620,9 @@ class AdminProvider extends ChangeNotifier {
         details: {'user_type': userType, 'agency_id': a ?? ''},
       );
       _issuedCredentials = issued;
-      GlobalSnackbar.showSuccess(l10n.adminUserCreated);
+      roleOk
+          ? GlobalSnackbar.showSuccess(l10n.adminUserCreated)
+          : GlobalSnackbar.showError(l10n.adminUserRoleWriteFailed);
       return true;
     } on AuthApiException catch (e) {
       GlobalSnackbar.showError(e.message);
@@ -671,9 +699,14 @@ class AdminProvider extends ChangeNotifier {
         'dogum_tarihi': dogumTarihi,
       };
       await UserRepository.instance.updateUserFields(user.id, fields);
-      if (userType != user.userType) {
-        await AuthAccountService.setRole(user.id, role: userType, agencyId: user.agencyId);
-        if (user.isRehber) await GuideAssignmentService.removeGuide(user.id);
+      var roleOk = true;
+      if (userType != user.userType || _rolePending.contains(user.id)) {
+        // setRole personelin açık kartını da eşitler.
+        roleOk = await _writeRole(user.id, userType, user.agencyId);
+        if (user.isRehber && userType != user.userType) await GuideAssignmentService.removeGuide(user.id);
+      } else if (StaffPublicService.staffTypes.contains(userType) &&
+          (userName != user.userName || userTel != user.userTel)) {
+        await StaffPublicService.sync(user.id);
       }
       users = users.map((u) => u.id == user.id ? _patchUser(u, fields) : u).toList()..sort(_compareUsers);
       final roleChanged = userType != user.userType;
@@ -690,7 +723,9 @@ class AdminProvider extends ChangeNotifier {
           'agency_id': user.agencyId ?? '',
         },
       );
-      GlobalSnackbar.showSuccess(l10n.adminUserUpdated);
+      roleOk
+          ? GlobalSnackbar.showSuccess(l10n.adminUserUpdated)
+          : GlobalSnackbar.showError(l10n.adminUserRoleWriteFailed);
       return true;
     } catch (e) {
       debugPrint('updateUserDetails: $e');
@@ -743,24 +778,30 @@ class AdminProvider extends ChangeNotifier {
     }
   }
 
-  /// Firestore belgesini ve RTDB roles/{uid} düğümünü siler.
-  /// Not: Firebase Auth hesabı istemciden (başka kullanıcı adına) silinemez;
-  /// Admin SDK / Functions gerekir. Hesap kalır ama users belgesi olmadığı
-  /// için giriş "Kullanıcı bulunamadı" ile başarısız olur. Aynı TC tekrar
-  /// eklenirse AuthAccountService.createAccount aynı uid'i yeniden kullanır.
+  /// Hesabı ve bağlı verileri siler. Worker yapılandırılmışsa Auth hesabı dahil her şeyi o siler
+  /// ([AccountDeleteService]). Worker yoksa istemciden: users belgesi, RTDB roles/{uid},
+  /// login_ids ve trip_managers; Firebase Auth hesabı kalır (users belgesi olmadığı için giriş
+  /// "Kullanıcı bulunamadı" ile başarısız olur).
+  /// Rehber ataması gibi yan etkiler silme BAŞARILI olduktan sonra uygulanır.
   Future<bool> deleteUser(String userId) async {
     final target = userById(userId);
-    if (target != null && !canManageUser(target)) {
+    if (target != null && (!canManageUser(target) || onlyUnlink(target))) {
       GlobalSnackbar.showError(l10n.rolesNoAccess);
       return false;
     }
     _setSaving(true);
     try {
-      if (target != null && target.userType == UserType.misafir) {
-        await GuideAssignmentService.applyDiff({userId: _guidesOf(target)}, const {});
+      final guides = target != null && target.userType == UserType.misafir ? _guidesOf(target) : const <String>{};
+      final viaWorker = AccountDeleteService.kullanilabilir;
+      if (viaWorker) {
+        await AccountDeleteService.sil(userId);
+      } else {
+        await UserRepository.instance.deleteUser(userId);
+        await _removeRole(userId);
+        await AccountDeleteService.temizle(userId, loginId: target?.loginId);
+        await _removeAssignments(userId, target?.agencyId);
       }
-      await UserRepository.instance.deleteUser(userId);
-      await AuthAccountService.removeRole(userId);
+      if (guides.isNotEmpty) await GuideAssignmentService.applyDiff({userId: guides}, const {});
       if (target != null && target.isRehber) await GuideAssignmentService.removeGuide(userId);
       users = users.where((u) => u.id != userId).toList();
       for (final ids in tripManagers.values) {
@@ -771,7 +812,8 @@ class AdminProvider extends ChangeNotifier {
         actor: _currentUser,
         targetType: 'user',
         targetId: userId,
-        targetName: target?.userName ?? '',
+        // Silinen kişinin adı kayda yeniden yazılmaz (Worker eski kayıtlardakini de anonimleştirir).
+        targetName: viaWorker ? '' : target?.userName ?? '',
         details: {if (target != null) 'user_type': target.userType, 'agency_id': target?.agencyId ?? ''},
       );
       GlobalSnackbar.showSuccess(l10n.adminUserDeleted);
@@ -779,6 +821,55 @@ class AdminProvider extends ChangeNotifier {
     } catch (e) {
       debugPrint('deleteUser: $e');
       GlobalSnackbar.showError(l10n.adminUserDeleteFailed);
+      return false;
+    } finally {
+      _setSaving(false);
+    }
+  }
+
+  /// Kişinin sefer yöneticiliği belgeleri. Hata kişi silmeyi/çıkarmayı bozmaz.
+  Future<void> _removeAssignments(String userId, String? agency) async {
+    if (agency == null || agency.isEmpty) return;
+    for (final e in tripManagers.entries) {
+      if (!e.value.contains(userId)) continue;
+      try {
+        await TripRepository.instance.removeTripManager(e.key, userId, agencyId: agency);
+      } catch (err) {
+        debugPrint('trip_managers ${e.key} silinemedi: $err');
+      }
+    }
+  }
+
+  /// Acenteye katılmış bireysel kullanıcıyı acenteden çıkarır; kendi hesabı durur.
+  Future<bool> unlinkUser(UserModel user) async {
+    if (!canManageUser(user) || !user.isKisiselHesap) {
+      GlobalSnackbar.showError(l10n.rolesNoAccess);
+      return false;
+    }
+    _setSaving(true);
+    try {
+      final guides = _guidesOf(user);
+      await AcenteKatilimService.instance.ayril(user.id);
+      await _removeRole(user.id);
+      if (guides.isNotEmpty) await GuideAssignmentService.applyDiff({user.id: guides}, const {});
+      await _removeAssignments(user.id, user.agencyId);
+      users = users.where((u) => u.id != user.id).toList();
+      for (final ids in tripManagers.values) {
+        ids.remove(user.id);
+      }
+      AuditLog.write(
+        action: AuditAction.userUpdate,
+        actor: _currentUser,
+        targetType: 'user',
+        targetId: user.id,
+        targetName: user.userName,
+        details: {'unlink': true, 'agency_id': user.agencyId ?? ''},
+      );
+      GlobalSnackbar.showSuccess(l10n.katilimAdminRemoved);
+      return true;
+    } catch (e) {
+      debugPrint('unlinkUser: $e');
+      GlobalSnackbar.showError(l10n.adminUserUpdateFailed);
       return false;
     } finally {
       _setSaving(false);

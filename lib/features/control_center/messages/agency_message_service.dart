@@ -105,12 +105,13 @@ class AgencyMessageService {
   static const _batchLimit = 400;
 
   /// Tek acentenin yazışması (eskiden yeniye).
-  /// İndeks: agency_messages (agency_id ASC, created_at ASC).
+  /// Kota: son 300 mesaj. İndeks: agency_messages (agency_id ASC, created_at ASC/DESC).
   Stream<List<AgencyMessage>> streamThread(String agencyId) => CcApi.on
       ? RealtimeHub.instance.refreshing(['agency:$agencyId'], () => _apiList({'agency_id': agencyId, 'limit': '2000'}))
       : _col
       .where('agency_id', isEqualTo: agencyId)
       .orderBy('created_at')
+      .limitToLast(300)
       .snapshots()
       .map((s) => s.docs.map(AgencyMessage.fromFirestore).toList());
 

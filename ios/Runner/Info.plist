@@ -62,9 +62,9 @@
 
 	<!-- İzin açıklamaları (App Store incelemesi bunları okur; neden gerektiği açık yazılmalı). -->
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Ayet Ara, dinlediğiniz Kur'an okuyuşunu yazıya çevirip ayeti bulmak için konuşma tanımayı kullanır.</string>
+	<string>Tercüman söylediklerinizi yazıya çevirip tercüme etmek, Ayet Ara da dinlediği Kur'an okuyuşundan ayeti bulmak için konuşma tanımayı kullanır.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Telsiz ile rehberin konuşabilmesi ve izin verildiğinde sizin rehbere konuşabilmeniz için mikrofon kullanılır.</string>
+	<string>Telsizde rehberin yayın yapabilmesi ve söz verildiğinde sizin konuşabilmeniz, tercümanın söylediklerinizi çevirmesi ve Ayet Ara'nın okunan ayeti tanıyabilmesi için mikrofon kullanılır.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Anlaşmalı dükkanların ve rehberin telsiz Wi-Fi'ının QR kodunu okutmak, dükkan logosu çekmek için kamera kullanılır.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -76,20 +76,19 @@
 	<key>NSMotionUsageDescription</key>
 	<string>Tavaf ve sa'y sırasında attığınız adımları saymak için hareket verisi kullanılır.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>İnternet olmadığında rehberin telsiz yayınına bağlanmak ve aynı Wi-Fi ağındaki arkadaşlarınızla konum paylaşmak için yerel ağ kullanılır.</string>
+	<string>İnternet olmadığında rehberin telsiz yayınına bağlanmak için yerel ağ kullanılır.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>İnternet yokken yakındaki arkadaşlarınızla şifreli konum paylaşmak için Bluetooth kullanılır.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>İnternet yokken yakındaki arkadaşlarınızla şifreli konum paylaşmak ve telsiz sesini Bluetooth kulaklıktan dinleyebilmeniz için Bluetooth kullanılır.</string>
 
-	<!-- Arka plan: telsiz/Kur'an sesi, konum paylaşımı, bildirimler. -->
+	<!-- Arka plan: telsiz/Kur'an sesi, konum paylaşımı, Bluetooth arkadaş takibi (gerekçeler: docs/APP_REVIEW_NOTLARI.md). -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
 		<string>bluetooth-central</string>
 		<string>bluetooth-peripheral</string>
 		<string>location</string>
-		<string>remote-notification</string>
 	</array>
 
 	<key>UIApplicationSceneManifest</key>

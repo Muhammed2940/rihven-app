@@ -42,6 +42,18 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     if (done && mounted) Navigator.pop(context);
   }
 
+  /// Kendi hesabıyla katılan kişi silinmez, acenteden çıkarılır.
+  Future<void> _unlink(UserModel user) async {
+    final ok = await showConfirmDialog(
+      context,
+      title: context.l10n.katilimAdminRemove,
+      message: context.l10n.katilimAdminRemoveBody(user.userName),
+    );
+    if (!ok || !mounted) return;
+    final done = await context.read<AdminProvider>().unlinkUser(user);
+    if (done && mounted) Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -70,11 +82,18 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
               icon: const Icon(Icons.edit),
               onPressed: () => Navigator.pushNamed(context, '/admin/users/create', arguments: user),
             ),
-            IconButton(
-              tooltip: l.commonDelete,
-              icon: const Icon(Icons.delete_outline),
-              onPressed: p.isSaving ? null : () => _delete(user),
-            ),
+            if (p.onlyUnlink(user))
+              IconButton(
+                tooltip: l.katilimAdminRemove,
+                icon: const Icon(Icons.link_off),
+                onPressed: p.isSaving ? null : () => _unlink(user),
+              )
+            else
+              IconButton(
+                tooltip: l.commonDelete,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: p.isSaving ? null : () => _delete(user),
+              ),
           ],
         ],
       ),

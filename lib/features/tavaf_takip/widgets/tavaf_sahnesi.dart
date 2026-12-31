@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../data/takip_konumlari.dart';
+import '../data/takip_metinleri.dart';
 import 'sahne_3b.dart';
 
 Vec3 v3(Vec2 p, [double z = 0]) => Vec3(p.x, p.y, z);
@@ -158,16 +159,16 @@ Sahne3B tavafSahnesiOlustur({double halkaYaricap = 20}) {
   final rabbenaNokta = Vec2.lerp(g.yemani, g.hacer, 0.5);
   final multezemNokta = Vec2.lerp(g.hacer, g.kapi, 0.5);
   final etiketler = <Etiket3B>[
-    Etiket3B(v3(c, h + 2), 'Kâbe', oncelik: 2),
-    Etiket3B(v3(g.hacer + (g.hacer - c).birim * 0.8, 1.4), 'Hacerü\'l-Esved', anahtar: 'hacer', oncelik: 3),
-    Etiket3B(v3(multezemNokta + (multezemNokta - c).birim * 1.5, 2.0), 'Mültezem', anahtar: 'multezem'),
-    Etiket3B(v3(g.iraki + (g.iraki - c).birim * 1.0, 2.5), 'Rükn-i Irâkî'),
-    Etiket3B(v3(g.sami + (g.sami - c).birim * 1.0, 2.5), 'Rükn-i Şâmî'),
-    Etiket3B(v3(g.yemani + (g.yemani - c).birim * 1.0, 2.5), 'Rükn-i Yemânî', anahtar: 'yemani'),
-    Etiket3B(v3(m + n * (bDis + 0.5), 1.8), 'Hicr-i İsmail', anahtar: 'hicr'),
-    Etiket3B(v3(mk, 3.6), 'Makam-ı İbrahim', anahtar: 'makam'),
+    Etiket3B(v3(c, h + 2), TakipMetin.etKabe, oncelik: 2),
+    Etiket3B(v3(g.hacer + (g.hacer - c).birim * 0.8, 1.4), TakipMetin.etHacer, anahtar: 'hacer', oncelik: 3),
+    Etiket3B(v3(multezemNokta + (multezemNokta - c).birim * 1.5, 2.0), TakipMetin.etMultezem, anahtar: 'multezem'),
+    Etiket3B(v3(g.iraki + (g.iraki - c).birim * 1.0, 2.5), TakipMetin.etIraki),
+    Etiket3B(v3(g.sami + (g.sami - c).birim * 1.0, 2.5), TakipMetin.etSami),
+    Etiket3B(v3(g.yemani + (g.yemani - c).birim * 1.0, 2.5), TakipMetin.etYemani, anahtar: 'yemani'),
+    Etiket3B(v3(m + n * (bDis + 0.5), 1.8), TakipMetin.etHicr, anahtar: 'hicr'),
+    Etiket3B(v3(mk, 3.6), TakipMetin.etMakam, anahtar: 'makam'),
     Etiket3B(v3(rabbenaNokta + (rabbenaNokta - c).birim * 9, 0.5), 'Rabbenâ âtinâ…', anahtar: 'rabbena'),
-    Etiket3B(v3(g.hacer + bYon * (metafR - 6), 0.5), 'Başlangıç çizgisi'),
+    Etiket3B(v3(g.hacer + bYon * (metafR - 6), 0.5), TakipMetin.etBaslangic),
   ];
 
   return Sahne3B(

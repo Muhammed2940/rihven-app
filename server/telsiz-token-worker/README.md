@@ -1,6 +1,6 @@
 # Umre Rehberim sunucusu (Cloudflare Worker)
 
-Dört iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
+Sekiz iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
 
 1. **`POST /token`**: telsiz (LiveKit) erişim token'ı. Mağaza sürümünde LiveKit gizli anahtarı
    uygulamaya **girmez**.
@@ -16,10 +16,34 @@ Dört iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
    token'ıyla okunur; çağıran sahibi ya da taşıyan personel olmalı, uyarı açık ve en fazla 15 dk
    önce açılmış olmalı. Bildirim metninde kişi adı yoktur (`src/sos_push.js`). Gizli: `FIREBASE_SA_JSON`.
 
+5. **`POST /push/duyuru`** `{id}`: acente duyurusunu (`notifications/{id}`) `agency_<id>` ya da
+   `trip_<id>` konusuna gönderir. Yalnız belgeyi yazan (`created_by`), en fazla 15 dk içinde ve
+   kurallardaki create yetkisiyle (rehber: yalnız atandığı sefer). Kişiye özel duyuru konuya gitmez,
+   yalnız o kişinin `fcm_token`'ına (`src/duyuru_push.js`). Gizli: `FIREBASE_SA_JSON`.
+6. **`POST /account/delete`** `{uid, from}`: Auth hesabını, `users/{uid}`'i ve bağlı Firestore / RTDB
+   verilerini siler; yasal saklama gereken kayıtlar (işlem, puan, kupon, satın alma, denetim)
+   anonimleşir. Süper admin herkesi (kök hariç); genel yönetici hacı/rehber/acente admini; acente
+   admini kendi acentesinin hacı/rehberini; bireysel hesabı yalnız süper admin ya da sahibi.
+   `{done:false, next}` dönerse aynı istek `from: next` ile yinelenir (`src/account_delete.js`).
+   Gizli: `FIREBASE_SA_JSON` (hizmet hesabı Firestore, Authentication ve Realtime Database
+   yöneticisi olmalı; konsoldan indirilen varsayılan `firebase-adminsdk` anahtarı yeterlidir).
+
+7. **`GET /veri`** (kimlik doğrulamasız): Mekke/Medine hava durumu (MET Norway, CC BY 4.0) ve USD
+   tabanlı kur (ExchangeRate-API, yedek fawazahmed0; atıf uygulamada). Cron Trigger (`*/30`) KV
+   `VERI`'ye çalışma başına en çok bir kez yazar (günde ≤48). `Cache-Control: max-age=900`; ilk cron
+   çalışana dek 503 (`src/veri.js`). Ücretsiz planda cron CPU sınırı 10 ms: deploy sonrası
+   `npx wrangler tail` ile "exceeded CPU" olmadığı kontrol edilmeli.
+8. **`POST /ceviri`** `{q, source, target}` → `{ceviri}`: Workers AI `@cf/meta/m2m100-1.2b`. Firebase
+   ID token zorunlu (anonim oturum kabul edilmez), `q` ≤3000, diller tr/en/ar. `⟦Tn⟧` bozulursa 422,
+   kota/hız sınırı 429. Metin loglanmaz. Hız sınırı kullanıcı başına 20/dk, bellek içi (isolate
+   başına, en iyi çaba); kesin tavan Workers AI günlük ücretsiz kotasıdır (`src/ceviri.js`).
+
 ## Telsiz (`/token`, `src/yetki.js`, `firestore.rules` ile aynı mantık)
 - Kimlik: Firebase ID token (Google'ın açık anahtarlarıyla doğrulanır).
 - Rol ve acente: `users/{uid}`, kullanıcının **kendi** token'ıyla Firestore'dan okunur.
 - Süper admin / genel yönetici: her oda, yayıncı. Acente admini: kendi acentesinin odası, yayıncı.
+- Rehber: yalnız atandığı seferin odası (`trip_managers/{sefer}_{uid}`), yayıncı. Acente geneli
+  (`_all`) oda rehbere kapalı.
 - Misafir: kendi acentesinin **canlı** yayını, dinleyici. Rehber söz verdiyse
   (`telsiz/{id}.speaker_uid == uid`) yalnız mikrofon yayınlar. Uygulama söz gelince yeniden bağlanır.
 - Google/Apple (bireysel) oturum acentesiz misafirdir, telsize giremez.
@@ -52,6 +76,9 @@ npx wrangler secret put ASC_ISSUER_ID        # App Store Connect → Users and A
 npx wrangler secret put ASC_KEY_ID
 npx wrangler secret put ASC_PRIVATE_KEY      # .p8 dosyasının içeriği (BEGIN/END satırları dahil)
 
+# /veri önbelleği: çıkan id wrangler.toml'daki KV_NAMESPACE_ID_BURAYA yerine yazılır
+npx wrangler kv namespace create VERI
+
 npx wrangler deploy
 ```
 
@@ -69,5 +96,5 @@ anahtarı ondan ayrı olmalı; test APK'ları dağıtımdan çekilince eski anah
 ## Test
 
 ```powershell
-npm test      # yetki (10) + satın alma (20), genel bildirim, SOS push: Apple/Google/Firestore taklit edilerek
+npm test      # yetki, satın alma, genel bildirim, SOS ve duyuru push, hesap silme, hava/kur, çeviri (taklit servislerle)
 ```

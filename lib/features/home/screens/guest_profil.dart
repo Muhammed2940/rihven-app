@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/magaza_config.dart';
 import '../../../common/widgets/yasal_metinler_tile.dart';
 import '../../../common/widgets/language_picker.dart';
 import '../../../common/widgets/login_required.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
+import '../widgets/doviz_bolumu.dart';
 
 /// Girişsiz kullanımda Profil sekmesi: giriş düğmesi, kimin nasıl gireceği, dil, destek.
 /// Görünüm bilgi ekranlarının kartlarıyla ([InfoCardBox], [InfoIconBadge]) aynı.
@@ -63,7 +65,7 @@ class GuestProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            l.guestProfileBody,
+            kPaketSatisi ? l.guestProfileBody : l.guestProfileBodyNotr,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textMuted),
           ),
@@ -82,7 +84,7 @@ class GuestProfileScreen extends StatelessWidget {
           const SizedBox(height: 20),
           row(Icons.groups_rounded, l.guestAgencyTitle, l.guestAgencyBody),
           const SizedBox(height: 12),
-          row(Icons.person_rounded, l.guestIndividualTitle, l.guestIndividualBody),
+          row(Icons.person_rounded, l.guestIndividualTitle, kPaketSatisi ? l.guestIndividualBody : l.guestIndividualBodyNotr),
           const SizedBox(height: 12),
           InfoCardBox(
             child: ListTile(
@@ -95,6 +97,7 @@ class GuestProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const YasalMetinlerTile(),
+          const DovizBolumu(),
         ],
       ),
     );

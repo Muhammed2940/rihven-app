@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../common/services/staff_public_service.dart';
 import '../models/user_model.dart';
 import 'user_repository.dart';
 
@@ -9,8 +10,14 @@ class FirebaseUserRepository implements UserRepository {
 
   @override
   Future<UserModel?> getUserById(String id) async {
-    final doc = await _users.doc(id).get();
-    return doc.exists ? UserModel.fromFirestore(doc) : null;
+    try {
+      final doc = await _users.doc(id).get();
+      return doc.exists ? UserModel.fromFirestore(doc) : null;
+    } on FirebaseException catch (e) {
+      // Misafir personelin users belgesini okuyamaz; açık kartını (ad, telefon) okur.
+      if (e.code != 'permission-denied') rethrow;
+      return StaffPublicService.read(id);
+    }
   }
 
   @override

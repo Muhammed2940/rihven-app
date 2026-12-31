@@ -31,7 +31,7 @@ await admin(async (db) => {
   await setDoc(doc(db, 'shops', 'S1'), { agency_id: A, name: 'A', discount_percent: 10, commission_percent: 5, is_active: true });
   await setDoc(doc(db, 'shops', 'S2'), { agency_id: 'all', name: 'Herkes', discount_percent: 15, is_active: true });
   await setDoc(doc(db, 'shops', 'S3'), { agency_id: '', name: 'Boş', discount_percent: 15, is_active: true });
-  await setDoc(doc(db, 'platform_settings', 'payments'), { demo_payments: true });
+  await setDoc(doc(db, 'platform_settings', 'finance'), { platform_share_percent: 20 });
   // Hazır haklar (sunucu/süper admin yazmış gibi)
   await setDoc(doc(db, 'entitlements', 'bp'), { paket: 'umre', status: 'active', paid_until: gun(20), source: 'demo', updated_at: ts });
   await setDoc(doc(db, 'entitlements', 'bfull'), { paket: 'full', status: 'pending_approval', paid_until: gun(10), source: 'demo', updated_at: ts });
@@ -123,15 +123,15 @@ await t('bireysel satın alma kaydını silemez', () => assertFails(deleteDoc(do
 await t('süper admin satın alma kaydını okur', () => assertSucceeds(getDoc(doc(as('sa'), 'purchases', 'ios_1'))));
 await t('süper admin de satın alma kaydı yazamaz', () =>
   assertFails(setDoc(doc(as('sa'), 'purchases', 'ios_3'), { uid: 'bp' })));
-await t('bireysel ödeme ayarını değiştiremez', () =>
-  assertFails(setDoc(doc(google('bp'), 'platform_settings', 'payments'), { demo_payments: true })));
+await t('bireysel finans ayarını değiştiremez', () =>
+  assertFails(setDoc(doc(google('bp'), 'platform_settings', 'finance'), { platform_share_percent: 0 })));
 
 console.log('Platform ayarları:');
 await admin((db) => setDoc(doc(db, 'platform_settings', 'app'), { maintenance_mode: false, min_build: 1 }));
 await t('oturumsuz kullanıcı uygulama ayarını (bakım/sürüm) okur', () =>
   assertSucceeds(getDoc(doc(env.unauthenticatedContext().firestore(), 'platform_settings', 'app'))));
 await t('bireysel uygulama ayarını okur', () => assertSucceeds(getDoc(doc(google('bf'), 'platform_settings', 'app'))));
-await t('bireysel ödeme ayarını OKUYAMAZ', () => assertFails(getDoc(doc(google('bf'), 'platform_settings', 'payments'))));
+await t('bireysel finans ayarını OKUYAMAZ', () => assertFails(getDoc(doc(google('bf'), 'platform_settings', 'finance'))));
 await t('oturumsuz finans ayarını okuyamaz', () =>
   assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), 'platform_settings', 'finance'))));
 await t('acente hacısı uygulama ayarını yazamaz', () =>

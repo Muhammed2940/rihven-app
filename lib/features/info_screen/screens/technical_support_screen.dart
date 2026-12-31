@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/app_theme.dart';
+import '../../../core/config/site_config.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_theme.dart';
@@ -14,8 +15,8 @@ class TechnicalSupportScreen extends StatelessWidget {
 
   static const _telefon1 = '+90 555 021 69 74';
   static const _telefon2 = '+90 530 378 09 68';
-  static const _eposta1 = 'support@rihven.app';
-  static const _eposta2 = 'info@rihven.app';
+  static const _eposta1 = kDestekEposta;
+  static const _eposta2 = kBilgiEposta;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +91,7 @@ class TechnicalSupportScreen extends StatelessWidget {
               value: eposta1,
               onTap: () => _launchEmail(context, eposta1),
             ),
-            _buildContactCard(
+            if (eposta2.isNotEmpty) _buildContactCard(
               context,
               icon: Icons.email_rounded,
               label: t.infoTechEmail2,

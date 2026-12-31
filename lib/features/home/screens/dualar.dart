@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/varlik_config.dart';
 import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../dualar/data/hadis_data.dart';
@@ -68,7 +69,7 @@ class _DualarState extends State<Dualar> {
         automaticallyImplyLeading: false,
         title: Text(l.ibadetTabTitle),
         actions: [
-          IconButton(
+          if (kDuaIndirmeAcik) IconButton(
             tooltip: l.homeDownloadContent,
             icon: const Icon(Icons.cloud_download_outlined),
             onPressed: () => ContentDownloadDialog.show(context),

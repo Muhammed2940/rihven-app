@@ -145,15 +145,14 @@ class HomeProvider extends ChangeNotifier {
   List<NotificationModel>? _notifications;
   List<NotificationModel>? get notifications => _notifications;
 
-  /// Ana sayfadaki aşağı çekip yenileme: kurlar ve ezan vakitleri HERKES için
+  /// Ana sayfadaki aşağı çekip yenileme: ezan vakitleri HERKES için
   /// (acentesiz bireysel dahil); duyurular ve takvim etkinlikleri yalnız acentesi olana.
   Future<void> refresh(String? agencyId, {UserModel? user, AppStateProvider? app}) async {
     final hasAgency = agencyId != null && agencyId.isNotEmpty;
     await Future.wait([
-      loadRates(),
       if (app != null) _refreshPrayerTimes(app),
       if (hasAgency) loadEvents(agencyId, force: true),
-      if (hasAgency) _refreshNotifications(agencyId),
+      if (hasAgency) _refreshNotifications(agencyId, user ?? app?.currentUser),
       loadInbox(user),
     ]);
   }
@@ -177,9 +176,10 @@ class HomeProvider extends ChangeNotifier {
     app.setSessionData(mekkePrayer: r[0], medinePrayer: r[1]);
   }
 
-  Future<void> _refreshNotifications(String agencyId) async {
+  Future<void> _refreshNotifications(String agencyId, UserModel? user) async {
     try {
-      _notifications = await NotificationRepository.instance.getNotificationsByAgency(agencyId);
+      _notifications = await NotificationRepository.instance.getNotificationsByAgency(agencyId,
+          misafirUid: user == null ? null : duyuruMisafirUid(user));
       notifyListeners();
     } catch (e) {
       debugPrint('HomeProvider.refresh notifications: $e');
@@ -187,7 +187,7 @@ class HomeProvider extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------------------
-  // Canlı döviz (Yahoo Finance, yedek ExchangeRate-API)
+  // Döviz (ExchangeRate-API, yedek fawazahmed0; servis en az 60 dk önbellekler)
   // ---------------------------------------------------------------------------
   LiveRates? _rates;
   LiveRates? get rates => _rates;
@@ -197,11 +197,22 @@ class HomeProvider extends ChangeNotifier {
   String? get ratesError => _ratesError;
   Timer? _ratesTimer;
 
-  /// Ana sayfa açıkken kurları hemen yükler ve 2 dakikada bir yeniler.
+  int _ratesViewers = 0;
+
+  /// Kur kartı görünürken hemen yükler ve 2 dakikada bir yeniler. Her çağrının
+  /// karşılığında kart gizlenince [stopRates] çağrılır.
   void startRates() {
+    _ratesViewers++;
     if (_ratesTimer != null) return;
     loadRates();
     _ratesTimer = Timer.periodic(const Duration(minutes: 2), (_) => loadRates());
+  }
+
+  void stopRates() {
+    if (_ratesViewers > 0) _ratesViewers--;
+    if (_ratesViewers > 0) return;
+    _ratesTimer?.cancel();
+    _ratesTimer = null;
   }
 
   Future<void> loadRates() async {
@@ -272,7 +283,8 @@ class HomeProvider extends ChangeNotifier {
       Future<List<NotificationModel>> acente() async {
         if (user == null || agencyId.isEmpty) return const [];
         try {
-          final list = await NotificationRepository.instance.getNotificationsByAgency(agencyId, limit: 30);
+          final list = await NotificationRepository.instance.getNotificationsByAgency(agencyId,
+              limit: 30, misafirUid: duyuruMisafirUid(user));
           final myTrips = {user.mekkeSeferiId, user.medineSeferiId}.whereType<String>().where((s) => s.isNotEmpty);
           return list.where((n) {
             final to = n.userToken;

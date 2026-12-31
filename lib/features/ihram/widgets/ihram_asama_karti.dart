@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../info_screen/data/l10n_text.dart';
 import '../../info_screen/screens/ihram_restrictions_screen.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../../simulasyon/widgets/simulasyon_widgets.dart';
 import '../data/ihram_asamalari.dart';
 import 'telbiye_sayaci.dart';
-
-/// Veri dosyasındaki metin ya [L10nText] ya da düz [String]dir.
-String ihramMetin(BuildContext context, Object m) => m is L10nText ? m.of(context) : m.toString();
 
 /// Dikey zaman çizelgesinde tek aşama: solda numaralı çizgi, sağda açılır kart.
 class IhramAsamaKarti extends StatelessWidget {
@@ -95,14 +92,14 @@ class IhramAsamaKarti extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Wrap(spacing: 6, children: [
-                              if (oneCikan) const InfoChip('Şimdi', icon: Icons.near_me_rounded, strong: true),
-                              if (tamamlandi) const InfoChip('Tamamlandı', icon: Icons.check_rounded),
+                              if (oneCikan) InfoChip(context.l10n.ihramNow, icon: Icons.near_me_rounded, strong: true),
+                              if (tamamlandi) InfoChip(context.l10n.ihramCompleted, icon: Icons.check_rounded),
                             ]),
                           ),
-                        Text(asama.baslik,
+                        Text(asama.baslik.of(context),
                             style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.text)),
                         const SizedBox(height: 2),
-                        Text(asama.ozet, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.3)),
+                        Text(asama.ozet.of(context), style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.3)),
                       ],
                     ),
                   ),
@@ -134,11 +131,11 @@ class IhramAsamaKarti extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4, bottom: 8),
               child: Row(children: [
                 if (g.ikon != null) ...[Icon(g.ikon, size: 18, color: AppColors.primary), const SizedBox(width: 6)],
-                Text(g.baslik!,
+                Text(g.baslik!.of(context),
                     style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.primary)),
               ]),
             ),
-          for (final m in g.maddeler) BulletText(ihramMetin(context, m)),
+          for (final m in g.maddeler) BulletText(m.of(context)),
         ],
         if (asama.dua != null) ...[
           const SizedBox(height: 6),
@@ -146,19 +143,19 @@ class IhramAsamaKarti extends StatelessWidget {
           const SizedBox(height: 10),
         ],
         for (final a in asama.araclar) ...[_arac(context, a), const SizedBox(height: 10)],
-        for (final n in asama.notlar) InfoNote(ihramMetin(context, n)),
-        for (final u in asama.uyarilar) InfoNote(ihramMetin(context, u), warning: true),
+        for (final n in asama.notlar) InfoNote(n.of(context)),
+        for (final u in asama.uyarilar) InfoNote(u.of(context), warning: true),
         const SizedBox(height: 6),
         tamamlandi
             ? OutlinedButton.icon(
                 onPressed: onTamamla,
                 icon: const Icon(Icons.undo_rounded, size: 18),
-                label: const Text('İşareti kaldır'),
+                label: Text(context.l10n.ihramUnmark),
               )
             : ElevatedButton.icon(
                 onPressed: onTamamla,
                 icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
-                label: const Text('Tamamlandım'),
+                label: Text(context.l10n.ihramMarkDone),
               ),
       ],
     );
@@ -174,13 +171,13 @@ class IhramAsamaKarti extends StatelessWidget {
             MaterialPageRoute<void>(builder: (_) => const IhramRestrictionsScreen()),
           ),
           icon: const Icon(Icons.list_alt_rounded, size: 18),
-          label: const Text('Tüm ihram yasaklarını gör'),
+          label: Text(context.l10n.ihramSeeProhibitions),
         );
       case IhramAsamaAraci.tavafSimulasyonu:
         return OutlinedButton.icon(
           onPressed: () => Navigator.of(context).pushNamed('/tavaf-simulasyonu'),
           icon: const Icon(Icons.threesixty_rounded, size: 18),
-          label: const Text('Tavaf simülasyonunu aç'),
+          label: Text(context.l10n.ihramOpenTawafSim),
         );
     }
   }

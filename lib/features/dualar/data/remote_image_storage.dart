@@ -1,17 +1,19 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/config/varlik_config.dart';
 import '../../../core/providers/locale_provider.dart';
 
-/// Sunucudaki görselleri (dua sayfaları, Kur'an sayfaları) cihaza indirip
-/// uygulama belgeler klasöründe saklayan ortak yardımcı.
+/// Dua sayfası görsellerini uygulama belgeler klasöründe hazır eden ortak yardımcı.
 ///
-/// Orijinal uygulamadaki Tavaf/Say/Quran storage servislerinin ortak mantığı.
-/// Sunucu: `https://hactapot.xyz/<remoteFolder>/<dosya>`.
+/// Orijinal uygulamadaki Tavaf/Say storage servislerinin ortak mantığı. Kaynak sırası:
+/// cihazdaki kopya, uygulama paketi (`assets/dualar/<remoteFolder>/`), uzak adres
+/// ([kDuaGorselUrl]).
 class RemoteImageStorage {
   RemoteImageStorage({
     required this.remoteFolder,
@@ -22,7 +24,6 @@ class RemoteImageStorage {
     this.accept = 'image/*',
   });
 
-  static const String baseUrl = 'https://hactapot.xyz';
   static const Duration _timeout = Duration(seconds: 45);
 
   final String remoteFolder;
@@ -47,15 +48,30 @@ class RemoteImageStorage {
 
   Future<bool> isFileDownloaded(String fileName) async {
     final f = File(await getLocalFilePath(fileName));
-    return await f.exists() && await f.length() > 0;
+    if (await f.exists() && await f.length() > 0) return true;
+    return _copyFromAssets(fileName, f);
+  }
+
+  /// Dosya pakete gömülüyse belgeler klasörüne kopyalar.
+  Future<bool> _copyFromAssets(String fileName, File target) async {
+    try {
+      final data = await rootBundle.load('assets/dualar/$remoteFolder/$fileName');
+      final tmp = File('${target.path}.asset');
+      await tmp.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
+      await tmp.rename(target.path);
+      return true;
+    } catch (_) {
+      return false; // pakette yok
+    }
   }
 
   Future<String?> getLocalFilePathIfExists(String fileName) async =>
       await isFileDownloaded(fileName) ? await getLocalFilePath(fileName) : null;
 
   static Future<bool> hasInternetConnection() async {
+    if (!kDuaIndirmeAcik) return false;
     try {
-      final r = await InternetAddress.lookup('hactapot.xyz').timeout(const Duration(seconds: 6));
+      final r = await InternetAddress.lookup(Uri.parse(kDuaGorselUrl).host).timeout(const Duration(seconds: 6));
       return r.isNotEmpty && r.first.rawAddress.isNotEmpty;
     } catch (_) {
       return false;
@@ -69,11 +85,12 @@ class RemoteImageStorage {
       onProgress?.call(1);
       return path;
     }
+    if (!kDuaIndirmeAcik) throw StorageException(l10n.dualarDownloadFailedShort);
     if (!await hasInternetConnection()) throw StorageException.noInternet();
 
     final tmp = File('$path.part');
     try {
-      final req = http.Request('GET', Uri.parse('$baseUrl/$remoteFolder/$fileName'))
+      final req = http.Request('GET', Uri.parse('$kDuaGorselUrl/$remoteFolder/$fileName'))
         ..headers.addAll({'Accept': accept, 'Connection': 'keep-alive', 'User-Agent': 'UmremApp/1.0'});
       final res = await _client.send(req).timeout(_timeout);
       if (res.statusCode != 200) throw StorageException(l10n.dualarServerError(res.statusCode));

@@ -9,6 +9,9 @@ const env = await initializeTestEnvironment({
   database: { rules: readFileSync('../../database.rules.json', 'utf8'), host: '127.0.0.1', port: 9000 },
 });
 await env.clearDatabase();
+// Testteki şifre hesapları gerçekte olduğu gibi kayıtlı (roles/{uid} var).
+await env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), 'roles'),
+  Object.fromEntries(['u1', 'u2', 'u3', 'u4'].map((u) => [u, { role: 'misafir', agencyId: 'A' }]))));
 
 const dbOf = (uid) => env.authenticatedContext(uid, { email: `${uid}@x.test`, firebase: { sign_in_provider: 'password' } }).database();
 const anonDb = () => env.unauthenticatedContext().database();
@@ -37,6 +40,7 @@ console.log('--- sos_relay yazma');
 }
 await t('başkası adına by YAZAMAZ', () => assertFails(set(ref(dbOf('u1'), path(TAG, pid())), pkt('u2'))));
 await t('oturumsuz YAZAMAZ', () => assertFails(set(ref(anonDb(), path(TAG, pid())), pkt('u1'))));
+await t('rolsüz şifre hesabı YAZAMAZ', () => assertFails(set(ref(dbOf('sahte'), path(TAG, pid())), pkt('sahte'))));
 await t('istemci zamanı (at) YAZAMAZ', () => assertFails(set(ref(dbOf('u1'), path(TAG, pid())), pkt('u1', { at: Date.now() - 5000 }))));
 await t('eski at YAZAMAZ', () => assertFails(set(ref(dbOf('u1'), path(TAG, pid())), pkt('u1', { at: 1 }))));
 await t('59 karakterlik p YAZAMAZ', () => assertFails(set(ref(dbOf('u1'), path(TAG, pid())), pkt('u1', { p: 'A'.repeat(59) }))));

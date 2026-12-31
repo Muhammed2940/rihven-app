@@ -176,8 +176,10 @@ console.log('--- friend_keys');
 const keyVal = (over = {}) => ({ p: 'k'.repeat(120), updated_at: Date.now(), ...over });
 {
   await t('link yokken anahtar REDDEDİLİR', () => assertFails(set(ref(dbOf('s1'), 'friend_keys/r1/s1'), keyVal())));
-  await t('aynı güncellemede link+key KABUL', () => assertSucceeds(update(rootRef(dbOf('s1')), {
+  await t('karşı tarafın kaydı yokken link+key REDDEDİLİR', () => assertFails(update(rootRef(dbOf('s1')), {
     'friend_links/s1/r1': true, 'friend_keys/r1/s1': keyVal() })));
+  await seed('friend_links/s1/r1', true);
+  await seed('friend_keys/r1/s1', keyVal());
   await t('tek yönlü linkle var olan anahtar GÜNCELLENEMEZ (rıza yok)', () => assertFails(set(ref(dbOf('s1'), 'friend_keys/r1/s1'), keyVal({ p: 'z'.repeat(100) }))));
   await seed('friend_links/r1/s1', true);
   await t('karşılıklı link varken anahtar güncellenir', () => assertSucceeds(set(ref(dbOf('s1'), 'friend_keys/r1/s1'), keyVal({ p: 'z'.repeat(100) }))));
@@ -295,16 +297,13 @@ console.log('--- Kodla ekleme akışı (uçtan uca, çok-yollu güncellemeler)')
 
 console.log('--- friend_keys rızası ve çevrimdışı ilk anahtar');
 {
-  await t('(d) çevrimdışı: A link+key birlikte ilk yazım KABUL (B linki yok)', () => assertSucceeds(update(rootRef(dbOf('oa')), {
-    'friend_links/oa/ob': true, 'friend_keys/ob/oa': keyVal() })));
-  await t('(d) A anahtarı tek yönlü linkle YENİLEYEMEZ (B rızası yok)', () => assertFails(set(ref(dbOf('oa'), 'friend_keys/ob/oa'), keyVal({ p: 'q'.repeat(100) }))));
+  await t('(d) çevrimdışı: A yalnız kendi linkini yazar', () => assertSucceeds(set(ref(dbOf('oa'), 'friend_links/oa/ob'), true)));
+  await t('(d) B kaydı yokken A anahtar YAZAMAZ', () => assertFails(set(ref(dbOf('oa'), 'friend_keys/ob/oa'), keyVal())));
   await t('(d) B karşılıklı link+key yazar', () => assertSucceeds(update(rootRef(dbOf('ob')), {
     'friend_links/ob/oa': true, 'friend_keys/oa/ob': keyVal() })));
-  await t('(d) B kabulünden sonra A anahtarı yeniler', () => assertSucceeds(set(ref(dbOf('oa'), 'friend_keys/ob/oa'), keyVal({ p: 'q'.repeat(100) }))));
-  await t('rızasız spam: ilk anahtar sonrası ikinci yazım REDDEDİLİR', async () => {
-    await assertSucceeds(update(rootRef(dbOf('sp')), { 'friend_links/sp/vic': true, 'friend_keys/vic/sp': keyVal() }));
-    await assertFails(set(ref(dbOf('sp'), 'friend_keys/vic/sp'), keyVal({ p: 'w'.repeat(100) })));
-  });
+  await t('(d) B kabulünden sonra A anahtarı yazar', () => assertSucceeds(set(ref(dbOf('oa'), 'friend_keys/ob/oa'), keyVal({ p: 'q'.repeat(100) }))));
+  await t('rızasız spam: ilk anahtar da REDDEDİLİR', () => assertFails(
+    update(rootRef(dbOf('sp')), { 'friend_links/sp/vic': true, 'friend_keys/vic/sp': keyVal() })));
   await t('alıcının göndericiye isteği varsa anahtar yenilenir', async () => {
     await seed('friend_keys/kq/kp', keyVal());
     await seed('friend_links/kp/kq', true);
@@ -317,12 +316,28 @@ console.log('--- friend_msgs rızası ve ayrılma bildirimi');
 {
   await seed('friend_links/ma/mb', true);
   await t('tek yönlü link: normal mesaj REDDEDİLİR', () => assertFails(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00001'), msgVal('ma'))));
-  await t('tek yönlü link: u=true ayrılma bildirimi KABUL', () => assertSucceeds(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00002'), msgVal('ma', { u: true }))));
+  await t('tek yönlü link: u=true ayrılma bildirimi de REDDEDİLİR', () => assertFails(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00002'), msgVal('ma', { u: true }))));
   await t('u=false ile tek yönlü REDDEDİLİR', () => assertFails(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00003'), msgVal('ma', { u: false }))));
   await t('u boolean değilse REDDEDİLİR', () => assertFails(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00004'), msgVal('ma', { u: 'evet' }))));
   await t('link hiç yokken u=true bile REDDEDİLİR', () => assertFails(set(ref(dbOf('mz'), 'friend_msgs/mb/msgrz00005'), msgVal('mz', { u: true }))));
   await seed('friend_links/mb/ma', true);
   await t('karşılıklı link: normal mesaj KABUL', () => assertSucceeds(set(ref(dbOf('ma'), 'friend_msgs/mb/msgrz00006'), msgVal('ma'))));
+}
+
+console.log('--- kendi kendine açılmış e-posta hesabı (rolü yok)');
+{
+  await seed('roles/kayitli', { role: 'misafir', agencyId: 'A' });
+  const sahte = () => dbOf('sahte', 'password');
+  const b43 = 'A'.repeat(43);
+  await t('rolsüz şifre hesabı friend_links YAZAMAZ', () => assertFails(set(ref(sahte(), 'friend_links/sahte/x'), true)));
+  await t('rolsüz şifre hesabı davet açamaz', () => assertFails(set(ref(sahte(), `friend_invites/sahte/${iid()}`), invite())));
+  await t('rolsüz şifre hesabı friend_fixes YAZAMAZ', () => assertFails(set(ref(sahte(), 'friend_fixes/sahte'), fixVal())));
+  await t('rolsüz şifre hesabı sos_pubs YAZAMAZ', () => assertFails(set(ref(sahte(), 'sos_pubs/sahte'), b43)));
+  await t('rolsüz şifre hesabı chat_pubs YAZAMAZ', () => assertFails(set(ref(sahte(), 'chat_pubs/sahte'), b43)));
+  await t('anonim hesap chat_pubs YAZAMAZ', () => assertFails(set(ref(dbOf('anon1', 'anonymous'), 'chat_pubs/anon1'), b43)));
+  await t('acente hesabı (rolü var) sos_pubs yazar', () => assertSucceeds(set(ref(dbOf('kayitli', 'password'), 'sos_pubs/kayitli'), b43)));
+  await t('acente hesabı friend_links yazar', () => assertSucceeds(set(ref(dbOf('kayitli', 'password'), 'friend_links/kayitli/x'), true)));
+  await t('Google hesabı chat_pubs yazar', () => assertSucceeds(set(ref(dbOf('gg'), 'chat_pubs/gg'), b43)));
 }
 
 console.log('--- Genel');

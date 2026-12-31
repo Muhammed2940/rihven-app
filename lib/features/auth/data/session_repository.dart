@@ -53,7 +53,7 @@ class PerEntitySessionRepository implements SessionRepository {
       _safe(
         'duyurular',
         () async => _isSet(agencyId)
-            ? await NotificationRepository.instance.getNotificationsByAgency(agencyId!, limit: 3)
+            ? await NotificationRepository.instance.getNotificationsByAgency(agencyId!, limit: 3, misafirUid: duyuruMisafirUid(user))
             : null,
       ),
     ]);

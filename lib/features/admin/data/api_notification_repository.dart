@@ -30,7 +30,7 @@ class ApiNotificationRepository implements NotificationRepository {
   }
 
   @override
-  Future<List<NotificationModel>> getNotificationsByAgency(String agencyId, {int limit = 3}) =>
+  Future<List<NotificationModel>> getNotificationsByAgency(String agencyId, {int limit = 3, String? misafirUid}) =>
       _list({'agency_id': agencyId}, limit);
 
   @override

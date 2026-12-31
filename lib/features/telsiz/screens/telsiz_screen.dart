@@ -215,6 +215,11 @@ class _GuideViewState extends State<_GuideView> {
       if (ok == true) await _c.stopBroadcast();
       return;
     }
+    // Rehber acente geneline yayın açamaz (kurallar ve Worker reddeder): atandığı sefer gerekir.
+    if (widget.user.isRehber && _selected == TelsizBroadcast.allTrips) {
+      GlobalSnackbar.showError(context.l10n.rolesNoAccess);
+      return;
+    }
     final ok = await _c.startBroadcast(user: widget.user, tripId: _selected);
     final msg = _c.errorMessage;
     if (!ok && msg != null) {
@@ -280,7 +285,8 @@ class _GuideViewState extends State<_GuideView> {
                   else
                     DropdownButtonFormField<String>(
                       key: ValueKey('trip_$_selected'),
-                      initialValue: _selected,
+                      // Seferi olmayan rehberde seçili değer yok.
+                      initialValue: widget.user.isRehber && !_trips.any((t) => t.id == _selected) ? null : _selected,
                       isExpanded: true,
                       decoration: InputDecoration(
                         prefixIcon: const Icon(Icons.groups_rounded, color: AppColors.primary),
@@ -298,7 +304,8 @@ class _GuideViewState extends State<_GuideView> {
                             value: t.id,
                             child: Text(_tripLabel(t.id), overflow: TextOverflow.ellipsis),
                           ),
-                        DropdownMenuItem(value: TelsizBroadcast.allTrips, child: Text(l.telsizAllAgency)),
+                        if (!widget.user.isRehber)
+                          DropdownMenuItem(value: TelsizBroadcast.allTrips, child: Text(l.telsizAllAgency)),
                       ],
                       onChanged: live || busy ? null : (v) => setState(() => _selected = v ?? _selected),
                     ),

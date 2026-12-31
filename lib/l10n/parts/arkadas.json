@@ -235,9 +235,9 @@
   "ar": "لا يوجد بلوتوث منخفض الطاقة في هذا الجهاز. يُستخدم الإنترنت والشبكة المحلية."
  },
  "arkadasIosNote": {
-  "tr": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'u Android telefonlar Bluetooth ile göremeyebilir; internet ve yerel ağ çalışmaya devam eder.",
-  "en": "On iPhone keep the app open for best results. In the background, Android phones may not see the iPhone over Bluetooth; internet and local network keep working.",
-  "ar": "على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى هواتف أندرويد جهاز iPhone عبر البلوتوث؛ يستمر الإنترنت والشبكة المحلية."
+  "tr": "iPhone'da en iyi sonuç için uygulamayı açık tutun. Arka plandayken iPhone'unuz diğer telefonlara Bluetooth ile görünmeyebilir; internet üzerinden paylaşım sürer.",
+  "en": "On iPhone keep the app open for best results. In the background, other phones may not see your iPhone over Bluetooth; sharing over the internet keeps working.",
+  "ar": "على iPhone أبقِ التطبيق مفتوحًا لأفضل نتيجة. في الخلفية قد لا ترى الهواتف الأخرى جهازك عبر البلوتوث؛ وتستمر المشاركة عبر الإنترنت."
  },
  "arkadasRequestsTitle": {
   "tr": "Arkadaşlık istekleri",
@@ -911,9 +911,9 @@
   "ar": "النقل عبر المجموعة: تمرر الهواتف القريبة المواقع المشفرة، فيصلك موقع صديق خارج المدى. لا يستطيع الناقلون قراءة المواقع."
  },
  "arkadasLimitAndroid": {
-  "tr": "Android: ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
-  "en": "Android: keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.",
-  "ar": "أندرويد: يعمل والشاشة مغلقة عبر إشعار دائم. إذا أوقفه توفير البطارية اختر \"غير مقيد\"."
+  "tr": "Ekran kapalıyken de kalıcı bildirimle çalışır. Pil tasarrufu uygulamayı durdurursa pil ayarlarından \"kısıtlama yok\" seçin.",
+  "en": "Keeps working with the screen off via a persistent notification. If battery saver stops it, choose \"unrestricted\" in battery settings.",
+  "ar": "يستمر بالعمل والشاشة مطفأة عبر إشعار دائم. إذا أوقفه موفر البطارية فاختر «غير مقيد» من إعدادات البطارية."
  },
  "arkadasLimitIos": {
   "tr": "iPhone: arka planda konum sürer, ama Bluetooth bulunabilirliği azalır. En iyi sonuç için uygulamayı açık tutun.",

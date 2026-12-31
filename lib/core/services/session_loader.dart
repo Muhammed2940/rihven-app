@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../common/services/push_device_service.dart';
 import '../../common/services/firebase_messaging_service.dart';
 import '../../common/services/notification_topic_service.dart';
+import '../../common/services/staff_public_service.dart';
 import '../../features/admin/models/currency_model.dart';
 import '../../features/admin/models/hotel_model.dart';
 import '../../features/admin/models/notification_model.dart';
@@ -76,6 +77,8 @@ class SessionLoader {
 
   /// FCM token'ı kaydeder ve topic'lere abone olur. Bekletmeden (arka planda) çağrılabilir.
   static Future<void> registerMessaging(UserModel user) async {
+    // Personel kendi açık kartını tazeler (misafir ad/telefonu oradan okur).
+    if (StaffPublicService.staffTypes.contains(user.userType)) unawaited(StaffPublicService.sync(user.id));
     final api = FirebaseApi();
     try {
       final token = await api.getFcmToken().timeout(const Duration(seconds: 10));

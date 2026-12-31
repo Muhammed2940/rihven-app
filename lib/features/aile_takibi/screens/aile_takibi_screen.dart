@@ -17,6 +17,7 @@ import '../../paketler/providers/personal_plan_provider.dart';
 import '../models/tracking_link.dart';
 import '../providers/aile_takibi_provider.dart';
 import '../widgets/new_link_sheet.dart';
+import '../../../common/widgets/login_required.dart';
 import '../widgets/tracking_link_card.dart';
 import '../widgets/views_sheet.dart';
 
@@ -34,14 +35,17 @@ class AileTakibiScreen extends StatelessWidget {
     if (AileTakibiProvider.hasRight(user)) return _AileBody(user: user!);
 
     final l = context.l10n;
-    final bireysel = user?.isBireysel ?? false;
+    if (user == null) return LoginRequiredScreen(title: l.aileTitle, icon: Icons.family_restroom_rounded);
+    final bireysel = user.isBireysel;
+    // Paket adı ve satın alma çağrısı yalnız satış açıkken.
+    final satis = bireysel && kPaketSatisi;
     return Scaffold(
       appBar: AppBar(title: Text(l.aileTitle)),
       body: EmptyStateWidget(
         icon: Icons.family_restroom_rounded,
-        message: bireysel ? l.aileGateTitle : l.aileUnavailableTitle,
-        subtitle: bireysel ? l.aileGateBody : l.aileUnavailableBody,
-        action: bireysel && kPaketSatisi
+        message: satis ? l.aileGateTitle : l.aileUnavailableTitle,
+        subtitle: satis ? l.aileGateBody : (bireysel ? null : l.aileUnavailableBody),
+        action: satis
             ? ElevatedButton.icon(
                 onPressed: () => Navigator.of(context).pushNamed('/paketler'),
                 icon: const Icon(Icons.workspace_premium_rounded),

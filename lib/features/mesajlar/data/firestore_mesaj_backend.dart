@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../auth/data/firebase_user_repository.dart';
 import '../../auth/models/user_model.dart';
 import 'mesaj_backend.dart';
 import 'mesaj_models.dart';
@@ -194,8 +195,9 @@ class FirestoreMesajBackend implements MesajBackend {
     }
     final r = b.rehberUid ?? '';
     if (r.isNotEmpty) {
-      final d = await users.doc(r).get();
-      if (d.exists) sonuc.insert(0, UserModel.fromFirestore(d));
+      // Misafir users belgesini okuyamaz; depo staff_public kartına düşer.
+      final u = await FirebaseUserRepository().getUserById(r);
+      if (u != null) sonuc.insert(0, u);
     }
     return sonuc;
   }

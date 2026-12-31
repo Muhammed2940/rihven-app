@@ -42,6 +42,10 @@ class LocationTrackingProvider extends ChangeNotifier {
   final Map<String, String> _nameCache = {};
   bool _disposed = false;
 
+  /// Anahtar başına son snapshot sıra numarası: ad sorgusu bekleyen eski snapshot yeniyi ezmesin.
+  final Map<String, int> _seq = {};
+  int _next(String key) => _seq[key] = (_seq[key] ?? 0) + 1;
+
   UserLocationModel? get selectedLocation => selectedUserId == null ? null : locations[selectedUserId];
 
   void _notify() {
@@ -56,11 +60,13 @@ class LocationTrackingProvider extends ChangeNotifier {
     _notify();
     _allSub?.cancel();
     _allSub = LocationBackend.instance.watchAgency(id).listen((v) async {
+      final seq = _next('*');
       final next = <String, UserLocationModel>{};
       for (final e in v.entries) {
         final entry = await _createLocationEntry(e.key, e.value);
         if (entry != null) next[entry.key] = entry.value;
       }
+      if (seq != _seq['*']) return;
       locations = next;
       isLoading = false;
       error = null;
@@ -97,7 +103,9 @@ class LocationTrackingProvider extends ChangeNotifier {
       }
       var first = true;
       _userSubs[uid] = LocationBackend.instance.watchUser(id, uid).listen((v) async {
+        final seq = _next(uid);
         final entry = await _createLocationEntry(uid, v);
+        if (seq != _seq[uid]) return;
         if (entry == null) {
           locations.remove(uid);
         } else {
@@ -130,7 +138,9 @@ class LocationTrackingProvider extends ChangeNotifier {
     _notify();
     _singleSub?.cancel();
     _singleSub = LocationBackend.instance.watchUser(agencyId!, uid).listen((v) async {
+      final seq = _next(uid);
       final entry = await _createLocationEntry(uid, v);
+      if (seq != _seq[uid]) return;
       if (entry == null) {
         locations.remove(uid);
       } else {

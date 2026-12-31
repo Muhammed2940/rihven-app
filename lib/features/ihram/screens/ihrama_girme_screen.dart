@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../common/services/local_notification_service.dart';
 import '../../../common/services/location_permission.dart';
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
 import '../data/ihram_asamalari.dart';
@@ -152,9 +153,9 @@ class _IhramaGirmeScreenState extends State<IhramaGirmeScreen> {
   void _bildirimGonder(IhramKonumDurumu d) {
     if (!_bildirimAcik || d == _sonBildirilen) return;
     if (d == IhramKonumDurumu.yaklasiyor) {
-      LocalNotificationService.show(kBildirimBaslik, kBildirimMetin, key: 'ihram_mikat_yaklasma');
+      LocalNotificationService.show(kBildirimBaslik.current, kBildirimMetin.current, key: 'ihram_mikat_yaklasma');
     } else if (d == IhramKonumDurumu.mikatta) {
-      LocalNotificationService.show(kBildirimMikattaBaslik, kBildirimMikattaMetin, key: 'ihram_mikat_yaklasma');
+      LocalNotificationService.show(kBildirimMikattaBaslik.current, kBildirimMikattaMetin.current, key: 'ihram_mikat_yaklasma');
     }
     _sonBildirilen = d;
   }
@@ -213,11 +214,11 @@ class _IhramaGirmeScreenState extends State<IhramaGirmeScreen> {
     final evet = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('İlerlemeyi sıfırla'),
-        content: const Text('Tüm "Tamamlandım" işaretleri kaldırılacak.'),
+        title: Text(ctx.l10n.ihramResetTitle),
+        content: Text(ctx.l10n.ihramResetBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Sıfırla')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.l10n.ihramCancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ctx.l10n.ihramReset)),
         ],
       ),
     );
@@ -238,10 +239,10 @@ class _IhramaGirmeScreenState extends State<IhramaGirmeScreen> {
     final oneCikan = _oneCikanId;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('İhrama Girme'),
+        title: Text(context.l10n.ihramTitle),
         actions: [
           IconButton(
-            tooltip: 'İlerlemeyi sıfırla',
+            tooltip: context.l10n.ihramResetTitle,
             onPressed: _tamamlanan.isEmpty ? null : _sifirla,
             icon: const Icon(Icons.restart_alt_rounded),
           ),
@@ -264,8 +265,8 @@ class _IhramaGirmeScreenState extends State<IhramaGirmeScreen> {
             onBildirim: _bildirimAyarla,
             demoSecici: DemoKonumSecici(secili: _demoSecili, onSec: _demoSec),
           ),
-          const InfoNote(kUcakNotu, icon: Icons.flight_takeoff_rounded),
-          const InfoSectionLabel('Aşamalar', icon: Icons.timeline_rounded),
+          InfoNote(kUcakNotu.of(context), icon: Icons.flight_takeoff_rounded),
+          InfoSectionLabel(context.l10n.ihramStages, icon: Icons.timeline_rounded),
           for (var i = 0; i < _asamalar.length; i++)
             KeyedSubtree(
               key: _anahtarlar[_asamalar[i].id],
@@ -285,11 +286,10 @@ class _IhramaGirmeScreenState extends State<IhramaGirmeScreen> {
               ),
             ),
           const SizedBox(height: 4),
-          const Text(
-            'Bilgiler Diyanet İşleri Başkanlığı Hac ve Umre rehberi esas alınarak hazırlanmıştır. '
-            'Tereddüt ettiğiniz konuda kafile rehberinize danışın.',
+          Text(
+            context.l10n.ihramSourceNote,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.4),
+            style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.4),
           ),
         ],
       ),
@@ -337,12 +337,12 @@ class _IlerlemeBasligi extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  bitti ? 'Hayırlı umreler!' : 'Adım adım ihrama girin',
+                  bitti ? context.l10n.ihramDoneHeader : context.l10n.ihramStepHeader,
                   style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800, color: AppColors.text),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$tamam / $toplam aşama tamamlandı',
+                  context.l10n.ihramProgress(tamam, toplam),
                   style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
                 ),
                 const SizedBox(height: 8),

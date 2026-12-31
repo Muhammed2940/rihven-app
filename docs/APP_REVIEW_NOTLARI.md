@@ -49,5 +49,39 @@ USER-GENERATED CONTENT
 PERMISSIONS
 - Location (always): lets the guide find pilgrims in crowds and lets family follow the pilgrim
   (optional, can be turned off). Microphone: walkie-talkie between guide and pilgrims.
-  Local network: offline walkie-talkie over the guide's Wi-Fi hotspot.
+  Local network: offline walkie-talkie over the guide's Wi-Fi hotspot. Speech recognition:
+  interpreter screen and finding a Quran verse from recitation.
+```
+
+## Arka plan modları (UIBackgroundModes)
+
+Gerekirse App Review'a yapıştırılır. `remote-notification` kaldırıldı: uygulama sessiz (content-available) push kullanmıyor.
+
+### Türkçe
+
+- **audio:** Kur'an tilaveti ekran kilitliyken ve uygulama arka plandayken çalmaya devam eder (kilit ekranı kontrolleriyle). Rehberin canlı telsiz anlatımı da ibadet sırasında telefon cepteyken dinlenir.
+- **location:** Kullanıcı açarsa konumu, rehberinin, ailesinin ya da eklediği arkadaşlarının onu kalabalıkta bulabilmesi için arka planda paylaşılır. Paylaşım istenildiği an kapatılır; iOS konum göstergesi açık kalır.
+- **bluetooth-central:** İnternet yokken Arkadaş Takibi, yakındaki arkadaşların telefonlarını Bluetooth LE ile tarar ve şifreli konum paketlerini alır.
+- **bluetooth-peripheral:** Aynı özellik için telefon Bluetooth LE ile yayın yapar; böylece arkadaşlar internet olmadan bu kullanıcının konumunu alabilir.
+
+Deneme yolu: Arkadaş Takibi ekranı (iki cihazla), Kur'an ekranında bir sure oynatıp ekranı kilitleme, ana sayfadaki konum paylaşımı anahtarı (rehberli hesapla).
+
+### English (paste into App Review notes)
+
+```
+BACKGROUND MODES
+- audio: Quran recitation keeps playing with the screen locked (with lock screen controls), and
+  pilgrims listen to their guide's live walkie-talkie commentary while the phone is in their pocket.
+  To test: open Quran, play a surah, lock the screen.
+- location: when the user turns sharing on, their location keeps updating in the background so their
+  guide, family or added friends can find them in very large crowds. It can be turned off at any time
+  and the iOS background location indicator is shown.
+- bluetooth-central: Friend Tracking works without internet; it scans for friends' phones over
+  Bluetooth LE and receives end-to-end encrypted location packets.
+- bluetooth-peripheral: for the same feature the phone advertises over Bluetooth LE so that friends
+  can receive this user's encrypted location without internet. To test: two devices, Friend Tracking.
+
+PRAYER REMINDERS
+Adhan reminders are scheduled local notifications (no background execution). The notification plays a
+short adhan excerpt; tapping it plays the full adhan in the app.
 ```

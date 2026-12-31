@@ -88,25 +88,4 @@ class AgencyProvider extends ChangeNotifier {
   }
 
   Future<bool> toggleActive(AgencyModel agency) => updateAgency(agency.copyWith(isActive: !agency.isActive));
-
-  Future<bool> deleteAgency(String id) async {
-    try {
-      await AgencyRepository.instance.deleteAgency(id);
-      AuditLog.write(
-        action: AuditAction.agencyDelete,
-        actor: currentAuditActor(),
-        targetType: 'agency',
-        targetId: id,
-        targetName: agencies.where((a) => a.id == id).firstOrNull?.name ?? '',
-      );
-      agencies = agencies.where((a) => a.id != id).toList();
-      GlobalSnackbar.showSuccess(l10n.adminAgencyDeleted);
-      notifyListeners();
-      return true;
-    } catch (e) {
-      debugPrint('deleteAgency: $e');
-      GlobalSnackbar.showError(l10n.adminAgencyDeleteFailed);
-      return false;
-    }
-  }
 }

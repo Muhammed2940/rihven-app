@@ -10,7 +10,12 @@ import '../data/hicri_data.dart';
 /// Hicri takvim: Ümmü'l-Kurâ tablosuna göre hesaplanmış ay görünümü + yaklaşan dini günler.
 /// Hesaplanmış tarih resmî hilal ilanı gibi gösterilmez (şartname §9): ±1 gün notu.
 class HicriTakvimScreen extends StatefulWidget {
-  const HicriTakvimScreen({super.key});
+  const HicriTakvimScreen({super.key, this.baslik, this.showBack = true, this.ustBolum = const []});
+
+  /// Takvim sekmesinde farklı başlık ve en üstte kişisel tarihler gösterilir.
+  final String? baslik;
+  final bool showBack;
+  final List<Widget> ustBolum;
 
   @override
   State<HicriTakvimScreen> createState() => _HicriTakvimScreenState();
@@ -55,10 +60,11 @@ class _HicriTakvimScreenState extends State<HicriTakvimScreen> {
     final t = context.l10n;
     final yaklasan = yaklasanDiniGunler(bugun: _bugun);
     return Scaffold(
-      appBar: AppBar(title: Text(t.hicriTitle)),
+      appBar: AppBar(title: Text(widget.baslik ?? t.hicriTitle), automaticallyImplyLeading: widget.showBack),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
         children: [
+          ...widget.ustBolum,
           _bugunKarti(),
           const SizedBox(height: 14),
           _ayKarti(),

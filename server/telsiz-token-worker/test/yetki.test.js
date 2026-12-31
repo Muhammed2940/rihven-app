@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { authorize, broadcastIdOf, checkBroadcast, cleanName, resolveRole, ROOT_EMAIL } from '../src/yetki.js';
+import { authorize, broadcastIdOf, checkBroadcast, checkGuideTrip, cleanName, resolveRole, ROOT_EMAIL } from '../src/yetki.js';
 
 const pw = (email) => ({ email, firebase: { sign_in_provider: 'password' } });
 const A = 'demo_agency_hekzapot';
@@ -100,4 +100,24 @@ test('ad temizleme', () => {
   assert.equal(cleanName('  Ayşe\u0000 ', 'Misafir'), 'Ayşe');
   assert.equal(cleanName('', 'Misafir'), 'Misafir');
   assert.equal(cleanName('a'.repeat(100), 'x').length, 60);
+});
+
+test('rehber: yalnız atandığı seferin odasında yayıncı; acente geneli oda kapalı', () => {
+  const who = { role: 'rehber', agency: A };
+  const v = authorize(who, room(A));
+  assert.equal(v.ok, true);
+  assert.equal(v.tripId, 'demo_trip_mekke');
+  assert.equal(v.needsDocCheck, true);
+  assert.deepEqual(checkGuideTrip(v, who, { agency_id: A }), { ok: true });
+  assert.equal(checkGuideTrip(v, who, null).ok, false);
+  assert.equal(checkGuideTrip(v, who, { agency_id: 'baska' }).status, 403);
+  assert.equal(authorize(who, room(A, 'all')).ok, false);
+  assert.equal(authorize(who, room('demo_agency_baska')).ok, false);
+  assert.equal(checkBroadcast(v, who, { agency_id: 'baska' }, 'r1').ok, false);
+  assert.equal(checkBroadcast(v, who, null, 'r1').canPublish, true);
+});
+
+test('rehber olmayan yayıncıdan sefer ataması istenmez', () => {
+  const who = { role: 'acente_admin', agency: A };
+  assert.deepEqual(checkGuideTrip(authorize(who, room(A)), who, null), { ok: true });
 });

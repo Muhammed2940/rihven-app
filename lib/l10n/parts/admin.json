@@ -1629,5 +1629,6 @@
     "tr": "Atama kaydedilemedi",
     "en": "Could not save the assignment",
     "ar": "تعذّر حفظ التعيين"
-  }
+  },
+  "adminUserRoleWriteFailed": {"tr": "Kişi kaydedildi ama konum yetkisi yazılamadı. Kişiyi açıp yeniden kaydedin.", "en": "Saved, but the location permission could not be written. Open the person and save again.", "ar": "تم الحفظ، لكن تعذر كتابة إذن الموقع. افتح الشخص واحفظ مرة أخرى."}
 }

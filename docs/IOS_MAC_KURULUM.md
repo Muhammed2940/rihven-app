@@ -138,9 +138,16 @@ flutter build ipa --release --dart-define-from-file=magaza.env.json --dart-defin
 - Giriş: TC ile, **Apple ile giriş**. Google girişi iOS'ta bilerek gizli.
 - Bildirim izni geliyor mu? Yönetici panelinden bir duyuru gönderip uygulama kapalıyken gelmesini bekleyin.
 - Konum, harita, Kur'an/dua indirme, tercüman (ilk açılışta dil modeli iner), zikirmatik.
-- **iOS'ta olmayanlar** (Android'e özel yerel kod): ezan hatırlatıcısı, ayet duvarı,
-  internetsiz telsizde hotspot kurma. Ekranları "bu cihazda desteklenmiyor" der. Mağaza
-  açıklamasında iOS için bunlar vaat edilmemeli.
+- **Ezan hatırlatıcısı (iOS'a özel yol, yerel bildirim):**
+  - Bildirimde ezan sesi çalıyor mu? Sesler `ios/Runner/ezan_*.wav`, Xcode'da Runner › Build Phases › Copy Bundle Resources içinde görünmeli.
+  - "Vaktinde" bildirimine dokununca tam ezan okunuyor mu? Uygulama açık, arka planda ve kapalıyken ayrı ayrı deneyin.
+  - Telefonun sessiz anahtarı açıkken uygulama içinde çalan ezan duyulmayabilir.
+  - Odak (Focus) modunda bildirim susabilir. Time Sensitive yetkisi eklenmedi; gerekirse App ID'de açılır.
+- **Konum:** uygulama arka plandayken ve telefon kilitliyken 10 dakikadan uzun süre konum gelmeye devam ediyor mu? Uygulama tamamen kapatılırsa iOS konumu durdurur, bu beklenen davranış.
+- **Açılış:** konsolda `flutter_background_service` / BGTaskScheduler hatası ya da çökme var mı?
+- **İnternetsiz telsiz (hotspot):** iOS'ta UDP yayını kapalı (multicast yetkisi yok). Ağ geçidi yedeğiyle bağlanıyor mu?
+- **iOS'ta olmayanlar:** ayet duvarı (gizli), yerel ağ üzerinden arkadaş bulma (kapalı; Apple'dan `com.apple.developer.networking.multicast` yetkisi istenirse açılır), internetsiz telsizde hotspot kurma. Mağaza açıklamasında iOS için bunlar vaat edilmemeli.
+- **App Store Connect gizlilik formu** `ios/Runner/PrivacyInfo.xcprivacy` ile eşleşmeli.
 - SOS: bkz. aşağıdaki not.
 
 ## 9. App Store incelemesi öncesi (TestFlight yeterli olunca)
