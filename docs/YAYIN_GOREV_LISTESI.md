@@ -25,7 +25,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 
 ## P0: Güvenlik, gizli anahtar, veri kaybı
 
-- **Y-1 Kök hesap.** Betiklerdeki TC yedeği kaldırıldı: TAMAMLANDI. Kökün uid'e bağlanması için uid gerekli; şifrenin kontrol edilip değiştirilmesi de kullanıcıda: ONAY BEKLİYOR.
+- **Y-1 Kök hesap.** Betiklerdeki TC yedeği kaldırıldı; kök Firestore, RTDB ve Worker'da uid'ye bağlandı (48ebe29, kurallarla birlikte yüklenecek): TAMAMLANDI. Şifre değişikliği kullanıcıda.
 - **Y-2 Rehber acente sınırını aşıyordu.** Kural ve `trip_managers` düzeltildi. TAMAMLANDI; kurallar henüz yüklenmedi, deploy sırasına bakın.
 - **Kurallarla kapanan açıklar:** TAMAMLANDI (yüklenmedi).
   - Y-7: acente admini katılmış bireysel hesabın kimlik alanlarını değiştirebiliyordu.
@@ -110,7 +110,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 
 ## Kullanıcıdan beklenenler
 
-1. Kök şifresinin değiştirilmesi ve kök uid'si.
+1. Kök şifresinin değiştirilmesi (uid alındı).
 2. Worker deploy erişimi: wrangler, hizmet hesabı JSON'u, yeni LiveKit anahtarı.
 3. ~~Blaze/PHP~~ → PHP (karar verildi). VPS bilgileri: sağlayıcı, IP, Plesk var mı.
 4. Konum paylaşımı varsayılanı (Y-10).
