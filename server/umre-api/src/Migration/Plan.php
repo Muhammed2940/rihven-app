@@ -84,6 +84,9 @@ final class Plan
                 }
                 return $out;
             },
+            // Uygulama sabit tutarlı kuponu 'fixed' yazar; şema 'amount' bekler.
+            'coupons' => static fn(string $id, ?string $p, array $d): array => [['coupons',
+                ['id' => $id] + (($d['type'] ?? null) === 'fixed' ? ['type' => 'amount'] + $d : $d)]],
             'login_ids' => static fn(string $id, ?string $p, array $d): array => is_string($d['uid'] ?? null)
                 ? [['patch:users', ['_key' => ['id' => $d['uid']], 'login_id' => $id]]] : [],
             'auth_secrets' => static fn(string $id, ?string $p, array $d): array => [['auth_secrets', ['user_id' => $id, 'algo' => 'bcrypt_hmac'] + $d]],

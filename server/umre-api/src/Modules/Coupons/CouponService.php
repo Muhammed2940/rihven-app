@@ -86,10 +86,12 @@ final class CouponService
             $o['description'] = P3::str($b, 'description', 500, '');
         }
         if (array_key_exists('type', $b)) {
-            if (!in_array($b['type'], ['percent', 'amount'], true)) {
+            // Uygulama sabit tutarı 'fixed' diye gönderir; saklanan ad 'amount'.
+            $tur = $b['type'] === 'fixed' ? 'amount' : $b['type'];
+            if (!in_array($tur, ['percent', 'amount'], true)) {
                 throw P3::bad('Geçersiz kupon türü.');
             }
-            $o['type'] = $b['type'];
+            $o['type'] = $tur;
         }
         foreach (['value' => [1, 10_000_000], 'min_spend' => [0, 10_000_000], 'max_discount' => [0, 10_000_000]] as $k => [$min, $max]) {
             if (array_key_exists($k, $b)) {
