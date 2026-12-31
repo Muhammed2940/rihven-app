@@ -40,7 +40,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 - **Y-24** acente admininin başkası adına RTDB rolü yazabilmesi ve **Y-20** esnaf girişinin 6 haneli PIN'le korunması: BLOKE (sunucu ya da Blaze kararı).
 - **Y-3 Spark planında en çok 100 eşzamanlı RTDB bağlantısı.** KARAR (31 Ara): Blaze yok, konum kendi VPS'imizdeki PHP API'ye taşınıyor (`docs/VPS_KURULUM.md` §8): BLOKE (VPS teslimi).
 - **Y-8** acente silme yerine pasife alma (kurallar dahil) ve **Y-31** sefer silmenin toplu yazımla yapılması: TAMAMLANDI. Kalıcı silme sonraya bırakıldı.
-- **Y-9, Y-18, Y-19 Tam hesap silme** (`/account/delete`, Auth dahil; acentede "Acenteden çıkar", silme talepleri ekranında buton): TEST BEKLİYOR (Worker deploy). Muhasebe kayıtlarının silinmeyip anonimleştirilmesi: ONAY BEKLİYOR.
+- **Y-9, Y-18, Y-19 Tam hesap silme** (`/account/delete`, Auth dahil; acentede "Acenteden çıkar", silme talepleri ekranında buton): TEST BEKLİYOR (Worker deploy). Muhasebe kayıtlarının silinmeyip anonimleştirilmesi: KARAR (31 Ara) uygun.
 - **Y-13 Okuma kotası.** Kontrol Merkezi sayfalandı, genel adminde acente seçimi zorunlu: TAMAMLANDI. 7 yeni indeksin yüklenmesi gerekiyor.
 - **K-1 Test APK'larında LiveKit gizli anahtarı.** Kademeli geçiş planı aşağıda; eski anahtarın iptali: ONAY BEKLİYOR.
 
@@ -81,7 +81,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 - **K-16 Hava durumu.** Open-Meteo'dan (ticari kullanım yasak) MET Norway'e geçildi; Worker `/veri` ucu ve cron hazır. TEST BEKLİYOR.
 - **Döviz.** Yahoo kaldırıldı; ExchangeRate-API birincil, fawazahmed0 yedek, atıf var. TAMAMLANDI.
 - **K-17 Harita.** OpenStreetMap kuralları için tam User-Agent ve merkezi karo adresi: TAMAMLANDI. Haremeyn bölgesi karolarının kendi sunucudan verilmesi: BLOKE (alan adı / Plesk).
-- **K-19 Dua görselleri.** `hactapot.xyz` KAPALI. 47 görselin 4'ü kurtarılıp uygulamaya gömüldü; Wayback Machine taraması sürüyor. Kalanlar için kullanıcının Natro yedeği ya da özgün dosyaları gerekli: ÇÖZÜLEMEDİ (kısmen).
+- **K-19 Dua görselleri.** `hactapot.xyz` KAPALI. 47 görselin 4'ü kurtarılıp uygulamaya gömüldü; Wayback Machine taraması sürüyor. Yedek yok (kullanıcı). Kitapçık (sayfa 15/20/39, yeşil başlık) internette bulunamadı; Diyanet ve 4 başka PDF karşılaştırıldı, eşleşmedi. Son yol: görselleri daha önce indirmiş bir telefondaki uygulama verisi. Aksi halde uygulamanın kendi metinlerinden aynı düzende yeniden üretim: ÇÖZÜLEMEDİ (kısmen).
 - **K-18 rihven.app.** Adresler tek yapılandırmada toplandı, kurulum belgesi `docs/ALAN_ADI_KURULUM.md`: TAMAMLANDI. DNS ve e-posta kurulumu: ONAY BEKLİYOR.
 - **KVKK metni.** KARAR (31 Ara): metin aynen kalıyor; veriler İstanbul'daki kendi sunucumuza (PHP + PostgreSQL) taşınacak. Metnin doğru olması için kişisel verilerin TAMAMI taşınmalı; yalnız konumla yetinilirse metin yanlış kalır. Tam kesme: `docs/KESME_PROVASI.md`. Mağaza yayınından önce bitmeli: BLOKE (VPS).
 - **K-15** Türkiye vakitleri için cihaz içi yedek hesap: PLANLI.
@@ -115,8 +115,8 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 3. ~~Blaze/PHP~~ → PHP (karar verildi). VPS bilgileri: sağlayıcı, IP, Plesk var mı.
 4. Konum paylaşımı varsayılanı (Y-10).
 5. ~~KVKK~~ → metin kalır, veri İstanbul'a taşınır (karar verildi).
-6. Hesap silmede anonimleştirme kararı.
+6. ~~Anonimleştirme~~ → uygun (karar verildi).
 7. Dua görselleri için Natro yedeği ya da özgün dosyalar.
-8. Alan adı: kayıt yeri, yönlendirilecek Gmail, Cloudflare, `rihven.com`.
-9. Tercüman davranışı (en/ar arayüzde) ve dini terim kontrol listesi.
+8. Alan adı: Natro ya da Bulutova'dan `rihven.com` alınacak (karar). Kalan: `rihven.app` de alınacak mı, yönlendirilecek Gmail, DNS'i Cloudflare'e taşıma.
+9. ~~Tercüman~~ → öncelik Türk vatandaşları; tercüman arayüz dilinden bağımsız hep Türkçeden açılır (yapıldı). Dini terim kontrol listesi bekliyor.
 10. App Check ve multicast yetkisi.

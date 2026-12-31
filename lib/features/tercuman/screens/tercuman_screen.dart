@@ -52,13 +52,7 @@ class _TercumanScreenState extends State<TercumanScreen> {
   @override
   void initState() {
     super.initState();
-    // Kaynak dil arayüz diline göre açılır (ar: Arapçadan Türkçeye).
-    final dil = localeProvider.locale.languageCode;
-    if (dil == 'en') _kaynak = 'en';
-    if (dil == 'ar') {
-      _kaynak = 'ar';
-      _hedef = 'tr';
-    }
+    // Uygulama Türk vatandaşları için: tercüman arayüz dilinden bağımsız, hep Türkçeden açılır.
     _hazirlikKontrol();
     SharedPreferences.getInstance().then((p) {
       if (!mounted) return;
