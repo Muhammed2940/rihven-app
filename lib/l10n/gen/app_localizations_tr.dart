@@ -7764,7 +7764,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ezanAlarmVoiceSource =>
-      'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).';
+      'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi.';
 
   @override
   String get ezanAlarmVolume => 'Ezan ses seviyesi';

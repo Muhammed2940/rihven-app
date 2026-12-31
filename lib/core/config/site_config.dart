@@ -10,9 +10,10 @@ const bool kAlanEpostaHazir = bool.fromEnvironment('ALAN_EPOSTA');
 const String kDestekEposta = kAlanEpostaHazir ? 'support@$kAlanAdi' : 'hekzapotsoftwaree@gmail.com';
 const String kBilgiEposta = kAlanEpostaHazir ? 'info@$kAlanAdi' : '';
 
-/// Web sitesi kök adresi (yasal metinler, hesap silme). Site alan adında yayına girince
-/// `--dart-define=SITE_URL=https://rihven.com` ile ya da buradaki varsayılanla değişir.
-const String kSiteUrl = String.fromEnvironment('SITE_URL', defaultValue: 'https://muhammed2940.github.io/rihven');
+/// Web sitesi kök adresi (yasal metinler, hesap silme, takip bağlantısı, harita manifesti).
+/// Kanonik adres `www`'lidir; `rihven.com` ve `rıhven.com` oraya yönlenir.
+/// Farklı bir adresle denemek için `--dart-define=SITE_URL=...` (sonunda `/` olmadan).
+const String kSiteUrl = String.fromEnvironment('SITE_URL', defaultValue: 'https://www.rihven.com');
 
 /// Yasal belge yolları sitedekiyle aynı: `/yasal/BELGE/` (TR), `/en/yasal/BELGE/`, `/ar/yasal/BELGE/`.
 enum YasalBelge { kvkk, gizlilik, acikRiza, kosullar }

@@ -4391,7 +4391,7 @@
   "ezanAlarmVibrate": "Ezanla birlikte titret",
   "ezanAlarmVoice": "Ezan sesi",
   "ezanAlarmVoiceNote": "\"Uygulamada\" işaretli sesler hazır gelir. Diğerleri seçince bir kez indirilir ve sonra internetsiz çalar. Dinlemek için ▶ düğmesine basın.",
-  "ezanAlarmVoiceSource": "Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).",
+  "ezanAlarmVoiceSource": "Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi.",
   "ezanAlarmVolume": "Ezan ses seviyesi",
   "ezanAlarmVolumeSub": "Telefonun alarm sesi seviyesine göre",
   "ezanAlarmYatsi": "Yatsı",

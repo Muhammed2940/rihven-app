@@ -2305,7 +2305,7 @@
   "ezanAlarmVibrate": "اهتزاز مع الأذان",
   "ezanAlarmVoice": "صوت الأذان",
   "ezanAlarmVoiceNote": "الأصوات المعلَّمة \"مدمج\" جاهزة مع التطبيق، والبقية تُنزَّل مرة عند اختيارها ثم تعمل دون إنترنت. اضغط ▶ للاستماع.",
-  "ezanAlarmVoiceSource": "تسجيلات الأذان: أرشيف Kiwifu/adhan-mp3 المفتوح (GitHub).",
+  "ezanAlarmVoiceSource": "تسجيلات الأذان: أرشيف Kiwifu/adhan-mp3 المفتوح.",
   "ezanAlarmVolume": "مستوى صوت الأذان",
   "ezanAlarmVolumeSub": "نسبةً إلى مستوى صوت المنبّه في الهاتف",
   "ezanAlarmYatsi": "العشاء",

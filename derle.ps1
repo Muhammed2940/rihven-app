@@ -5,7 +5,7 @@
 # Kendi sunucumuzla (PHP API + PostgreSQL):   .\derle.ps1 -Sunucu
 #   sunucu.env.json gerekir (örnek: sunucu.env.example.json; BACKEND=api, API_BASE). Git'e girmez.
 #   Sunucu yokken varsayılan derleme Firebase ile çalışır; ikisi aynı kaynak koddan çıkar.
-# Yeni giriş servisi (Kullanıcı ID + PIN): telsiz.env.json içine "AUTH_API": "https://alanadi/umre-api"
+# Yeni giriş servisi (Kullanıcı ID + PIN): telsiz.env.json içine "AUTH_API": "https://api.rihven.com"
 # satırı eklenirse aynı --dart-define-from-file ile derlemeye girer. Yoksa eski TC girişi kullanılır.
 param([switch]$Sunucu)
 Set-Location $PSScriptRoot

@@ -1,6 +1,6 @@
 /// Yeni giriş sistemi (Kullanıcı ID + PIN/şifre) için PHP servisinin adresi.
 ///
-/// Derlerken `--dart-define=AUTH_API=https://alanadi/umre-api` (veya
+/// Derlerken `--dart-define=AUTH_API=https://api.rihven.com` (veya
 /// `--dart-define-from-file` ile JSON içinde `"AUTH_API"`) verilir. `/v1` öneki
 /// servis tarafından eklenir; adreste olsa da olmasa da çalışır.
 ///

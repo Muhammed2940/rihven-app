@@ -1,50 +1,69 @@
-# Rıhven API: VPS kurulumu (Ubuntu 24.04, Plesk'siz)
+# Rıhven API ve site: VPS kurulumu (AlmaLinux 9.8, Plesk'siz)
 
 **Karar (31 Aralık 2026):** Firebase Spark planında RTDB en çok 100 eşzamanlı bağlantıya izin verir.
 Bu sınır yüzünden ilk adımda **konum** kendi VPS'imizdeki PHP API + PostgreSQL'e taşınıyor. Blaze plana
 geçilmiyor. Diğer özellikler aynı altyapıyla adım adım taşınır: `BACKEND_API_FEATURES`
-(`docs/POSTGRES_GECIS.md`, `docs/KESME_PROVASI.md`).
+(`docs/POSTGRES_GECIS.md`, `docs/KESME_PROVASI.md`). Site de aynı sunucudadır (`docs/ALAN_ADI_KURULUM.md`).
 
-VPS'te Plesk varsa bu belge yerine `server/umre-api/PLESK_KURULUM.md` izlenir.
+Sunucu:
+- **İşletim sistemi:** AlmaLinux 9.8.
+- **Erişim:** SSH, port 4383, yalnız anahtarla.
+- **Yazılımlar:** nginx, php-fpm 8.3 (Remi, `pm = ondemand`, kullanıcı `nginx`), PostgreSQL 16.
+- **Koruma ve bakım:** firewalld, fail2ban, dnf-automatic, certbot.
+- **Adresler:** `https://api.rihven.com` (önek yok, uçlar `/v1/...`), `https://www.rihven.com` (site).
 
-Gerekenler:
-- **VPS:** önerilen en az 2 vCPU, 4 GB RAM, 40 GB SSD; Ubuntu 24.04 LTS.
-- **Erişim:** root ya da sudo yetkili bir kullanıcı.
-- **Alan adı:** `api.rihven.com` (A kaydı VPS'in IP adresine).
-
-> Komutlar VPS'te SSH ile çalışır. Şifre, anahtar ve `config.php` içeriği bu belgeye, git'e ya da sohbete yazılmaz.
+> Komutlar VPS'te SSH ile çalışır (`ssh -p 4383 <kullanıcı>@<IP>`). Şifre, anahtar ve `config.php`
+> içeriği bu belgeye, git'e ya da sohbete yazılmaz.
 
 ---
 
-## 1. İlk güvenlik (10 dk)
+## 1. Güvenlik
+
+- SSH: port **4383**, `PasswordAuthentication no`, giriş yalnız anahtarla. Port değişikliğinde
+  SELinux etiketi de gerekir (`semanage port -a -t ssh_port_t -p tcp 4383`). Açık oturumu
+  kapatmadan ikinci bir pencereden girişi deneyin.
+- firewalld yalnız `http`, `https` ve `4383/tcp` açar:
 
 ```bash
-adduser rihven && usermod -aG sudo rihven         # root yerine bu kullanıcıyla çalışın
-# Kendi bilgisayarınızdan: ssh-copy-id rihven@<IP>  (SSH anahtarıyla giriş)
-sudo sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/; s/^#\?PermitRootLogin .*/PermitRootLogin no/' /etc/ssh/sshd_config
-sudo systemctl restart ssh
-sudo ufw allow OpenSSH && sudo ufw allow 80,443/tcp && sudo ufw enable
-sudo apt update && sudo apt -y upgrade && sudo apt -y install unattended-upgrades fail2ban
+sudo firewall-cmd --permanent --add-service=http --add-service=https --add-port=4383/tcp
+sudo firewall-cmd --reload && sudo firewall-cmd --list-all
+```
+
+- `fail2ban` (sshd jail'i 4383 portuna ayarlı) ve güvenlik güncellemeleri için `dnf-automatic` açık:
+
+```bash
+sudo systemctl enable --now fail2ban dnf-automatic.timer
 sudo timedatectl set-timezone Europe/Istanbul
 ```
 
 ## 2. Yazılımlar
 
 ```bash
-sudo apt -y install nginx postgresql postgresql-contrib \
-  php8.3-fpm php8.3-pgsql php8.3-curl php8.3-mbstring php8.3-xml php8.3-intl php8.3-bcmath \
-  certbot python3-certbot-nginx unzip
+sudo dnf -y install epel-release https://rpms.remirepo.net/enterprise/remi-release-9.rpm
+sudo dnf module reset php && sudo dnf -y module enable php:remi-8.3
+sudo dnf module reset postgresql && sudo dnf -y module enable postgresql:16
+sudo dnf -y install nginx postgresql-server postgresql-contrib \
+  php-fpm php-cli php-pgsql php-mbstring php-xml php-intl php-bcmath php-sodium \
+  certbot python3-certbot-nginx fail2ban dnf-automatic unzip
 php -m | grep -E 'pdo_pgsql|openssl|sodium|mbstring|curl'   # beşi de görünmeli
 ```
 
-## 3. PostgreSQL
+`/etc/php-fpm.d/www.conf`: `user = nginx`, `group = nginx`, `pm = ondemand`.
 
 ```bash
+sudo systemctl enable --now php-fpm nginx
+```
+
+## 3. PostgreSQL 16
+
+```bash
+sudo postgresql-setup --initdb && sudo systemctl enable --now postgresql
 sudo -u postgres psql -c "CREATE ROLE umre LOGIN PASSWORD '<güçlü-şifre>';"
 sudo -u postgres psql -c "CREATE DATABASE umre OWNER umre ENCODING 'UTF8';"
 ```
 
-PostgreSQL yalnız yerelden dinlesin; varsayılan ayar budur, `listen_addresses` değiştirilmez.
+PostgreSQL yalnız yerelden dinler (`listen_addresses` değiştirilmez). Uygulama `127.0.0.1` üzerinden
+şifreyle bağlandığı için `pg_hba.conf` içindeki yerel `host` satırları `scram-sha-256` olmalı.
 
 ## 4. Uygulamanın yüklenmesi
 
@@ -58,23 +77,26 @@ cd C:\dev\umrerehberim\server\umre-api
 VPS'e gönderin ve açın:
 
 ```bash
-scp dist/umre-api.zip rihven@<IP>:/tmp/          # kendi bilgisayarınızdan
+scp -P 4383 dist/umre-api.zip <kullanıcı>@<IP>:/tmp/     # kendi bilgisayarınızdan
 sudo mkdir -p /var/www/umre-api && sudo unzip -o /tmp/umre-api.zip -d /var/www/umre-api
-sudo chown -R www-data:www-data /var/www/umre-api
-sudo chmod 750 /var/www/umre-api/private
+sudo chown -R nginx:nginx /var/www/umre-api
+sudo chmod 700 /var/www/umre-api/private
+sudo restorecon -R /var/www/umre-api
 ```
 
 `config.php` ve servis hesabı yerleştirilir:
-- `private/config.php`: `config.example.php` kopyalanıp şunlar doldurulur: `db_dsn` (`pgsql:host=127.0.0.1;dbname=umre`), `db_user`, `db_pass`, `pepper`, `jwt_keys` (`php bin/jwt_keygen.php`), `push.fcm_project`, `root_uid` (`dulhBAG4clY2PY2x41kfXclAJij2`).
+- `private/config.php`: `config.example.php` kopyalanıp şunlar doldurulur: `db_dsn` (`pgsql:host=127.0.0.1;dbname=umre`), `db_user`, `db_pass`, `pepper`, `jwt_keys` (`php bin/jwt_keygen.php`), `push.fcm_project`, `root_uid`.
 - `private/service-account.json`: Firebase hizmet hesabı.
 
 ```bash
-cd /var/www/umre-api && sudo -u www-data php bin/migrate.php --status && sudo -u www-data php bin/migrate.php
+cd /var/www/umre-api && sudo -u nginx php bin/migrate.php --status && sudo -u nginx php bin/migrate.php
 ```
+
+SELinux açıksa php-fpm'in dışarıya bağlanması (FCM) için `sudo setsebool -P httpd_can_network_connect on`.
 
 ## 5. Nginx
 
-`/etc/nginx/sites-available/umre-api`:
+`/etc/nginx/conf.d/umre-api.conf` (belge kökü yalnız `public`):
 
 ```nginx
 server {
@@ -86,8 +108,10 @@ server {
 
     location / { try_files $uri /index.php?$query_string; }
     location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        try_files $uri =404;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php-fpm/www.sock;
         fastcgi_read_timeout 70s;            # Realtime uzun yoklama için
     }
     location ~ /\. { deny all; }
@@ -95,27 +119,28 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/umre-api /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d api.rihven.com --redirect      # Let's Encrypt; yenileme otomatik
+systemctl list-timers | grep certbot                   # yoksa: sudo systemctl enable --now certbot-renew.timer
 curl -s https://api.rihven.com/v1/health               # {"ok":true}
 ```
 
 ## 6. Zamanlanmış görevler
 
-`sudo crontab -u www-data -e`:
+`/etc/cron.d/umre-api` (altıncı alan çalıştıran kullanıcıdır; `%` işareti `\%` yazılır):
 
 ```cron
-* * * * * php /var/www/umre-api/bin/push_gonder.php --loop 55 >/dev/null 2>&1
-7 * * * * php /var/www/umre-api/bin/cleanup.php >/dev/null 2>&1
+* * * * *  nginx    php /var/www/umre-api/bin/push_gonder.php --loop 55 >/dev/null 2>&1
+7 * * * *  nginx    php /var/www/umre-api/bin/cleanup.php >/dev/null 2>&1
+30 3 * * * postgres pg_dump -Fc umre > /var/lib/pgsql/yedek/umre_$(date +\%F).dump && find /var/lib/pgsql/yedek -name '*.dump' -mtime +14 -delete
 ```
 
 ## 7. Yedekleme
 
+Her gece 03:30'da `pg_dump`, `/var/lib/pgsql/yedek` içine yazar; 14 günden eskisi silinir (§6). Klasör:
+
 ```bash
-sudo mkdir -p /var/backups/umre && sudo chown postgres /var/backups/umre
-# postgres kullanıcısının crontab'ı (sudo crontab -u postgres -e):
-# 30 3 * * * pg_dump -Fc umre > /var/backups/umre/umre_$(date +\%F).dump && find /var/backups/umre -mtime +14 -delete
+sudo install -d -o postgres -g postgres -m 700 /var/lib/pgsql/yedek
 ```
 
 Yedekleri haftada bir VPS dışına alın: sağlayıcının anlık görüntü (snapshot) özelliği ya da şifreli bir arşiv.
@@ -129,13 +154,7 @@ Yedek kişisel veri içerir.
 4. **Dağıtım:** yeni APK dağıtılır. Eski APK'lar RTDB'ye yazmaya devam eder; geçiş döneminde rehber haritası iki kaynağı da okumalı (bkz. `POSTGRES_GECIS.md`, konum satırı). Bu, geçiş öncesinde kodda kontrol edilecek.
 5. Bu adımdan sonra sırayla diğer özellikler taşınır. SOS ve duyuru push'u API'de zaten var; Worker'a gerek kalmaz.
 
-## 9. Kullanıcıdan istenenler
-
-- VPS sağlayıcısı, IP adresi, işletim sistemi; Plesk kurulu mu?
-- SSH erişim yöntemi. Şifreyi sohbete yazmayın; komutları kendiniz çalıştırın ya da `!` ile bu oturumda çalıştırın.
-- `rihven.com` DNS paneli: `api` A kaydı.
-
-## 10. KVKK notu
+## 9. KVKK notu
 
 Uygulama ve site metinleri "veriler Türkiye'deki sunucularda saklanır" diyor; karar bu metnin korunması
 (31 Aralık 2026). Bunun doğru olması için:

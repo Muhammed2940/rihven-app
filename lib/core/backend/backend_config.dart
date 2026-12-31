@@ -4,7 +4,7 @@
 /// - `BACKEND=firebase|api`: varsayılan `firebase`. `api` ise tüm özellikler API'yi kullanır.
 /// - `BACKEND_API_FEATURES=auth,trips,…`: `BACKEND=firebase` iken yalnız bu özellikler API'ye
 ///   geçer (karışık mod, aşamalı geçiş). Adlar [BackendFeature] değerleridir.
-/// - `API_BASE=https://alanadi/umre-api`: API kökü. Boşsa eski `AUTH_API` kullanılır. `/v1`
+/// - `API_BASE=https://api.rihven.com`: API kökü. Boşsa eski `AUTH_API` kullanılır. `/v1`
 ///   öneki istemci tarafından eklenir. `https://` ile başlamayan adres KAPALI sayılır.
 ///
 /// API uygulaması henüz yazılmamış bir özellik için API istenirse Firebase uygulaması kullanılır

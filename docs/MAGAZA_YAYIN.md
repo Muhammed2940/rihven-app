@@ -31,9 +31,14 @@ içindeki yarım özellikler gizlenir (`lib/core/config/magaza_config.dart`). Te
 gerekir (README'de nereden alınacağı yazılı).
 
 ### 2. Gizlilik ve hesap silme sayfaları
-Web sitesinde hazır: `/yasal/gizlilik/`, `/yasal/kvkk/`, `/yasal/kullanim-kosullari/`, `/hesap-silme/`.
-Site henüz yayında değil (`umrerehberim-web/site/src/config.ts` → `ALAN`). Yayınlanınca bu adresler
-iki mağazanın formlarına girilir. **Gizlilik politikasına** şunlar eklenmeli: Apple ile giriş,
+İki mağazanın formlarına girilecek adresler (yayında olduklarını önce tarayıcıda doğrulayın):
+- Web sitesi: `https://www.rihven.com/`
+- Gizlilik: `https://www.rihven.com/yasal/gizlilik/`
+- KVKK: `https://www.rihven.com/yasal/kvkk/`
+- Kullanım koşulları: `https://www.rihven.com/yasal/kullanim-kosullari/`
+- Destek: `https://www.rihven.com/destek/`
+- Hesap silme: `https://www.rihven.com/hesap-silme/`
+ **Gizlilik politikasına** şunlar eklenmeli: Apple ile giriş,
 mağaza satın alma kayıtları, Toplu Hatim şikayetleri.
 
 ### 3. Firebase Console

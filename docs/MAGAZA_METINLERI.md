@@ -133,7 +133,7 @@ Rıhven is an app by HEKZAPOT SOFTWARE. Support: info@rihven.com
 ## Play Console'a girilenler (25 Aralık 2026)
 - Varsayılan mağaza girişi (tr-TR): ad, kısa ve tam açıklama, 512 simge, 1024x500 tanıtım görseli kaydedildi (taslak).
 - Destek e-postası şimdilik hekzapotsoftwaree@gmail.com (rihven.com e-postası kurulunca info@rihven.com yapılacak).
-- Kategori: Seyahat ve Yerel. Web sitesi: muhammed2940.github.io/rihven.
+- Kategori: Seyahat ve Yerel. Web sitesi: https://www.rihven.com/. Gizlilik politikası: https://www.rihven.com/yasal/gizlilik/. Destek: https://www.rihven.com/destek/. Hesap silme: https://www.rihven.com/hesap-silme/.
 - Görseller `build/magaza_gorselleri/` içinde üretildi (git dışı).
 - Eksik: telefon ekran görüntüleri (8 adet, ikişer ekranlı birleşik).
 

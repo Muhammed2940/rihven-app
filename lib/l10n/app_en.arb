@@ -2305,7 +2305,7 @@
   "ezanAlarmVibrate": "Vibrate with the adhan",
   "ezanAlarmVoice": "Adhan voice",
   "ezanAlarmVoiceNote": "Voices marked \"Built in\" come with the app. Others are downloaded once when chosen and then play offline. Tap ▶ to listen.",
-  "ezanAlarmVoiceSource": "Adhan recordings: the open Kiwifu/adhan-mp3 archive (GitHub).",
+  "ezanAlarmVoiceSource": "Adhan recordings: the open Kiwifu/adhan-mp3 archive.",
   "ezanAlarmVolume": "Adhan volume",
   "ezanAlarmVolumeSub": "Relative to the phone's alarm volume",
   "ezanAlarmYatsi": "Isha",

@@ -13943,7 +13943,7 @@ abstract class AppLocalizations {
   /// No description provided for @ezanAlarmVoiceSource.
   ///
   /// In tr, this message translates to:
-  /// **'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).'**
+  /// **'Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi.'**
   String get ezanAlarmVoiceSource;
 
   /// No description provided for @ezanAlarmVolume.

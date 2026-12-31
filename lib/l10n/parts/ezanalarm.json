@@ -89,5 +89,5 @@
   "ezanAlarmAddOwnSub": {"tr": "Sevdiğiniz bir hafızın ezan kaydını (MP3) seçin.", "en": "Pick an adhan recording (MP3) you like.", "ar": "اختر تسجيل أذان (MP3) تحبه."},
   "ezanAlarmDownloadFailed": {"tr": "Ses indirilemedi. İnternet bağlantınızı kontrol edin.", "en": "The voice could not be downloaded. Check your internet connection.", "ar": "تعذّر تنزيل الصوت. تحقّق من اتصال الإنترنت."},
   "ezanAlarmPreviewFailed": {"tr": "Ses çalınamadı.", "en": "Could not play the audio.", "ar": "تعذّر تشغيل الصوت."},
-  "ezanAlarmVoiceSource": {"tr": "Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi (GitHub).", "en": "Adhan recordings: the open Kiwifu/adhan-mp3 archive (GitHub).", "ar": "تسجيلات الأذان: أرشيف Kiwifu/adhan-mp3 المفتوح (GitHub)."}
+  "ezanAlarmVoiceSource": {"tr": "Ezan kayıtları: Kiwifu/adhan-mp3 açık ezan arşivi.", "en": "Adhan recordings: the open Kiwifu/adhan-mp3 archive.", "ar": "تسجيلات الأذان: أرشيف Kiwifu/adhan-mp3 المفتوح."}
 }

@@ -3,13 +3,14 @@
 /// Hepsi ticari kullanıma lisansı uygun ücretsiz kaynaklardır; anahtar gerektirmez.
 library;
 
+import 'site_config.dart';
 import 'worker_config.dart';
 
 /// pubspec.yaml `version: x.y.z+BUILD` içindeki x.y.z ile aynı olmalı (testle denetlenir).
 const String kUygulamaSurumu = '1.0.0';
 
 /// MET Norway ve OSM politikaları User-Agent'ta iletişim ister. Kişisel e-posta YAZILMAZ.
-const String kIletisimUrl = 'https://github.com/Muhammed2940/rihven-app';
+const String kIletisimUrl = kSiteUrl;
 
 const String kUserAgent = 'Rihven/$kUygulamaSurumu $kIletisimUrl';
 

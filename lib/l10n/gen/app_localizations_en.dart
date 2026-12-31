@@ -7815,7 +7815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ezanAlarmVoiceSource =>
-      'Adhan recordings: the open Kiwifu/adhan-mp3 archive (GitHub).';
+      'Adhan recordings: the open Kiwifu/adhan-mp3 archive.';
 
   @override
   String get ezanAlarmVolume => 'Adhan volume';
