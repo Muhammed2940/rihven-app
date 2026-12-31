@@ -22,6 +22,19 @@ final class SmtpMailer implements Mailer
     {
         $from = (string)($this->smtp['from'] ?? '');
         $msg = self::buildMessage($from, (string)($this->smtp['from_name'] ?? ''), $to, $toName, $subject, $body);
+        $this->sendRaw($from, [$to], $msg);
+    }
+
+    /**
+     * Hazır bir iletiyi (başlıklar + gövde, CRLF) verilen alıcılara gönderir.
+     * secure: 'ssl' (465), 'tls' (STARTTLS) ya da 'none' (yalnız sunucu içi, ör. 127.0.0.1:25).
+     * @param list<string> $rcpts
+     */
+    public function sendRaw(string $from, array $rcpts, string $msg): void
+    {
+        if ($rcpts === []) {
+            throw new \RuntimeException('SMTP: alıcı yok.');
+        }
         $host = (string)($this->smtp['host'] ?? '');
         if ($host === '' || preg_match('/^[A-Za-z0-9.-]+$/D', $host) !== 1) {
             throw new \RuntimeException('SMTP sunucusu yapılandırılmamış.');
@@ -47,7 +60,9 @@ final class SmtpMailer implements Mailer
                 $this->cmd(base64_encode((string)($this->smtp['pass'] ?? '')), [235], true);
             }
             $this->cmd('MAIL FROM:<' . self::addr($from) . '>', [250]);
-            $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]);
+            foreach ($rcpts as $to) {
+                $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]);
+            }
             $this->cmd('DATA', [354]);
             $this->write(self::dotStuff($msg) . "\r\n.\r\n");
             $this->expect([250]);
@@ -101,7 +116,7 @@ final class SmtpMailer implements Mailer
     }
 
     /** Görünen ad + adres: "Ad" <adres>; ad ASCII olmayansa kodlanır, ASCII ise tırnak içine alınır. */
-    private static function mailbox(string $name, string $addr): string
+    public static function mailbox(string $name, string $addr): string
     {
         $name = self::headerValue($name);
         if ($name === '') {

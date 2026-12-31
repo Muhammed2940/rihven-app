@@ -89,3 +89,14 @@ edilemedi**; Brevo sonrası mail-tester.com ve Gmail "Orijinali göster" (SPF/DK
 - Brevo → internet → MX `mail.rihven.com` döngüsü test edildi: ileti `info@` kutusuna ulaştı, `dkim=pass`.
 - **Gmail testi (31 Aralık 2026): GEÇTİ.** İleti Gelen Kutusu'na düştü; "Orijinali göster" sayfasında SPF, DKIM ve DMARC PASS (kullanıcı doğruladı).
 - Henüz yapılmayan: Outlook/Hotmail denemesi, PTR kaydı (Bulutova destek talebi), `info@` şifresi, şablon/puan iyileştirme (ayrı "profesyonel e-posta çalışması").
+
+## Panel gelen kutusu (1 Ocak 2027)
+
+- Panel: `https://www.rihven.com/yonetim/#/gelenkutusu` (yalnız süper admin). Kod: web deposu `site/src/yonetim/gelen-kutusu.ts`.
+- API: `server/umre-api/src/Modules/Posta` → `/v1/admin/posta/{kutular,iletiler,ileti,ek,isaretle,tasi,gonder}` (CORS: `panel_origins`).
+- Okuma: PHP `php-imap` ile Dovecot'a **ana kullanıcı** girişi (`info@rihven.com*rihven-panel`). Ana kullanıcı `/etc/dovecot/master-users`, yalnız `127.0.0.1`'den (`allow_nets`). `local.conf`'ta `auth_master_user_separator = *` + `master = yes` passdb. Şifre yalnız API `private/config.php` → `posta.master_pass`.
+- Gönderme: `127.0.0.1:25` (mynetworks, kimlik doğrulamasız) → Postfix → Brevo. Kopya IMAP ile `Sent`'e; yanıtta `In-Reply-To`/`References` + özgün iletiye `\Answered`.
+- Yetki: kendi JWT'miz (süper admin / destek) **ya da** köprü: Firebase ID token, yalnız `root_uid` ve `posta.firebase_uids`. Kesme sonrası köprü kaldırılabilir.
+- `posta.kutular = ['info@rihven.com']` (bildirim@ gelenleri zaten info@'ya yönlenir).
+- HTML postalar korumalı iframe'de (betik yok); panel CSP'si dış görselleri (izleme pikseli) yüklemez.
+- Test (sunucuda, gerçek kutu): listeleme, gönderme, okuma, yanıt başlıkları, dışarıdan gelen iletiyi okuma (dkim=pass) geçti. Panel arayüzü sahte veriyle denendi; gerçek oturumla deneme kullanıcıda.
