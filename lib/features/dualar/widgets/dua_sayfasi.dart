@@ -50,6 +50,29 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
 
   int get _toplamSavt => widget.bolumler.where((b) => b.isZikirmatik).length;
 
+  /// Cihazda (ya da pakette) bulunan görseller. Uzak indirme kapalıyken kitap sayfası
+  /// görünümü yalnız bütün görselleri bulunan bölümde sunulur; eksik sayfa kırık görünmez.
+  final Set<String> _mevcut = {};
+
+  bool _gorselVar(DuaBolumu b) =>
+      kDuaIndirmeAcik || (b.allFiles.isNotEmpty && b.allFiles.every(_mevcut.contains));
+
+  @override
+  void initState() {
+    super.initState();
+    _mevcutTara();
+  }
+
+  Future<void> _mevcutTara() async {
+    final adlar = {for (final b in widget.bolumler) ...b.allFiles};
+    for (final f in adlar) {
+      try {
+        if (await widget.getLocalPath(f) != null) _mevcut.add(f);
+      } catch (_) {}
+    }
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -136,11 +159,13 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
   Widget build(BuildContext context) {
     final bolum = widget.bolumler[_currentPage];
     final l = context.l10n;
+    final gorselVar = _gorselVar(bolum);
+    final gorselMod = _gorselMod && gorselVar;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
         actions: [
-          if (_gorselMod)
+          if (gorselMod)
             Builder(
               builder: (context) => IconButton(
                 tooltip: _arapcaGorsel ? l.dualarTurkishTranslation : l.dualarArabicText,
@@ -155,7 +180,7 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
                 },
               ),
             ),
-          IconButton(
+          if (gorselVar) IconButton(
             tooltip: _gorselMod ? l.dualarTextView : l.dualarBookPageView,
             icon: Icon(_gorselMod ? Icons.notes_rounded : Icons.image_outlined),
             onPressed: () => setState(() => _gorselMod = !_gorselMod),
@@ -263,7 +288,7 @@ class _DuaSayfasiState extends State<DuaSayfasi> {
                   ],
                 ),
               ),
-              if (_gorselMod) _buildImageContent(bolum) else ..._buildTextContent(bolum),
+              if (_gorselMod && _gorselVar(bolum)) _buildImageContent(bolum) else ..._buildTextContent(bolum),
             ],
           ),
         ),
