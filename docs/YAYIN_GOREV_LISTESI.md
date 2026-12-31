@@ -38,7 +38,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
   - Y-17: RTDB rol yazımı sessizce başarısız oluyordu; artık hata veriyor.
 - **Y-16 Açık kayıtla yazım.** Kayıtsız hesapların yazımı kapatıldı: TAMAMLANDI. App Check'in açılması: ONAY BEKLİYOR.
 - **Y-24** acente admininin başkası adına RTDB rolü yazabilmesi ve **Y-20** esnaf girişinin 6 haneli PIN'le korunması: BLOKE (sunucu ya da Blaze kararı).
-- **Y-3 Spark planında en çok 100 eşzamanlı RTDB bağlantısı.** Blaze plan ya da PHP kararı gerekiyor: ONAY BEKLİYOR.
+- **Y-3 Spark planında en çok 100 eşzamanlı RTDB bağlantısı.** KARAR (31 Ara): Blaze yok, konum kendi VPS'imizdeki PHP API'ye taşınıyor (`docs/VPS_KURULUM.md` §8): BLOKE (VPS teslimi).
 - **Y-8** acente silme yerine pasife alma (kurallar dahil) ve **Y-31** sefer silmenin toplu yazımla yapılması: TAMAMLANDI. Kalıcı silme sonraya bırakıldı.
 - **Y-9, Y-18, Y-19 Tam hesap silme** (`/account/delete`, Auth dahil; acentede "Acenteden çıkar", silme talepleri ekranında buton): TEST BEKLİYOR (Worker deploy). Muhasebe kayıtlarının silinmeyip anonimleştirilmesi: ONAY BEKLİYOR.
 - **Y-13 Okuma kotası.** Kontrol Merkezi sayfalandı, genel adminde acente seçimi zorunlu: TAMAMLANDI. 7 yeni indeksin yüklenmesi gerekiyor.
@@ -83,7 +83,7 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 - **K-17 Harita.** OpenStreetMap kuralları için tam User-Agent ve merkezi karo adresi: TAMAMLANDI. Haremeyn bölgesi karolarının kendi sunucudan verilmesi: BLOKE (alan adı / Plesk).
 - **K-19 Dua görselleri.** `hactapot.xyz` KAPALI. 47 görselin 4'ü kurtarılıp uygulamaya gömüldü; Wayback Machine taraması sürüyor. Kalanlar için kullanıcının Natro yedeği ya da özgün dosyaları gerekli: ÇÖZÜLEMEDİ (kısmen).
 - **K-18 rihven.app.** Adresler tek yapılandırmada toplandı, kurulum belgesi `docs/ALAN_ADI_KURULUM.md`: TAMAMLANDI. DNS ve e-posta kurulumu: ONAY BEKLİYOR.
-- **KVKK metni.** "Türkiye'deki sunucular" yazıyor, veriler Firebase'de (ABD): ONAY BEKLİYOR.
+- **KVKK metni.** KARAR (31 Ara): metin aynen kalıyor; veriler İstanbul'daki kendi sunucumuza (PHP + PostgreSQL) taşınacak. Metnin doğru olması için kişisel verilerin TAMAMI taşınmalı; yalnız konumla yetinilirse metin yanlış kalır. Tam kesme: `docs/KESME_PROVASI.md`. Mağaza yayınından önce bitmeli: BLOKE (VPS).
 - **K-15** Türkiye vakitleri için cihaz içi yedek hesap: PLANLI.
 
 ## Deploy sırası (yeni kurallar eski APK'larla uyumsuz)
@@ -112,9 +112,9 @@ Yerel telsiz testleri, başka testler aynı anda çalışırken bir kez düştü
 
 1. Kök şifresinin değiştirilmesi ve kök uid'si.
 2. Worker deploy erişimi: wrangler, hizmet hesabı JSON'u, yeni LiveKit anahtarı.
-3. Blaze plan mı, PHP mi (Y-3).
+3. ~~Blaze/PHP~~ → PHP (karar verildi). VPS bilgileri: sağlayıcı, IP, Plesk var mı.
 4. Konum paylaşımı varsayılanı (Y-10).
-5. KVKK metni: veriyi taşımak mı, metni düzeltip açık rıza almak mı.
+5. ~~KVKK~~ → metin kalır, veri İstanbul'a taşınır (karar verildi).
 6. Hesap silmede anonimleştirme kararı.
 7. Dua görselleri için Natro yedeği ya da özgün dosyalar.
 8. Alan adı: kayıt yeri, yönlendirilecek Gmail, Cloudflare, `rihven.com`.
