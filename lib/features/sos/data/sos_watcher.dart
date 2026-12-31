@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../common/services/local_notification_service.dart';
 import '../../rehber/data/rehber_scope.dart';
 import '../models/sos_alert.dart';
+import '../sos_open.dart';
 import '../sos_strings.dart';
 import 'sos_repository.dart';
 
@@ -80,7 +81,7 @@ class SosWatcher {
     try {
       final now = alerts.map((a) => a.id).toSet();
       for (final id in _activeIds.difference(now)) {
-        await LocalNotificationService.cancelKey(notificationKey(id));
+        await LocalNotificationService.cancelSos(notificationKey(id));
       }
       _activeIds = now;
       await _notifyNew(alerts);
@@ -116,6 +117,7 @@ class SosWatcher {
       SosStrings.notifTitle(name),
       SosStrings.notifBody(trip, a.mapsUrl),
       key: notificationKey(a.id),
+      payload: SosOpen.payload(a.id),
     );
   }
 }

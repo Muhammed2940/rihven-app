@@ -28,10 +28,30 @@ class LocalNotificationService {
   static final FlutterLocalNotificationsPlugin plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
 
+  /// Bildirime dokununca yükü ([showSos] `payload`) alır. FirebaseApi.initNotifications atar.
+  static void Function(String payload)? onTap;
+
+  static void _onResponse(NotificationResponse r) {
+    final p = r.payload;
+    if (p != null && p.isNotEmpty) onTap?.call(p);
+  }
+
+  /// Uygulama yerel bildirime dokunularak (kapalıyken) açıldıysa o bildirimin yükü.
+  static Future<String?> launchPayload() async {
+    try {
+      final d = await plugin.getNotificationAppLaunchDetails();
+      return d?.didNotificationLaunchApp == true ? d?.notificationResponse?.payload : null;
+    } catch (e) {
+      debugPrint('LocalNotificationService.launchPayload: $e');
+      return null;
+    }
+  }
+
   static Future<void> init() async {
     if (_initialized) return;
     try {
       await plugin.initialize(
+        onDidReceiveNotificationResponse: _onResponse,
         settings: const InitializationSettings(
           android: AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(
@@ -113,12 +133,12 @@ class LocalNotificationService {
 
   /// SOS uyarısı (alarm kategorisi, en yüksek öncelik, kilit ekranında görünür).
   /// Aynı [key] ile tekrar çağrılırsa bildirim güncellenir, ikinci kez ötmez.
-  static Future<void> showSos(String title, String body, {required String key}) async {
+  static Future<void> showSos(String title, String body, {required String key, String? payload}) async {
     await init();
-    final id = key.hashCode & 0x7fffffff;
     try {
       await plugin.show(
-        id: id,
+        id: _sosId(key),
+        payload: payload,
         title: title,
         body: body,
         notificationDetails: NotificationDetails(
@@ -126,6 +146,7 @@ class LocalNotificationService {
             sosChannelId,
             sosChannelName,
             channelDescription: _sosChannelDesc,
+            tag: key,
             importance: Importance.max,
             priority: Priority.max,
             category: AndroidNotificationCategory.alarm,
@@ -151,7 +172,20 @@ class LocalNotificationService {
     }
   }
 
-  /// [show]/[showSos] ile aynı [key] verilen bildirimi kaldırır.
+  /// Android'de FCM'in gösterdiği bildirim (etiket = [key], kimlik 0) ile aynı olsun ki
+  /// push ve yerel SOS bildirimi üst üste binmesin. iOS'ta etiket yok, anahtardan türetilir.
+  static int _sosId(String key) =>
+      defaultTargetPlatform == TargetPlatform.android ? 0 : key.hashCode & 0x7fffffff;
+
+  static Future<void> cancelSos(String key) async {
+    try {
+      await plugin.cancel(id: _sosId(key), tag: key);
+    } catch (e) {
+      debugPrint('LocalNotificationService.cancelSos: $e');
+    }
+  }
+
+  /// [show] ile aynı [key] verilen bildirimi kaldırır.
   static Future<void> cancelKey(String key) async {
     try {
       await plugin.cancel(id: key.hashCode & 0x7fffffff);

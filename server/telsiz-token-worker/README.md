@@ -1,6 +1,6 @@
 # Umre Rehberim sunucusu (Cloudflare Worker)
 
-Üç iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
+Dört iş yapar. Ücretsiz Cloudflare planı yeterli (günde 100.000 istek).
 
 1. **`POST /token`**: telsiz (LiveKit) erişim token'ı. Mağaza sürümünde LiveKit gizli anahtarı
    uygulamaya **girmez**.
@@ -11,6 +11,10 @@
    `genel` konusuna gönderir; uygulaması kapalı olanlara da ulaşır. Bütün uygulamalar (Google/Apple/TC
    girişi ya da girişsiz) açılışta bu konuya abone olur. Metin istekten alınmaz, belgeden okunur;
    belgeyi aynı süper admin en fazla 15 dk önce yazmış olmalı (`src/push.js`). Gizli: `FIREBASE_SA_JSON`.
+4. **`POST /push/sos`**: açılan SOS uyarısını (`sos_alerts/{id}`) FCM ile `sos_<acente>` konusuna
+   gönderir; rehberin / acente yöneticisinin uygulaması kapalıyken de ulaşır. Belge çağıranın kendi
+   token'ıyla okunur; çağıran sahibi ya da taşıyan personel olmalı, uyarı açık ve en fazla 15 dk
+   önce açılmış olmalı. Bildirim metninde kişi adı yoktur (`src/sos_push.js`). Gizli: `FIREBASE_SA_JSON`.
 
 ## Telsiz (`/token`, `src/yetki.js`, `firestore.rules` ile aynı mantık)
 - Kimlik: Firebase ID token (Google'ın açık anahtarlarıyla doğrulanır).
@@ -65,5 +69,5 @@ anahtarı ondan ayrı olmalı; test APK'ları dağıtımdan çekilince eski anah
 ## Test
 
 ```powershell
-npm test      # yetki (10) + satın alma (20): Apple/Google/Firestore taklit edilerek
+npm test      # yetki (10) + satın alma (20), genel bildirim, SOS push: Apple/Google/Firestore taklit edilerek
 ```

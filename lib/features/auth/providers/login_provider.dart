@@ -27,6 +27,8 @@ import '../../control_center/settings/platform_settings_service.dart';
 import '../../splash/providers/splash_provider.dart';
 import '../models/user_model.dart';
 import '../../aile_takibi/providers/aile_takibi_provider.dart';
+import '../../konaklama/data/konaklama_repository.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
 import '../../rehber/providers/rehber_provider.dart';
 import '../data/user_repository.dart';
@@ -473,6 +475,7 @@ class LoginProvider extends ChangeNotifier {
       AppRoutes.navigatorKey.currentState?.popUntil((r) => r.isFirst);
       appState.clear();
       personalPlan.clear();
+      konaklamaProvider.clear();
       RehberProvider.instance.clear();
       GlobalSnackbar.showError(l10n.authApiErrUnauthenticated);
     });
@@ -605,6 +608,7 @@ class LoginProvider extends ChangeNotifier {
     if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
     appState.clear();
     personalPlan.clear();
+    konaklamaProvider.clear();
     RehberProvider.instance.clear();
   }
 
@@ -627,6 +631,7 @@ class LoginProvider extends ChangeNotifier {
       for (final k in prefs.getKeys().where((k) =>
           k.startsWith('last_active_ping_') ||
           k.startsWith(PersonalPlanProvider.keyPrefix) ||
+          k.startsWith(KonaklamaProvider.keyPrefix) ||
           k.startsWith(AileTakibiProvider.tokenKeyPrefix)).toList()) {
         await prefs.remove(k);
       }
@@ -728,6 +733,16 @@ class LoginProvider extends ChangeNotifier {
       }
       await LocationBackend.instance.removePersonalLocation(me.id);
 
+      // 1d) Konaklama ve acil durum kişisi (users/{uid}/konaklama): alt koleksiyon belgeyle
+      // birlikte silinmez, users belgesinden ÖNCE silinir. Hata silmeyi iptal eder; yalnız
+      // kural henüz yayımlanmamışsa (permission-denied: kayıt da yazılamamıştır) devam edilir.
+      try {
+        await KonaklamaRepository.instance.sil(me.id).timeout(const Duration(seconds: 15));
+      } on FirebaseException catch (e) {
+        if (e.code != 'permission-denied') rethrow;
+        debugPrint('Hesap silme: konaklama kaydı silinemedi: $e');
+      }
+
       // 2) users/{uid}. Yazım kuyruğu sunucuya ulaşana kadar beklenir; zaman aşımında belge
       // silinmiş sayılmaz ve Auth hesabı silinmez (sahipsiz belge kalmasın). Hata dinleyicisi
       // hemen bağlanır (bekleme sırasında yakalanmamış hata oluşmasın).
@@ -809,6 +824,7 @@ class LoginProvider extends ChangeNotifier {
     if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
     appState.clear();
     personalPlan.clear();
+    konaklamaProvider.clear();
     RehberProvider.instance.clear();
     if (error != null) {
       GlobalSnackbar.showError(error);
@@ -848,6 +864,11 @@ class LoginProvider extends ChangeNotifier {
       } catch (e) {
         debugPrint('Hesap silme: hatim temizliği: $e');
         throw _HatimCleanupFailed();
+      }
+      try {
+        await KonaklamaRepository.instance.sil(me.id).timeout(const Duration(seconds: 10));
+      } catch (e) {
+        debugPrint('Hesap silme: konaklama kaydı silinemedi: $e');
       }
       try {
         await ArkadasBackend.instance.hesapVerileriniSil(me.id).timeout(const Duration(seconds: 15));
@@ -914,6 +935,7 @@ class LoginProvider extends ChangeNotifier {
     if (navigator.mounted) navigator.popUntil((r) => r.isFirst);
     appState.clear();
     personalPlan.clear();
+    konaklamaProvider.clear();
     RehberProvider.instance.clear();
     GlobalSnackbar.showSuccess(l10n.bireyselDeleted);
     return true;

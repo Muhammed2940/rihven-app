@@ -8,6 +8,7 @@ import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../info_screen/widgets/info_widgets.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
 import '../services/otelim_service.dart';
 
 /// Acil durum / yolcu kartı (şartname §18): ad, kan grubu, alerji, hastalık/ilaç, acil kişi,
@@ -56,6 +57,14 @@ class _AcilKartScreenState extends State<AcilKartScreen> {
     if (!mounted) return;
     final u = context.read<AppStateProvider>().currentUser;
     if (_c['ad']!.text.isEmpty && u != null) _c['ad']!.text = u.userName;
+    // Bireysel: "Konaklama ve Profil Bilgilerim"deki acil durum kişisi boş alanları doldurur.
+    if (u != null && u.isBireysel) {
+      await konaklamaProvider.loadFor(u.id);
+      if (!mounted) return;
+      final b = konaklamaProvider.bilgi;
+      if (_c['kisi']!.text.isEmpty) _c['kisi']!.text = b.acilAd;
+      if (_c['kisiTel']!.text.isEmpty) _c['kisiTel']!.text = b.acilTelefon;
+    }
     setState(() {
       _yuklendi = true;
       _duzenle = _c.values.every((c) => c.text.trim().isEmpty) || _c['kan']!.text.isEmpty && _c['kisiTel']!.text.isEmpty;
@@ -117,6 +126,7 @@ class _AcilKartScreenState extends State<AcilKartScreen> {
 
   Widget _kart() {
     final t = context.l10n;
+    context.watch<KonaklamaProvider>();
     final oteller = otellerim(context);
     final otel = oteller.isEmpty ? null : oteller.firstWhere((o) => o.suAn, orElse: () => oteller.first);
     String v(String a) => _c[a]!.text.trim();

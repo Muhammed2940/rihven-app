@@ -2466,7 +2466,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkDataBody =>
-      'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.';
+      'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), bireysel hesapta sizin girdiğiniz konaklama (otel adı, adresi, telefonu, konumu, tarihler), yaşadığınız şehir ve ülke, acil durum kişisinin adı ve telefonu, konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.';
 
   @override
   String get authKvkkDataTitle => 'İşlenen Kişisel Veriler:';
@@ -2490,7 +2490,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authKvkkPurposeBody =>
-      'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.';
+      'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, otelinize yol tarifi ve acil durumda yakınınıza ulaşılması, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.';
 
   @override
   String get authKvkkPurposeTitle => 'İşlenme Amaçları:';
@@ -9992,6 +9992,127 @@ class AppLocalizationsTr extends AppLocalizations {
   String kibleTurnRight(int degrees) {
     return 'Telefonu $degrees° sağa çevirin';
   }
+
+  @override
+  String get konaklamaAddHotelSubtitle =>
+      'Kaybolursan tek dokunuşla otelinin yolunu bul.';
+
+  @override
+  String get konaklamaAddHotelTitle => 'Otel bilgini ekle';
+
+  @override
+  String get konaklamaAddress => 'Otel adresi (isteğe bağlı)';
+
+  @override
+  String get konaklamaCcEmergency => 'Acil kişi';
+
+  @override
+  String get konaklamaCcEmpty => 'Kullanıcı henüz bilgi girmemiş.';
+
+  @override
+  String get konaklamaCcResidence => 'Şehir / ülke';
+
+  @override
+  String get konaklamaCcTitle => 'Konaklama ve profil';
+
+  @override
+  String get konaklamaCcTravel => 'Seyahat';
+
+  @override
+  String get konaklamaCity => 'Yaşadığınız şehir';
+
+  @override
+  String get konaklamaContactHint => 'Bilgisini yazdığınız kişiye haber verin.';
+
+  @override
+  String get konaklamaContactName => 'Ad soyad';
+
+  @override
+  String get konaklamaContactPhone => 'Telefonu';
+
+  @override
+  String get konaklamaCountry => 'Ülke';
+
+  @override
+  String get konaklamaEmergencySection => 'Acil durum kişisi';
+
+  @override
+  String get konaklamaHotelPhone => 'Otel telefonu (isteğe bağlı)';
+
+  @override
+  String get konaklamaImHere => 'Şu an buradayım, burası otelim';
+
+  @override
+  String get konaklamaIntro =>
+      'Otelinizi girin; \"Otelime Götür\" sizi doğru otele yönlendirsin. Hiçbir alan zorunlu değil.';
+
+  @override
+  String get konaklamaLocationFailed =>
+      'Konum alınamadı. Konum servisini ve iznini kontrol edin.';
+
+  @override
+  String get konaklamaLocationNone =>
+      'Konum eklenmedi (haritada otel adıyla aranır)';
+
+  @override
+  String get konaklamaLocationRemove => 'Kaldır';
+
+  @override
+  String get konaklamaLocationSet => 'Otel konumu kayıtlı';
+
+  @override
+  String get konaklamaNameRequired =>
+      'Otel bilgisi girdiğiniz şehir için otel adını da yazın.';
+
+  @override
+  String get konaklamaPickConfirm => 'Otelim burada';
+
+  @override
+  String get konaklamaPickHint =>
+      'Haritayı kaydırıp iğneyi otelin üzerine getirin.';
+
+  @override
+  String get konaklamaPickOnMap => 'Haritada işaretle';
+
+  @override
+  String get konaklamaPrivacy =>
+      'Bu bilgiler hesabınıza kaydedilir; yalnız siz ve Rıhven yetkili destek ekibi görebilir. Kimlik ya da pasaport numarası istemiyoruz. Hesabınızı sildiğinizde bu bilgiler de silinir.';
+
+  @override
+  String get konaklamaProfileSection => 'Profil bilgileri';
+
+  @override
+  String get konaklamaRoom => 'Oda numarası (isteğe bağlı)';
+
+  @override
+  String get konaklamaSave => 'Bilgilerimi kaydet';
+
+  @override
+  String get konaklamaSaveFailed =>
+      'Cihaza kaydedildi ama sunucuya gönderilemedi. Tekrar deneyin.';
+
+  @override
+  String get konaklamaSaved => 'Bilgileriniz kaydedildi.';
+
+  @override
+  String get konaklamaSavedOffline =>
+      'Cihaza kaydedildi; internet gelince gönderilecek.';
+
+  @override
+  String get konaklamaStayDates => 'Giriş ve çıkış tarihini seçin';
+
+  @override
+  String get konaklamaSubtitle =>
+      'Otelim, seyahat tarihlerim, acil durum kişim';
+
+  @override
+  String get konaklamaTitle => 'Konaklama ve Profil Bilgilerim';
+
+  @override
+  String get konaklamaTravelDates => 'Gidiş ve dönüş tarihini seçin';
+
+  @override
+  String get konaklamaTravelSection => 'Seyahat tarihleri';
 
   @override
   String get konusmaListening => 'Dinleniyor…';

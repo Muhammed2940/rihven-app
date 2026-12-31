@@ -28,6 +28,7 @@ import 'features/home/providers/home_provider.dart';
 import 'features/splash/providers/splash_provider.dart';
 import 'core/utils/firebase_init.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'features/konaklama/providers/konaklama_provider.dart';
 import 'features/paketler/providers/personal_plan_provider.dart';
 import 'features/arkadas_takibi/providers/arkadas_takibi_provider.dart';
 import 'features/paketler/services/magaza_odeme_service.dart';
@@ -149,6 +150,7 @@ class MyApp extends StatelessWidget {
         ...featureProviders(),
         ChangeNotifierProvider.value(value: localeProvider),
         ChangeNotifierProvider.value(value: personalPlan),
+        ChangeNotifierProvider.value(value: konaklamaProvider),
         ChangeNotifierProvider(create: (_) => AppStateProvider()),
         ChangeNotifierProvider(create: (_) => SplashProvider()),
         ChangeNotifierProvider(create: (_) => LoginProvider()),

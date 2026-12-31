@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/config/magaza_config.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
+import '../../otelim/services/otelim_service.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
 import '../../paketler/widgets/onay_bekliyor_card.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
@@ -125,7 +127,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         // girdiği Mekke/Medine bilgisiyle (PersonalPlanProvider; ücretsizde bölüm yok).
         final plan = context.watch<PersonalPlanProvider>();
         final uid = app.currentUser?.id;
-        if (bireysel && uid != null) plan.loadFor(uid);
+        final konaklama = context.watch<KonaklamaProvider>();
+        if (bireysel && uid != null) {
+          plan.loadFor(uid);
+          konaklama.loadFor(uid);
+        }
+        final otelEkle =
+            (app.currentUser?.isBireysel ?? false) && konaklama.yuklendi && otellerim(context).isEmpty;
 
         return Scaffold(
           body: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -183,6 +191,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                   title: context.l10n.homeSectionQuickAccess,
                                   icon: Icons.grid_view_rounded,
                                 ),
+                                if (otelEkle) ...[
+                                  QuickActionCard(
+                                    icon: Icons.add_business_rounded,
+                                    title: context.l10n.konaklamaAddHotelTitle,
+                                    subtitle: context.l10n.konaklamaAddHotelSubtitle,
+                                    color: AppColors.goldDark,
+                                    onTap: () => _open('/konaklama-bilgilerim'),
+                                  ),
+                                  const SizedBox(height: 10),
+                                ],
                                 const OtelVeAcilSatiri(),
                                 const SizedBox(height: 14),
                                 _quickActions(bireysel: bireysel),

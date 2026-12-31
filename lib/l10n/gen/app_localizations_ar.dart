@@ -2481,7 +2481,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkDataBody =>
-      'الهوية (الاسم واللقب؛ رقم الهوية التركية والجنس وتاريخ الميلاد عند التسجيل عبر الوكالة)، الاتصال (البريد الإلكتروني، الهاتف)، الرحلة (الرحلة، الفندق، الغرفة)، الموقع (عند تفعيل المشاركة)، الرسائل والمحتوى الذي تشاركه، المشتريات ومعاملات التجار، سجلات الجهاز والأعطال.';
+      'الهوية (الاسم واللقب؛ رقم الهوية التركية والجنس وتاريخ الميلاد عند التسجيل عبر الوكالة)، الاتصال (البريد الإلكتروني، الهاتف)، الرحلة (الرحلة، الفندق، الغرفة)، وفي الحساب الفردي بيانات الإقامة التي تدخلها (اسم الفندق وعنوانه وهاتفه وموقعه والتواريخ)، ومدينتك ودولتك، واسم وهاتف جهة اتصال الطوارئ، الموقع (عند تفعيل المشاركة)، الرسائل والمحتوى الذي تشاركه، المشتريات ومعاملات التجار، سجلات الجهاز والأعطال.';
 
   @override
   String get authKvkkDataTitle => 'البيانات الشخصية التي تتم معالجتها:';
@@ -2505,7 +2505,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authKvkkPurposeBody =>
-      'إنشاء حسابك وإدارته، خدمات إرشاد العمرة، تنظيم المجموعة والإعلانات في رحلات الوكالات، مشاركة الموقع والاستغاثة، المراسلة واللاسلكي، بيع الباقات، الإشعارات، الأمان وإصلاح الأعطال.';
+      'إنشاء حسابك وإدارته، خدمات إرشاد العمرة، إرشادك إلى فندقك والوصول إلى قريبك في الطوارئ، تنظيم المجموعة والإعلانات في رحلات الوكالات، مشاركة الموقع والاستغاثة، المراسلة واللاسلكي، بيع الباقات، الإشعارات، الأمان وإصلاح الأعطال.';
 
   @override
   String get authKvkkPurposeTitle => 'أغراض المعالجة:';
@@ -10074,6 +10074,125 @@ class AppLocalizationsAr extends AppLocalizations {
   String kibleTurnRight(int degrees) {
     return 'أدر الهاتف $degrees° إلى اليمين';
   }
+
+  @override
+  String get konaklamaAddHotelSubtitle =>
+      'إذا ضللت الطريق فاعثر على فندقك بلمسة واحدة.';
+
+  @override
+  String get konaklamaAddHotelTitle => 'أضف فندقك';
+
+  @override
+  String get konaklamaAddress => 'عنوان الفندق (اختياري)';
+
+  @override
+  String get konaklamaCcEmergency => 'جهة الطوارئ';
+
+  @override
+  String get konaklamaCcEmpty => 'لم يُدخل المستخدم أي بيانات بعد.';
+
+  @override
+  String get konaklamaCcResidence => 'المدينة / الدولة';
+
+  @override
+  String get konaklamaCcTitle => 'الإقامة والملف الشخصي';
+
+  @override
+  String get konaklamaCcTravel => 'السفر';
+
+  @override
+  String get konaklamaCity => 'مدينة إقامتك';
+
+  @override
+  String get konaklamaContactHint => 'يرجى إبلاغ هذا الشخص بأنك أدخلت بياناته.';
+
+  @override
+  String get konaklamaContactName => 'الاسم الكامل';
+
+  @override
+  String get konaklamaContactPhone => 'رقم هاتفه';
+
+  @override
+  String get konaklamaCountry => 'الدولة';
+
+  @override
+  String get konaklamaEmergencySection => 'جهة اتصال الطوارئ';
+
+  @override
+  String get konaklamaHotelPhone => 'هاتف الفندق (اختياري)';
+
+  @override
+  String get konaklamaImHere => 'أنا هنا الآن، هذا فندقي';
+
+  @override
+  String get konaklamaIntro =>
+      'أدخل فندقك ليرشدك خيار \"خذني إلى فندقي\" إليه. لا يوجد حقل إلزامي.';
+
+  @override
+  String get konaklamaLocationFailed =>
+      'تعذر تحديد موقعك. تحقق من خدمة الموقع والإذن.';
+
+  @override
+  String get konaklamaLocationNone =>
+      'لم يُضف الموقع (يُبحث عن الفندق باسمه في الخريطة)';
+
+  @override
+  String get konaklamaLocationRemove => 'إزالة';
+
+  @override
+  String get konaklamaLocationSet => 'تم حفظ موقع الفندق';
+
+  @override
+  String get konaklamaNameRequired =>
+      'اكتب اسم الفندق للمدينة التي أضفت فيها بيانات الفندق.';
+
+  @override
+  String get konaklamaPickConfirm => 'فندقي هنا';
+
+  @override
+  String get konaklamaPickHint => 'حرّك الخريطة حتى يصبح الدبوس فوق فندقك.';
+
+  @override
+  String get konaklamaPickOnMap => 'حدّد على الخريطة';
+
+  @override
+  String get konaklamaPrivacy =>
+      'تُحفظ هذه المعلومات في حسابك، ولا يطّلع عليها سواك وفريق دعم رِحفن المخوّل. لا نطلب رقم الهوية أو جواز السفر. وتُحذف عند حذف حسابك.';
+
+  @override
+  String get konaklamaProfileSection => 'بيانات الملف الشخصي';
+
+  @override
+  String get konaklamaRoom => 'رقم الغرفة (اختياري)';
+
+  @override
+  String get konaklamaSave => 'احفظ بياناتي';
+
+  @override
+  String get konaklamaSaveFailed =>
+      'حُفظت على الجهاز ولكن تعذر إرسالها إلى الخادم. حاول مرة أخرى.';
+
+  @override
+  String get konaklamaSaved => 'تم حفظ بياناتك.';
+
+  @override
+  String get konaklamaSavedOffline =>
+      'حُفظت على الجهاز وستُرسل عند الاتصال بالإنترنت.';
+
+  @override
+  String get konaklamaStayDates => 'اختر تاريخي الدخول والمغادرة';
+
+  @override
+  String get konaklamaSubtitle => 'فندقي وتواريخ سفري وجهة اتصال الطوارئ';
+
+  @override
+  String get konaklamaTitle => 'إقامتي وملفي الشخصي';
+
+  @override
+  String get konaklamaTravelDates => 'اختر تاريخي الذهاب والعودة';
+
+  @override
+  String get konaklamaTravelSection => 'تواريخ السفر';
 
   @override
   String get konusmaListening => 'جارٍ الاستماع…';

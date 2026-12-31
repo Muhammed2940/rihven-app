@@ -14,6 +14,7 @@ import '../../auth/models/user_model.dart';
 import '../data/sos_contacts.dart';
 import '../data/sos_location.dart';
 import '../data/sos_personal_contacts.dart';
+import '../data/sos_push_service.dart';
 import '../data/sos_repository.dart';
 import '../mesh/sos_mesh.dart';
 import '../mesh/sos_protocol.dart';
@@ -44,6 +45,9 @@ class SosController extends ChangeNotifier {
   static final SosController instance = SosController._();
 
   static const _activeKey = 'sos_active_id';
+  static const _pushedKey = 'sos_pushed_id';
+  bool _pushing = false;
+  String? _pushedId;
 
   /// Pil durumuna göre konum yenileme aralığı (şarjdayken en sık).
   static Duration intervalFor(int? battery, bool charging) {
@@ -386,6 +390,7 @@ class SosController extends ChangeNotifier {
         }
         alert = a;
         if (!a.pending) mesh?.markServer();
+        unawaited(_pushStaff(a));
         if (a.isAcked) mesh?.markSeenByStaff(a.ackedByName ?? '');
         if (!a.isActive) {
           lastClosed = a;
@@ -398,6 +403,27 @@ class SosController extends ChangeNotifier {
     }
     _schedule();
     notifyListeners();
+  }
+
+  /// Belge sunucuya ulaşınca (hemen ya da kuyruktan sonra) rehbere/acenteye bir kez push.
+  /// Gönderilemezse belgenin sonraki güncellemesinde (konum turu) yeniden denenir.
+  Future<void> _pushStaff(SosAlert a) async {
+    final at = a.createdAt;
+    if (a.pending || !a.isActive || _pushing || _pushedId == a.id) return;
+    // Worker 15 dk'dan eski uyarıyı zaten reddeder.
+    if (at == null || DateTime.now().difference(at) > const Duration(minutes: 15)) return;
+    _pushing = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getString(_pushedKey) == a.id || await SosPushService.gonder(a.id)) {
+        _pushedId = a.id;
+        await prefs.setString(_pushedKey, a.id);
+      }
+    } catch (e) {
+      debugPrint('SOS push: $e');
+    } finally {
+      _pushing = false;
+    }
   }
 
   void _schedule() {

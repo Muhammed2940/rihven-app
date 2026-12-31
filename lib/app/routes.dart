@@ -33,7 +33,7 @@ import '../features/home/screens/profil.dart';
 import '../features/home/screens/rehber_iletisim.dart';
 import '../features/home/screens/takvim_screen.dart';
 import '../features/paketler/screens/paketler_screen.dart';
-import '../features/paketler/screens/yolculuk_bilgilerim_screen.dart';
+import '../features/konaklama/screens/konaklama_screen.dart';
 import '../features/paketler/widgets/paket_gate.dart';
 import '../features/info_screen/screens/gezilecek_yerler_screen.dart';
 import '../features/kible/screens/kible_screen.dart';
@@ -203,7 +203,12 @@ class AppRoutes {
     '/yolculuk-bilgilerim': (_) => LoginRequiredGate(
       title: (c) => c.l10n.paketlerPlanTitle,
       icon: Icons.flight_takeoff_rounded,
-      child: const YolculukBilgilerimScreen(),
+      child: const KonaklamaScreen(),
+    ),
+    '/konaklama-bilgilerim': (_) => LoginRequiredGate(
+      title: (c) => c.l10n.konaklamaTitle,
+      icon: Icons.hotel_rounded,
+      child: const KonaklamaScreen(),
     ),
     '/rota-simulasyonu': (_) => const RotaSimulasyonuScreen(),
     '/tavaf-simulasyonu': (_) => const TavafSimulasyonuScreen(),

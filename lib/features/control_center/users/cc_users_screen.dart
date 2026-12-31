@@ -13,6 +13,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/firestore_utils.dart';
 import '../../admin/widgets/no_access_screen.dart';
 import '../../auth/models/user_model.dart';
+import '../../info_screen/widgets/info_widgets.dart';
+import '../../konaklama/data/konaklama_repository.dart';
+import '../../konaklama/models/konaklama_model.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
 import '../audit/audit_labels.dart';
 import '../packages/cc_packages_screen.dart';
@@ -272,6 +275,8 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
               if (u.accountKind == AccountKind.bireysel) ...[
                 if ((u.email ?? '').isNotEmpty) _info(Icons.alternate_email_rounded, t.ccPkgEmail, u.email!),
                 _PackageInfo(uid: u.id, info: _info),
+                // Konaklama/acil kişi: yalnız süper admin ve destek (kural da böyle).
+                if ((me.isSuperAdmin || me.isSupport) && !CcApi.on) _KonaklamaInfo(uid: u.id),
                 if (me.isSuperAdmin) ...[
                   const SizedBox(height: 8),
                   FilledButton.icon(
@@ -346,6 +351,86 @@ class _CcUsersScreenState extends State<CcUsersScreen> {
           ],
         ),
       );
+}
+
+/// Bireysel kullanıcının kendi girdiği konaklama ve profil bilgileri (salt okunur).
+class _KonaklamaInfo extends StatefulWidget {
+  final String uid;
+  const _KonaklamaInfo({required this.uid});
+
+  @override
+  State<_KonaklamaInfo> createState() => _KonaklamaInfoState();
+}
+
+class _KonaklamaInfoState extends State<_KonaklamaInfo> {
+  late final Future<KonaklamaBilgisi?> _future = KonaklamaRepository.instance.getir(widget.uid);
+
+  static String _birlestir(List<String> parcalar, [String ayrac = ' · ']) =>
+      parcalar.where((s) => s.isNotEmpty).join(ayrac);
+
+  static String _aralik(DateTime? a, DateTime? b) =>
+      a == null && b == null ? '' : '${CcFmt.date(a)} – ${CcFmt.date(b)}';
+
+  static String _otel(SehirKonaklama s) => _birlestir([
+        s.ad,
+        s.adres,
+        s.telefon,
+        if (s.oda.isNotEmpty) l10n.homeRoom(s.oda),
+        _aralik(s.giris, s.cikis),
+        if (s.konum != null) '${s.konum!.latitude.toStringAsFixed(5)}, ${s.konum!.longitude.toStringAsFixed(5)}',
+      ], '\n');
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return FutureBuilder<KonaklamaBilgisi?>(
+      future: _future,
+      builder: (context, snap) {
+        // Okunamazsa (yetki/bağlantı) bölüm sessizce gizlenir.
+        if (snap.connectionState != ConnectionState.done || snap.hasError) return const SizedBox.shrink();
+        final b = snap.data;
+        final satirlar = <(IconData, String, String)>[
+          if (b != null) ...[
+            (Icons.phone_iphone_rounded, t.ccUsrPhone, b.telefon),
+            (Icons.location_city_rounded, t.konaklamaCcResidence, _birlestir([b.sehir, b.ulke], ' / ')),
+            (Icons.contact_emergency_rounded, t.konaklamaCcEmergency, _birlestir([b.acilAd, b.acilTelefon], '\n')),
+            (Icons.flight_takeoff_rounded, t.konaklamaCcTravel, _aralik(b.gidis, b.donus)),
+            (Icons.hotel_rounded, t.commonMecca, _otel(b.mekke)),
+            (Icons.hotel_rounded, t.commonMedina, _otel(b.medine)),
+          ],
+        ].where((s) => s.$3.isNotEmpty).toList();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            InfoSectionLabel(t.konaklamaCcTitle, icon: Icons.hotel_rounded),
+            if (satirlar.isEmpty)
+              Text(t.konaklamaCcEmpty, style: const TextStyle(color: AppColors.textMuted))
+            else
+              for (final (ikon, etiket, deger) in satirlar)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(ikon, size: 20, color: CcColors.mid),
+                      const SizedBox(width: 12),
+                      SizedBox(width: 90, child: Text(etiket, style: const TextStyle(color: AppColors.textMuted))),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: SelectableText(
+                          deger,
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(fontWeight: FontWeight.w600, color: CcColors.ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 /// Bireysel kullanıcının paket satırı (entitlements/{uid}); okunamazsa sessizce gizlenir.

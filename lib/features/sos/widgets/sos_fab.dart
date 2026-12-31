@@ -11,11 +11,16 @@ import '../../../core/utils/global_snackbar.dart';
 import '../sos_strings.dart';
 
 /// Misafir ana ekranındaki yüzen SOS butonu (MainScreen → Scaffold.floatingActionButton).
-/// Test süresince herkese görünür; tam akış (rehbere/acenteye uyarı) yalnız acenteli misafirde.
+/// Yalnız acenteli misafirde görünür ([visibleFor]): uyarıyı alacak rehber/acente olmalı.
 /// 3 sn basılı tutunca (halka dolar) SOS gönderilir; kısa dokunuş yalnız ipucu gösterir
 /// (cepte/yanlışlıkla gönderimi önler). SOS aktifse dokunuş doğrudan SOS ekranını açar.
 class SosFab extends StatefulWidget {
   const SosFab({super.key});
+
+  /// Giriş yapmış, acenteye bağlı misafir (acente hacısı ya da "Acenteme katıl" ile bağlanan
+  /// kişisel hesap). Bireysel, girişsiz, rehber ve yöneticiler göremez.
+  static bool visibleFor(UserModel? user) =>
+      user != null && user.userType == UserType.misafir && (user.agencyId ?? '').isNotEmpty;
 
   @override
   State<SosFab> createState() => _SosFabState();
@@ -58,7 +63,7 @@ class _SosFabState extends State<SosFab> with SingleTickerProviderStateMixin {
   }
 
   void _syncAttach(UserModel? user) {
-    final id = user != null && user.userType == UserType.misafir ? user.id : null;
+    final id = SosFab.visibleFor(user) ? user!.id : null;
     if (id == _attachedFor) return;
     _attachedFor = id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -81,8 +86,7 @@ class _SosFabState extends State<SosFab> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final user = context.select<AppStateProvider, UserModel?>((a) => a.currentUser);
     _syncAttach(user);
-    // TEST: buton herkese görünür. Misafir dışındakilerde (girişsiz, yönetici) gönderim
-    // kurala takılır ve yedek kanal (arama/SMS/911) ekranı açılır. Kendi sunucu kurulunca gözden geçir.
+    if (!SosFab.visibleFor(user)) return const SizedBox.shrink();
     return ListenableBuilder(
       listenable: Listenable.merge([_c, _hold]),
       builder: (context, _) {

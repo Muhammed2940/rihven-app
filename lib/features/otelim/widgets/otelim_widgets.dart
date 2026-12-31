@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:provider/provider.dart';
 
+import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/global_snackbar.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
 import '../services/otelim_service.dart';
 
 /// "Otelime götür" akışı: tek otel → doğrudan yol tarifi; iki otel → seçim sayfası
@@ -13,6 +16,11 @@ import '../services/otelim_service.dart';
 Future<void> otelimeGotur(BuildContext context) async {
   final oteller = otellerim(context);
   if (oteller.isEmpty) {
+    // Bireysel kullanıcı otelini kendisi ekler.
+    if (context.read<AppStateProvider>().currentUser?.isBireysel ?? false) {
+      await Navigator.of(context).pushNamed('/konaklama-bilgilerim');
+      return;
+    }
     GlobalSnackbar.showInfo(context.l10n.otelNone);
     return;
   }
@@ -276,6 +284,7 @@ class OtelVeAcilSatiri extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
+    context.watch<KonaklamaProvider>();
     final oteller = otellerim(context);
     final altYazi = oteller.isEmpty
         ? t.otelGoSubtitle

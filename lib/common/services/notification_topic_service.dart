@@ -8,6 +8,7 @@ import '../../features/auth/models/user_model.dart';
 /// Topic adları (Firebase konsolundaki Messaging kampanyalarında hedef olarak kullanılır):
 /// - `agency_<agencyId>`: acentenin tüm kullanıcıları
 /// - `trip_<tripId>`: o seferdeki misafirler (Mekke ve Medine seferleri ayrı ayrı) ve seferin rehberleri
+/// - `sos_<agencyId>`: acentenin rehberi ve yöneticisi (SOS push'u, Worker `/push/sos`)
 class NotificationTopicService {
   NotificationTopicService({FirebaseMessaging? messaging}) : _messagingOverride = messaging;
 
@@ -18,6 +19,7 @@ class NotificationTopicService {
 
   static String agencyTopic(String agencyId) => 'agency_$agencyId';
   static String tripTopic(String tripId) => 'trip_$tripId';
+  static String sosTopic(String agencyId) => 'sos_$agencyId';
 
   /// Kullanıcının abone olması gereken topic'ler.
   /// Acentesi olan herkes (acente admini dahil) kendi acentesinin topic'ine, misafirler ayrıca
@@ -29,6 +31,9 @@ class NotificationTopicService {
     if (user.isBireysel) return const [];
     final topics = <String>{
       if (_isSet(user.agencyId)) agencyTopic(user.agencyId!),
+      // SOS uyarıları yalnız personele; misafir abone olmaz.
+      if ((user.isRehber || user.isAgencyAdmin || user.isGlobalAdmin) && _isSet(user.agencyId))
+        sosTopic(user.agencyId!),
       if (!user.isAdmin && !user.isRehber && _isSet(user.mekkeSeferiId)) tripTopic(user.mekkeSeferiId!),
       if (!user.isAdmin && !user.isRehber && _isSet(user.medineSeferiId)) tripTopic(user.medineSeferiId!),
       if (user.isRehber && _isSet(user.agencyId))

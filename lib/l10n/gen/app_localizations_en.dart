@@ -2488,7 +2488,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkDataBody =>
-      'Identity (name, surname; Turkish ID number, gender and date of birth when registered by an agency), contact (e-mail, phone), travel (trip, hotel, room), location (when you turn sharing on), messages and content you share, purchases and merchant transactions, device and crash logs.';
+      'Identity (name, surname; Turkish ID number, gender and date of birth when registered by an agency), contact (e-mail, phone), travel (trip, hotel, room), for individual accounts the stay details you enter (hotel name, address, phone, location, dates), your city and country, the name and phone of your emergency contact, location (when you turn sharing on), messages and content you share, purchases and merchant transactions, device and crash logs.';
 
   @override
   String get authKvkkDataTitle => 'Personal Data Processed:';
@@ -2512,7 +2512,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authKvkkPurposeBody =>
-      'Creating and managing your account, Umrah guidance services, group organisation and announcements for agency travel, location sharing and SOS, messaging and radio, package sales, notifications, security and fixing errors.';
+      'Creating and managing your account, Umrah guidance services, directions to your hotel and reaching your contact in an emergency, group organisation and announcements for agency travel, location sharing and SOS, messaging and radio, package sales, notifications, security and fixing errors.';
 
   @override
   String get authKvkkPurposeTitle => 'Purposes of Processing:';
@@ -10072,6 +10072,126 @@ class AppLocalizationsEn extends AppLocalizations {
   String kibleTurnRight(int degrees) {
     return 'Turn the phone $degrees° to the right';
   }
+
+  @override
+  String get konaklamaAddHotelSubtitle =>
+      'If you get lost, find your way back with one tap.';
+
+  @override
+  String get konaklamaAddHotelTitle => 'Add your hotel';
+
+  @override
+  String get konaklamaAddress => 'Hotel address (optional)';
+
+  @override
+  String get konaklamaCcEmergency => 'Emergency';
+
+  @override
+  String get konaklamaCcEmpty => 'The user has not entered any details yet.';
+
+  @override
+  String get konaklamaCcResidence => 'City / country';
+
+  @override
+  String get konaklamaCcTitle => 'Stay and profile';
+
+  @override
+  String get konaklamaCcTravel => 'Travel';
+
+  @override
+  String get konaklamaCity => 'City you live in';
+
+  @override
+  String get konaklamaContactHint =>
+      'Please let this person know you have entered their details.';
+
+  @override
+  String get konaklamaContactName => 'Full name';
+
+  @override
+  String get konaklamaContactPhone => 'Their phone number';
+
+  @override
+  String get konaklamaCountry => 'Country';
+
+  @override
+  String get konaklamaEmergencySection => 'Emergency contact';
+
+  @override
+  String get konaklamaHotelPhone => 'Hotel phone (optional)';
+
+  @override
+  String get konaklamaImHere => 'I am here now, this is my hotel';
+
+  @override
+  String get konaklamaIntro =>
+      'Enter your hotel so that \"Take me to my hotel\" can guide you there. No field is required.';
+
+  @override
+  String get konaklamaLocationFailed =>
+      'Could not get your location. Check location service and permission.';
+
+  @override
+  String get konaklamaLocationNone =>
+      'No location added (the hotel is searched by name on the map)';
+
+  @override
+  String get konaklamaLocationRemove => 'Remove';
+
+  @override
+  String get konaklamaLocationSet => 'Hotel location saved';
+
+  @override
+  String get konaklamaNameRequired =>
+      'Enter the hotel name for the city where you added hotel details.';
+
+  @override
+  String get konaklamaPickConfirm => 'My hotel is here';
+
+  @override
+  String get konaklamaPickHint => 'Move the map so the pin is on your hotel.';
+
+  @override
+  String get konaklamaPickOnMap => 'Mark on the map';
+
+  @override
+  String get konaklamaPrivacy =>
+      'This information is saved to your account; only you and authorised Rıhven support staff can see it. We do not ask for ID or passport numbers. It is deleted when you delete your account.';
+
+  @override
+  String get konaklamaProfileSection => 'Profile details';
+
+  @override
+  String get konaklamaRoom => 'Room number (optional)';
+
+  @override
+  String get konaklamaSave => 'Save my details';
+
+  @override
+  String get konaklamaSaveFailed =>
+      'Saved on this device but could not be sent to the server. Please try again.';
+
+  @override
+  String get konaklamaSaved => 'Your details have been saved.';
+
+  @override
+  String get konaklamaSavedOffline =>
+      'Saved on this device; it will be sent when you are online.';
+
+  @override
+  String get konaklamaStayDates => 'Select check-in and check-out dates';
+
+  @override
+  String get konaklamaSubtitle => 'My hotel, travel dates, emergency contact';
+
+  @override
+  String get konaklamaTitle => 'My Stay and Profile';
+
+  @override
+  String get konaklamaTravelDates => 'Select departure and return dates';
+
+  @override
+  String get konaklamaTravelSection => 'Travel dates';
 
   @override
   String get konusmaListening => 'Listening…';

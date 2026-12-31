@@ -19,12 +19,14 @@ import '../../admin/models/trip_model.dart';
 import '../../auth/models/user_model.dart';
 import '../../auth/providers/login_provider.dart';
 import '../../cuzdan/widgets/wallet_profile_card.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
 import '../../paketler/widgets/paket_sec_card.dart';
 import '../providers/home_provider.dart';
 import '../widgets/basliklar.dart';
 import '../widgets/doviz_kurlari.dart';
 import '../widgets/location_button.dart';
+import '../widgets/quick_action_card.dart';
 import '../../otelim/services/otelim_service.dart';
 import '../../otelim/widgets/otelim_widgets.dart';
 import '../../../common/services/silme_talebi_service.dart';
@@ -591,11 +593,20 @@ class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderSt
   /// (Google e-postası), Umre bilgileri yerine acente kartı, dil, konum rızası.
   List<Widget> _bireyselSections(UserModel user) {
     final l = context.l10n;
+    // Konaklama girilince otel kartları yenilensin.
+    context.watch<KonaklamaProvider>().loadFor(user.id);
     return [
       _bilgiKutusu(l.homePersonalInfo, Icons.badge_rounded, [
         (Icons.mail_outline_rounded, l.bireyselEmail, _orDash(user.email)),
         (Icons.event_available_rounded, l.homeRegistrationDate, _formatDate(user.createdAt)),
       ]),
+      const SizedBox(height: 14),
+      QuickActionCard(
+        icon: Icons.hotel_rounded,
+        title: l.konaklamaTitle,
+        subtitle: l.konaklamaSubtitle,
+        onTap: () => Navigator.of(context).pushNamed('/konaklama-bilgilerim'),
+      ),
       const SizedBox(height: 14),
       _acenteKatilCard(user),
       SectionHeader(title: l.profilSectionShortcuts, icon: Icons.bolt_rounded),

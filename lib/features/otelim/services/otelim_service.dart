@@ -8,6 +8,8 @@ import '../../../core/providers/app_state_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../info_screen/widgets/gezi_widgets.dart';
 import '../../info_screen/widgets/info_widgets.dart';
+import '../../konaklama/providers/konaklama_provider.dart';
+import '../../konaklama/utils/konaklama_oteller.dart';
 import '../../paketler/providers/personal_plan_provider.dart';
 
 /// "Otelime götür" için kullanıcının bir oteli.
@@ -46,7 +48,8 @@ class OtelHedefi {
   String get aramaMetni => [ad, adres, mekke ? 'Makkah' : 'Madinah', 'Saudi Arabia'].where((s) => s.trim().isNotEmpty).join(', ');
 }
 
-/// Kullanıcının otelleri: acente misafiri için atanmış otel/oda; bireysel için paketteki otel adı.
+/// Kullanıcının otelleri: acente misafiri için atanmış otel/oda; bireysel için kendi girdiği
+/// konaklama (yoksa paketteki otel adı).
 List<OtelHedefi> otellerim(BuildContext context) {
   final app = context.read<AppStateProvider>();
   final user = app.currentUser;
@@ -54,11 +57,12 @@ List<OtelHedefi> otellerim(BuildContext context) {
   final list = <OtelHedefi>[];
   if (user.isBireysel) {
     final p = context.read<PersonalPlanProvider>();
-    for (final (mekke, plan) in [(true, p.mekke), (false, p.medine)]) {
-      if (plan.hotel.trim().isEmpty) continue;
-      list.add(OtelHedefi(mekke: mekke, ad: plan.hotel.trim(), giris: plan.start, cikis: plan.end));
-    }
-    return list;
+    return bireyselOtelleri(
+      context.read<KonaklamaProvider>().bilgi,
+      mekkePlan: p.mekke,
+      medinePlan: p.medine,
+      planKesin: p.isApprovedFull,
+    );
   }
   for (final (mekke, h, oda, trip) in [
     (true, app.mekkeHotel, app.mekkeOda, app.mekkeTrip),

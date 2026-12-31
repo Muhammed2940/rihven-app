@@ -2,6 +2,7 @@
 //
 // POST /purchase  mağaza satın almasını doğrular, paket hakkını yazar (src/odeme.js).
 // POST /push/genel  süper adminin yazdığı genel bildirimi FCM ile herkese gönderir (src/push.js).
+// POST /push/sos  açılan SOS uyarısını rehbere/acenteye FCM ile gönderir (src/sos_push.js).
 // POST /token   Authorization: Bearer <Firebase ID token>   {"room": "...", "name": "..."}
 //   → 200 {"token": "<LiveKit JWT>", "url": "wss://..."}
 //
@@ -21,6 +22,7 @@ import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
 import { authorize, broadcastIdOf, checkBroadcast, cleanName, resolveRole } from './yetki.js';
 import { googleToken, handlePurchase } from './odeme.js';
 import { handleGenelPush } from './push.js';
+import { handleSosPush } from './sos_push.js';
 
 const JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'),
@@ -46,7 +48,7 @@ async function firestoreGet(env, idToken, path, raw = false) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const yollar = ['/token', '/purchase', '/push/genel'];
+    const yollar = ['/token', '/purchase', '/push/genel', '/push/sos'];
     if (!yollar.includes(url.pathname)) return json(404, { error: 'not_found' });
     if (request.method !== 'POST') return json(405, { error: 'method' });
 
@@ -82,6 +84,15 @@ export default {
         return await handleGenelPush(request, env, { uid, who, idToken, firestoreGet, googleToken });
       } catch (e) {
         console.error('push genel', e);
+        return json(502, { error: 'upstream' });
+      }
+    }
+
+    if (url.pathname === '/push/sos') {
+      try {
+        return await handleSosPush(request, env, { uid, idToken, firestoreGet, googleToken });
+      } catch (e) {
+        console.error('push sos', e);
         return json(502, { error: 'upstream' });
       }
     }

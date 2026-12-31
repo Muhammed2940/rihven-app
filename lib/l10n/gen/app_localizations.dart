@@ -4409,7 +4409,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkDataBody.
   ///
   /// In tr, this message translates to:
-  /// **'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.'**
+  /// **'Kimlik (ad, soyad; acenteli kayıtta T.C. kimlik no, cinsiyet, doğum tarihi), iletişim (e-posta, telefon), yolculuk (sefer, otel, oda), bireysel hesapta sizin girdiğiniz konaklama (otel adı, adresi, telefonu, konumu, tarihler), yaşadığınız şehir ve ülke, acil durum kişisinin adı ve telefonu, konum (paylaşımı açtığınızda), mesajlar ve paylaştığınız içerik, satın alma ve esnaf işlemleri, cihaz ve çökme kayıtları.'**
   String get authKvkkDataBody;
 
   /// No description provided for @authKvkkDataTitle.
@@ -4451,7 +4451,7 @@ abstract class AppLocalizations {
   /// No description provided for @authKvkkPurposeBody.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.'**
+  /// **'Hesabınızın açılması ve yönetimi, umre rehberliği hizmetleri, otelinize yol tarifi ve acil durumda yakınınıza ulaşılması, acenteli yolculukta kafile organizasyonu ve duyurular, konum paylaşımı ve SOS, mesajlaşma ve telsiz, paket satışı, bildirimler, güvenlik ve hataların giderilmesi.'**
   String get authKvkkPurposeBody;
 
   /// No description provided for @authKvkkPurposeTitle.
@@ -17887,6 +17887,228 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Telefonu {degrees}° sağa çevirin'**
   String kibleTurnRight(int degrees);
+
+  /// No description provided for @konaklamaAddHotelSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaybolursan tek dokunuşla otelinin yolunu bul.'**
+  String get konaklamaAddHotelSubtitle;
+
+  /// No description provided for @konaklamaAddHotelTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otel bilgini ekle'**
+  String get konaklamaAddHotelTitle;
+
+  /// No description provided for @konaklamaAddress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otel adresi (isteğe bağlı)'**
+  String get konaklamaAddress;
+
+  /// No description provided for @konaklamaCcEmergency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil kişi'**
+  String get konaklamaCcEmergency;
+
+  /// No description provided for @konaklamaCcEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı henüz bilgi girmemiş.'**
+  String get konaklamaCcEmpty;
+
+  /// No description provided for @konaklamaCcResidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şehir / ülke'**
+  String get konaklamaCcResidence;
+
+  /// No description provided for @konaklamaCcTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konaklama ve profil'**
+  String get konaklamaCcTitle;
+
+  /// No description provided for @konaklamaCcTravel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seyahat'**
+  String get konaklamaCcTravel;
+
+  /// No description provided for @konaklamaCity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşadığınız şehir'**
+  String get konaklamaCity;
+
+  /// No description provided for @konaklamaContactHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisini yazdığınız kişiye haber verin.'**
+  String get konaklamaContactHint;
+
+  /// No description provided for @konaklamaContactName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad soyad'**
+  String get konaklamaContactName;
+
+  /// No description provided for @konaklamaContactPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu'**
+  String get konaklamaContactPhone;
+
+  /// No description provided for @konaklamaCountry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülke'**
+  String get konaklamaCountry;
+
+  /// No description provided for @konaklamaEmergencySection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil durum kişisi'**
+  String get konaklamaEmergencySection;
+
+  /// No description provided for @konaklamaHotelPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otel telefonu (isteğe bağlı)'**
+  String get konaklamaHotelPhone;
+
+  /// No description provided for @konaklamaImHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an buradayım, burası otelim'**
+  String get konaklamaImHere;
+
+  /// No description provided for @konaklamaIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otelinizi girin; \"Otelime Götür\" sizi doğru otele yönlendirsin. Hiçbir alan zorunlu değil.'**
+  String get konaklamaIntro;
+
+  /// No description provided for @konaklamaLocationFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum alınamadı. Konum servisini ve iznini kontrol edin.'**
+  String get konaklamaLocationFailed;
+
+  /// No description provided for @konaklamaLocationNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum eklenmedi (haritada otel adıyla aranır)'**
+  String get konaklamaLocationNone;
+
+  /// No description provided for @konaklamaLocationRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get konaklamaLocationRemove;
+
+  /// No description provided for @konaklamaLocationSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otel konumu kayıtlı'**
+  String get konaklamaLocationSet;
+
+  /// No description provided for @konaklamaNameRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otel bilgisi girdiğiniz şehir için otel adını da yazın.'**
+  String get konaklamaNameRequired;
+
+  /// No description provided for @konaklamaPickConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otelim burada'**
+  String get konaklamaPickConfirm;
+
+  /// No description provided for @konaklamaPickHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritayı kaydırıp iğneyi otelin üzerine getirin.'**
+  String get konaklamaPickHint;
+
+  /// No description provided for @konaklamaPickOnMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada işaretle'**
+  String get konaklamaPickOnMap;
+
+  /// No description provided for @konaklamaPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bilgiler hesabınıza kaydedilir; yalnız siz ve Rıhven yetkili destek ekibi görebilir. Kimlik ya da pasaport numarası istemiyoruz. Hesabınızı sildiğinizde bu bilgiler de silinir.'**
+  String get konaklamaPrivacy;
+
+  /// No description provided for @konaklamaProfileSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil bilgileri'**
+  String get konaklamaProfileSection;
+
+  /// No description provided for @konaklamaRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda numarası (isteğe bağlı)'**
+  String get konaklamaRoom;
+
+  /// No description provided for @konaklamaSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgilerimi kaydet'**
+  String get konaklamaSave;
+
+  /// No description provided for @konaklamaSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaza kaydedildi ama sunucuya gönderilemedi. Tekrar deneyin.'**
+  String get konaklamaSaveFailed;
+
+  /// No description provided for @konaklamaSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgileriniz kaydedildi.'**
+  String get konaklamaSaved;
+
+  /// No description provided for @konaklamaSavedOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaza kaydedildi; internet gelince gönderilecek.'**
+  String get konaklamaSavedOffline;
+
+  /// No description provided for @konaklamaStayDates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş ve çıkış tarihini seçin'**
+  String get konaklamaStayDates;
+
+  /// No description provided for @konaklamaSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otelim, seyahat tarihlerim, acil durum kişim'**
+  String get konaklamaSubtitle;
+
+  /// No description provided for @konaklamaTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konaklama ve Profil Bilgilerim'**
+  String get konaklamaTitle;
+
+  /// No description provided for @konaklamaTravelDates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gidiş ve dönüş tarihini seçin'**
+  String get konaklamaTravelDates;
+
+  /// No description provided for @konaklamaTravelSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seyahat tarihleri'**
+  String get konaklamaTravelSection;
 
   /// No description provided for @konusmaListening.
   ///

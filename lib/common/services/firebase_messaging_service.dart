@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../../core/utils/firebase_init.dart';
+import '../../features/sos/sos_open.dart';
 import 'genel_push_service.dart';
 import 'local_notification_service.dart';
 
@@ -25,12 +26,16 @@ class FirebaseApi {
   /// Ön plan dinleyicisini kurar. Android'de bildirim izni konum izin akışında
   /// (girişten sonra) istenir; iki izin penceresi çakışmasın diye burada istenmez.
   Future<void> initNotifications({void Function(RemoteMessage)? onForegroundMessage}) async {
+    LocalNotificationService.onTap = SosOpen.fromPayload;
     await LocalNotificationService.init();
+    await _listenTaps();
     if (defaultTargetPlatform != TargetPlatform.android) {
       await _messaging.requestPermission(alert: true, badge: true, sound: true);
       await _messaging.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
     }
     FirebaseMessaging.onMessage.listen((m) {
+      // SOS: uygulama açıkken SosWatcher sesli bildirimi zaten gösteriyor.
+      if (m.data['kind'] == 'sos') return;
       final n = m.notification;
       if (n != null && defaultTargetPlatform == TargetPlatform.android) {
         // Genel bildirim: uygulama açıkken GenelBildirimWatcher da aynı kaydı gösterir; aynı
@@ -47,6 +52,23 @@ class FirebaseApi {
       await _messaging.subscribeToTopic(GenelPushService.topic).timeout(const Duration(seconds: 10));
     } catch (e) {
       debugPrint('genel konusuna abone olunamadı: $e');
+    }
+  }
+
+  /// SOS bildirimine dokunma: push (arka planda / kapalıyken) ve yerel bildirim.
+  Future<void> _listenTaps() async {
+    void fromMessage(RemoteMessage m) {
+      final id = m.data['sos_id'];
+      if (m.data['kind'] == 'sos' && id is String) SosOpen.open(id);
+    }
+
+    try {
+      FirebaseMessaging.onMessageOpenedApp.listen(fromMessage);
+      SosOpen.fromPayload(await LocalNotificationService.launchPayload());
+      final first = await _messaging.getInitialMessage().timeout(const Duration(seconds: 5));
+      if (first != null) fromMessage(first);
+    } catch (e) {
+      debugPrint('Bildirim dokunma dinleyicisi: $e');
     }
   }
 

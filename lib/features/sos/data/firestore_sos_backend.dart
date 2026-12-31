@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import '../mesh/sos_mesh.dart';
 import '../models/sos_alert.dart';
 import 'sos_backend.dart';
+import 'sos_push_service.dart';
 
 /// [SosBackend]'in Firestore uygulaması: `sos_alerts`. Alan adları ve izinli değişiklikler
 /// firestore.rules ile birebir.
@@ -128,26 +129,27 @@ class FirestoreSosBackend implements SosBackend {
           if (cancelled) return false;
         }
       }
-      await doc
-          .set({
-            'uid': p.uid,
-            'agency_id': agencyId,
-            'user_name': cut(p.name, 100),
-            'user_tel': '',
-            'trip_id': '',
-            'trip_name': '',
-            'hotel_name': '',
-            'status': SosAlert.statusActive,
-            ...loc,
-            'mesh_id': a.id,
-            'sos_type': p.kind.code,
-            'battery': p.battery,
-            'relayed_by': staffUid,
-            'relayed_by_name': cut(staffName, 100),
-            'created_at': FieldValue.serverTimestamp(),
-            'updated_at': FieldValue.serverTimestamp(),
-          })
-          .timeout(const Duration(seconds: 10));
+      final write = doc.set({
+        'uid': p.uid,
+        'agency_id': agencyId,
+        'user_name': cut(p.name, 100),
+        'user_tel': '',
+        'trip_id': '',
+        'trip_name': '',
+        'hotel_name': '',
+        'status': SosAlert.statusActive,
+        ...loc,
+        'mesh_id': a.id,
+        'sos_type': p.kind.code,
+        'battery': p.battery,
+        'relayed_by': staffUid,
+        'relayed_by_name': cut(staffName, 100),
+        'created_at': FieldValue.serverTimestamp(),
+        'updated_at': FieldValue.serverTimestamp(),
+      });
+      // Yeni uyarı: sunucuya ulaşınca (süre aşılsa da) diğer personele push.
+      unawaited(write.then((_) => SosPushService.gonder(doc.id), onError: (Object _) => false));
+      await write.timeout(const Duration(seconds: 10));
       return true;
     }
     final d = snap.data() ?? const {};

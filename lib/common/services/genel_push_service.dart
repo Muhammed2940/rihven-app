@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/backend/backend_config.dart';
 import '../../core/config/worker_config.dart';
 
 /// Genel bildirimi uygulaması kapalı olanlara da ulaştırır: Worker'ın `/push/genel` ucu
@@ -19,7 +20,8 @@ class GenelPushService {
   /// Push gönderildiyse true. Worker adresi yoksa ya da hata olursa false (kayıt yine durur;
   /// uygulaması açık olanlar ve sonradan açanlar görür).
   static Future<bool> gonder(String id) async {
-    if (!WorkerConfig.isConfigured) return false;
+    // API kipinde push'u sunucu gönderir.
+    if (!WorkerConfig.isConfigured || BackendConfig.usesApi(BackendFeature.notifications)) return false;
     try {
       final token = await FirebaseAuth.instance.currentUser?.getIdToken();
       if (token == null) return false;

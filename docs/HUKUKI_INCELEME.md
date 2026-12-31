@@ -181,3 +181,12 @@ yalnız "rehberinizin sizi görebilmesi" diyor. Aile Takibi ve Arkadaş Takibi d
 
 Koddan yapılan düzeltme: "En yakın cami" sorgusundaki Rusya'daki yedek sunucu (maps.mail.ru) çıkarıldı;
 kullanıcının konumu artık yalnız AB'deki OpenStreetMap sunucularına gidiyor.
+
+---
+
+## Ek (31 Aralık 2026): bireysel konaklama ve acil durum kişisi
+
+- **İşlenen veri:** bireysel hesapta kullanıcının kendisinin girdiği telefon, şehir/ülke, seyahat tarihleri, Mekke/Medine oteli (ad, adres, telefon, konum, oda, giriş-çıkış) ve acil durum kişisinin adı ile telefonu. Kimlik/pasaport numarası alınmaz. Tüm alanlar isteğe bağlı.
+- **Saklama:** `users/{uid}/konaklama/bilgi` ve cihaz önbelleği. Okuyan: kullanıcının kendisi, süper admin, destek. Hesap silmede silinir.
+- **Uygulama içi:** `authKvkkDataBody`, `authKvkkPurposeBody` güncellendi; formda ayrıca bilgilendirme var.
+- **Yapılacak (site, `umrerehberim-web`):** TR/EN/AR aydınlatma ve gizlilik metinlerine aynı veri kategorileri, amaç ve saklama süresi eklenmeli; Play "Veri güvenliği" / App Privacy formu güncellenmeli. Acil durum kişisi üçüncü kişi verisidir (avukata sorulacak). Metin sürümü (`currentKvkkVersion`) yeniden onay ekranı olmadığından artırılmadı.

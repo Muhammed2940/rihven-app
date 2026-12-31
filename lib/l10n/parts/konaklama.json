@@ -1,0 +1,187 @@
+{
+  "konaklamaTitle": {
+    "tr": "Konaklama ve Profil Bilgilerim",
+    "en": "My Stay and Profile",
+    "ar": "إقامتي وملفي الشخصي"
+  },
+  "konaklamaSubtitle": {
+    "tr": "Otelim, seyahat tarihlerim, acil durum kişim",
+    "en": "My hotel, travel dates, emergency contact",
+    "ar": "فندقي وتواريخ سفري وجهة اتصال الطوارئ"
+  },
+  "konaklamaIntro": {
+    "tr": "Otelinizi girin; \"Otelime Götür\" sizi doğru otele yönlendirsin. Hiçbir alan zorunlu değil.",
+    "en": "Enter your hotel so that \"Take me to my hotel\" can guide you there. No field is required.",
+    "ar": "أدخل فندقك ليرشدك خيار \"خذني إلى فندقي\" إليه. لا يوجد حقل إلزامي."
+  },
+  "konaklamaTravelSection": {
+    "tr": "Seyahat tarihleri",
+    "en": "Travel dates",
+    "ar": "تواريخ السفر"
+  },
+  "konaklamaTravelDates": {
+    "tr": "Gidiş ve dönüş tarihini seçin",
+    "en": "Select departure and return dates",
+    "ar": "اختر تاريخي الذهاب والعودة"
+  },
+  "konaklamaProfileSection": {
+    "tr": "Profil bilgileri",
+    "en": "Profile details",
+    "ar": "بيانات الملف الشخصي"
+  },
+  "konaklamaCity": {
+    "tr": "Yaşadığınız şehir",
+    "en": "City you live in",
+    "ar": "مدينة إقامتك"
+  },
+  "konaklamaCountry": {
+    "tr": "Ülke",
+    "en": "Country",
+    "ar": "الدولة"
+  },
+  "konaklamaEmergencySection": {
+    "tr": "Acil durum kişisi",
+    "en": "Emergency contact",
+    "ar": "جهة اتصال الطوارئ"
+  },
+  "konaklamaContactName": {
+    "tr": "Ad soyad",
+    "en": "Full name",
+    "ar": "الاسم الكامل"
+  },
+  "konaklamaContactPhone": {
+    "tr": "Telefonu",
+    "en": "Their phone number",
+    "ar": "رقم هاتفه"
+  },
+  "konaklamaContactHint": {
+    "tr": "Bilgisini yazdığınız kişiye haber verin.",
+    "en": "Please let this person know you have entered their details.",
+    "ar": "يرجى إبلاغ هذا الشخص بأنك أدخلت بياناته."
+  },
+  "konaklamaAddress": {
+    "tr": "Otel adresi (isteğe bağlı)",
+    "en": "Hotel address (optional)",
+    "ar": "عنوان الفندق (اختياري)"
+  },
+  "konaklamaHotelPhone": {
+    "tr": "Otel telefonu (isteğe bağlı)",
+    "en": "Hotel phone (optional)",
+    "ar": "هاتف الفندق (اختياري)"
+  },
+  "konaklamaRoom": {
+    "tr": "Oda numarası (isteğe bağlı)",
+    "en": "Room number (optional)",
+    "ar": "رقم الغرفة (اختياري)"
+  },
+  "konaklamaStayDates": {
+    "tr": "Giriş ve çıkış tarihini seçin",
+    "en": "Select check-in and check-out dates",
+    "ar": "اختر تاريخي الدخول والمغادرة"
+  },
+  "konaklamaLocationNone": {
+    "tr": "Konum eklenmedi (haritada otel adıyla aranır)",
+    "en": "No location added (the hotel is searched by name on the map)",
+    "ar": "لم يُضف الموقع (يُبحث عن الفندق باسمه في الخريطة)"
+  },
+  "konaklamaLocationSet": {
+    "tr": "Otel konumu kayıtlı",
+    "en": "Hotel location saved",
+    "ar": "تم حفظ موقع الفندق"
+  },
+  "konaklamaLocationRemove": {
+    "tr": "Kaldır",
+    "en": "Remove",
+    "ar": "إزالة"
+  },
+  "konaklamaImHere": {
+    "tr": "Şu an buradayım, burası otelim",
+    "en": "I am here now, this is my hotel",
+    "ar": "أنا هنا الآن، هذا فندقي"
+  },
+  "konaklamaPickOnMap": {
+    "tr": "Haritada işaretle",
+    "en": "Mark on the map",
+    "ar": "حدّد على الخريطة"
+  },
+  "konaklamaPickHint": {
+    "tr": "Haritayı kaydırıp iğneyi otelin üzerine getirin.",
+    "en": "Move the map so the pin is on your hotel.",
+    "ar": "حرّك الخريطة حتى يصبح الدبوس فوق فندقك."
+  },
+  "konaklamaPickConfirm": {
+    "tr": "Otelim burada",
+    "en": "My hotel is here",
+    "ar": "فندقي هنا"
+  },
+  "konaklamaLocationFailed": {
+    "tr": "Konum alınamadı. Konum servisini ve iznini kontrol edin.",
+    "en": "Could not get your location. Check location service and permission.",
+    "ar": "تعذر تحديد موقعك. تحقق من خدمة الموقع والإذن."
+  },
+  "konaklamaPrivacy": {
+    "tr": "Bu bilgiler hesabınıza kaydedilir; yalnız siz ve Rıhven yetkili destek ekibi görebilir. Kimlik ya da pasaport numarası istemiyoruz. Hesabınızı sildiğinizde bu bilgiler de silinir.",
+    "en": "This information is saved to your account; only you and authorised Rıhven support staff can see it. We do not ask for ID or passport numbers. It is deleted when you delete your account.",
+    "ar": "تُحفظ هذه المعلومات في حسابك، ولا يطّلع عليها سواك وفريق دعم رِحفن المخوّل. لا نطلب رقم الهوية أو جواز السفر. وتُحذف عند حذف حسابك."
+  },
+  "konaklamaSave": {
+    "tr": "Bilgilerimi kaydet",
+    "en": "Save my details",
+    "ar": "احفظ بياناتي"
+  },
+  "konaklamaSaved": {
+    "tr": "Bilgileriniz kaydedildi.",
+    "en": "Your details have been saved.",
+    "ar": "تم حفظ بياناتك."
+  },
+  "konaklamaSavedOffline": {
+    "tr": "Cihaza kaydedildi; internet gelince gönderilecek.",
+    "en": "Saved on this device; it will be sent when you are online.",
+    "ar": "حُفظت على الجهاز وستُرسل عند الاتصال بالإنترنت."
+  },
+  "konaklamaSaveFailed": {
+    "tr": "Cihaza kaydedildi ama sunucuya gönderilemedi. Tekrar deneyin.",
+    "en": "Saved on this device but could not be sent to the server. Please try again.",
+    "ar": "حُفظت على الجهاز ولكن تعذر إرسالها إلى الخادم. حاول مرة أخرى."
+  },
+  "konaklamaNameRequired": {
+    "tr": "Otel bilgisi girdiğiniz şehir için otel adını da yazın.",
+    "en": "Enter the hotel name for the city where you added hotel details.",
+    "ar": "اكتب اسم الفندق للمدينة التي أضفت فيها بيانات الفندق."
+  },
+  "konaklamaAddHotelTitle": {
+    "tr": "Otel bilgini ekle",
+    "en": "Add your hotel",
+    "ar": "أضف فندقك"
+  },
+  "konaklamaAddHotelSubtitle": {
+    "tr": "Kaybolursan tek dokunuşla otelinin yolunu bul.",
+    "en": "If you get lost, find your way back with one tap.",
+    "ar": "إذا ضللت الطريق فاعثر على فندقك بلمسة واحدة."
+  },
+  "konaklamaCcTitle": {
+    "tr": "Konaklama ve profil",
+    "en": "Stay and profile",
+    "ar": "الإقامة والملف الشخصي"
+  },
+  "konaklamaCcEmpty": {
+    "tr": "Kullanıcı henüz bilgi girmemiş.",
+    "en": "The user has not entered any details yet.",
+    "ar": "لم يُدخل المستخدم أي بيانات بعد."
+  },
+  "konaklamaCcTravel": {
+    "tr": "Seyahat",
+    "en": "Travel",
+    "ar": "السفر"
+  },
+  "konaklamaCcResidence": {
+    "tr": "Şehir / ülke",
+    "en": "City / country",
+    "ar": "المدينة / الدولة"
+  },
+  "konaklamaCcEmergency": {
+    "tr": "Acil kişi",
+    "en": "Emergency",
+    "ar": "جهة الطوارئ"
+  }
+}

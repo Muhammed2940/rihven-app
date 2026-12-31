@@ -59,7 +59,7 @@ class _MainScreenState extends State<MainScreen> {
       },
       child: Scaffold(
         body: IndexedStack(index: _currentIndex, children: _screens),
-        // SOS – Kayboldum: yalnız giriş yapmış misafirlere görünür (SosFab kendisi gizlenir).
+        // SOS – Kayboldum: yalnız acenteli misafirde görünür (SosFab kendisi gizlenir).
         floatingActionButton: const SosFab(),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         bottomNavigationBar: RihvenNavBar(

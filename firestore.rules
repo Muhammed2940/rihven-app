@@ -279,6 +279,38 @@ service cloud.firestore {
                         && resource.data.get('account_kind', '') != 'bireysel');
     }
 
+    // Bireysel kullanıcının kendi girdiği profil/konaklama/acil durum kişisi
+    // (lib/features/konaklama). Sahibi okur/yazar/siler; süper admin ve destek yalnız okur.
+    // Kimlik/pasaport numarası alanı yoktur (hasOnly).
+    function konStr(m, k, n) { return m[k] is string && m[k].size() <= n; }
+    function konTarih(v) { return v is string && v.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$'); }
+    function konSehir(c) {
+      let keys = ['ad', 'adres', 'telefon', 'oda', 'lat', 'lng', 'giris', 'cikis'];
+      return c is map && c.keys().hasOnly(keys) && c.keys().hasAll(keys)
+          && konStr(c, 'ad', 80) && konStr(c, 'adres', 200) && konStr(c, 'telefon', 20) && konStr(c, 'oda', 10)
+          && konTarih(c.giris) && konTarih(c.cikis)
+          && ((c.lat == null && c.lng == null)
+              || (c.lat is number && c.lat >= -90 && c.lat <= 90
+                  && c.lng is number && c.lng >= -180 && c.lng <= 180));
+    }
+    function konaklamaOk(d) {
+      let keys = ['telefon', 'sehir', 'ulke', 'acil_ad', 'acil_telefon', 'gidis', 'donus',
+                  'mekke', 'medine', 'updated_at'];
+      return d.keys().hasOnly(keys) && d.keys().hasAll(keys)
+          && konStr(d, 'telefon', 20) && konStr(d, 'sehir', 60) && konStr(d, 'ulke', 60)
+          && konStr(d, 'acil_ad', 60) && konStr(d, 'acil_telefon', 20)
+          && konTarih(d.gidis) && konTarih(d.donus)
+          && konSehir(d.mekke) && konSehir(d.medine)
+          && d.updated_at == request.time;
+    }
+    match /users/{uid}/konaklama/bilgi {
+      allow get: if signedIn() && (request.auth.uid == uid || isSuper() || isSupport());
+      allow create, update: if isSocial() && request.auth.uid == uid
+                    && me().get('account_kind', '') == 'bireysel'
+                    && konaklamaOk(request.resource.data);
+      allow delete: if signedIn() && (request.auth.uid == uid || isSuper());
+    }
+
     // ACENTEYE KATILIM (bireysel kullanıcı → acente onayı) ------------------------------
     // agency_codes/{kod}: acentenin katılım kodu (6 karakter). TEK KULLANIMLIK ve SÜRELİ
     // (expires_at, en çok 7 gün). Kodu bilen oturumlu kullanıcı TEK belgeyi okur (acente adını
