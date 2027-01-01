@@ -218,7 +218,7 @@ kolaylaşır (Worker yine de sabit kümeyi okur; uç yalnız kopyalama kaynağı
 - İ2: liste `govde` döner; yeniden kuyruğa alma `POST /v1/admin/email-outbox/{id}/retry`.
 - İ3: hem `user_id/product_id/expires_at` hem `uid/product/paid_until` döner.
 - İ4/W6: `agencies.logo_file_id`; `PATCH /v1/agencies/{id}` (süper admin) ya da `PUT /v1/agencies/{id}/giris` (genel admin).
-- İ5: yollar `/v1/genel-bildirimler` ve `/v1/admin/genel-bildirimler`. `created_by_ad` (duyurularda) yapılmadı.
+- İ5: yollar `/v1/genel-bildirimler` ve `/v1/admin/genel-bildirimler`. `created_by_ad` (duyurularda) eklendi (yalnız yöneticilere).
 - W7: yalnız `PATCH /v1/shops/{id}` için gövde sınırı 200 KB.
 - W9: yol `GET /v1/jwks.json` (nginx nokta ile başlayan yolları 403 yapıyor).
 - W3: web formu artık PostgreSQL'e yazar; bildirim e-postaları kuyruğa girer ama sunucuda `bin/mail_gonder.php` için

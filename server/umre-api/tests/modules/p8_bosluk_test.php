@@ -256,5 +256,46 @@ return static function (): void {
             @rmdir($dir);
         }
     });
+
+    test('P8 hesap silme: hatim grupları/üyeliği, acente mesajı adı ve duyuru göndereni', function () use ($call, $login) {
+        $e = pgEnv();
+        $ag = pgAgency($e);
+        $super = $login($e, 'super_admin', null);
+        $aa = $login($e, 'acente_admin', $ag);
+        $diger = $login($e, 'misafir', $ag);
+        $adi = (string)$e->db->value('SELECT user_name FROM users WHERE id = ?', [$aa['id']]);
+
+        [$st] = $call($e, 'POST', '/v1/notifications', ['agency_id' => $ag, 'title' => 't', 'message' => 'm'], $aa['tok']);
+        same(201, $st);
+        [, $b] = $call($e, 'GET', "/v1/notifications?agency_id=$ag", null, $aa['tok']);
+        same($adi, $b['items'][0]['created_by_ad']);
+        [, $b] = $call($e, 'GET', "/v1/notifications?agency_id=$ag", null, $diger['tok']);
+        ok(!array_key_exists('created_by_ad', $b['items'][0]), 'misafir göreni almaz');
+
+        $kendi = uniq('hg');
+        $baska = uniq('hg');
+        foreach ([[$kendi, $aa['id']], [$baska, $diger['id']]] as [$g, $sahip]) {
+            $e->db->exec("INSERT INTO hatim_groups (id, name, unit, total, owner_uid, member_count) VALUES (?, 'Grup', 'cuz', 30, ?, 2)", [$g, $sahip]);
+        }
+        $e->db->exec('INSERT INTO hatim_members (group_id, user_id) VALUES (?, ?), (?, ?), (?, ?)',
+            [$kendi, $aa['id'], $baska, $diger['id'], $baska, $aa['id']]);
+        $e->db->exec("INSERT INTO hatim_parts (group_id, round, n, uid, name, status, taken_at, done_at) VALUES
+            (?, 1, 1, ?, 'Ad', 'done', now() - interval '1 hour', now()), (?, 1, 2, ?, 'Ad', 'taken', now(), NULL)",
+            [$baska, $aa['id'], $baska, $aa['id']]);
+        $e->db->exec('UPDATE hatim_groups SET last_event = ?::jsonb WHERE id = ?', [['type' => 'done', 'uid' => $aa['id'], 'name' => 'Ad'], $baska]);
+        $msg = uniq('am');
+        $e->db->exec("INSERT INTO agency_messages (id, agency_id, from_uid, from_name, from_side, body) VALUES (?, ?, ?, 'Ad Soyad', 'agency', 'm')", [$msg, $ag, $aa['id']]);
+
+        [$st] = $call($e, 'DELETE', "/v1/users/{$aa['id']}", null, $super['tok']);
+        same(200, $st);
+        same(0, (int)$e->db->value('SELECT count(*) FROM hatim_groups WHERE id = ?', [$kendi]), 'sahip olunan grup silindi');
+        same(1, (int)$e->db->value('SELECT member_count FROM hatim_groups WHERE id = ?', [$baska]));
+        same(0, (int)$e->db->value('SELECT count(*) FROM hatim_members WHERE user_id = ?', [$aa['id']]));
+        $p = $e->db->all('SELECT n, uid, name FROM hatim_parts WHERE group_id = ?', [$baska]);
+        same(1, count($p), 'alınmış parça boşa çıktı');
+        same([null, 'Silinmiş kullanıcı'], [$p[0]['uid'], $p[0]['name']]);
+        same('Silinmiş kullanıcı', $e->db->value("SELECT last_event->>'name' FROM hatim_groups WHERE id = ?", [$baska]));
+        same('Silinmiş kullanıcı', $e->db->value('SELECT from_name FROM agency_messages WHERE id = ?', [$msg]));
+    });
 };
 

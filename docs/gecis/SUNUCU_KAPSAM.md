@@ -76,9 +76,5 @@ uçtan uca push bu turda denenmedi.
 
 ## Açık kalanlar
 
-- **E-posta gönderimi zamanlanmamış:** `bin/mail_gonder.php` cron'da yok. Onaylanırsa
-  `/etc/cron.d/umre-api` içine: `* * * * * nginx php /var/www/umre-api/bin/mail_gonder.php >/dev/null 2>&1`
-  (2027-01-01'de kuyrukta bekleyen e-posta yoktu).
-- `DELETE /users/{id}`: hatim grup üyeliği ve acente mesajlarındaki `from_name` kopyası temizlenmiyor; kişinin
-  sahibi olduğu hatim grupları silinmiyor (Worker siliyordu).
-- Duyuru listesinde `created_by_ad` yok.
+- Denetim kaydındaki `target_name` silinmiyor (tablo değişikliğe kapalı; Worker anonimleştiriyordu).
+- `mail_gonder` görevi kesme günü, aktarım doğrulandıktan sonra ana oturumca eklenecek.

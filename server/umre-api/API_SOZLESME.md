@@ -744,3 +744,9 @@ expires_at, created_at}]}` (S, muhasebe). Ham mağaza yanıtı dönmez.
 
 ### P8.8 Acente giriş sayfası okuma
 `GET /v1/agencies/{id}/giris` → `{giris: {slug, agency_id, ad, aktif, ...}|null}` (acenteyi okuyabilen herkes; başka acente 404).
+
+### P8.9 Hesap silme kapsamı ve duyuru göndereni
+- `DELETE /v1/users/{id}`: sahip olunan hatim grupları silinir; diğerlerinde üyelik ve alınmış parçalar düşer, bitmiş
+  parça ve akış satırında ad `Silinmiş kullanıcı` olur. Acente mesajı, SOS görevlisi, sohbet ve esnaf kayıtlarındaki ad
+  da aynı şekilde kaldırılır; kişinin sohbet mesajları ve kişiye özel duyuruları silinir.
+- `GET /v1/notifications` yöneticilere her öğede `created_by_ad` (metin ya da null) da döner.

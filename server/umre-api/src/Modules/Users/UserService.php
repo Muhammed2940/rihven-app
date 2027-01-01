@@ -551,14 +551,54 @@ final class UserService
             $d->exec("DELETE FROM $tablo WHERE " . implode(' OR ', array_map(static fn(string $k) => "$k = ?", $sutunlar)),
                 array_fill(0, count($sutunlar), $id));
         }
-        // Worker ile aynı: SOS kayıtları (ad, telefon, konum) silinir; hatim parçalarında ad kalmaz.
+        // Aşağısı Worker account_delete.js ile aynı: silinir ya da (saklanması gereken kayıtta) ad kaldırılır.
+        $anon = 'Silinmiş kullanıcı';
         $d->exec('DELETE FROM sos_alerts WHERE uid = ?', [$id]);
-        $d->exec("DELETE FROM hatim_parts WHERE uid = ? AND status = 'taken'", [$id]);
-        $d->exec("UPDATE hatim_parts SET name = 'Silinmiş kullanıcı' WHERE uid = ?", [$id]);
+        foreach (['relayed_by', 'acked_by', 'resolved_by'] as $k) {
+            $d->exec("UPDATE sos_alerts SET {$k}_name = ? WHERE $k = ?", [$anon, $id]);
+        }
+        $this->purgeHatim($d, $id, $anon);
+        $d->exec('DELETE FROM telsiz_talk_requests WHERE user_id = ?', [$id]);
+        $d->exec('DELETE FROM cami_bilgi_onerileri WHERE uid = ?', [$id]);
+        $d->exec('DELETE FROM notifications WHERE target_user_id = ?', [$id]);
+        $d->exec('UPDATE agency_messages SET from_name = ? WHERE from_uid = ?', [$anon, $id]);
+        // Sohbetler: kişinin mesajları silinir, karşı tarafta adı ve son mesaj önizlemesi kalmaz.
+        $d->exec('DELETE FROM mesajlar WHERE gonderen = ?', [$id]);
+        $d->exec('UPDATE sohbet_uyeleri SET ad = ? WHERE user_id = ?', [$anon, $id]);
+        $d->exec("UPDATE sohbetler SET son_mesaj_metin = '' WHERE son_mesaj_gonderen = ?", [$id]);
+        // Esnaf kayıtları yasal olarak kalır; ad ve serbest metin kaldırılır.
+        $d->exec('UPDATE shop_tokens SET guest_name = ? WHERE guest_uid = ?', [$anon, $id]);
+        $d->exec('UPDATE shop_transactions SET guest_name = ? WHERE guest_uid = ?', [$anon, $id]);
+        $d->exec('UPDATE point_adjustments SET guest_name = ? WHERE guest_uid = ?', [$anon, $id]);
+        $d->exec('UPDATE shop_reviews SET comment = NULL WHERE guest_uid = ?', [$id]);
         if (($u['account_kind'] ?? '') === 'bireysel') {
-            $d->exec('DELETE FROM mesajlar WHERE gonderen = ?', [$id]);
             $d->exec("UPDATE users SET user_name = 'Silinmiş kullanıcı', user_tel = NULL, user_tc = NULL, email = NULL,
                         cinsiyet = NULL, dogum_tarihi = NULL WHERE id = ?", [$id]);
+        }
+    }
+
+    /**
+     * Toplu Hatim (Firebase davranışı): sahibi olduğu gruplar parçalarıyla silinir; diğerlerinden
+     * üyeliği düşer, alınmış parçaları boşa çıkar, bitirdiklerinde ve akış satırında adı kalmaz.
+     */
+    private function purgeHatim(Db $d, string $id, string $anon): void
+    {
+        $bildir = static function (string $gid) use ($d): void {
+            RtEvents::publish($d, 'hatim:' . $gid, 'hatim_updated', $gid);
+        };
+        foreach ($d->all('DELETE FROM hatim_groups WHERE owner_uid = ? RETURNING id', [$id]) as $g) {
+            $bildir((string)$g['id']);
+        }
+        $gruplar = $d->all('SELECT group_id AS id FROM hatim_members WHERE user_id = ?
+            UNION SELECT group_id FROM hatim_parts WHERE uid = ?', [$id, $id]);
+        $d->exec('UPDATE hatim_groups SET member_count = GREATEST(member_count - 1, 0)
+                  WHERE id IN (SELECT group_id FROM hatim_members WHERE user_id = ? AND left_at IS NULL)', [$id]);
+        $d->exec('DELETE FROM hatim_members WHERE user_id = ?', [$id]);
+        $d->exec("DELETE FROM hatim_parts WHERE uid = ? AND status = 'taken'", [$id]);
+        $d->exec('UPDATE hatim_parts SET uid = NULL, name = ? WHERE uid = ?', [$anon, $id]);
+        $d->exec("UPDATE hatim_groups SET last_event = jsonb_set(last_event, '{name}', to_jsonb(?::text)) WHERE last_event->>'uid' = ?", [$anon, $id]);
+        foreach ($gruplar as $g) {
+            $bildir((string)$g['id']);
         }
     }
 

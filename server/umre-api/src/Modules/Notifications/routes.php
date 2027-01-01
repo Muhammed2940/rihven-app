@@ -69,8 +69,20 @@ return static function (Router $r, Services $s): void {
         $more = count($rows) > $limit;
         $rows = array_slice($rows, 0, $limit);
         $last = end($rows);
+        $items = array_map($dto, $rows);
+        // Gönderen adı yalnız yöneticilere (panel "gönderen" sütunu).
+        if ($c->isAdmin() && $rows !== []) {
+            $adlar = array_column($s->db()->all(
+                'SELECT n.id, u.user_name FROM notifications n JOIN users u ON u.id = n.created_by WHERE n.id = ANY(?::text[])',
+                [AgencyScope::arr(array_column($rows, 'id'))]
+            ), 'user_name', 'id');
+            foreach ($items as &$it) {
+                $it['created_by_ad'] = $adlar[$it['id']] ?? null;
+            }
+            unset($it);
+        }
         return Json::ok([
-            'items' => array_map($dto, $rows),
+            'items' => $items,
             // Ham zaman (mikrosaniye) imlece girer; aynı saniyedeki kayıtlar atlanmasın.
             'next_cursor' => $more && $last !== false ? P2Http::cursorEncode((string)$last['created_at'], (string)$last['id']) : null,
         ]);
