@@ -476,27 +476,20 @@ Web uçları (`/v1/web/lead`, `/v1/web/deletion-request`, `/v1/admin/site/publis
 
 ### 6.1 Döküm ve içe aktarma
 
-PHP servisi zaten Firestore ve RTDB'yi servis hesabıyla (kuralları atlayarak) okuyabiliyor
-(`FirestoreRest`, `RtdbRest`). Bu yüzden taşıma betikleri de PHP CLI olarak, aynı gizli klasörle çalışır:
+Taşıma betikleri PHP CLI'dır ve servis hesabıyla yalnız okur (güncel kapsam: `docs/gecis/VERI_KAPSAM.md`;
+kesme adımları: `docs/KESME_PROVASI.md`):
 
-1. **`bin/fs_export.php`:** Koleksiyonları ve alt koleksiyonları (`hatim_groups/*/parts`,
-   `sohbetler/*/mesajlar`, `telsiz/*/talk_requests`, `tracking_links/*/views`, `leads/*/olaylar`)
-   sayfalı `runQuery` ile `private/export/<tarih>/<koleksiyon>.ndjson` dosyalarına döker. RTDB için
-   `RtdbRest` ile `locations`, `personal_locations`, `guide_assignments`, `tracking_public`,
-   `friend_*`, `sos_relay`, `sos_pubs` dökülür (`shallow=true` ile sayfalanır). `roles` dökülmez,
-   çünkü users'ta zaten var.
-2. **`bin/pg_import.php`:** FK sırasına göre içe aktarır: agencies, files, shops, users (sefer
-   FK'leri ikinci geçişte), auth_*, trips, hotels, rooms, users güncelleme, sonra diğerleri.
-   - `INSERT … ON CONFLICT (pk) DO UPDATE`: yeniden çalıştırılabilir.
-   - Dönüşümler: `''` → NULL; `'all'` → NULL (shops, coupons); `Timestamp` → timestamptz;
-     `*_base64` → `files` + diske yazma; `members[]` + `holds{}` → `hatim_members`;
-     `uyeler[]`, `adlar{}`, `okundu{}` → `sohbet_uyeleri`; `son_mesaj{}` → iki sütun;
-     `arkadasliklar.uyeler[0..1]` → `uye_a`/`uye_b`; `entitlements` plan alanları → `plan` JSONB;
-     `mekke_prayer_times` + `medine_prayer_times` → `prayer_times`;
-     `users.fcm_token` → `push_devices(provider='fcm')`; `locations/{ag}/{uid}` → `user_locations`.
-   - Bozuk kayıt durmaz: `private/export/<tarih>/hatalar.ndjson`'a yazılır, rapor sonunda sayılır.
-3. **`bin/pg_verify.php`:** Koleksiyon başına sayım karşılaştırması, örneklem alan eşitliği, FK
-   yetimleri (silinmiş sefere bağlı kullanıcı vb.).
+1. **`bin/fs_kapsam.php`:** Gerçek projedeki koleksiyonları (alt koleksiyonlar dahil), RTDB kök yollarını,
+   Auth hesaplarını ve Storage kovalarını listeler; eşlemesi olmayan varsa hata verir.
+2. **`bin/fs_export.php`:** Firestore koleksiyonları, RTDB yolları (`roles` hariç hepsi), Auth hesapları
+   (`firebase_auth.json`) ve şifre özeti parametreleri (`firebase_scrypt.json`) →
+   `private/export/<tarih>/`. `firebase` CLI gerekmez.
+3. **`bin/pg_import.php`:** FK sırasına göre, tek işlemde, upsert. `''` → NULL, `'all'` → NULL,
+   `Timestamp` → timestamptz, `*_base64` → `files` + disk, `members[]`/`holds{}` → `hatim_members`,
+   `users.fcm_token` → `push_devices`, RTDB → ilgili tablolar, Auth → `auth_identities` ve
+   `auth_secrets(firebase_scrypt)`. Bozuk kayıt `hatalar.ndjson`'a, bağlantısı silinmiş kayıt
+   `import_rapor.json` › `orphans`'a yazılır.
+4. **`bin/pg_verify.php`:** Her kaynak için PostgreSQL'de eksik kayıt ve örnek alan farkı.
 
 **Kesme (cutover) sırası:**
 1. `platform_settings/app.maintenance_mode=true`. Yeni sürüm hazırsa `min_build` yükseltilir.
@@ -514,11 +507,10 @@ Beklenen veri küçük (tek acente, demo ve ilk kullanıcılar); kesme 30 dk'nı
 | Hesap türü | Bugün | Taşıma |
 |---|---|---|
 | Kullanıcı ID + PIN/şifre (PHP kimlik modu, `auth_secrets` var) | bcrypt-HMAC özeti Firestore'da | **Olduğu gibi kopyalanır** (`algo='bcrypt_hmac'`). Biber aynı kaldığı için herkes eski PIN'iyle girer. En temiz yol |
-| Firebase kimlik modu (`id<ID>@umrerehberim.app`, rastgele şifre; `auth_secrets` yok) | Özet yalnız Firebase Auth'ta (scrypt) | **Tembel taşıma:** geçiş penceresinde (ör. 60 gün) yerel özeti olmayan kullanıcı girdiğinde API, Firebase Identity Toolkit `signInWithPassword` ile doğrular (`IdentityToolkit` sınıfı var). Başarılıysa özeti yerelde yazar. Pencere bitince kalanların PIN'i personel tarafından sıfırlanır (`/admin/reset-secret`). Alternatif: `firebase auth:export` ile scrypt parametreleri ve `firebase_scrypt` algosu (şemada yer ayrıldı). Ancak PHP'de değiştirilmiş scrypt için düşük düzey scrypt gerekir (`sodium` ext. bunu doğrudan sunmuyor); önerilmez |
-| Eski TC = şifre hesapları (`<tc>@umrerehberim.app`) | Firebase Auth | TC'yi bildiğimiz için yeniden özetlemek **teknik olarak mümkün ama yapılmamalı.** TC gizli değildir; zayıf ve kişisel veriden türeyen bir şifre taşınmış olur. Bunun yerine yeni PIN üretilir ve acente üzerinden dağıtılır (`ilk_sifreler`). Bu hesaplar kalmışsa sayısı `bin/pg_verify.php` raporunda çıkar |
+| Firebase kimlik modu (`id<ID>@umrerehberim.app`, esnaf; `auth_secrets` yok) | Özet yalnız Firebase Auth'ta (scrypt) | **Özet taşınır** (`algo='firebase_scrypt'`, `legacy_salt`); parametreler `private/firebase_scrypt.json`. `Migration/FirebaseScrypt` doğrular, ilk başarılı girişte yeni algoritmayla yeniden özetlenir. Kullanıcı eski şifresiyle girer |
+| Eski TC = şifre hesapları (`<tc>@umrerehberim.app`) | Firebase Auth | Taşınmaz (zayıf, kişisel veriden türeyen şifre); yeni PIN (`ilk_sifreler`). Tek istisna kök hesap (`root_uid`) |
 | Google / Apple (bireysel) | Firebase Auth sağlayıcısı | `firebase auth:export --format=json` içindeki `providerUserInfo[].rawId` (= Google/Apple `sub`) → `auth_identities(provider, subject, user_id=<eski uid>)`. Kullanıcı bir şey yapmaz; ilk `/auth/google` çağrısında `sub` eşleşir |
-| Esnaf (kod + PIN, Firebase e-posta/şifre) | Firebase Auth | Tembel taşıma (yukarıdaki gibi) ya da yeni PIN. Esnaf sayısı az; **yeni PIN önerilir** |
-| Kök süper admin | e-posta bootstrap | `bin/root_password.php` ile yeni şifre, `config.php` içinde `root_uid` |
+| Kök süper admin | e-posta bootstrap | `root_uid`; şifre özeti taşınır, yedek yol `bin/sifre_belirle.php` |
 
 Kullanıcı kimlikleri (uid) korunur: yeni sistemde `users.id` = eski Firebase uid. Böylece
 `fr_<a>_<b>`, `dm_<a>_<b>`, `<sefer>_<uid>` gibi bileşik kimlikler ve cihazdaki önbellekler bozulmaz.

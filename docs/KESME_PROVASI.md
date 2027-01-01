@@ -1,82 +1,79 @@
-# Kesme (cutover) provası: Firebase → kendi sunucumuz
+# Kesme (cutover): Firebase → kendi sunucumuz
 
-Bu belge, Plesk sunucusu alındığında Firebase'den PHP API + PostgreSQL'e geçişin adım adım
-uygulamasıdır. Plan: `docs/POSTGRES_GECIS.md` §6. Sunucu kurulumu: `server/umre-api/PLESK_KURULUM.md`.
-Durum listesi: `docs/YAYINA_HAZIRLIK.md`.
+Sunucu: AlmaLinux 9 VPS, uygulama `/var/www/umre-api`, API `https://api.rihven.com`, PHP 8.3 + PostgreSQL 16.
+Kurulum: `docs/VPS_KURULUM.md`. Plan: `docs/POSTGRES_GECIS.md` §6. Kapsam: `docs/gecis/VERI_KAPSAM.md`.
+Bütün komutlar sunucuda, `/var/www/umre-api` klasöründe çalışır.
 
-**Temel ilke:** Kesme bitene ve yeni sürüm herkese ulaşana kadar Firebase'e dokunulmaz. Kurallar, Auth
-ve veriler olduğu gibi kalır. Bir şey ters giderse eski sürüm Firebase ile çalışmaya devam eder (bkz. "Geri dönüş").
+**Temel ilke:** Kesme bitene ve yeni sürüm herkese ulaşana kadar Firebase'deki veri silinmez. Döküm
+araçları Firebase'den yalnız okur. Bir şey ters giderse eski sürüm Firebase ile çalışmaya devam eder.
 
 ---
 
-## 0. Ön koşullar (bir kez)
+## 0. Ön koşullar
 
 | Ne | Nasıl doğrulanır |
 |---|---|
-| Plesk'te `api.<alan-adi>`, SSL, PHP 8.1+ (`pdo_pgsql`, `openssl`, `sodium`, `mbstring`, `curl`) | `GET https://api.<alan-adi>/umre-api/v1/health` → `{"ok":true}` |
-| PostgreSQL 14+ ve `config.php`: `db_dsn`, `db_user`, `db_pass`, `pepper`, `jwt_keys` | `php bin/migrate.php --status` |
-| Firebase servis hesabı `private/service-account.json` (döküm ve FCM için) | `php bin/fs_export.php --out=private/export/deneme` hatasız biter |
-| `config.php` → `'push' => ['fcm_project' => 'umrerehberim-cc99e']` | `php bin/push_gonder.php` hata vermez |
-| Zamanlanmış görevler: `bin/push_gonder.php --loop 55` her dakika, `bin/cleanup.php` saatlik | Plesk › Zamanlanmış Görevler |
-| Mağaza doğrulaması (isteğe bağlı): `config.php` → `store` (Play hizmet hesabı, App Store anahtarı) | `POST /v1/purchases/verify` 503 dönmez |
-| Firebase Auth dökümü için `firebase` CLI ve proje yetkisi | `firebase projects:list` |
+| `GET https://api.rihven.com/v1/health` → `db: ok` | curl |
+| `private/config.php`: `db_dsn`, `db_user`, `db_pass`, `pepper`, `jwt_keys`, `root_uid`, `auth_mode=pg` | `sudo -u nginx php bin/migrate.php --status` |
+| `private/service-account.json` (döküm ve FCM) | `sudo -u nginx php bin/fs_kapsam.php` → `KAPSAM TAM` |
+| `src/Auth/PgAccounts.php` `firebase_scrypt` doğruluyor | `grep FirebaseScrypt src/Auth/PgAccounts.php` |
+| Cron: `push_gonder`, `cleanup`, gece `pg_dump` | `/etc/cron.d/umre-api` |
 
-`private/` klasörü (döküm, anahtarlar, `config.php`) **git'e ve pakete girmez.** Döküm kişisel veri içerir;
-kesme bitince sunucudan silinir ya da şifreli arşive alınır.
+Auth dökümü için `firebase` CLI **gerekmez**: `bin/fs_export.php` hesapları, şifre özetlerini ve özet
+parametrelerini servis hesabıyla kendisi alır. `private/` (döküm, anahtarlar, `config.php`) git'e ve pakete
+girmez. Döküm kişisel veri ve şifre özeti içerir; sunucudan dışarı çıkarılmaz.
 
 ---
 
-## 1. Prova (kesmeden önce en az bir kez; canlı veriye dokunmaz)
-
-Boş bir prova veritabanında (`umre_prova`) yapılır. Komutlar `server/umre-api` klasöründe çalışır.
+## 1. Prova (canlı `umre` veritabanına dokunmaz)
 
 ```sh
-php bin/migrate.php --dsn="pgsql:host=...;dbname=umre_prova" --user=...
-php bin/fs_export.php --out=private/export/prova
-firebase auth:export private/export/prova/firebase_auth.json --format=json --project umrerehberim-cc99e
-php bin/pg_import.php --dir=private/export/prova --dry-run   # her şeyi dener, geri alır
-php bin/pg_import.php --dir=private/export/prova
-php bin/pg_verify.php --dir=private/export/prova
-php bin/pin_uret.php                                         # yalnız listeler
+bash bin/kesme.sh prova
 ```
 
-Prova raporunda bakılacaklar:
-- `import_rapor.json` › `tables`: her tabloda `error` 0 olmalı. Hatalar `hatalar.ndjson`'da kaynak belgesiyle durur.
-- `skipped_fields`: Firestore'da olup PostgreSQL'de sütunu olmayan alanlar. Önemli bir alan atlanıyorsa
-  (ör. ad, tarih) `src/Migration/Plan.php` eşlemesine eklenir, prova tekrarlanır.
-- `warnings` › `yetim_referans:*`: silinmiş sefer, otel ya da kullanıcıya bağlı kayıtlar. Bu bağlantılar boşaltıldı.
-  Sayılar makulse sorun yok.
-- `pg_verify` çıktısı `DOĞRULAMA GEÇTİ` olmalı. `şifresi taşınmayan hesap` sayısı, kesmede yeni PIN alacak
-  kişi sayısıdır.
-- Uygulama provası: `sunucu.env.json` prova sunucusunu göstersin, `.\derle.ps1 -Sunucu` ile APK derlenip
-  bir test telefonuna kurulur (`adb install -r`). Giriş, ana sayfa, duyuru, SOS, Aile Takibi, Telsiz ve
-  Kontrol Merkezi tek tek denenir.
+Sırayla: kapsam denetimi → döküm → `umre_prova` silinip kurulur → göç → içe aktarma → doğrulama → yeni PIN
+alacakların listesi. `--dsn` verilen aktarımda görseller döküm klasörünün içine yazılır, canlının `files/`
+deposuna ve `firebase_scrypt.json`'a dokunulmaz.
 
-Prova bitince süresi ölçülür. Beklenen veri küçük olduğundan kesmenin 30 dakikanın altında kalması gerekir.
+1 Ocak 2027 provası: döküm ≈100 sn, içe aktarma + doğrulama ≈30 sn, kapsam denetimi birkaç dakika.
+İçe aktarma 0 hata, `DOĞRULAMA GEÇTİ`, atlanan alan 0, yeni PIN alacak hesap 0.
+
+Prova raporunda bakılacaklar:
+- `import_rapor.json` › `tables`: her tabloda `error` 0. Hatalar `hatalar.ndjson`'da kaynak belgesiyle durur.
+- `skipped_fields`: boş olmalı. Doluysa `src/Migration/Plan.php` eşlemesine eklenir, prova tekrarlanır.
+- `warnings` › `yetim_atlandi:*` ve `yetim_referans:*`: silinmiş kayıtlara bağlı veri
+  (`VERI_KAPSAM.md` ile karşılaştırın).
+- Uygulama provası: giriş, ana sayfa, duyuru, SOS, Aile Takibi, Telsiz, Kontrol Merkezi.
 
 ---
 
 ## 2. Kesme günü
 
-Önceden: yeni sürümün derleme numarası (`pubspec.yaml` `+N` ve `kAppBuildNumber`) bir artırılmış ve
-mağazaya **incelemeye** gönderilmiş olur. Mağaza derlemesinde `MAGAZA_ENV_JSON` içinde
-`"BACKEND": "api"` ve `"API_BASE": "https://api.<alan-adi>/umre-api"` bulunur. Codemagic bunu kontrol eder.
+Önceden: yeni sürümün derleme numarası artırılmış ve mağazaya incelemeye gönderilmiş olur
+(`BACKEND=api`, `API_BASE=https://api.rihven.com`).
 
 | # | Adım | Komut / yer | Not |
 |---|---|---|---|
-| 1 | **Bakım aç (Firebase)** | Eski sürümün Kontrol Merkezi › Platform Ayarları › Bakım modu: açık, mesaj yazılır | Eski uygulamalar yazmayı bırakır; döküm tutarlı olur |
-| 2 | Son döküm | `php bin/fs_export.php --out=private/export/kesme` + `firebase auth:export …/kesme/firebase_auth.json --format=json` | |
-| 3 | İçe aktarma | `php bin/migrate.php` → `php bin/pg_import.php --dir=private/export/kesme` | Çıkış kodu 0 olmalı (3 = satır hatası, rapora bak) |
-| 4 | Doğrulama | `php bin/pg_verify.php --dir=private/export/kesme` | `DOĞRULAMA GEÇTİ` |
-| 4b | Yeni PIN'ler | `php bin/pin_uret.php --yaz` | PIN'ler şifreli `ilk_sifreler`'de. Acente admini uygulamada **Yönetici Paneli › İlk Şifreler** ekranından görür, kişiye iletir, "İletildi" ile kaldırır (merkez: Kontrol Merkezi › İlk Şifreler). İlk girişte değiştirmek zorunlu |
-| 5 | PG modunu aç | `config.php`: `'auth_mode' => 'pg'`, `'root_uid' => '<kök users.id>'` | `GET /v1/health` → `db: ok` |
-| 6 | Bakım (yeni sistem) kapalı | `PUT /v1/admin/settings/app` ya da yeni sürümün Kontrol Merkezi | Yeni uygulama `/v1/public/settings/app` okur |
-| 7 | Yeni sürüm yayında | Mağazada "yayınla"; APK dağıtımı için `.\derle.ps1 -Sunucu` | |
-| 8 | **Eski sürümü zorunlu güncelle (Firebase)** | Firebase'deki `platform_settings/app`: `min_build` = yeni derleme numarası, `update_url` = mağaza bağlantısı, bakım kapalı | Eski uygulama "Güncelleme gerekli" ekranında kalır, kimse eski veriye yazamaz |
-| 9 | Duman testi | Giriş (PIN, Google), duyuru gönder → push gelir, SOS → acente bildirimi, Telsiz, Aile Takibi bağlantısı | |
-| 10 | Hukuki metinler | Gizlilik politikası ve aydınlatma metninde veritabanı yeri "Hekzapot sunucuları, [ülke]" olarak güncellenir; yurt dışı aktarım listesinden Firebase veritabanı çıkar (FCM, LiveKit, Google/Apple girişi, Crashlytics kalır). Mağaza veri formları da aynı | `docs/HUKUKI_INCELEME.md` C1, D5 |
+| 1 | **Bakım aç (Firebase)** | Eski sürümde Kontrol Merkezi › Platform Ayarları › Bakım modu | Eski uygulamalar yazmayı bırakır; döküm tutarlı olur |
+| 2-5 | **Tek komut** | `bash bin/kesme.sh sifirla` | Döküm, prova, `KESME` onayı, canlı yedek, `umre` sıfırlanıp yeniden kurulur, aktarım, doğrulama |
+| 6 | PIN gerekiyorsa | `sudo -u nginx php bin/pin_uret.php --yaz` | Liste boşsa gerekmez |
+| 7 | Bakım (yeni sistem) kapalı | Yeni sürümün Kontrol Merkezi | |
+| 8 | Duman testi | Kök hesabın **eski şifresiyle** giriş, Google ile giriş, duyuru → push, SOS, Telsiz, Aile Takibi | Kök şifresi çalışmazsa: `sudo -u nginx php bin/sifre_belirle.php` |
+| 9 | Yeni sürüm yayında | Mağazada "yayınla" | |
+| 10 | **Eski sürümü zorunlu güncelle (Firebase)** | `platform_settings/app`: `min_build`, `update_url`, bakım kapalı | Duman testinden **sonra** |
+| 11 | Hukuki metinler | Veritabanı yeri: kendi sunucumuz (Bursa) | `docs/HUKUKI_INCELEME.md` |
+| 12 | Döküm temizliği | `private/export/kesme-*` şifreli arşive alınır ya da silinir | Kişisel veri |
 
-Adım 8'den sonra Firebase'e yazan istemci kalmaz. Firebase verisi o anki haliyle arşivdir.
+**`sifirla` mı `uzerine` mi?** Canlı `umre` şu an daha önceki bir prova aktarımının verisini içeriyor (o
+sırada `pg_import --dsn`'i yok sayıyordu). `sifirla` temiz başlar. `umre`de kesmeden önce gerçek kullanıcı
+verisi oluştuysa `bash bin/kesme.sh uzerine` kullanılır: upsert yapar, ama Firebase'de sonradan silinmiş
+kayıtlar kalır. İki modda da önce `/var/lib/pgsql/yedek/kesme-oncesi-*.dump` alınır.
+
+Yedekten geri dönmek:
+```sh
+sudo -u postgres dropdb --force umre && sudo -u postgres createdb -O umre -E UTF8 -T template0 umre
+sudo -u postgres pg_restore -d umre /var/lib/pgsql/yedek/kesme-oncesi-<damga>.dump
+```
 
 ---
 
@@ -108,10 +105,13 @@ Yeni sürüm herkese ulaşıp en az 2 hafta sorunsuz çalıştıktan sonra:
 ## Komut özeti
 
 ```sh
-php bin/migrate.php [--status]
-php bin/fs_export.php [--out=DIR]
-php bin/pg_import.php --dir=DIR [--dry-run]
-php bin/pg_verify.php --dir=DIR
-php bin/pin_uret.php [--yaz] [--acente=ID]
-php bin/seed.php [--reset]            # yalnız demo/prova veritabanında
+bash bin/kesme.sh prova|sifirla|uzerine
+sudo -u nginx php bin/fs_kapsam.php [--json=DOSYA]
+sudo -u nginx php bin/fs_export.php [--out=DIR]
+sudo -u nginx php bin/migrate.php [--status] [--dsn=...]
+sudo -u nginx php bin/pg_import.php --dir=DIR [--dry-run] [--dsn=...]
+sudo -u nginx php bin/pg_verify.php --dir=DIR [--dsn=...]
+sudo -u nginx php bin/pin_uret.php [--yaz] [--acente=ID] [--dsn=...]
 ```
+
+Seçenekler `--ad=deger` biçimindedir; tanınmayan seçenek verilirse betik hiçbir şey yapmadan durur.

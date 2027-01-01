@@ -1,0 +1,2 @@
+# Sunucuda bash çalıştırır: Windows çalışma kopyasında da LF kalsın.
+*.sh text eol=lf

@@ -11,7 +11,7 @@ use UmreApi\Factory;
 
 require __DIR__ . '/_cli.php';
 
-$opts = getopt('', ['uid:']);
+$opts = umre_cli_opts(['uid:', 'dsn:', 'user:', 'pass:']);
 $privateDir = Factory::privateDir(dirname(__DIR__));
 $cfg = Config::withDefaults((array)require $privateDir . '/config.php');
 $uid = is_string($opts['uid'] ?? null) ? $opts['uid'] : (string)($cfg['root_uid'] ?? '');
@@ -19,7 +19,7 @@ if ($uid === '') {
     fwrite(STDERR, "--uid verin ya da config.php'de root_uid tanımlayın.\n");
     exit(2);
 }
-$s = Factory::build($cfg, $privateDir, '127.0.0.1')->services();
+$s = Factory::build(umre_cli_dbcfg($cfg, $opts), $privateDir, '127.0.0.1')->services();
 $db = $s->db();
 $row = $db->one('SELECT id, user_name, user_type FROM users WHERE id = ? AND deleted_at IS NULL', [$uid]);
 if ($row === null) {

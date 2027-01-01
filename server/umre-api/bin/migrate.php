@@ -16,20 +16,13 @@ use UmreApi\Migrator;
 
 require __DIR__ . '/_cli.php';
 
-$opts = getopt('', ['dsn:', 'user:', 'pass:', 'status']);
+$opts = umre_cli_opts(['dsn:', 'user:', 'pass:', 'status']);
 $cfg = [];
 $privateDir = Factory::privateDir(dirname(__DIR__));
 if (is_file($privateDir . '/config.php')) {
     $cfg = Config::withDefaults((array)require $privateDir . '/config.php');
 }
-foreach (['dsn' => 'db_dsn', 'user' => 'db_user', 'pass' => 'db_pass'] as $o => $k) {
-    $env = getenv('UMRE_DB_' . strtoupper($o));
-    if (is_string($opts[$o] ?? null)) {
-        $cfg[$k] = $opts[$o];
-    } elseif (is_string($env) && $env !== '') {
-        $cfg[$k] = $env;
-    }
-}
+$cfg = umre_cli_dbcfg($cfg, $opts);
 $db = Db::fromConfig($cfg);
 if ($db === null) {
     fwrite(STDERR, "db_dsn yok (config.php, --dsn ya da UMRE_DB_DSN).\n");

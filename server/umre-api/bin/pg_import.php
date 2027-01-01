@@ -13,10 +13,11 @@ use UmreApi\Db;
 use UmreApi\Factory;
 use UmreApi\Migration\Importer;
 use UmreApi\Migration\Schema;
+use UmreApi\Modules\Users\IlkSifreler;
 
 require __DIR__ . '/_cli.php';
 
-$opts = getopt('', ['dir:', 'dry-run']);
+$opts = umre_cli_opts(['dir:', 'dry-run', 'dsn:', 'user:', 'pass:']);
 $dir = $opts['dir'] ?? null;
 if (!is_string($dir) || !is_dir($dir)) {
     fwrite(STDERR, "--dir=<döküm klasörü> gerekli.\n");
@@ -24,13 +25,18 @@ if (!is_string($dir) || !is_dir($dir)) {
 }
 $privateDir = Factory::privateDir(dirname(__DIR__));
 $cfg = Config::withDefaults((array)require $privateDir . '/config.php');
-$db = Db::fromConfig($cfg);
+$db = Db::fromConfig(umre_cli_dbcfg($cfg, $opts));
 if ($db === null) {
     fwrite(STDERR, "db_dsn yok (config.php).\n");
     exit(2);
 }
 $dry = isset($opts['dry-run']);
-$imp = new Importer($db, new Schema($db), time());
+// ilk_sifreler şifrelemesi ve görsel deposu API ile aynı ayarı kullanır.
+$ilk = new IlkSifreler(Factory::build($cfg, $privateDir, '127.0.0.1')->services());
+// Başka veritabanına (prova) aktarırken canlının dosya deposuna ve parametre dosyasına dokunulmaz.
+$prova = isset($opts['dsn']) || (string)getenv('UMRE_DB_DSN') !== '';
+$files = $prova ? rtrim($dir, '/\\') . '/files' : rtrim((string)($cfg['files_dir'] ?? ($privateDir . '/files')), '/\\');
+$imp = new Importer($db, new Schema($db), time(), (string)($cfg['root_uid'] ?? ''), $files, $ilk->encrypt(...));
 try {
     $rep = $imp->run($dir, $dry, static fn(string $m) => print("  $m\n"));
 } catch (\Throwable $e) {
@@ -38,6 +44,15 @@ try {
     exit(1);
 }
 file_put_contents(rtrim($dir, '/\\') . '/import_rapor.json', json_encode($rep, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+// Firebase şifre özetlerinin doğrulama parametreleri (gizli) sunucuda kalıcı yerine konur.
+$params = rtrim($dir, '/\\') . '/firebase_scrypt.json';
+if (!$dry && !$prova && is_file($params)) {
+    $hedef = $privateDir . '/firebase_scrypt.json';
+    if (!copy($params, $hedef) || !chmod($hedef, 0600)) {
+        fwrite(STDERR, "firebase_scrypt.json kopyalanamadı.\n");
+        exit(1);
+    }
+}
 foreach ($rep['warnings'] as $k => $n) {
     echo "  uyarı $k: $n\n";
 }

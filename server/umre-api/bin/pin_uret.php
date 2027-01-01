@@ -14,9 +14,10 @@ use UmreApi\Migration\SecretIssuer;
 
 require __DIR__ . '/_cli.php';
 
-$opts = getopt('', ['yaz', 'acente:']);
+$opts = umre_cli_opts(['yaz', 'acente:', 'dsn:', 'user:', 'pass:']);
 $privateDir = Factory::privateDir(dirname(__DIR__));
 $cfg = Config::withDefaults((array)require $privateDir . '/config.php');
+$cfg = umre_cli_dbcfg($cfg, $opts);
 if (($cfg['auth_mode'] ?? '') !== 'pg') {
     fwrite(STDERR, "config.php: 'auth_mode' => 'pg' olmalı.\n");
     exit(2);

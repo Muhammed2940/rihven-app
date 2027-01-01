@@ -18,6 +18,8 @@ final class Schema
     public array $keys = [];
     /** @var array<string,array<string,array{0:string,1:string}>> tablo → sütun → [hedef tablo, hedef sütun] */
     public array $fks = [];
+    /** @var array<string,list<string>> tablo → bağlı olduğu tablolar (çok sütunlu FK'ler dahil; sıralama için) */
+    private array $deps = [];
 
     public function __construct(Db $db)
     {
@@ -45,6 +47,7 @@ final class Schema
         ) as $r) {
             $cols = self::arr((string)$r['cols']);
             if ($r['contype'] === 'f') {
+                $this->deps[$r['t']][] = (string)$r['rt'];
                 if (count($cols) === 1) {
                     $this->fks[$r['t']][$cols[0]] = [(string)$r['rt'], self::arr((string)$r['rcols'])[0]];
                 }
@@ -112,7 +115,8 @@ final class Schema
                 return;
             }
             $state[$t] = 1;
-            foreach ($this->fks[$t] ?? [] as [$rt]) {
+            // files.owner_uid -> users -> agencies -> files döngüsü: taşınan dosyaların sahibi yoktur.
+            foreach ($t === 'files' ? [] : $this->deps[$t] ?? [] as $rt) {
                 if ($rt !== $t && isset($set[$rt])) {
                     $visit($rt);
                 }

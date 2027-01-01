@@ -12,19 +12,19 @@ use UmreApi\Migration\Verifier;
 
 require __DIR__ . '/_cli.php';
 
-$opts = getopt('', ['dir:']);
+$opts = umre_cli_opts(['dir:', 'dsn:', 'user:', 'pass:']);
 $dir = $opts['dir'] ?? null;
 if (!is_string($dir) || !is_dir($dir)) {
     fwrite(STDERR, "--dir=<döküm klasörü> gerekli.\n");
     exit(2);
 }
 $cfg = Config::withDefaults((array)require Factory::privateDir(dirname(__DIR__)) . '/config.php');
-$db = Db::fromConfig($cfg);
+$db = Db::fromConfig(umre_cli_dbcfg($cfg, $opts));
 if ($db === null) {
     fwrite(STDERR, "db_dsn yok (config.php).\n");
     exit(2);
 }
-$r = (new Verifier($db))->run($dir);
+$r = (new Verifier($db))->run($dir, (string)($cfg['root_uid'] ?? ''));
 foreach ($r['collections'] as $col => $c) {
     printf("  %-20s döküm %5d  eksik %3d  farklı %3d%s\n", $col, $c['exported'], $c['missing'], $c['mismatch'],
         $c['examples'] === [] ? '' : '  (' . implode('; ', $c['examples']) . ')');
