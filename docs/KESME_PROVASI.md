@@ -38,6 +38,13 @@ deposuna ve `firebase_scrypt.json`'a dokunulmaz.
 1 Ocak 2027 provası: döküm ≈100 sn, içe aktarma + doğrulama ≈30 sn, kapsam denetimi birkaç dakika.
 İçe aktarma 0 hata, `DOĞRULAMA GEÇTİ`, atlanan alan 0, yeni PIN alacak hesap 0.
 
+Giden kuyruklar: taşınan bekleyen e-postalar `hata` durumunda arşive girer, push kuyruğuna hiç satır
+yazılmaz (`VERI_KAPSAM.md` › Giden kuyruklar). Aktarımdan sonra denetim (ikisi de 0 olmalı; `uzerine`
+modunda yeni sistemde oluşan gerçek bekleyenler görünebilir):
+```sh
+sudo -u postgres psql -d umre -Atc "select (select count(*) from email_outbox where durum='bekliyor'), (select count(*) from push_outbox where status in ('bekliyor','hata'))"
+```
+
 Prova raporunda bakılacaklar:
 - `import_rapor.json` › `tables`: her tabloda `error` 0. Hatalar `hatalar.ndjson`'da kaynak belgesiyle durur.
 - `skipped_fields`: boş olmalı. Doluysa `src/Migration/Plan.php` eşlemesine eklenir, prova tekrarlanır.

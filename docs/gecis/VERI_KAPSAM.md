@@ -37,6 +37,16 @@ agency_codes, coupon_redemptions, shop_reviews, settlements, risk_reviews, purch
 content, cami_bilgileri, cami_bilgi_onerileri, site_icerik, rehber_ai_istekleri, rehber_notlari,
 email_outbox, muhasebe_hareketleri. Aktarılmayan sayaçlar: auth_attempts, hatim_rate, system.
 
+## Giden kuyruklar (kesmeden sonra eski ileti gitmesin)
+
+- **email_outbox:** dökümde `bekliyor` / `gonderiliyor` olan kayıt `durum='hata'` ve "Taşıma: kesmede
+  bekliyordu, otomatik gönderilmedi." notuyla aktarılır. `bin/mail_gonder.php` yalnız `bekliyor` alır;
+  personel gerekirse panelden tek tek yeniden dener. Gönderilmişler olduğu gibi kalır.
+- **push_outbox:** Firebase'de karşılığı yok, taşıma hiç satır eklemez. Aktarılan `notifications` kayıtları
+  kuyruğa yazılmaz ve yeniden bildirim göndermez.
+- 1 Ocak 2027 dökümünde `email_outbox` boş; davranış sentetik kayıtlarla `umre_prova`'da denendi (konaklama,
+  chat_pubs dahil; bunlar da gerçek veride henüz boş).
+
 ## Realtime Database
 
 | Kök yol | Anahtar | PostgreSQL |

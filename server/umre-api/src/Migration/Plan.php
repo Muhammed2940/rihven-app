@@ -181,6 +181,12 @@ final class Plan
                 }
                 return [...($f === null ? [] : [$f]), ['rehber_gorseller', ['id' => $id, 'file_id' => $f[1]['id'] ?? null] + $d]];
             },
+            // Bekleyen e-posta taşınınca bin/mail_gonder.php onu GERÇEK alıcıya (yeniden) gönderirdi: arşive alınır.
+            // `gonderildi` denmez (gitmedi); `hata` kuyruğa girmez, personel isterse panelden yeniden dener.
+            'email_outbox' => static fn(string $id, ?string $p, array $d): array => [['email_outbox', ['id' => $id]
+                + (in_array($d['durum'] ?? 'bekliyor', ['bekliyor', 'gonderiliyor'], true)
+                    ? ['durum' => 'hata', 'hata' => 'Taşıma: kesmede bekliyordu, otomatik gönderilmedi.'] : [])
+                + $d]],
             'coupons' => static fn(string $id, ?string $p, array $d): array => [['coupons',
                 ['id' => $id] + (($d['type'] ?? null) === 'fixed' ? ['type' => 'amount'] + $d : $d)]],
             'login_ids' => static fn(string $id, ?string $p, array $d): array => is_string($d['uid'] ?? null)

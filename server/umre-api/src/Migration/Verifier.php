@@ -27,6 +27,8 @@ final class Verifier
         'shop_transactions' => ['shop_transactions', 'id', ['status']],
         'entitlements' => ['entitlements', 'user_id', ['paket']],
         'genel_bildirimler' => ['genel_bildirimler', 'id', ['title']],
+        'rehber_gorseller' => ['rehber_gorseller', 'id', ['mekan_id']],
+        'email_outbox' => ['email_outbox', 'id', ['konu']],
         'hatim_groups' => ['hatim_groups', 'id', ['name']],
         'sohbetler' => ['sohbetler', 'id', []],
         'arkadasliklar' => ['arkadasliklar', 'id', []],
