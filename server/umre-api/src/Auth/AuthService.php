@@ -216,6 +216,11 @@ final class AuthService
     {
         $acc = $this->s->accounts();
         $uid = (string)$row['id'];
+        // Taşınan (pahalı) özet: hesap ve IP başına ayrı, sıkı sınır; aşımda türetme hiç çalışmaz.
+        if ($row['algo'] === 'firebase_scrypt' && $this->legacyLimited($uid, $ipKey) > 0) {
+            error_log('Giriş reddi (taşınan özet sınırı): uid=' . $uid);
+            throw $this->invalid();
+        }
         $staff = $row['kind'] === 'password';
         // Personel hesabı kimlik genelinde asla kilitlenmez (kilit DoS'u); yalnız (hesap, ağ) kilidi.
         if ($idLimited && !$staff) {
@@ -247,6 +252,16 @@ final class AuthService
         }
         $amr = $staff ? 'password' : 'pin';
         return $this->session($uid, $amr, $meta, ['must_change_secret' => $row['must_change'] === true]);
+    }
+
+    public const LEGACY_PER_ACCOUNT = 5;
+    public const LEGACY_PER_IP = 20;
+
+    /** firebase_scrypt doğrulaması için dakikalık sınır. @return int 0: izin; >0: bekleme süresi (sn) */
+    private function legacyLimited(string $uid, string $ipKey): int
+    {
+        $ip = $this->s->limiter->hit('fbscrypt:ip:' . $ipKey, self::LEGACY_PER_IP, 60);
+        return $ip > 0 ? $ip : $this->s->limiter->hit('fbscrypt:uid:' . Secrets::mac($this->s->pepper(), $uid), self::LEGACY_PER_ACCOUNT, 60);
     }
 
     /** POST /v1/auth/google */
@@ -389,6 +404,9 @@ final class AuthService
         }
         if (Secrets::equals($old, $new)) {
             throw new ApiException(400, 'invalid_secret', 'Yeni bilgi eskisinden farklı olmalı.');
+        }
+        if (($sec['algo'] ?? '') === 'firebase_scrypt' && ($wait = $this->legacyLimited($c->uid, Request::ipKey($req->ip))) > 0) {
+            throw new ApiException(429, 'rate_limited', 'Çok fazla deneme. Biraz sonra tekrar deneyin.', ['retry_after' => $wait]);
         }
         if (strlen($old) > 128 || !$this->s->accounts()->verify($old, $sec)) {
             throw new ApiException(403, 'wrong_old_secret', 'Mevcut ' . ($kind === 'pin' ? 'PIN' : 'şifre') . ' hatalı.');

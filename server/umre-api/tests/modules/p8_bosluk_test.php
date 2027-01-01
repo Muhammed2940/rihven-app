@@ -297,5 +297,42 @@ return static function (): void {
         same('Silinmiş kullanıcı', $e->db->value("SELECT last_event->>'name' FROM hatim_groups WHERE id = ?", [$baska]));
         same('Silinmiş kullanıcı', $e->db->value('SELECT from_name FROM agency_messages WHERE id = ?', [$msg]));
     });
+
+    test('P8 firebase_scrypt: yerel türetme PHP ile aynı; python yoksa null', function () {
+        $s = \UmreApi\Migration\FirebaseScrypt::class;
+        $native = $s::scryptNative('parola ğüş', "tuz\x00\x07", 1024, 8, 32);
+        ok($native !== null, 'bu makinede python çalışmalı');
+        same(bin2hex($s::scryptPhp('parola ğüş', "tuz\x00\x07", 1024, 8, 32)), bin2hex((string)$native));
+        same(null, $s::scryptNative('p', 's', 16, 1, 32, 'boyle-bir-program-yok'));
+    });
+
+    test('P8 firebase_scrypt: hesap başına dakikada 5 deneme', function () {
+        $dir = sys_get_temp_dir() . '/umre_scrypt_' . bin2hex(random_bytes(4));
+        mkdir($dir);
+        $p = ['signerKey' => base64_encode(random_bytes(64)), 'saltSeparator' => base64_encode("\x07"), 'rounds' => 2, 'memoryCost' => 4];
+        file_put_contents($dir . '/firebase_scrypt.json', json_encode($p));
+        try {
+            $e = pgEnv(['private_dir' => $dir]);
+            $u = pgUser($e, 'super_admin', null);
+            $salt = random_bytes(12);
+            $key = \UmreApi\Migration\FirebaseScrypt::scrypt('Eski-Sifre-1', $salt . "\x07", 16, 2, 32);
+            $hash = base64_encode((string)openssl_encrypt(base64_decode($p['signerKey']), 'aes-256-ctr', $key, OPENSSL_RAW_DATA, str_repeat("\0", 16)));
+            $e->db->exec("UPDATE auth_secrets SET algo = 'firebase_scrypt', hash = ?, legacy_salt = ? WHERE user_id = ?", [$hash, base64_encode($salt), $u['id']]);
+            for ($i = 1; $i <= 5; $i++) {
+                [$st] = pgLogin($e, $u['login_id'], 'yanlis', '10.8.5.' . $i);
+                same(401, $st);
+            }
+            // 6. deneme doğru şifreyle bile reddedilir (yeni ağdan).
+            [$st] = pgLogin($e, $u['login_id'], 'Eski-Sifre-1', '10.8.5.9');
+            same(401, $st);
+            same('firebase_scrypt', $e->db->value('SELECT algo FROM auth_secrets WHERE user_id = ?', [$u['id']]));
+            $e->clock->advance(61);
+            [$st] = pgLogin($e, $u['login_id'], 'Eski-Sifre-1', '10.8.5.9');
+            same(200, $st);
+        } finally {
+            @unlink($dir . '/firebase_scrypt.json');
+            @rmdir($dir);
+        }
+    });
 };
 

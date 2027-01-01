@@ -6,8 +6,9 @@ namespace UmreApi\Migration;
 /**
  * Firebase Auth'un değiştirilmiş scrypt özetini doğrular (taşınan eski şifreler, auth_secrets
  * `algo='firebase_scrypt'`). Parametreler projeye özeldir ve gizlidir: private/firebase_scrypt.json
- * (bin/pg_import.php koyar). PHP'de düşük düzey scrypt olmadığı için RFC 7914 burada yazılıdır;
- * yalnız ilk girişte çalışır (sonra özet yeni algoritmayla değiştirilir), 14/8 için ~1-2 sn sürebilir.
+ * (bin/pg_import.php koyar). PHP'de scrypt(N,r,p) yerleşiği olmadığı için python3 hashlib.scrypt (C)
+ * çağrılır, yedek olarak RFC 7914 saf PHP. Yalnız ilk girişte çalışır (sonra özet yeni algoritmayla
+ * değiştirilir).
  */
 final class FirebaseScrypt
 {
@@ -25,12 +26,67 @@ final class FirebaseScrypt
             return false;
         }
         $key = self::scrypt($password, $salt . $sep, 1 << $mem, $rounds, 32);
+        if ($key === '') {
+            return false;
+        }
         $got = openssl_encrypt($signer, 'aes-256-ctr', $key, OPENSSL_RAW_DATA, str_repeat("\0", 16));
         return is_string($got) && hash_equals($want, $got);
     }
 
-    /** RFC 7914 scrypt (p=1). */
+    /** RFC 7914 scrypt (p=1): yerel C (python3 + OpenSSL); python3 yoksa/çalışmazsa PHP. */
     public static function scrypt(string $password, string $salt, int $n, int $r, int $len): string
+    {
+        return self::scryptNative($password, $salt, $n, $r, $len) ?? self::scryptPhp($password, $salt, $n, $r, $len);
+    }
+
+    private const PY = <<<'PY'
+import base64,hashlib,sys
+p,s,n,r,l=sys.stdin.read().split("\n")[:5]
+n,r,l=int(n),int(r),int(l)
+k=hashlib.scrypt(base64.b64decode(p),salt=base64.b64decode(s),n=n,r=r,p=1,maxmem=128*r*n+(1<<25),dklen=l)
+sys.stdout.write(base64.b64encode(k).decode())
+PY;
+
+    private const TIMEOUT = 5.0;
+
+    /**
+     * Parola ve tuz yalnız stdin'den gider (ps çıktısında görünmez); kabuk kullanılmaz.
+     * @return string|null null: python3 başlatılamadı ya da hata verdi (PHP yoluna düşülür).
+     *                     Zaman aşımında boş metin döner: yavaş PHP yolu ayrıca çalıştırılmaz.
+     */
+    public static function scryptNative(string $password, string $salt, int $n, int $r, int $len, ?string $python = null): ?string
+    {
+        if (!function_exists('proc_open')) {
+            return null;
+        }
+        $python ??= PHP_OS_FAMILY === 'Windows' ? 'python' : (is_executable('/usr/bin/python3') ? '/usr/bin/python3' : 'python3');
+        $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
+        $proc = @proc_open([$python, '-I', '-S', '-c', self::PY], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', $null, 'w']], $pipes);
+        if (!is_resource($proc)) {
+            return null;
+        }
+        @fwrite($pipes[0], implode("\n", [base64_encode($password), base64_encode($salt), $n, $r, $len, '']));
+        @fclose($pipes[0]);
+        $until = microtime(true) + self::TIMEOUT;
+        while (($st = proc_get_status($proc))['running']) {
+            if (microtime(true) > $until) {
+                proc_terminate($proc, 9);
+                fclose($pipes[1]);
+                proc_close($proc);
+                error_log('scrypt: python3 zaman aşımı.');
+                return '';
+            }
+            usleep(2000);
+        }
+        $out = (string)stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        proc_close($proc);
+        $key = base64_decode($out, true);
+        return $st['exitcode'] === 0 && is_string($key) && strlen($key) === $len ? $key : null;
+    }
+
+    /** Yedek yol (saf PHP; 14/8 için saniyeler sürer). */
+    public static function scryptPhp(string $password, string $salt, int $n, int $r, int $len): string
     {
         $b = hash_pbkdf2('sha256', $password, $salt, 1, 128 * $r, true);
         $x = array_values(unpack('V*', $b));
