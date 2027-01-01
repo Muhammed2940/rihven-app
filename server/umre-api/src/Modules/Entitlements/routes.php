@@ -48,21 +48,40 @@ return static function (Router $r, Services $s): void {
         return Json::ok($body, $st);
     });
 
-    // GET /v1/admin/purchases?uid=&limit= (firestore.rules purchases: süper + muhasebe; ham mağaza yanıtı dönmez)
+    // GET /v1/admin/purchases?uid=&from=&limit= (firestore.rules purchases: süper + muhasebe; ham mağaza yanıtı dönmez)
     $r->get('/v1/admin/purchases', static function (Request $q) use ($s) {
         $c = $s->auth()->authenticate($q);
         \UmreApi\Auth\Policy::require($c->isSuper() || $c->role === 'muhasebe');
         $uid = (string)($q->query['uid'] ?? '');
-        $limit = \UmreApi\Modules\Content\P2Http::qLimit($q, 200, 1000);
+        $limit = \UmreApi\Modules\Content\P2Http::qLimit($q, 200, 2000);
+        $from = (string)($q->query['from'] ?? '');
+        $fromTs = $from === '' ? null : strtotime($from);
+        if ($fromTs === false) {
+            throw \UmreApi\Modules\Content\P2Http::bad('from ISO-8601 olmalı.');
+        }
+        $where = [];
+        $params = [];
+        if ($uid !== '') {
+            $where[] = 'user_id = ?';
+            $params[] = $uid;
+        }
+        if ($fromTs !== null) {
+            $where[] = 'created_at >= ?';
+            $params[] = \UmreApi\Db::ts($fromTs);
+        }
         $rows = $s->db()->all(
             'SELECT id, user_id, platform, product_id, order_id, paket, purchased_at, expires_at, created_at FROM purchases'
-            . ($uid === '' ? '' : ' WHERE user_id = ?') . ' ORDER BY created_at DESC, id LIMIT ' . $limit,
-            $uid === '' ? [] : [$uid]
+            . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where)) . ' ORDER BY created_at DESC, id LIMIT ' . $limit,
+            $params
         );
         foreach ($rows as &$x) {
             foreach (['purchased_at', 'expires_at', 'created_at'] as $k) {
                 $x[$k] = $x[$k] === null ? null : \UmreApi\Db::iso($x[$k]);
             }
+        }
+        // Panelin beklediği adlar da verilir.
+        foreach ($rows as &$x) {
+            $x += ['uid' => $x['user_id'], 'product' => $x['product_id'], 'paid_until' => $x['expires_at']];
         }
         return \UmreApi\Http\Json::ok(['items' => $rows]);
     });

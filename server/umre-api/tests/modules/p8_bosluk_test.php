@@ -166,4 +166,69 @@ return static function (): void {
         [$st] = $call($e, 'GET', "/v1/agencies/$ag/giris", null, $diger['tok']);
         same(404, $st);
     });
+
+    test('P8 web formu PostgreSQL\'e yazar; e-posta kuyruğu gövdesi ve yeniden deneme', function () use ($call, $login) {
+        $e = pgEnv(['web_origins' => ['https://site.example']]);
+        $super = $login($e, 'super_admin', null);
+        $n = (int)$e->db->value('SELECT count(*) FROM leads');
+        $r = $e->api->handle(new Request('POST', '/v1/web/lead', ['content-type' => 'multipart/form-data; boundary=x', 'origin' => 'https://site.example'], '', '10.8.3.1', true,
+            ['tur' => 'destek', 'adSoyad' => 'Deneme Kişi', 'eposta' => 'a@example.com', 'mesaj' => 'Merhaba dünya', 'kvkk' => 'on', 'sure' => '60000'], []));
+        same(200, $r->status, json_encode($r->body));
+        same($n + 1, (int)$e->db->value('SELECT count(*) FROM leads'));
+        [$st, $b] = $call($e, 'POST', '/v1/admin/email-outbox', ['kime' => 'a@example.com', 'konu' => 'K', 'govde' => 'Metin'], $super['tok']);
+        same(201, $st);
+        $id = $b['id'];
+        [, $l] = $call($e, 'GET', '/v1/admin/email-outbox', null, $super['tok']);
+        same('Metin', array_column($l['items'], 'govde', 'id')[$id] ?? null);
+        [$st] = $call($e, 'POST', "/v1/admin/email-outbox/$id/retry", [], $super['tok']);
+        same(409, $st);
+    });
+
+    test('P8 logo, açık listeler, site CORS, yapay zekâ kuyruğu, jwks, panel genel bildirim', function () use ($call, $login) {
+        $e = pgEnv(['web_origins' => ['https://site.example']]);
+        $ag = pgAgency($e);
+        $super = $login($e, 'super_admin', null);
+        $file = uniq('f');
+        [$st] = $call($e, 'PATCH', "/v1/agencies/$ag", ['logo_file_id' => $file], $super['tok']);
+        same(400, $st, 'olmayan dosya');
+        [$st, $b] = $call($e, 'PATCH', "/v1/agencies/$ag", ['logo_file_id' => null], $super['tok']);
+        same(200, $st);
+        ok(array_key_exists('logo_file_id', $b['agency'] ?? $b));
+        $slug = 'liste-' . bin2hex(random_bytes(3));
+        [$st] = $call($e, 'PUT', "/v1/agencies/$ag/giris", ['slug' => $slug, 'ad' => 'Ad', 'aktif' => true], $super['tok']);
+        same(200, $st);
+        [$st, $b, $h] = $call($e, 'GET', '/v1/public/acente-girisleri', null, null, ['origin' => 'https://site.example']);
+        same(200, $st);
+        same('https://site.example', $h['Access-Control-Allow-Origin']);
+        ok(in_array($slug, array_column($b['items'], 'slug'), true));
+        [$st, $b] = $call($e, 'GET', '/v1/public/acenteler');
+        ok(in_array($ag, array_column($b['items'], 'id'), true));
+        [$st] = $call($e, 'GET', '/v1/agencies', null, $super['tok'], ['origin' => 'https://site.example']);
+        same(403, $st, 'site kökeni oturumlu uçlara erişemez');
+
+        [$st, $b] = $call($e, 'POST', '/v1/admin/rehber-ai-istekleri', ['ad' => 'Yer'], $super['tok']);
+        same(201, $st);
+        $id = $b['istek']['id'];
+        [$st, $b] = $call($e, 'POST', "/v1/admin/rehber-ai-istekleri/$id/al", [], $super['tok']);
+        same(200, $st);
+        same('isleniyor', $b['istek']['durum']);
+        [$st] = $call($e, 'POST', "/v1/admin/rehber-ai-istekleri/$id/al", [], $super['tok']);
+        same(409, $st);
+        [$st, $b] = $call($e, 'PATCH', "/v1/admin/rehber-ai-istekleri/$id", ['durum' => 'tamam', 'gorsel' => false], $super['tok']);
+        same(200, $st);
+        same(false, $b['istek']['gorsel']);
+
+        [$st, $b] = $call($e, 'GET', '/v1/jwks.json');
+        same(200, $st);
+        same('EC', $b['keys'][0]['kty']);
+        ok(!isset($b['keys'][0]['d']), 'özel anahtar yok');
+
+        [$st] = $call($e, 'POST', '/v1/admin/genel-bildirimler', ['title' => 'a', 'message' => 'b'], $super['tok']);
+        same(201, $st);
+        [$st, $b] = $call($e, 'GET', '/v1/admin/genel-bildirimler', null, $super['tok']);
+        same($super['id'], $b['items'][0]['created_by']);
+        [$st, $b] = $call($e, 'GET', '/v1/admin/purchases?from=2020-01-01T00:00:00Z&limit=2000', null, $super['tok']);
+        same(200, $st);
+    });
 };
+

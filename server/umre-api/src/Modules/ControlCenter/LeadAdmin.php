@@ -134,10 +134,20 @@ final class LeadAdmin
         Policy::require($c->isHq());
         $limit = P3::limit($q, 200, 1000);
         return array_map(static fn($r) => [
-            'id' => $r['id'], 'kime' => $r['kime'], 'kime_ad' => $r['kime_ad'], 'konu' => $r['konu'], 'lead_id' => $r['lead_id'] ?? '',
+            'id' => $r['id'], 'kime' => $r['kime'], 'kime_ad' => $r['kime_ad'], 'konu' => $r['konu'], 'govde' => $r['govde'], 'lead_id' => $r['lead_id'] ?? '',
             'durum' => $r['durum'], 'hata' => $r['hata'], 'olusturan_uid' => $r['olusturan_uid'] ?? '', 'olusturan_ad' => $r['olusturan_ad'],
             'created_at' => Db::iso($r['created_at']), 'gonderildi_at' => Db::iso($r['gonderildi_at']),
         ], $this->db()->all("SELECT * FROM email_outbox ORDER BY created_at DESC LIMIT $limit"));
+    }
+
+    /** Hatalı e-postayı yeniden kuyruğa alır (hata → bekliyor). @return array{ok:true} */
+    public function retry(Ctx $c, string $id): array
+    {
+        Policy::require($c->isHq());
+        if ($this->db()->exec("UPDATE email_outbox SET durum = 'bekliyor', hata = '' WHERE id = ? AND durum = 'hata'", [$id]) === 0) {
+            throw new \UmreApi\ApiException(409, 'conflict', 'Kayıt yok ya da hata durumunda değil.');
+        }
+        return ['ok' => true];
     }
 
     /** @param array<string,mixed> $b @return array{id:string} */

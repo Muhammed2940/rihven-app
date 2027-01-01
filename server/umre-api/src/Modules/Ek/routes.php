@@ -29,6 +29,15 @@ return static function (Router $r, Services $s): void {
         'created_at' => Db::iso($n['created_at']),
     ];
 
+    // Panel listesi: gönderen bilgisiyle.
+    $r->get('/v1/admin/genel-bildirimler', static function (Request $q) use ($s, $genel) {
+        $c = $s->auth()->authenticate($q);
+        Policy::require($c->isHq());
+        $limit = P2Http::qLimit($q, 50, 200);
+        $rows = $s->db()->all('SELECT * FROM genel_bildirimler ORDER BY created_at DESC, id DESC LIMIT ' . $limit);
+        return Json::ok(['items' => array_map(static fn(array $n): array => $genel($n) + ['created_by' => $n['created_by']], $rows)]);
+    });
+
     // Herkese açık (girişsiz uygulama da okur).
     $r->get('/v1/genel-bildirimler', static function (Request $q) use ($s, $genel) {
         $s->throttle('genel.oku:' . Request::ipKey($q->ip), 600, 600);
@@ -38,7 +47,7 @@ return static function (Router $r, Services $s): void {
     });
 
     // Yalnız süper admin; FCM `genel` konusuna push kuyruğa yazılır.
-    $r->post('/v1/genel-bildirimler', static function (Request $q) use ($s, $genel) {
+    $gonder = static function (Request $q) use ($s, $genel) {
         $c = $s->auth()->authenticate($q);
         Policy::require($c->isSuper());
         $b = Json::body($q);
@@ -64,9 +73,11 @@ return static function (Router $r, Services $s): void {
         });
         $s->audit()->record($c->actor(), 'genel_bildirim_create', 'genel_bildirim', (string)$row['id'], []);
         return Json::ok(['id' => $row['id'], 'item' => $genel($row)], 201);
-    });
+    };
+    $r->post('/v1/genel-bildirimler', $gonder);
+    $r->post('/v1/admin/genel-bildirimler', $gonder);
 
-    $r->delete('/v1/genel-bildirimler/{id}', static function (Request $q, array $p) use ($s) {
+    $sil = static function (Request $q, array $p) use ($s) {
         $c = $s->auth()->authenticate($q);
         Policy::require($c->isSuper());
         if (!In::isId($p['id']) || $s->db()->exec('DELETE FROM genel_bildirimler WHERE id = ?', [$p['id']]) === 0) {
@@ -74,7 +85,12 @@ return static function (Router $r, Services $s): void {
         }
         $s->audit()->record($c->actor(), 'genel_bildirim_delete', 'genel_bildirim', $p['id'], []);
         return Json::ok(['ok' => true]);
-    });
+    };
+    $r->delete('/v1/genel-bildirimler/{id}', $sil);
+    $r->delete('/v1/admin/genel-bildirimler/{id}', $sil);
+
+    // Erişim jetonunu doğrulayan diğer servisler (Worker) için açık anahtarlar; özel anahtar dönmez.
+    $r->get('/v1/jwks.json', static fn(Request $q) => Json::ok(['keys' => $s->tokens()->jwks()]));
 
     // ------------------------------------------------------------------ bireysel konaklama
 

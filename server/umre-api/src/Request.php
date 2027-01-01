@@ -7,7 +7,7 @@ final class Request
 {
     public const MAX_BODY = 16384;
     /** Okunan en büyük gövde; MAX_BODY'den büyüğü yalnız 'max_body' seçenekli uçlar kabul eder. */
-    public const READ_LIMIT = 131072;
+    public const READ_LIMIT = 262144;
 
     /**
      * @param array<string,string> $headers küçük harf başlık adları

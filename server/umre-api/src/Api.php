@@ -124,6 +124,12 @@ final class Api
             $m['cors'] = ['origins' => 'panel_origins', 'methods' => implode(', ', $m['methods']) . ', OPTIONS',
                 'headers' => 'Content-Type, Authorization, If-None-Match', 'expose' => 'ETag, Retry-After, Content-Disposition'];
         }
+        // Site (web_origins) yalnız herkese açık okuma uçlarını tarayıcıdan okur.
+        if ($this->services->pgMode() && str_starts_with($req->path, '/v1/public/') && in_array('GET', $m['methods'], true)
+            && !$this->originAllowed($req->header('origin'), $m['cors']['origins'] ?? 'panel_origins')
+            && $this->originAllowed($req->header('origin'), 'web_origins')) {
+            $m['cors'] = ['origins' => 'web_origins', 'methods' => 'GET, OPTIONS', 'headers' => 'Content-Type, If-None-Match', 'expose' => 'ETag, Retry-After'];
+        }
         try {
             $r = $this->withCors($req, $m['cors'], $this->dispatch($req, $m));
         } catch (ApiException $e) {
@@ -339,6 +345,12 @@ final class Api
         return $this->db;
     }
 
+    /** Başvuru deposu: pg modunda PostgreSQL, değilse Firestore. */
+    private function leadStore(): FirestoreClient
+    {
+        return $this->services->pgMode() ? new Modules\ControlCenter\PgLeadStore($this->services->db()) : $this->fs();
+    }
+
     private function auditSink(): AuditSink
     {
         if ($this->audit === null) {
@@ -393,7 +405,7 @@ final class Api
         $notify = array_values(array_filter(array_map('trim', is_array($notify) ? array_filter($notify, 'is_string') : [(string)$notify]),
             static fn(string $a) => $a !== '' && filter_var($a, FILTER_VALIDATE_EMAIL) !== false));
         $uploads = $this->cfg['uploads_dir'] ?? null;
-        $svc = new LeadService($this->fs(), $this->clock, is_string($uploads) ? $uploads : null, $notify);
+        $svc = new LeadService($this->leadStore(), $this->clock, is_string($uploads) ? $uploads : null, $notify);
         $svc->submit($forceTur, $req->post, $req->files);
         return $this->ok(['ok' => true]);
     }
@@ -454,8 +466,11 @@ final class Api
         if (!is_string($id) || !self::isId($id)) {
             throw new ApiException(400, 'invalid_request', 'Geçerli bir başvuru kimliği gerekli.');
         }
-        $lead = $this->fs()->get('leads/' . $id);
-        $belge = is_array($lead) && is_array($lead['belge'] ?? null) ? $lead['belge'] : null;
+        $lead = $this->leadStore()->get('leads/' . $id);
+        $belge = is_array($lead) ? ($lead['belge'] ?? null) : null;
+        // PostgreSQL jsonb sütunu metin döner.
+        $belge = is_string($belge) ? json_decode($belge, true) : $belge;
+        $belge = is_array($belge) ? $belge : null;
         $key = is_array($belge) ? (string)($belge['anahtar'] ?? '') : '';
         // Yol geçişine karşı: yalnız bu sınıfın ürettiği biçimdeki anahtar kabul edilir.
         if ($belge === null || preg_match('/^[a-f0-9]{32}\.(pdf|jpg|png)$/D', $key, $m) !== 1) {

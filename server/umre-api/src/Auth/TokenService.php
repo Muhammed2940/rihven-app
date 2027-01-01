@@ -58,6 +58,22 @@ final class TokenService
     }
 
     /**
+     * Doğrulama anahtarlarının açık yarıları (JWK kümesi); özel anahtar içermez.
+     * @return list<array<string,string>>
+     */
+    public function jwks(): array
+    {
+        $b64 = static fn(string $x): string => rtrim(strtr(base64_encode(str_pad($x, 32, "\0", STR_PAD_LEFT)), '+/', '-_'), '=');
+        $out = [];
+        foreach ($this->public as $kid => $k) {
+            $d = openssl_pkey_get_details($k);
+            $out[] = ['kty' => 'EC', 'crv' => 'P-256', 'alg' => 'ES256', 'use' => 'sig', 'kid' => (string)$kid,
+                'x' => $b64($d['ec']['x']), 'y' => $b64($d['ec']['y'])];
+        }
+        return $out;
+    }
+
+    /**
      * @param array<string,mixed> $cfg
      * @throws \RuntimeException yapılandırma eksikse
      */

@@ -74,6 +74,8 @@ return static function (Router $r, Services $s): void {
     $r->get('/v1/admin/email-outbox', static fn(Request $q) => Json::ok(['items' => $lead()->outbox($auth($q), $q)]));
     $r->post('/v1/admin/email-outbox', static fn(Request $q) => Json::ok($lead()->enqueue($auth($q), Json::body($q)), 201));
 
+    $r->post('/v1/admin/email-outbox/{id}/retry', static fn(Request $q, array $p) => Json::ok($lead()->retry($auth($q), $p['id'])), ['body' => 'any']);
+
     $r->get('/v1/admin/staff', static fn(Request $q) => Json::ok(['items' => $svc()->staff($auth($q))]));
     $r->patch('/v1/admin/staff/{uid}', static fn(Request $q, array $p) => Json::ok($svc()->changeStaffRole($auth($q, 900), $p['uid'], Json::body($q))));
     $r->get('/v1/admin/staff/{uid}/changes', static fn(Request $q, array $p) => Json::ok(['items' => $svc()->staffChanges($auth($q), $p['uid'])]));

@@ -479,7 +479,8 @@ return static function (Router $r, Services $s): void {
 
     // ---------------------------------------------------------------- rehber_ai_istekleri (genel admin açar/okur/siler)
     $aiDto = static fn(array $x): array => ['id' => $x['id'], 'ad' => $x['ad'], 'ipucu' => $x['ipucu'], 'durum' => $x['durum'],
-        'hata' => $x['hata'], 'isteyen_uid' => $x['isteyen_uid'], 'isteyen_ad' => $x['isteyen_ad'], 'created_at' => Db::iso($x['created_at'])];
+        'hata' => $x['hata'], 'isteyen_uid' => $x['isteyen_uid'], 'isteyen_ad' => $x['isteyen_ad'], 'created_at' => Db::iso($x['created_at']),
+        'guncellendi' => Db::iso($x['guncellendi']), 'mekan_id' => $x['mekan_id'], 'gorsel' => $x['gorsel']];
     $r->get('/v1/admin/rehber-ai-istekleri', static function (Request $q) use ($s, $aiDto) {
         $c = $s->auth()->authenticate($q);
         Policy::require($c->isGlobal());
@@ -498,6 +499,39 @@ return static function (Router $r, Services $s): void {
             [$ad, $ipucu, $c->uid, mb_substr($c->name(), 0, 120)]
         );
         return Json::ok(['istek' => $aiDto($row)], 201);
+    });
+    // Kuyruğu işleyen betik: sahiplenme (yalnız 'bekliyor' olan, tek işlem) ve durum bildirimi.
+    $r->post('/v1/admin/rehber-ai-istekleri/{id}/al', static function (Request $q, array $p) use ($s, $aiDto) {
+        $c = $s->auth()->authenticate($q);
+        Policy::require($c->isGlobal());
+        $row = $s->db()->one("UPDATE rehber_ai_istekleri SET durum = 'isleniyor', guncellendi = ? WHERE id = ? AND durum = 'bekliyor' RETURNING *",
+            [Db::ts($s->clock->now()), $p['id']]);
+        if ($row === null) {
+            throw new \UmreApi\ApiException(409, 'conflict', 'İstek yok ya da başka bir çalışma aldı.');
+        }
+        return Json::ok(['istek' => $aiDto($row)]);
+    }, ['body' => 'any']);
+    $r->patch('/v1/admin/rehber-ai-istekleri/{id}', static function (Request $q, array $p) use ($s, $aiDto) {
+        $c = $s->auth()->authenticate($q);
+        Policy::require($c->isGlobal());
+        $b = Json::body($q);
+        Json::only($b, ['durum', 'hata', 'mekan_id', 'gorsel']);
+        if (!in_array($b['durum'] ?? null, ['tamam', 'hata'], true)) {
+            throw P2Http::bad('durum tamam|hata olmalı.');
+        }
+        $gorsel = $b['gorsel'] ?? null;
+        if ($gorsel !== null && !is_bool($gorsel)) {
+            throw P2Http::bad('gorsel true/false olmalı.');
+        }
+        $row = $s->db()->one(
+            'UPDATE rehber_ai_istekleri SET durum = ?, hata = ?, mekan_id = ?, gorsel = ?, guncellendi = ? WHERE id = ? RETURNING *',
+            [$b['durum'], isset($b['hata']) ? P2Http::str($b, 'hata', 500, 0) : '', P2Http::optId($b, 'mekan_id'),
+                $gorsel === null ? null : ($gorsel ? 'true' : 'false'), Db::ts($s->clock->now()), $p['id']]
+        );
+        if ($row === null) {
+            throw P2Http::notFound();
+        }
+        return Json::ok(['istek' => $aiDto($row)]);
     });
     $r->delete('/v1/admin/rehber-ai-istekleri/{id}', static function (Request $q, array $p) use ($s) {
         $c = $s->auth()->authenticate($q);

@@ -26,7 +26,7 @@ return static function (Router $r, Services $s): void {
     $r->post('/v1/shops', static fn(Request $q) => Json::ok(['shop' => $svc()->create($auth($q), Json::body($q))], 201));
     $r->put('/v1/shops/order', static fn(Request $q) => Json::ok(['updated' => $svc()->order($auth($q), Json::body($q))]));
     $r->get('/v1/shops/{id}', static fn(Request $q, array $p) => Json::ok(['shop' => $svc()->get($auth($q), $p['id'])]));
-    $r->patch('/v1/shops/{id}', static fn(Request $q, array $p) => Json::ok(['shop' => $svc()->patch($auth($q), $p['id'], Json::body($q))]));
+    $r->patch('/v1/shops/{id}', static fn(Request $q, array $p) => Json::ok(['shop' => $svc()->patch($auth($q), $p['id'], Json::body($q))]), ['max_body' => 204800]);
     $r->delete('/v1/shops/{id}', static function (Request $q, array $p) use ($svc, $auth) {
         $svc()->delete($auth($q), $p['id']);
         return Json::ok(['ok' => true]);

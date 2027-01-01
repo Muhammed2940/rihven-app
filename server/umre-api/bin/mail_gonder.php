@@ -25,7 +25,11 @@ if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
     exit(0);
 }
 
-$queue = new MailQueue($boot['parts']['db'], new SmtpMailer($smtp), $boot['parts']['clock']);
+// pg modunda kuyruk PostgreSQL'dedir (panel ve web formu oraya yazar).
+$store = ($cfg['auth_mode'] ?? '') === 'pg'
+    ? new \UmreApi\Modules\ControlCenter\PgLeadStore(\UmreApi\Db::fromConfig($cfg))
+    : $boot['parts']['db'];
+$queue = new MailQueue($store, new SmtpMailer($smtp), $boot['parts']['clock']);
 try {
     $r = $queue->run();
 } catch (\Throwable $e) {

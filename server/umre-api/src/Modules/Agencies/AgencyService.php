@@ -18,7 +18,7 @@ use UmreApi\Services;
  */
 final class AgencyService
 {
-    public const FIELDS = ['id', 'name', 'description', 'phone', 'email', 'address', 'is_active', 'giris_slug', 'created_at', 'updated_at'];
+    public const FIELDS = ['id', 'name', 'description', 'phone', 'email', 'address', 'is_active', 'giris_slug', 'logo_file_id', 'created_at', 'updated_at'];
 
     public function __construct(private Services $s)
     {
@@ -61,11 +61,27 @@ final class AgencyService
         return self::dto($a);
     }
 
+    /** `null` = logoyu kaldır; değilse yüklenmiş bir `agency_logo` dosyası. */
+    private function logo(mixed $v): ?string
+    {
+        if ($v === null) {
+            return null;
+        }
+        if (!is_string($v) || !In::isId($v)
+            || $this->s->db()->value("SELECT 1 FROM files WHERE id = ? AND kind = 'agency_logo'", [$v]) === null) {
+            throw In::bad('logo_file_id geçerli bir acente logosu dosyası olmalı.');
+        }
+        return $v;
+    }
+
     /** @param array<string,mixed> $b @return array<string,mixed> */
     private function fields(array $b, bool $create): array
     {
-        Json::only($b, ['name', 'description', 'phone', 'email', 'address', 'is_active']);
+        Json::only($b, ['name', 'description', 'phone', 'email', 'address', 'is_active', 'logo_file_id']);
         $f = [];
+        if (array_key_exists('logo_file_id', $b)) {
+            $f['logo_file_id'] = $this->logo($b['logo_file_id']);
+        }
         if ($create || array_key_exists('name', $b)) {
             $f['name'] = In::str($b, 'name', 160);
         }
@@ -140,14 +156,14 @@ final class AgencyService
     private static function girisDto(array $g): array
     {
         return ['slug' => $g['slug'], 'agency_id' => $g['agency_id'], 'ad' => $g['ad'], 'aktif' => $g['aktif'] === true,
-            'logo_file_id' => $g['logo_file_id'] ?? null, 'updated_at' => Db::iso($g['updated_at'])];
+            'logo_file_id' => $g['agency_logo'] ?? $g['logo_file_id'] ?? null, 'updated_at' => Db::iso($g['updated_at'])];
     }
 
     /** GET /v1/agencies/{id}/giris: acentenin giriş sayfası (pasif olsa da); görebilen get() ile aynı. @return array<string,mixed>|null */
     public function getGiris(Ctx $c, string $id): ?array
     {
         $this->get($c, $id);
-        $g = $this->s->db()->one('SELECT * FROM acente_girisleri WHERE agency_id = ?', [$id]);
+        $g = $this->s->db()->one('SELECT g.*, a.logo_file_id AS agency_logo FROM acente_girisleri g JOIN agencies a ON a.id = g.agency_id WHERE g.agency_id = ?', [$id]);
         return $g === null ? null : self::girisDto($g);
     }
 
@@ -155,7 +171,10 @@ final class AgencyService
     public function putGiris(Ctx $c, string $id, array $b): array
     {
         Policy::require($c->isGlobal());
-        Json::only($b, ['slug', 'ad', 'aktif']);
+        Json::only($b, ['slug', 'ad', 'aktif', 'logo_file_id']);
+        if (array_key_exists('logo_file_id', $b)) {
+            $this->s->db()->exec('UPDATE agencies SET logo_file_id = ? WHERE id = ?', [$this->logo($b['logo_file_id']), $id]);
+        }
         $slug = $b['slug'] ?? null;
         if (!is_string($slug) || preg_match('/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/D', $slug) !== 1) {
             throw In::bad('slug 3-40 karakter, küçük harf/rakam/tire olmalı.');
@@ -187,7 +206,7 @@ final class AgencyService
             }
             throw $e;
         }
-        return self::girisDto($g);
+        return (array)$this->getGiris($c, $id);
     }
 
     public function deleteGiris(Ctx $c, string $id): void
@@ -199,14 +218,31 @@ final class AgencyService
         });
     }
 
+    /** GET /v1/public/acente-girisleri: aktif giriş sayfaları (site derlemesi). @return list<array<string,mixed>> */
+    public function publicGirisList(): array
+    {
+        return array_map(static fn(array $g): array => ['slug' => $g['slug'], 'agency_id' => $g['agency_id'], 'ad' => $g['ad'],
+            'aktif' => true, 'logo_file_id' => $g['logo']], $this->s->db()->all(
+                'SELECT g.slug, g.agency_id, g.ad, COALESCE(a.logo_file_id, g.logo_file_id) AS logo FROM acente_girisleri g
+                 JOIN agencies a ON a.id = g.agency_id WHERE g.aktif AND a.is_active ORDER BY g.slug'));
+    }
+
+    /** GET /v1/public/acenteler: sitedeki anlaşmalı acenteler (demo kayıtları hariç). @return list<array<string,mixed>> */
+    public function publicList(): array
+    {
+        return $this->s->db()->all("SELECT id, name, description, address, phone, email FROM agencies
+            WHERE is_active AND id NOT LIKE 'demo\\_%' ORDER BY name, id");
+    }
+
     /** GET /v1/public/acente/{slug} (girişsiz): yalnız ad ve logo. @return array<string,mixed> */
     public function publicGiris(string $slug): array
     {
         $g = preg_match('/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/D', $slug) === 1
-            ? $this->s->db()->one('SELECT * FROM acente_girisleri WHERE slug = ? AND aktif', [$slug]) : null;
+            ? $this->s->db()->one('SELECT g.*, COALESCE(a.logo_file_id, g.logo_file_id) AS logo FROM acente_girisleri g
+                JOIN agencies a ON a.id = g.agency_id WHERE g.slug = ? AND g.aktif', [$slug]) : null;
         if ($g === null) {
             throw In::notFound('Acente');
         }
-        return ['slug' => $g['slug'], 'agency_id' => $g['agency_id'], 'ad' => $g['ad'], 'logo_file_id' => $g['logo_file_id'] ?? null];
+        return ['slug' => $g['slug'], 'agency_id' => $g['agency_id'], 'ad' => $g['ad'], 'logo_file_id' => $g['logo']];
     }
 }
