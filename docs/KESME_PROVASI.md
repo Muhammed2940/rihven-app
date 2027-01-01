@@ -39,8 +39,8 @@ deposuna ve `firebase_scrypt.json`'a dokunulmaz.
 İçe aktarma 0 hata, `DOĞRULAMA GEÇTİ`, atlanan alan 0, yeni PIN alacak hesap 0.
 
 Giden kuyruklar: taşınan bekleyen e-postalar `hata` durumunda arşive girer, push kuyruğuna hiç satır
-yazılmaz (`VERI_KAPSAM.md` › Giden kuyruklar). Aktarımdan sonra denetim (ikisi de 0 olmalı; `uzerine`
-modunda yeni sistemde oluşan gerçek bekleyenler görünebilir):
+yazılmaz (`VERI_KAPSAM.md` › Giden kuyruklar). `kesme.sh` aktarımdan sonra bunu
+kendisi denetler (prova ve `sifirla`: 0 değilse durur; `uzerine`: uyarır). Elle:
 ```sh
 sudo -u postgres psql -d umre -Atc "select (select count(*) from email_outbox where durum='bekliyor'), (select count(*) from push_outbox where status in ('bekliyor','hata'))"
 ```

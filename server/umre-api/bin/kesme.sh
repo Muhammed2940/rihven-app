@@ -23,6 +23,18 @@ cd "$UYG"
 calistir() { sudo -u nginx env UMRE_PRIVATE_DIR="$OZEL" php "$@"; }
 psql_k() { (cd / && sudo -u postgres "$@"); }
 adim() { printf '\n== %s (%s sn)\n' "$1" "$SECONDS"; }
+# Aktarım giden kuyruğa iş bırakmamalı: yoksa cron eski e-posta/bildirimi gerçek kişilere gönderir.
+# kuyruk_denetimi <veritabanı> dur|uyar
+kuyruk_denetimi() {
+    local n
+    n="$(psql_k psql -d "$1" -v ON_ERROR_STOP=1 -Atc "SELECT
+        (SELECT count(*) FROM email_outbox WHERE durum IN ('bekliyor', 'gonderiliyor'))
+        || ' ' || (SELECT count(*) FROM push_outbox WHERE status IN ('bekliyor', 'gonderiliyor', 'hata'))")"
+    echo "Bekleyen e-posta / push ($1): ${n% *} / ${n#* }"
+    [ "$n" = "0 0" ] && return 0
+    if [ "$2" = dur ]; then echo "DUR: giden kuyruk boş değil."; exit 1; fi
+    echo "UYARI: kuyrukta iş var; yeni sistemde oluşmuş gerçek kayıtlar olabilir, elle bakın."
+}
 
 # Prova veritabanının bağlantı dizesi (şifre ekrana yazılmaz; kullanıcı/şifre config'ten okunur).
 PROVA_DSN="$(sudo -u nginx php -r '$c = require $argv[1]; echo preg_replace("/dbname=[^;]+/", "dbname=umre_prova", $c["db_dsn"]);' "$OZEL/config.php")"
@@ -42,6 +54,7 @@ psql_k createdb -O "$DB_SAHIBI" -E UTF8 -T template0 umre_prova
 calistir bin/migrate.php --dsn="$PROVA_DSN"
 calistir bin/pg_import.php --dir="$DOKUM" --dsn="$PROVA_DSN"
 calistir bin/pg_verify.php --dir="$DOKUM" --dsn="$PROVA_DSN"
+kuyruk_denetimi umre_prova dur
 
 if [ "$MOD" = prova ]; then
     calistir bin/pin_uret.php --dsn="$PROVA_DSN"
@@ -70,6 +83,8 @@ adim "Göç, içe aktarma, doğrulama (canlı)"
 calistir bin/migrate.php
 calistir bin/pg_import.php --dir="$DOKUM"
 calistir bin/pg_verify.php --dir="$DOKUM"
+# sifirla: veritabanı yalnız aktarımdan oluşur, kuyruk boş olmak zorunda.
+kuyruk_denetimi "$DB" "$([ "$MOD" = sifirla ] && echo dur || echo uyar)"
 calistir bin/pin_uret.php           # yalnız listeler; gerekirse: --yaz
 
 adim "Bitti"
