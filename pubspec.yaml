@@ -18,7 +18,6 @@ dependencies:
   firebase_database: ^12.1.1
   firebase_messaging: ^16.1.0
   firebase_crashlytics: ^5.0.6
-  cloud_functions: ^6.0.5
   # DiÄŸer paketler (sÃ¼rÃ¼m bilgisi derlenmiÅŸ kodda bulunmuyor)
   provider: any
   get: any

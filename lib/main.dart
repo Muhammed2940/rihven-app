@@ -1,9 +1,6 @@
 import 'dart:async';
 
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +24,8 @@ import 'features/dualar/providers/say_dualari_download_provider.dart';
 import 'features/dualar/providers/tavaf_dualari_download_provider.dart';
 import 'features/home/providers/home_provider.dart';
 import 'features/splash/providers/splash_provider.dart';
+import 'core/utils/crash_reporting.dart';
+import 'core/utils/firebase_artik_temizligi.dart';
 import 'core/utils/firebase_init.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'features/konaklama/providers/konaklama_provider.dart';
@@ -56,18 +55,16 @@ Future<void> _initServices() async {
   }
 
   await ensureFirebaseInitialized().timeout(const Duration(seconds: 20));
+  // API kipi: eski Firebase derlemesinden kalan yerel oturum ve önbellek (Firebase'e istek yok).
+  // Başka hiçbir Firestore erişiminden önce.
+  await FirebaseArtikTemizligi.calistir().timeout(const Duration(seconds: 10), onTimeout: () {});
 
   // Veri arka ucu (BACKEND=firebase|api): repository uygulamaları seçilir. Firebase uygulamaları
-  // kurulurken FirebaseFirestore.instance'a eriştiği için Firebase başlatıldıktan SONRA çağrılmalı.
+  // kurulurken Firestore örneğine eriştiği için Firebase başlatıldıktan SONRA çağrılmalı.
   configureBackends();
 
-  if (!kDebugMode) {
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
-  }
+  // Hata kaydı: Firebase kipinde Crashlytics, API kipinde kendi sunucumuz (Crashlytics kapalı).
+  await CrashReporting.init();
 
   try {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -97,15 +94,13 @@ class _Bootstrap extends StatefulWidget {
 class _BootstrapState extends State<_Bootstrap> {
   late Future<void> _init = _baslat();
 
-  /// Açılış hatasının ayrıntısı ekrana değil günlüğe ve Crashlytics'e yazılır.
+  /// Açılış hatasının ayrıntısı ekrana değil günlüğe ve hata kaydına ([CrashReporting]) yazılır.
   Future<void> _baslat() async {
     try {
       await _initServices();
     } catch (e, st) {
       debugPrint('Açılış hatası: $e\n$st');
-      if (!kDebugMode && Firebase.apps.isNotEmpty) {
-        unawaited(FirebaseCrashlytics.instance.recordError(e, st, reason: 'acilis'));
-      }
+      CrashReporting.recordStartupError(e, st);
       rethrow;
     }
   }
