@@ -93,8 +93,30 @@ npx wrangler deploy
 Test APK'larında (`telsiz.env.json`) kullanılan LiveKit anahtarı telefonlara dağıtıldı. Mağaza
 anahtarı ondan ayrı olmalı; test APK'ları dağıtımdan çekilince eski anahtar LiveKit'ten silinir.
 
+## Geçiş (Firebase → umre-api, `ARKA_UC`)
+
+`wrangler.toml [vars] ARKA_UC` = `"firebase"` (bugün) | `"api"` (kesmeden sonra). `src/kimlik.js`:
+
+| Uç | `api` kipinde | Sunucudaki karşılığı |
+|---|---|---|
+| `/token` | 410 `{error:"moved"}` | `POST /v1/telsiz/token` |
+| `/purchase` | 410 | `POST /v1/purchases/verify` |
+| `/push/genel`, `/push/sos`, `/push/duyuru` | 410 | `POST /v1/genel-bildirimler`, `/v1/sos`, `/v1/notifications` (push_outbox; gönderen `bin/push_gonder.php`) |
+| `/account/delete` | 410 | `DELETE /v1/users/{id}` |
+| `/ceviri` | çalışır; umre-api erişim jetonu (ES256) `UMRE_API_JWKS` ile doğrulanır, Firebase jetonu reddedilir | — |
+| `/veri` | aynen | — |
+
+`UMRE_API_JWKS`: sunucu imza anahtarının **genel** kısmı, JWK kümesi (`{"keys":[{kty,crv,x,y,kid,alg:"ES256"}]}`); gizli değil.
+Anahtar döndürmede yeni `kid` eklenir, eskisi 15 dk sonra çıkarılır. `firebase` kipinde de tanımlıysa `/ceviri` iki jetonu
+da kabul eder (geçiş dönemi).
+
+Kesme sırası: sunucu uçları + uygulama API kipi yayında → `ARKA_UC = "api"`, `UMRE_API_JWKS` doldur → `npx wrangler deploy`
+→ gereksiz gizlileri sil: `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (sunucu `config.php`'ye taşındı), `FIREBASE_SA_JSON`,
+`PLAY_SA_JSON`, `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` (`npx wrangler secret delete <AD>`). Kapsam: web deposu
+`docs/gecis/WEB_DIGER_KAPSAM.md`.
+
 ## Test
 
 ```powershell
-npm test      # yetki, satın alma, genel bildirim, SOS ve duyuru push, hesap silme, hava/kur, çeviri (taklit servislerle)
+npm test      # yetki, satın alma, genel bildirim, SOS ve duyuru push, hesap silme, hava/kur, çeviri, geçiş kimliği (taklit servislerle)
 ```

@@ -21,9 +21,14 @@
 //    (wrangler secret), uygulamaya hiç girmez.
 //
 // Gizliler: wrangler secret put LIVEKIT_API_KEY / LIVEKIT_API_SECRET
-// Değişkenler (wrangler.toml): FIREBASE_PROJECT_ID, LIVEKIT_URL
+// Değişkenler (wrangler.toml): FIREBASE_PROJECT_ID, LIVEKIT_URL, ARKA_UC, UMRE_API_JWKS
+//
+// PostgreSQL geçişi (ARKA_UC = 'api', src/kimlik.js): Firebase'e dokunan uçlar (telsiz token, satın alma, push,
+// hesap silme) sunucuya (umre-api) taşındı → 410 {error: 'moved', to}. Worker'da /veri ve /ceviri kalır;
+// /ceviri umre-api erişim jetonunu UMRE_API_JWKS (genel anahtar) ile doğrular. Plan: README.md "Geçiş".
 
-import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
+import { createRemoteJWKSet, SignJWT } from 'jose';
+import { apiModu, kimlikDogrula, TASINAN } from './kimlik.js';
 import { authorize, broadcastIdOf, checkBroadcast, checkGuideTrip, cleanName, resolveRole } from './yetki.js';
 import { handleAccountDelete } from './account_delete.js';
 import { handleCeviri } from './ceviri.js';
@@ -90,24 +95,19 @@ export default {
     const yollar = ['/token', '/purchase', '/push/genel', '/push/sos', '/push/duyuru', '/account/delete', '/ceviri'];
     if (!yollar.includes(url.pathname)) return json(404, { error: 'not_found' });
     if (request.method !== 'POST') return json(405, { error: 'method' });
+    if (apiModu(env) && TASINAN[url.pathname]) return json(410, { error: 'moved', to: TASINAN[url.pathname] });
 
     const auth = request.headers.get('authorization') ?? '';
     const idToken = auth.startsWith('Bearer ') ? auth.slice(7) : '';
     if (!idToken) return json(401, { error: 'no_token' });
 
-    let claims;
-    try {
-      ({ payload: claims } = await jwtVerify(idToken, JWKS, {
-        issuer: `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`,
-        audience: env.FIREBASE_PROJECT_ID,
-      }));
-    } catch {
-      return json(401, { error: 'bad_token' });
-    }
-    const uid = claims.sub;
-    if (!uid) return json(401, { error: 'bad_token' });
+    const kimlik = await kimlikDogrula(idToken, env, JWKS);
+    if (!kimlik) return json(401, { error: 'bad_token' });
+    const { uid, claims } = kimlik;
 
     if (url.pathname === '/ceviri') return handleCeviri(request, env, { uid, claims });
+    // Diğer uçlar Firestore'u kullanıcının kendi Firebase jetonuyla okur: umre-api jetonu burada geçmez.
+    if (kimlik.kaynak !== 'firebase') return json(401, { error: 'bad_token' });
 
     if (url.pathname === '/purchase') {
       try {

@@ -9,6 +9,12 @@ LIVEKIT_URL = "wss://umrerehberim-4y16m8km.livekit.cloud"
 FIREBASE_DATABASE_URL = "https://umrerehberim-cc99e-default-rtdb.firebaseio.com"
 ANDROID_PACKAGE = "com.hekzapot.umrerehberim"
 IOS_BUNDLE_ID = "com.hekzapot.umrerehberim"
+# PostgreSQL geçişi (src/kimlik.js): "firebase" (bugün) | "api" (kesmeden sonra: Firebase'e dokunan uçlar 410 moved,
+# yalnız /veri ve /ceviri kalır). Kesme sırası: README.md "Geçiş".
+ARKA_UC = "firebase"
+# umre-api erişim jetonunun GENEL anahtarı (JWK kümesi, gizli değil). Boşken /ceviri yalnız Firebase jetonu kabul eder.
+# Örnek: '{"keys":[{"kty":"EC","crv":"P-256","x":"...","y":"...","kid":"k20270101","alg":"ES256","use":"sig"}]}'
+UMRE_API_JWKS = ""
 
 # Gizliler koda yazılmaz:
 #   npx wrangler secret put LIVEKIT_API_KEY
