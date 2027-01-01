@@ -6,6 +6,7 @@ namespace UmreApi\Auth;
 use UmreApi\Clock;
 use UmreApi\Db;
 use UmreApi\FileCache;
+use UmreApi\Migration\FirebaseScrypt;
 use UmreApi\Secrets;
 use UmreApi\UpstreamException;
 
@@ -64,13 +65,32 @@ final class PgAccounts
             : Secrets::hash($secret, (int)($this->cfg['bcrypt_cost'] ?? 11), $this->pepper);
     }
 
-    /** @param array{algo:string,hash:string} $row auth_secrets satırı */
+    /** @param array{algo:string,hash:string,legacy_salt?:?string} $row auth_secrets satırı */
     public function verify(string $secret, array $row): bool
     {
+        if ($row['algo'] === 'firebase_scrypt') {
+            return $this->verifyFirebase($secret, $row);
+        }
         if (!in_array($row['algo'], ['bcrypt_hmac', 'argon2id_hmac'], true)) {
-            return false; // firebase_scrypt: tembel taşıma (ileride); şimdilik giriş yok
+            return false;
         }
         return password_verify($this->pre($secret), (string)$row['hash']);
+    }
+
+    /**
+     * Firebase'den taşınan özet: düz gizli bilgiyle (pepper/ön özet UYGULANMAZ) projeye özel scrypt.
+     * Parametre dosyası yoksa giriş yok. Başarılı girişte needsRehash özeti yeni algoritmaya çevirir.
+     * @param array<string,mixed> $row
+     */
+    private function verifyFirebase(string $secret, array $row): bool
+    {
+        $file = (string)($this->cfg['private_dir'] ?? '') . '/firebase_scrypt.json';
+        $params = is_file($file) ? json_decode((string)file_get_contents($file), true) : null;
+        if (!is_array($params) || !class_exists(FirebaseScrypt::class)) {
+            error_log('firebase_scrypt doğrulanamadı: parametre dosyası ya da sınıf yok.');
+            return false;
+        }
+        return FirebaseScrypt::verify($secret, (string)$row['hash'], (string)($row['legacy_salt'] ?? ''), $params);
     }
 
     /** @param array{algo:string,hash:string} $row */

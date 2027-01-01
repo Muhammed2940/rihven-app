@@ -155,7 +155,7 @@ final class AuthService
             throw $this->invalid();
         }
         $row = $this->s->db()->one(
-            'SELECT u.id, u.disabled, u.deleted_at, s.kind, s.algo, s.hash, s.must_change, s.updated_at::text AS gen
+            'SELECT u.id, u.disabled, u.deleted_at, s.kind, s.algo, s.hash, s.legacy_salt, s.must_change, s.updated_at::text AS gen
              FROM users u JOIN auth_secrets s ON s.user_id = u.id
              WHERE ' . ($byTc ? 'u.user_tc = ? AND u.deleted_at IS NULL' : 'u.login_id = ?'),
             [$id]
@@ -191,7 +191,7 @@ final class AuthService
             throw $this->invalid();
         }
         $row = $this->s->db()->one(
-            'SELECT u.id, u.disabled, u.deleted_at, s.kind, s.algo, s.hash, s.must_change, s.updated_at::text AS gen
+            'SELECT u.id, u.disabled, u.deleted_at, s.kind, s.algo, s.hash, s.legacy_salt, s.must_change, s.updated_at::text AS gen
              FROM shops sh
              JOIN users u ON u.id = sh.owner_uid AND u.shop_id = sh.id AND u.user_type = \'esnaf\'
              JOIN auth_secrets s ON s.user_id = u.id
@@ -372,7 +372,7 @@ final class AuthService
         if (!is_string($old) || !is_string($new)) {
             throw new ApiException(400, 'invalid_request', 'Eski ve yeni şifre gerekli.');
         }
-        $sec = $this->s->db()->one('SELECT kind, algo, hash FROM auth_secrets WHERE user_id = ?', [$c->uid]);
+        $sec = $this->s->db()->one('SELECT kind, algo, hash, legacy_salt FROM auth_secrets WHERE user_id = ?', [$c->uid]);
         if ($sec === null || $c->isSocial()) {
             throw new ApiException(409, 'no_secret', 'Bu hesap için Kullanıcı ID ile giriş tanımlı değil.');
         }

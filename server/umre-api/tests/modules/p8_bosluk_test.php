@@ -230,5 +230,31 @@ return static function (): void {
         [$st, $b] = $call($e, 'GET', '/v1/admin/purchases?from=2020-01-01T00:00:00Z&limit=2000', null, $super['tok']);
         same(200, $st);
     });
+
+    test('P8 firebase_scrypt: taşınan şifreyle giriş, sonra yeni algoritmaya yükseltme', function () use ($call) {
+        $dir = sys_get_temp_dir() . '/umre_scrypt_' . bin2hex(random_bytes(4));
+        mkdir($dir);
+        $p = ['signerKey' => base64_encode(random_bytes(64)), 'saltSeparator' => base64_encode("\x07"), 'rounds' => 2, 'memoryCost' => 4];
+        file_put_contents($dir . '/firebase_scrypt.json', json_encode($p));
+        try {
+            $e = pgEnv(['private_dir' => $dir]);
+            $u = pgUser($e, 'super_admin', null);
+            $salt = random_bytes(12);
+            $key = \UmreApi\Migration\FirebaseScrypt::scrypt('Eski-Sifre-1', $salt . "\x07", 16, 2, 32);
+            $hash = base64_encode((string)openssl_encrypt(base64_decode($p['signerKey']), 'aes-256-ctr', $key, OPENSSL_RAW_DATA, str_repeat("\0", 16)));
+            $e->db->exec("UPDATE auth_secrets SET algo = 'firebase_scrypt', hash = ?, legacy_salt = ? WHERE user_id = ?", [$hash, base64_encode($salt), $u['id']]);
+            [$st] = pgLogin($e, $u['login_id'], 'yanlis-sifre', '10.8.4.1');
+            same(401, $st);
+            [$st] = pgLogin($e, $u['login_id'], 'Eski-Sifre-1', '10.8.4.2');
+            same(200, $st);
+            $row = $e->db->one('SELECT algo, legacy_salt FROM auth_secrets WHERE user_id = ?', [$u['id']]);
+            ok($row['algo'] !== 'firebase_scrypt' && $row['legacy_salt'] === null, 'yükseltildi');
+            [$st] = pgLogin($e, $u['login_id'], 'Eski-Sifre-1', '10.8.4.3');
+            same(200, $st);
+        } finally {
+            @unlink($dir . '/firebase_scrypt.json');
+            @rmdir($dir);
+        }
+    });
 };
 
