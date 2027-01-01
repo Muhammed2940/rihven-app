@@ -489,6 +489,7 @@ class LoginProvider extends ChangeNotifier {
     required AppStateProvider appState,
   }) async {
     if (isLoading) return false;
+    if (_api) return _apiMerchantSignIn(code: code, pin: pin, appState: appState);
     errorMessage = null;
     _setLoading(true);
     try {
@@ -519,6 +520,46 @@ class LoginProvider extends ChangeNotifier {
     } catch (e) {
       debugPrint('Esnaf girişi hatası: $e');
       await _safeSignOut();
+      _fail(l10n.commonError);
+    }
+    return false;
+  }
+
+  /// API esnaf girişi (`POST /v1/auth/merchant`): hesap esnaf değilse oturum kapatılır. Misafir
+  /// verisi yüklenmez, FCM aboneliği yapılmaz (Firebase dalıyla aynı).
+  Future<bool> _apiMerchantSignIn({
+    required String code,
+    required String pin,
+    required AppStateProvider appState,
+  }) async {
+    errorMessage = null;
+    _setLoading(true);
+    try {
+      final user = (await ApiAuthService.merchant(code, pin)).me.user;
+      if (!user.isMerchant) {
+        await _apiSignOut();
+        _fail(l10n.esnafLoginNotMerchant);
+        return false;
+      }
+      await TokenService.saveUserToken(user.id);
+      isLoading = false;
+      notifyListeners();
+      attachApiSession(appState);
+      appState.setUser(user);
+      return true;
+    } on ApiException catch (e) {
+      debugPrint('Esnaf girişi hatası (api): ${e.code}');
+      await _apiSignOut();
+      if (e.isNetwork) {
+        _fail(_network());
+      } else if (e.code == 'invalid_credentials') {
+        _fail(l10n.esnafLoginWrong);
+      } else {
+        _fail(e.message);
+      }
+    } catch (e) {
+      debugPrint('Esnaf girişi hatası (api): $e');
+      await _apiSignOut();
       _fail(l10n.commonError);
     }
     return false;

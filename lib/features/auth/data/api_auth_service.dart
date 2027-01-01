@@ -138,6 +138,17 @@ class ApiAuthService {
     return _result(j);
   }
 
+  /// Esnaf: dükkan kodu + 6 haneli PIN (`POST /v1/auth/merchant`, `docs/gecis/ISTEKLER.md` U1).
+  /// Yanıt [login] ile aynıdır; `me.user` esnaf hesabıdır.
+  static Future<ApiLoginResult> merchant(String code, String pin) async {
+    final j = await _api.authenticate('/auth/merchant', {
+      'merchant_code': code.trim().toUpperCase(),
+      'pin': pin.trim(),
+      'device': await device(),
+    });
+    return _result(j);
+  }
+
   /// Google kimlik jetonu. İlk girişte KVKK onayı yoksa sunucu `400 kvkk_required` döner
   /// ([ApiException.code]); ekran Kayıt Tamamla'yı açar ve [kvkkAccepted] ile tekrar çağrılır.
   static Future<ApiLoginResult> google(
@@ -159,9 +170,15 @@ class ApiAuthService {
   static Future<ApiLoginResult> _result(Map<String, dynamic> j) async {
     final me = j['me'] is Map ? ApiMe.fromJson(Map<String, dynamic>.from(j['me'] as Map)) : await fetchMe();
     final fb = (j['firebase_token'] ?? '').toString();
-    if (fb.isNotEmpty) await _bridgeFirebase(fb);
+    if (shouldBridgeFirebase(fb)) await _bridgeFirebase(fb);
     return ApiLoginResult(me: me, mustChangeSecret: j['must_change_secret'] == true, created: j['created'] == true);
   }
+
+  /// Firebase köprüsü yalnız karışık kipte (`BACKEND=firebase` + `BACKEND_API_FEATURES=auth,…`):
+  /// tam API derlemesinde (`BACKEND=api`) sunucu `firebase_token` gönderse bile Firebase Auth'a
+  /// giriş yapılmaz (hiçbir veri Firebase'e gitmez).
+  @visibleForTesting
+  static bool shouldBridgeFirebase(String customToken) => customToken.isNotEmpty && !BackendConfig.isApi;
 
   static Future<void> _bridgeFirebase(String customToken) async {
     try {
@@ -205,6 +222,7 @@ class ApiAuthService {
   /// Sunucuda ve yerelde çıkış; Firebase köprüsü de kapanır. Hata fırlatmaz.
   static Future<void> logout() async {
     await _api.logout();
+    if (BackendConfig.isApi) return; // tam API kipinde köprü hiç açılmaz
     try {
       await FirebaseAuth.instance.signOut();
     } catch (_) {}
