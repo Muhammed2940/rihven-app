@@ -43,6 +43,13 @@ class CrashReporting {
       return;
     }
     if (kDebugMode) return;
+    // Manifest'te toplama varsayılan kapalı (API kipinde ilk açılışta bile veri gitmesin);
+    // Firebase kipinde burada açılır.
+    try {
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+    } catch (e) {
+      debugPrint('Crashlytics açılamadı: $e');
+    }
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
     PlatformDispatcher.instance.onError = (error, stack) {
       FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);

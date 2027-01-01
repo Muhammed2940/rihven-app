@@ -46,6 +46,9 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules">
+        <!-- Crashlytics varsayılan kapalı: API (kendi sunucu) derlemesinde Google'a hiç veri gitmesin.
+             Firebase derlemesinde crash_reporting.dart açar. -->
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
