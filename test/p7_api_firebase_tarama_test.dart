@@ -12,6 +12,7 @@ const _firebase = [
   'FirebaseDatabase.instance',
   'FirebaseStorage.instance',
   'FirebaseFunctions.instance',
+  'FirebaseCrashlytics.instance',
 ];
 
 const _secici = [
@@ -25,7 +26,6 @@ const _secici = [
 
 /// Bilerek seçicisiz: yalnız Firebase kipinde çağrılır ya da FCM (her iki kipte) içindir.
 const _izinli = {
-  'lib/main.dart', // Firebase.initializeApp (FCM için her iki kipte gerekli)
   'lib/common/services/google_auth_service.dart', // Firebase giriş akışı; API kipinde yalnız googleIdToken kullanılır
   'lib/common/services/telsiz_token_provider.dart', // Firebase jeton sağlayıcısı; API kipinde ApiTokenProvider seçilir
   'lib/common/services/firebase_messaging_service.dart', // FCM
@@ -47,4 +47,55 @@ void main() {
     }
     expect(ihlal, isEmpty, reason: 'Bu dosyalar API kipinde de Firebase\'e gidebilir: ${ihlal.join(', ')}');
   });
+
+  // P8: seçicisi olsa bile API uygulaması verilmemiş özellik sessizce Firebase'e düşer.
+  test('her BackendConfig.pick bir API uygulaması verir', () {
+    final eksik = <String>[];
+    for (final f in _dartFiles()) {
+      final src = f.readAsStringSync();
+      for (final m in RegExp(r'BackendConfig\.pick<[^>]+>\(').allMatches(src)) {
+        final end = src.indexOf(');', m.end);
+        final args = src.substring(m.end, end < 0 ? src.length : end);
+        if (!RegExp(r'\bapi\s*:').hasMatch(args)) eksik.add('${_rel(f)}:${_line(src, m.start)}');
+      }
+    }
+    expect(eksik, isEmpty, reason: 'api: verilmemiş seçim (API kipinde Firebase kullanılır): ${eksik.join(', ')}');
+  });
+
+  test('main.dart Firebase veri/Crashlytics servislerine doğrudan dokunmaz', () {
+    final src = File('lib/main.dart').readAsStringSync();
+    for (final t in [..._firebase, 'package:firebase_crashlytics', 'package:cloud_firestore', 'package:firebase_auth']) {
+      expect(src.contains(t), isFalse, reason: 'main.dart: $t (CrashReporting / FirebaseArtikTemizligi kullanılmalı)');
+    }
+  });
+
+  test('Crashlytics yalnız CrashReporting içinde ve API kipinde kapalı', () {
+    final disarida = [
+      for (final f in _dartFiles())
+        if (f.readAsStringSync().contains('FirebaseCrashlytics') && _rel(f) != 'lib/core/utils/crash_reporting.dart')
+          _rel(f),
+    ];
+    expect(disarida, isEmpty);
+    final cr = File('lib/core/utils/crash_reporting.dart').readAsStringSync();
+    expect(cr.contains('setCrashlyticsCollectionEnabled(false)'), isTrue);
+    expect(cr.contains('BackendConfig.isApi'), isTrue);
+  });
+
+  test('cloud_functions kullanılmıyor', () {
+    expect(File('pubspec.yaml').readAsStringSync().contains('cloud_functions'), isFalse);
+    final kullanan = [
+      for (final f in _dartFiles())
+        if (f.readAsStringSync().contains('package:cloud_functions')) _rel(f),
+    ];
+    expect(kullanan, isEmpty);
+  });
 }
+
+Iterable<File> _dartFiles() => Directory('lib')
+    .listSync(recursive: true)
+    .whereType<File>()
+    .where((f) => f.path.endsWith('.dart'));
+
+String _rel(File f) => f.path.replaceAll('\\', '/');
+
+int _line(String src, int offset) => '\n'.allMatches(src.substring(0, offset)).length + 1;
