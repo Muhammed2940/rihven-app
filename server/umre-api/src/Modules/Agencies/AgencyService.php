@@ -143,6 +143,14 @@ final class AgencyService
             'logo_file_id' => $g['logo_file_id'] ?? null, 'updated_at' => Db::iso($g['updated_at'])];
     }
 
+    /** GET /v1/agencies/{id}/giris: acentenin giriş sayfası (pasif olsa da); görebilen get() ile aynı. @return array<string,mixed>|null */
+    public function getGiris(Ctx $c, string $id): ?array
+    {
+        $this->get($c, $id);
+        $g = $this->s->db()->one('SELECT * FROM acente_girisleri WHERE agency_id = ?', [$id]);
+        return $g === null ? null : self::girisDto($g);
+    }
+
     /** PUT /v1/agencies/{id}/giris {slug, ad, aktif} @param array<string,mixed> $b @return array<string,mixed> */
     public function putGiris(Ctx $c, string $id, array $b): array
     {

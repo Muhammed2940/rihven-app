@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // P1 acenteler (yalnız pg). GET/POST /v1/agencies, GET/PATCH/DELETE /v1/agencies/{id},
-// PUT/DELETE /v1/agencies/{id}/giris, GET /v1/public/acente/{slug} (girişsiz).
+// GET/PUT/DELETE /v1/agencies/{id}/giris, GET /v1/public/acente/{slug} (girişsiz).
 
 use UmreApi\Http\Json;
 use UmreApi\Http\Router;
@@ -30,6 +30,7 @@ return static function (Router $r, Services $s): void {
         $svc()->delete($s->auth()->authenticate($q, (int)($s->cfg['admin_max_auth_age'] ?? 43200)), $id($p));
         return Json::ok(['ok' => true]);
     });
+    $r->get('/v1/agencies/{id}/giris', static fn(Request $q, array $p) => Json::ok(['giris' => $svc()->getGiris($s->auth()->authenticate($q), $id($p))]));
     $r->put('/v1/agencies/{id}/giris', static fn(Request $q, array $p) => Json::ok(['giris' => $svc()->putGiris($s->auth()->authenticate($q), $id($p), Json::body($q))]));
     $r->delete('/v1/agencies/{id}/giris', static function (Request $q, array $p) use ($s, $svc, $id) {
         $svc()->deleteGiris($s->auth()->authenticate($q), $id($p));

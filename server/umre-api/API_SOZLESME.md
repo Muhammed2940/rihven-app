@@ -741,3 +741,6 @@ expires_at, created_at}]}` (S, muhasebe). Ham mağaza yanıtı dönmez.
 - Duyuru push `data` artık `kind: "duyuru", notification_id` de taşır; SOS push `kind: "sos", sos_id`.
 - `DELETE /v1/users/{id}` kişisel kayıtları da siler (konaklama, açık anahtarlar, arkadaşlık/paylaşım, konum geçmişi);
   bireysel hesapta ad/telefon/TC/e-posta/doğum tarihi anonimleşir ve kendi mesajları silinir.
+
+### P8.8 Acente giriş sayfası okuma
+`GET /v1/agencies/{id}/giris` → `{giris: {slug, agency_id, ad, aktif, ...}|null}` (acenteyi okuyabilen herkes; başka acente 404).

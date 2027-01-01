@@ -149,4 +149,21 @@ return static function (): void {
         [$st] = $call($e, 'OPTIONS', '/v1/yok', null, null, ['origin' => 'https://panel.example']);
         same(403, $st);
     });
+
+    test('P8 acente giriş sayfası okunur (pasif olsa da)', function () use ($call, $login) {
+        $e = pgEnv();
+        $ag = pgAgency($e);
+        $super = $login($e, 'super_admin', null);
+        $diger = $login($e, 'acente_admin', pgAgency($e));
+        [$st, $b] = $call($e, 'GET', "/v1/agencies/$ag/giris", null, $super['tok']);
+        same(200, $st);
+        same(null, $b['giris']);
+        $slug = 'acente-' . bin2hex(random_bytes(3));
+        [$st] = $call($e, 'PUT', "/v1/agencies/$ag/giris", ['slug' => $slug, 'ad' => 'Ad', 'aktif' => false], $super['tok']);
+        same(200, $st);
+        [, $b] = $call($e, 'GET', "/v1/agencies/$ag/giris", null, $super['tok']);
+        same($slug, $b['giris']['slug']);
+        [$st] = $call($e, 'GET', "/v1/agencies/$ag/giris", null, $diger['tok']);
+        same(404, $st);
+    });
 };

@@ -551,6 +551,10 @@ final class UserService
             $d->exec("DELETE FROM $tablo WHERE " . implode(' OR ', array_map(static fn(string $k) => "$k = ?", $sutunlar)),
                 array_fill(0, count($sutunlar), $id));
         }
+        // Worker ile aynı: SOS kayıtları (ad, telefon, konum) silinir; hatim parçalarında ad kalmaz.
+        $d->exec('DELETE FROM sos_alerts WHERE uid = ?', [$id]);
+        $d->exec("DELETE FROM hatim_parts WHERE uid = ? AND status = 'taken'", [$id]);
+        $d->exec("UPDATE hatim_parts SET name = 'Silinmiş kullanıcı' WHERE uid = ?", [$id]);
         if (($u['account_kind'] ?? '') === 'bireysel') {
             $d->exec('DELETE FROM mesajlar WHERE gonderen = ?', [$id]);
             $d->exec("UPDATE users SET user_name = 'Silinmiş kullanıcı', user_tel = NULL, user_tc = NULL, email = NULL,
