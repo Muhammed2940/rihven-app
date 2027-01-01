@@ -152,6 +152,7 @@ Denetim satırına şifre/PIN/TC/telefon yazmayın.
 | P3 esnaf/finans | 030–039 |
 | P4 hatim/mesaj/arkadaş | 040–049 |
 | P5 konum/SOS/aile takibi/telsiz | 050–059 |
+| (`059_gecis_ek`: P8 boşluk tabloları; `src/Modules/Ek`) | 059 |
 
 Dosya `sql/0NN_<kisa_ad>.sql` (küçük harf, `_`). `Migrator` ada göre sıralar, uygulanmamış olanları **sırayla** uygular,
 boşluk olabilir (ör. 020, 010'dan önce eklenebilir). Dosyada `BEGIN` yoksa tek işlemle sarılır. Uygulanmış göçü

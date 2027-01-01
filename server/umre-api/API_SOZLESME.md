@@ -693,3 +693,51 @@ approved_by, approved_at, updated_at, mekke_start, mekke_end, medine_start, medi
   `POST /v1/admin/entitlements/{uid}/extend {days?=30}`, `DELETE /v1/admin/entitlements/{uid}`.
 - Bireysel hesap kendini `DELETE /v1/users/{kendi uid}` ile siler; paket hakkı, push cihazları, Aile Takibi bağlantıları ve son konum da silinir.
 
+
+## P8. Geçiş boşlukları
+
+**Panel CORS (pg modu):** `config.panel_origins` içindeki kökenler TÜM uçları tarayıcıdan çağırabilir (ön istek 204;
+izinli başlıklar `Content-Type, Authorization, If-None-Match`; okunabilir başlıklar `ETag, Retry-After,
+Content-Disposition`). Yetki değişmez (Bearer). Diğer kökenler `403 forbidden_origin`.
+
+### P8.1 Esnaf girişi
+`POST /v1/auth/merchant` `{merchant_code, pin, device?}` → yanıt `/v1/auth/login` ile aynı (jeton çifti, `me`,
+`must_change_secret`). Kod büyük/küçük harf duyarsız. Yanlış kod/PIN, kilit, kapalı hesap: `401 invalid_credentials`;
+sınır ve kilit `/auth/login` ile aynı.
+
+### P8.2 Genel bildirim (`genel_bildirimler`)
+| Metot | Yol | Kim |
+|---|---|---|
+| GET | `/v1/genel-bildirimler?limit=(1-100, 30)` → `{items: [{id, title, message, tur, created_at}]}` (yeni üstte) | H |
+| POST | `/v1/genel-bildirimler` `{title≤80, message≤600, tur?: duyuru\|guncelleme\|degisiklik\|bakim}` → `201 {id, item}` | S |
+| DELETE | `/v1/genel-bildirimler/{id}` | S |
+POST aynı işlemde FCM `genel` konusuna push kuyruğa yazar (`data: {kind: "genel", genel_id, tur}`).
+
+### P8.3 Bireysel konaklama
+| Metot | Yol | Kim |
+|---|---|---|
+| GET | `/v1/me/konaklama` → `{konaklama: {...}\|null}` | O |
+| PUT | `/v1/me/konaklama` `{konaklama: {...}}` → `{konaklama}` | O, yalnız bireysel hesap |
+| DELETE | `/v1/me/konaklama` (kayıt yoksa da 200) | O |
+| GET | `/v1/users/{uid}/konaklama` | kendisi, S, destek |
+Alanlar: `telefon(20), sehir(60), ulke(60), acil_ad(60), acil_telefon(20), gidis, donus, mekke, medine`; şehir:
+`ad(80), adres(200), telefon(20), oda(10), lat, lng, giris, cikis`. Tarih `YYYY-MM-DD` ya da boş. Eksik metin boş,
+eksik konum `null` döner. Bilinmeyen alan 400. Yanıtta `updated_at` vardır.
+
+### P8.4 Mesh sohbet açık anahtarı (RTDB `chat_pubs`)
+`PUT /v1/me/chat-pub` `{pub}` (43 karakter base64url), `DELETE /v1/me/chat-pub`, `GET /v1/chat-pubs/{uid}` →
+`{uid, pub|null}` (oturumlu herkes).
+
+### P8.5 İstemci hata kaydı
+`POST /v1/client-errors` `{items: [{at, fatal, reason, error, stack, app_version, platform, os, device_id}]}` (1-10 öğe,
+gövde ≤128 KB) → `202 {ok: true}`. Oturum isteğe bağlı. IP başına 30/10 dk, cihaz başına 100/gün. Alanlar sunucuda
+kırpılır (`error` 1000, `stack` 8000, `reason` 100). 30 gün saklanır. `GET /v1/admin/client-errors?limit=` (S).
+
+### P8.6 Satın almalar
+`GET /v1/admin/purchases?uid=&limit=` → `{items: [{id, user_id, platform, product_id, order_id, paket, purchased_at,
+expires_at, created_at}]}` (S, muhasebe). Ham mağaza yanıtı dönmez.
+
+### P8.7 Push verisi ve hesap silme
+- Duyuru push `data` artık `kind: "duyuru", notification_id` de taşır; SOS push `kind: "sos", sos_id`.
+- `DELETE /v1/users/{id}` kişisel kayıtları da siler (konaklama, açık anahtarlar, arkadaşlık/paylaşım, konum geçmişi);
+  bireysel hesapta ad/telefon/TC/e-posta/doğum tarihi anonimleşir ve kendi mesajları silinir.

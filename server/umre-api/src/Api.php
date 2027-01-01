@@ -119,6 +119,11 @@ final class Api
     public function handle(Request $req): Response
     {
         $m = $this->router->match($req->method, $req->path);
+        // Web panelleri (panel_origins) tüm uçları tarayıcıdan çağırır; yetki yine Bearer ile denetlenir.
+        if ($this->services->pgMode() && $m['cors'] === null && $m['methods'] !== [] && $this->originAllowed($req->header('origin'), 'panel_origins')) {
+            $m['cors'] = ['origins' => 'panel_origins', 'methods' => implode(', ', $m['methods']) . ', OPTIONS',
+                'headers' => 'Content-Type, Authorization, If-None-Match', 'expose' => 'ETag, Retry-After, Content-Disposition'];
+        }
         try {
             $r = $this->withCors($req, $m['cors'], $this->dispatch($req, $m));
         } catch (ApiException $e) {
@@ -165,7 +170,7 @@ final class Api
         if ($route === null) {
             throw new ApiException(405, 'method_not_allowed', 'Bu adres için yöntem desteklenmiyor.');
         }
-        if (strlen($req->body) > Request::MAX_BODY) {
+        if (strlen($req->body) > (int)($route['opts']['max_body'] ?? Request::MAX_BODY)) {
             throw new ApiException(413, 'payload_too_large', 'İstek çok büyük.');
         }
         $kind = $route['opts']['body'] ?? 'json';

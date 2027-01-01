@@ -523,6 +523,7 @@ final class UserService
             $d->exec('DELETE FROM tracking_links WHERE owner_uid = ?', [$id]);
             $d->exec('DELETE FROM entitlements WHERE user_id = ?', [$id]);
             $d->exec('DELETE FROM user_locations WHERE user_id = ?', [$id]);
+            $this->purgePersonal($d, $id, $u);
             $now = Db::ts($this->s->clock->now());
             $d->exec('UPDATE users SET deleted_at = ?, disabled = true, rehber_uid = NULL, mekke_seferi_id = NULL, medine_seferi_id = NULL,
                         mekke_otel_id = NULL, medine_otel_id = NULL, mekke_oda_id = NULL, medine_oda_id = NULL, updated_at = ? WHERE id = ?',
@@ -533,6 +534,28 @@ final class UserService
             return $u;
         });
         $this->s->audit()->record($c->actor(), 'user_delete', 'user', $id, ['user_type' => $u['user_type'], 'agency_id' => $u['agency_id'] ?? '']);
+    }
+
+    /**
+     * Yumuşak silmede satır kaldığı için CASCADE çalışmaz: kişisel kayıtlar burada silinir (Worker
+     * account_delete.js karşılığı). Bireysel hesapta profil alanları da anonimleştirilir.
+     * @param array<string,mixed> $u
+     */
+    private function purgePersonal(Db $d, string $id, array $u): void
+    {
+        foreach (['konaklama' => ['user_id'], 'chat_pubs' => ['user_id'], 'sos_pubs' => ['user_id'], 'location_history' => ['user_id'],
+            'arkadas_kodlari' => ['uid'], 'arkadasliklar' => ['uye_a', 'uye_b'], 'friend_invites' => ['owner_uid'],
+            'friend_requests' => ['owner_uid', 'requester_uid'], 'friend_links' => ['owner_uid', 'friend_uid'],
+            'friend_keys' => ['recipient_uid', 'sender_uid'], 'friend_fixes' => ['user_id'],
+            'friend_msgs' => ['recipient_uid', 'from_uid']] as $tablo => $sutunlar) {
+            $d->exec("DELETE FROM $tablo WHERE " . implode(' OR ', array_map(static fn(string $k) => "$k = ?", $sutunlar)),
+                array_fill(0, count($sutunlar), $id));
+        }
+        if (($u['account_kind'] ?? '') === 'bireysel') {
+            $d->exec('DELETE FROM mesajlar WHERE gonderen = ?', [$id]);
+            $d->exec("UPDATE users SET user_name = 'Silinmiş kullanıcı', user_tel = NULL, user_tc = NULL, email = NULL,
+                        cinsiyet = NULL, dogum_tarihi = NULL WHERE id = ?", [$id]);
+        }
     }
 
     /** POST /v1/users/{id}/unlink ve /v1/me/leave-agency: bireysel kullanıcı acenteden ayrılır. @return array<string,mixed> */

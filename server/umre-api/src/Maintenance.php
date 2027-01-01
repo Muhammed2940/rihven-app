@@ -65,6 +65,7 @@ final class Maintenance
                 // P5: konum geçmişi (location_history_days, varsayılan 7; 0 ise hepsi), SOS aktarma kutusu 24 saat.
                 'location_history' => ['DELETE FROM location_history WHERE id IN (SELECT id FROM location_history WHERE recorded_at < ? LIMIT ' . self::BATCH . ')',
                     [$t(max(0, (int)($cfg['location_history_days'] ?? 7)) * 86400)]],
+                'client_errors' => ['DELETE FROM client_errors WHERE id IN (SELECT id FROM client_errors WHERE created_at < ? LIMIT ' . self::BATCH . ')', [$t(30 * 86400)]],
                 'sos_relay' => ['DELETE FROM sos_relay WHERE (tag, pid) IN (SELECT tag, pid FROM sos_relay WHERE at < ? LIMIT ' . self::BATCH . ')', [$t(86400)]],
             ];
             $out = [];

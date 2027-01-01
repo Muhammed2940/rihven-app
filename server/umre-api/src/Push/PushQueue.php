@@ -68,12 +68,14 @@ final class PushQueue
         $data = json_decode((string)$row['data'], true);
         $data = is_array($data) ? $data : [];
         $high = $row['priority'] === 'high';
-        $devices = $this->recipients((string)$row['target_kind'], (string)$row['target']);
+        // `genel`: girişsiz cihazlar da alsın diye her zaman (ve yalnız) FCM konusu.
+        $genel = $row['target_kind'] === 'topic' && $row['target'] === 'genel';
+        $devices = $genel ? [] : $this->recipients((string)$row['target_kind'], (string)$row['target']);
         $msgs = [];
         foreach ($devices as $dv) {
             $msgs[] = self::message(['token' => $dv['token']], (string)$row['title'], (string)$row['body'], $data, $high);
         }
-        if ($this->topicFallback && $row['target_kind'] === 'topic') {
+        if ($genel || ($this->topicFallback && $row['target_kind'] === 'topic')) {
             $msgs[] = self::message(['topic' => (string)$row['target']], (string)$row['title'], (string)$row['body'], $data, $high);
         } elseif ($this->topicFallback && $row['target_kind'] === 'condition') {
             $msgs[] = self::message(['condition' => (string)$row['target']], (string)$row['title'], (string)$row['body'], $data, $high);
@@ -167,7 +169,7 @@ final class PushQueue
                 'priority' => $high ? 'HIGH' : 'NORMAL',
                 'notification' => ['channel_id' => ($d['tur'] ?? '') === 'sos' ? self::CHANNEL_SOS : self::CHANNEL_DEFAULT],
             ],
-            'apns' => ['headers' => ['apns-priority' => $high ? '10' : '5']],
+            'apns' => ['headers' => ['apns-priority' => $high ? '10' : '5'], 'payload' => ['aps' => ['sound' => 'default']]],
         ];
         if ($d !== []) {
             $m['data'] = $d;

@@ -48,6 +48,25 @@ return static function (Router $r, Services $s): void {
         return Json::ok($body, $st);
     });
 
+    // GET /v1/admin/purchases?uid=&limit= (firestore.rules purchases: süper + muhasebe; ham mağaza yanıtı dönmez)
+    $r->get('/v1/admin/purchases', static function (Request $q) use ($s) {
+        $c = $s->auth()->authenticate($q);
+        \UmreApi\Auth\Policy::require($c->isSuper() || $c->role === 'muhasebe');
+        $uid = (string)($q->query['uid'] ?? '');
+        $limit = \UmreApi\Modules\Content\P2Http::qLimit($q, 200, 1000);
+        $rows = $s->db()->all(
+            'SELECT id, user_id, platform, product_id, order_id, paket, purchased_at, expires_at, created_at FROM purchases'
+            . ($uid === '' ? '' : ' WHERE user_id = ?') . ' ORDER BY created_at DESC, id LIMIT ' . $limit,
+            $uid === '' ? [] : [$uid]
+        );
+        foreach ($rows as &$x) {
+            foreach (['purchased_at', 'expires_at', 'created_at'] as $k) {
+                $x[$k] = $x[$k] === null ? null : \UmreApi\Db::iso($x[$k]);
+            }
+        }
+        return \UmreApi\Http\Json::ok(['items' => $rows]);
+    });
+
     $r->get('/v1/admin/entitlements', static function (Request $q) use ($s, $svc) {
         $c = $s->auth()->authenticate($q);
         return Json::ok(['items' => $svc()->adminList($c)]);

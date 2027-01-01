@@ -6,6 +6,8 @@ namespace UmreApi;
 final class Request
 {
     public const MAX_BODY = 16384;
+    /** Okunan en büyük gövde; MAX_BODY'den büyüğü yalnız 'max_body' seçenekli uçlar kabul eder. */
+    public const READ_LIMIT = 131072;
 
     /**
      * @param array<string,string> $headers küçük harf başlık adları
@@ -125,7 +127,7 @@ final class Request
                 $path = substr($path, strlen($base));
             }
         }
-        $body = (string)file_get_contents('php://input', false, null, 0, self::MAX_BODY + 1);
+        $body = (string)file_get_contents('php://input', false, null, 0, self::READ_LIMIT + 1);
         $ct = strtolower(trim(explode(';', $headers['content-type'] ?? '')[0]));
         $post = [];
         $files = [];

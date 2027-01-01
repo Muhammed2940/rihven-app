@@ -15,6 +15,7 @@ return static function (Router $r, Services $s): void {
     }
     $a = $s->auth();
     $r->post('/v1/auth/login', fn(Request $q) => Json::ok($a->login($q)));
+    $r->post('/v1/auth/merchant', fn(Request $q) => Json::ok($a->merchant($q)));
     $r->post('/v1/auth/google', fn(Request $q) => Json::ok($a->google($q)));
     $r->post('/v1/auth/refresh', fn(Request $q) => Json::ok($a->refresh($q)));
     $r->post('/v1/auth/logout', fn(Request $q) => Json::ok($a->logout($q)));

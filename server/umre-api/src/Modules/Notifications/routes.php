@@ -126,7 +126,9 @@ return static function (Router $r, Services $s): void {
                      VALUES (?, ?, ?, ?, ?, ?) RETURNING id, agency_id, trip_id, target_user_id, title, message, created_at',
                     [$ag, $trip, $t, $title, $message, $c->uid]
                 );
-                $data = ['tur' => 'notification', 'ref_id' => $row['id'], 'agency_id' => $ag, 'trip_id' => $trip];
+                // kind + notification_id: uygulamanın Worker push'unda beklediği alanlar (tekilleştirme).
+                $data = ['tur' => 'notification', 'ref_id' => $row['id'], 'agency_id' => $ag, 'trip_id' => $trip,
+                    'kind' => 'duyuru', 'notification_id' => $row['id']];
                 // Hedefleme NotificationTopicService.topicsFor ile aynı: agency_<id>, trip_<seferId>.
                 [$kind, $target] = $t !== null ? ['user', $t] : ($trip !== null ? ['topic', 'trip_' . $trip] : ['topic', 'agency_' . $ag]);
                 $d->exec(

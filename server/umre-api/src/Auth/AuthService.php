@@ -168,6 +168,53 @@ final class AuthService
             $acc->burn($secret);
             throw $this->invalid();
         }
+        return $this->finishLogin($row, $secret, $ipKey, $idLimited, $meta);
+    }
+
+    /** POST /v1/auth/merchant {merchant_code, pin}: dükkan kodu + PIN; sınır ve kilit /auth/login ile aynı. */
+    public function merchant(Request $req): array
+    {
+        $ipKey = Request::ipKey($req->ip);
+        $this->s->throttle('login:global', $this->cfgInt('global_limit'), $this->cfgInt('global_window'));
+        $this->s->throttle('login:ip:' . $ipKey, $this->cfgInt('ip_limit'), $this->cfgInt('ip_window'));
+        $b = Json::body($req);
+        $code = $b['merchant_code'] ?? null;
+        $secret = $b['pin'] ?? null;
+        if (!is_string($code) || !is_string($secret)) {
+            throw new ApiException(400, 'invalid_request', 'Esnaf kodu ve PIN gerekli.');
+        }
+        $meta = $this->meta($req, $b);
+        $acc = $this->s->accounts();
+        $code = strtoupper(trim($code));
+        if (preg_match('/^[A-Z0-9]{4,12}$/D', $code) !== 1 || strlen($secret) > 128 || $secret === '') {
+            $acc->burn($secret);
+            throw $this->invalid();
+        }
+        $row = $this->s->db()->one(
+            'SELECT u.id, u.disabled, u.deleted_at, s.kind, s.algo, s.hash, s.must_change, s.updated_at::text AS gen
+             FROM shops sh
+             JOIN users u ON u.id = sh.owner_uid AND u.shop_id = sh.id AND u.user_type = \'esnaf\'
+             JOIN auth_secrets s ON s.user_id = u.id
+             WHERE sh.merchant_code = ?',
+            [$code]
+        );
+        $limKey = 'login:id:' . Secrets::mac($this->s->pepper(), $row !== null ? 'uid:' . $row['id'] : 'merchant:' . $code);
+        $idLimited = $this->s->limiter->hit($limKey, $this->cfgInt('account_limit'), $this->cfgInt('account_window')) > 0;
+        if ($row === null) {
+            $acc->burn($secret);
+            throw $this->invalid();
+        }
+        return $this->finishLogin($row, $secret, $ipKey, $idLimited, $meta);
+    }
+
+    /**
+     * Bulunan hesap için kilit, doğrulama ve oturum açma (login ve merchant ortak).
+     * @param array<string,mixed> $row
+     * @param array<string,mixed> $meta
+     */
+    private function finishLogin(array $row, string $secret, string $ipKey, bool $idLimited, array $meta): array
+    {
+        $acc = $this->s->accounts();
         $uid = (string)$row['id'];
         $staff = $row['kind'] === 'password';
         // Personel hesabı kimlik genelinde asla kilitlenmez (kilit DoS'u); yalnız (hesap, ağ) kilidi.

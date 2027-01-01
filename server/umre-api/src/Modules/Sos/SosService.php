@@ -280,7 +280,9 @@ final class SosService
         $title = mb_substr('ACİL SOS: ' . ($name !== '' ? $name : 'Misafir') . ' kayboldu', 0, 200);
         $maps = $a['latitude'] !== null ? sprintf('https://maps.google.com/?q=%.6F,%.6F', (float)$a['latitude'], (float)$a['longitude']) : null;
         $body = implode(' · ', array_filter([(string)($a['trip_name'] ?? ''), $maps ?? 'Konum bekleniyor', 'Uygulamayı açıp arayın.'], static fn($x) => $x !== ''));
-        $data = json_encode(['tur' => 'sos', 'ref_id' => $a['id'], 'agency_id' => $a['agency_id']], JSON_UNESCAPED_UNICODE);
+        // kind + sos_id: uygulama bildirime dokununca SOS ekranını bunlarla açar.
+        $data = json_encode(['tur' => 'sos', 'ref_id' => $a['id'], 'agency_id' => $a['agency_id'],
+            'kind' => 'sos', 'sos_id' => $a['id']], JSON_UNESCAPED_UNICODE);
         $rows = [];
         $p = [];
         foreach ($staff as $s) {
